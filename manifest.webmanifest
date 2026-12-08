@@ -1,0 +1,26 @@
+{
+  "name": "CIA 备考通 · 2025 新大纲",
+  "short_name": "CIA 备考通",
+  "description": "国际注册内部审计师 (CIA) 2025 GIAS 新大纲全科双语学习程序：62节精讲、666题与解析、全真计时模考、SM-2 错题与闪卡、iPhone/iPad 自动云同步",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf8f4",
+  "theme_color": "#196b62",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
