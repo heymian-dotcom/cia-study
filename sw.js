@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cia-study-pwa-v3';
+const CACHE_NAME = 'cia-study-pwa-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -36,8 +36,10 @@ function fetchWithTimeout(req, ms) {
       if (res && res.ok && ct.includes('text/html')) {
         const copy = res.clone();
         caches.open(CACHE_NAME).then(c => c.put('./index.html', copy));
+        if (!settled) { settled = true; resolve(res); }
+      } else {
+        if (!settled) { settled = true; reject(new Error('non-html-or-error')); }
       }
-      if (!settled) { settled = true; resolve(res); }
     }).catch(err => {
       clearTimeout(timer);
       if (!settled) { settled = true; reject(err); }

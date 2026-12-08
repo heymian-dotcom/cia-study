@@ -543,9 +543,16 @@ table.simple td { padding: 10px; border-bottom: 1px solid var(--line-2); }
 .why-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13.5px; }
 .why-list li { padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line-2); }
 .why-list li.is-ans { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); background: var(--ok-soft); }
-.fc-face { justify-content: safe center; }
+select, input[type="text"], input[type="password"], input[type="date"], input[type="number"] { max-width: 100%; }
+.row { max-width: 100%; }
+.tabbar, .lesson-actions, .exam-bar, .mob-top { -webkit-backdrop-filter: blur(10px); }
+.fc-face.front { padding: 48px 24px 42px; }
+.fc-face.back { padding: 16px 22px 24px; justify-content: flex-start; }
+.fc-face.back .corner { position: static; align-self: flex-start; margin-bottom: 14px; flex: none; }
+.fc-face.back .back-zh { margin-top: auto; }
+.fc-face.back .back-en { margin-bottom: auto; }
 @media (max-width: 860px) {
-  .exam-bar { top: calc(52px + env(safe-area-inset-top)); }
+  .exam-bar { top: calc(66px + env(safe-area-inset-top)); }
   input[type="text"], input[type="password"], input[type="date"], input[type="number"], select, .sync-pass-row input { font-size: 16px; }
 }
 
@@ -758,28 +765,47 @@ window.__CIA_BOOT__ = function () {
     activity: {},         // { 'YYYY-MM-DD': { q: n, cards: n, lessons: n } }
   });
 
+  function cleanObjMap(raw) {
+    const out = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    for (const [k, v] of Object.entries(raw)) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) out[k] = { ...v };
+    }
+    return out;
+  }
+  function cleanNumMap(raw) {
+    const out = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    for (const [k, v] of Object.entries(raw)) {
+      const n = Number(v);
+      if (Number.isFinite(n) && n > 0) out[k] = n;
+    }
+    return out;
+  }
+
   function normalizeState(raw) {
     const base = defaultState();
-    const s = raw && typeof raw === 'object' ? raw : {};
+    const s = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    const validLang = ['bilingual', 'zh', 'en'].includes(s.settings?.lang) ? s.settings.lang : base.settings.lang;
+    const validTheme = ['auto', 'light', 'dark'].includes(s.settings?.theme) ? s.settings.theme : base.settings.theme;
     return {
       ...base,
-      ...s,
       version: 1,
-      meta: { ...base.meta, ...(s.meta || {}) },
+      meta: { ...base.meta, ...(s.meta && typeof s.meta === 'object' ? s.meta : {}) },
       tombstones: {
-        lessons: { ...((s.tombstones && s.tombstones.lessons) || {}) },
-        bookmarks: { ...((s.tombstones && s.tombstones.bookmarks) || {}) },
-        wrongSrs: { ...((s.tombstones && s.tombstones.wrongSrs) || {}) },
+        lessons: cleanNumMap(s.tombstones && s.tombstones.lessons),
+        bookmarks: cleanNumMap(s.tombstones && s.tombstones.bookmarks),
+        wrongSrs: cleanNumMap(s.tombstones && s.tombstones.wrongSrs),
       },
-      settings: { ...base.settings, ...(s.settings || {}) },
-      plan: { ...base.plan, ...(s.plan || {}) },
-      lessonsDone: { ...(s.lessonsDone || {}) },
-      qStats: { ...(s.qStats || {}) },
-      wrongSrs: { ...(s.wrongSrs || {}) },
-      bookmarks: { ...(s.bookmarks || {}) },
-      cardSrs: { ...(s.cardSrs || {}) },
-      mockHistory: Array.isArray(s.mockHistory) ? s.mockHistory.slice() : [],
-      activity: { ...(s.activity || {}) },
+      settings: { ...base.settings, ...(s.settings && typeof s.settings === 'object' ? s.settings : {}), lang: validLang, theme: validTheme },
+      plan: { ...base.plan, ...(s.plan && typeof s.plan === 'object' ? s.plan : {}) },
+      lessonsDone: cleanNumMap(s.lessonsDone),
+      qStats: cleanObjMap(s.qStats),
+      wrongSrs: cleanObjMap(s.wrongSrs),
+      bookmarks: cleanNumMap(s.bookmarks),
+      cardSrs: cleanObjMap(s.cardSrs),
+      mockHistory: Array.isArray(s.mockHistory) ? s.mockHistory.filter(m => m && typeof m === 'object' && m.id) : [],
+      activity: cleanObjMap(s.activity),
     };
   }
 
@@ -830,7 +856,8 @@ window.__CIA_BOOT__ = function () {
 
   function resetAllState() {
     if (syncDebounceTimer) { clearTimeout(syncDebounceTimer); syncDebounceTimer = null; }
-    if (window.CIA && typeof window.CIA.clearExamTimer === 'function') window.CIA.clearExamTimer();
+    if (window.CIA && typeof window.CIA.clearStudySessions === 'function') window.CIA.clearStudySessions();
+    else if (window.CIA && typeof window.CIA.clearExamTimer === 'function') window.CIA.clearExamTimer();
     const fresh = defaultState();
     const now = Date.now();
     fresh.settings.theme = STATE.settings.theme;
@@ -1731,6 +1758,7 @@ window.__CIA_BOOT__ = function () {
       if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
 
       const seqAtMerge = localStateSeq;
+      const prevResetAt = Number(STATE.meta?.resetAt || 0);
       const localSigBefore = stateSignature(STATE);
       let merged = normalizeState(STATE);
       let pulledChanges = false;
@@ -1738,6 +1766,7 @@ window.__CIA_BOOT__ = function () {
         merged = mergeStates(STATE, remoteData);
         pulledChanges = stateSignature(merged) !== localSigBefore;
       }
+      const remoteResetApplied = pulledChanges && Number(merged.meta?.resetAt || 0) > prevResetAt;
 
       const needsPush = forcePush || !remoteData || stateSignature(merged) !== stateSignature(remoteData);
       if (needsPush) {
@@ -1766,13 +1795,16 @@ window.__CIA_BOOT__ = function () {
       }
 
       if (pulledChanges) {
+        if (remoteResetApplied && window.CIA.clearStudySessions) {
+          window.CIA.clearStudySessions();
+        }
         applyLangButtons();
         window.CIA.updateNavBadges();
         const busySession = window.CIA.hasActiveStudySession
           ? window.CIA.hasActiveStudySession()
           : (window.CIA.hasActiveExam && window.CIA.hasActiveExam());
         const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
-        if (!busySession && !typing) {
+        if ((!busySession || remoteResetApplied) && !typing) {
           window.CIA.rerender({ preserveScroll: true });
         }
       }
@@ -2329,6 +2361,7 @@ window.__CIA_BOOT__ = function () {
     el.querySelectorAll('[data-part]').forEach(b => b.onclick = () => {
       learnState.part = Number(b.dataset.part);
       learnState.search = '';
+      if (C.replaceHash) C.replaceHash(`#/learn?part=${learnState.part}`);
       renderLearnIndex(el, new URLSearchParams());
     });
     el.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {
@@ -2543,7 +2576,7 @@ window.__CIA_BOOT__ = function () {
     return C.shuffle(chosen);
   }
 
-  function startPractice(qids, title = '专项练习') {
+  function startPractice(qids, title = '专项练习', { skipRerender = false } = {}) {
     if (!qids.length) { C.toast('当前筛选条件下没有题目'); return; }
     clearExamTimer();
     activeSession = {
@@ -2555,7 +2588,7 @@ window.__CIA_BOOT__ = function () {
       finished: false,
       startedAt: Date.now(),
     };
-    window.CIA.rerender();
+    if (!skipRerender) window.CIA.rerender();
   }
 
   function startMock(partNum, variant = 'full') {
@@ -2789,12 +2822,12 @@ window.__CIA_BOOT__ = function () {
       </div>
     `;
 
-    document.getElementById('tab-prac').onclick = () => { setup.tab = 'practice'; renderSetup(el); };
-    document.getElementById('tab-mock').onclick = () => { setup.tab = 'mock'; renderSetup(el); };
+    document.getElementById('tab-prac').onclick = () => { setup.tab = 'practice'; if (C.replaceHash) C.replaceHash('#/practice'); renderSetup(el); };
+    document.getElementById('tab-mock').onclick = () => { setup.tab = 'mock'; if (C.replaceHash) C.replaceHash('#/practice'); renderSetup(el); };
 
     if (setup.tab === 'practice') {
       document.getElementById('f-part').onchange = e => {
-        setup.part = Number(e.target.value); setup.section = ''; setup.topic = ''; renderSetup(el);
+        setup.part = Number(e.target.value); setup.section = ''; setup.topic = ''; if (C.replaceHash) C.replaceHash('#/practice'); renderSetup(el);
       };
       document.getElementById('f-sec').onchange = e => {
         setup.section = e.target.value; setup.topic = ''; renderSetup(el);
@@ -3214,7 +3247,7 @@ window.__CIA_BOOT__ = function () {
   function renderPractice(el, params) {
     const rKey = params.toString();
     const hasExplicitTarget = params.get('topic') || params.get('section') || params.get('mode') || params.get('part');
-    if (hasExplicitTarget && rKey !== lastRouteKey && (!activeSession || activeSession.finished || activeSession.kind === 'practice')) {
+    if (hasExplicitTarget && (rKey !== lastRouteKey || (activeSession && activeSession.finished)) && (!activeSession || activeSession.finished || activeSession.kind === 'practice')) {
       activeSession = null;
     }
     lastRouteKey = rKey;
@@ -3224,6 +3257,7 @@ window.__CIA_BOOT__ = function () {
       const t = C.TOPIC_MAP[tid];
       if (t) {
         setup.tab = 'practice'; setup.part = t.part; setup.section = t.sectionId; setup.topic = tid;
+        if (C.replaceHash) C.replaceHash('#/practice');
         startPractice(C.shuffle(t.questionIds), `${t.id} ${t.titleZh}`);
         return;
       }
@@ -3233,6 +3267,7 @@ window.__CIA_BOOT__ = function () {
       const sec = C.SECTION_MAP[sid];
       if (sec) {
         setup.tab = 'practice'; setup.part = sec.part; setup.section = sid; setup.topic = '';
+        if (C.replaceHash) C.replaceHash('#/practice');
         startPractice(C.shuffle(sec.questionIds).slice(0, 20), `${sec.id} ${sec.titleZh} 强化`);
         return;
       }
@@ -3240,10 +3275,12 @@ window.__CIA_BOOT__ = function () {
     if (params.get('mode') === 'mock' && !activeSession) {
       setup.tab = 'mock';
       if (params.get('part')) setup.mockPart = Number(params.get('part')) || 1;
+      if (C.replaceHash) C.replaceHash('#/practice');
     } else if (params.get('part') && !activeSession) {
       setup.tab = 'practice';
       setup.part = Number(params.get('part')) || 0;
       setup.section = ''; setup.topic = '';
+      if (C.replaceHash) C.replaceHash('#/practice');
     }
 
     if (!activeSession) renderSetup(el);
@@ -3283,6 +3320,7 @@ window.__CIA_BOOT__ = function () {
   window.CIA.hasActiveExam = hasActiveExam;
   window.CIA.hasActivePracticeOrMock = () => !!activeSession;
   window.CIA.clearExamTimer = clearExamTimer;
+  window.CIA.clearPracticeSession = () => { clearExamTimer(); activeSession = null; lastRouteKey = ''; };
 })();
 
 
@@ -3522,7 +3560,14 @@ window.__CIA_BOOT__ = function () {
     const sd = document.getElementById('start-due');
     if (sd) sd.onclick = () => startSrsReview(dueIds);
     const dbm = document.getElementById('drill-bm');
-    if (dbm) dbm.onclick = () => { C.startPractice(C.shuffle(bmIds), '收藏题专项训练'); C.go('#/practice'); };
+    if (dbm) dbm.onclick = () => {
+      if (C.hasActiveExam && C.hasActiveExam()) {
+        C.toast('请先完成或放弃进行中的模拟考，再开始收藏题训练');
+        return;
+      }
+      C.startPractice(C.shuffle(bmIds), '收藏题专项训练', { skipRerender: true });
+      C.go('#/practice');
+    };
     el.querySelectorAll('[data-redo-one]').forEach(b => b.onclick = () => startSrsReview([b.dataset.redoOne]));
     el.querySelectorAll('[data-rm-wrong]').forEach(b => b.onclick = () => {
       delete C.state.wrongSrs[b.dataset.rmWrong]; C.markRemoved('wrongSrs', b.dataset.rmWrong); C.saveState(); window.CIA.updateNavBadges(); C.toast('已移出错题本'); renderReview(el);
@@ -3570,7 +3615,8 @@ window.__CIA_BOOT__ = function () {
   function renderCards(el, params) {
     if (params.get('topic')) {
       const tid = params.get('topic');
-      if (C.TOPIC_MAP[tid] && fcState.topic !== tid) {
+      if (C.replaceHash) C.replaceHash('#/cards');
+      if (C.TOPIC_MAP[tid] && (fcState.topic !== tid || !fcState.queue[fcState.idx])) {
         fcState.tab = 'study';
         fcState.part = C.TOPIC_MAP[tid].part;
         fcState.topic = tid;
@@ -3842,8 +3888,8 @@ window.__CIA_BOOT__ = function () {
         <div id="plan-body"></div>
       </div>
     `;
-    document.getElementById('pt-plan').onclick = () => { planTab = 'plan'; renderPlanStats(el, new URLSearchParams()); };
-    document.getElementById('pt-stats').onclick = () => { planTab = 'stats'; renderPlanStats(el, new URLSearchParams()); };
+    document.getElementById('pt-plan').onclick = () => { planTab = 'plan'; if (C.replaceHash) C.replaceHash('#/plan'); renderPlanStats(el, new URLSearchParams()); };
+    document.getElementById('pt-stats').onclick = () => { planTab = 'stats'; if (C.replaceHash) C.replaceHash('#/plan?tab=stats'); renderPlanStats(el, new URLSearchParams()); };
 
     const body = document.getElementById('plan-body');
     if (planTab === 'plan') renderPlanBody(body);
@@ -4184,7 +4230,8 @@ window.__CIA_BOOT__ = function () {
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!parsed || typeof parsed !== 'object' || !parsed.settings) throw new Error('invalid');
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !parsed.settings) throw new Error('invalid');
+          if (window.CIA.clearStudySessions) window.CIA.clearStudySessions();
           C.setState({ ...C.defaultState(), ...parsed });
           C.applyTheme();
           C.applyLangButtons();
@@ -4193,6 +4240,8 @@ window.__CIA_BOOT__ = function () {
           renderStatsBody(el);
         } catch {
           C.toast('导入失败：文件格式不正确');
+        } finally {
+          e.target.value = '';
         }
       };
       reader.readAsText(file);
@@ -4298,6 +4347,22 @@ window.__CIA_BOOT__ = function () {
       try { if (location.hash !== h) location.hash = h; } catch {}
     }
     route(h);
+  };
+  window.CIA.replaceHash = hash => {
+    const h = (hash && hash.startsWith('#/')) ? hash : '#/home';
+    currentHash = h;
+    try {
+      if (location.hash !== h) history.replaceState(null, '', h);
+    } catch {}
+  };
+  window.CIA.clearStudySessions = () => {
+    if (C.clearPracticeSession) C.clearPracticeSession();
+    else if (C.clearExamTimer) C.clearExamTimer();
+    revState.session = null;
+    fcState.queue = [];
+    fcState.idx = 0;
+    fcState.flipped = false;
+    fcState.sessionDone = 0;
   };
   window.CIA.getHash = () => currentHash;
   window.CIA.getRouteKey = () => currentRouteKey;
@@ -4416,8 +4481,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       const notifyReady = () => {
         if (window.CIA && typeof window.CIA.toast === 'function') {
           try {
-            if (!localStorage.getItem('cia_pwa_cached_v3')) {
-              localStorage.setItem('cia_pwa_cached_v3', '1');
+            if (!localStorage.getItem('cia_pwa_cached_v4')) {
+              localStorage.setItem('cia_pwa_cached_v4', '1');
               window.CIA.toast('离线缓存已就绪，断网也能直接刷题');
             }
           } catch {}
