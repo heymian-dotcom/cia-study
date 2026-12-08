@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cia-study-pwa-v2';
+const CACHE_NAME = 'cia-study-pwa-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const CORE_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
+      .then(cache => cache.addAll(CORE_ASSETS.map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -24,29 +24,42 @@ self.addEventListener('activate', event => {
   );
 });
 
+function fetchWithTimeout(req, ms) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) { settled = true; reject(new Error('timeout')); }
+    }, ms);
+    fetch(req).then(res => {
+      clearTimeout(timer);
+      const ct = res.headers.get('content-type') || '';
+      if (res && res.ok && ct.includes('text/html')) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(c => c.put('./index.html', copy));
+      }
+      if (!settled) { settled = true; resolve(res); }
+    }).catch(err => {
+      clearTimeout(timer);
+      if (!settled) { settled = true; reject(err); }
+    });
+  });
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept or cache cloud-sync API / Netlify function calls
+  // Never intercept or cache authenticated / no-store / cloud-sync API calls
+  if (req.cache === 'no-store' || req.headers.has('authorization')) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.netlify/')) return;
 
-  const isHtmlRoute = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
-  if (req.mode === 'navigate' && isHtmlRoute) {
+  const isHtmlRoute = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  if (isHtmlRoute) {
     event.respondWith(
-      caches.match('./index.html').then(cached => {
-        const net = fetch(req).then(res => {
-          const ct = res.headers.get('content-type') || '';
-          if (res && res.ok && ct.includes('text/html')) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put('./index.html', copy));
-          }
-          return res;
-        }).catch(() => cached);
-        return cached || net;
-      })
+      fetchWithTimeout(req, 3000)
+        .catch(() => caches.match('./index.html').then(c => c || caches.match(req)))
     );
     return;
   }

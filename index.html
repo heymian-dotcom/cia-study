@@ -543,7 +543,11 @@ table.simple td { padding: 10px; border-bottom: 1px solid var(--line-2); }
 .why-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13.5px; }
 .why-list li { padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line-2); }
 .why-list li.is-ans { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); background: var(--ok-soft); }
-
+.fc-face { justify-content: safe center; }
+@media (max-width: 860px) {
+  .exam-bar { top: calc(52px + env(safe-area-inset-top)); }
+  input[type="text"], input[type="password"], input[type="date"], input[type="number"], select, .sync-pass-row input { font-size: 16px; }
+}
 
 </style>
 </head>
@@ -623,8 +627,11 @@ window.__CIA_BOOT__ = function () {
     return `${y}-${m}-${day}`;
   };
   const parseDate = s => {
-    const [y, m, d] = s.split('-').map(Number);
-    return new Date(y, m - 1, d);
+    const parts = typeof s === 'string' ? s.split('-').map(Number) : [];
+    if (parts.length === 3 && parts.every(Number.isFinite)) return new Date(parts[0], parts[1] - 1, parts[2]);
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
   };
   const diffDays = (a, b) => Math.round((parseDate(b) - parseDate(a)) / 86400000);
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -804,10 +811,12 @@ window.__CIA_BOOT__ = function () {
 
   let syncDebounceTimer = null;
   let syncDirty = false;
+  let localStateSeq = 0;
   function saveState({ silent = false } = {}) {
     if (!silent) {
       if (!STATE.meta) STATE.meta = { updatedAt: 0, settingsAt: 0, planAt: 0, resetAt: 0 };
       STATE.meta.updatedAt = Date.now();
+      localStateSeq++;
       syncDirty = true;
     }
     memFallback = STATE;
@@ -820,6 +829,8 @@ window.__CIA_BOOT__ = function () {
   }
 
   function resetAllState() {
+    if (syncDebounceTimer) { clearTimeout(syncDebounceTimer); syncDebounceTimer = null; }
+    if (window.CIA && typeof window.CIA.clearExamTimer === 'function') window.CIA.clearExamTimer();
     const fresh = defaultState();
     const now = Date.now();
     fresh.settings.theme = STATE.settings.theme;
@@ -829,15 +840,17 @@ window.__CIA_BOOT__ = function () {
     fresh.meta.settingsAt = now;
     fresh.meta.planAt = now;
     STATE = fresh;
-    saveState();
+    saveState({ silent: true });
+    localStateSeq++;
+    syncDirty = true;
     if (syncCfg.enabled) syncNow({ manual: false, forcePush: true });
   }
 
-  function logActivity(kind, delta = 1) {
+  function logActivity(kind, delta = 1, { skipSave = false } = {}) {
     const d = todayStr(0);
     if (!STATE.activity[d]) STATE.activity[d] = { q: 0, cards: 0, lessons: 0 };
     STATE.activity[d][kind] = (STATE.activity[d][kind] || 0) + delta;
-    saveState();
+    if (!skipSave) saveState();
   }
 
   // ---------- SM-2 Spaced Repetition ----------
@@ -865,7 +878,7 @@ window.__CIA_BOOT__ = function () {
     return { ef: Math.round(ef * 100) / 100, interval: iv, reps, label };
   }
 
-  function sm2Apply(map, id, rating, extra = {}) {
+  function sm2Apply(map, id, rating, extra = {}, { skipSave = false } = {}) {
     const prev = map[id] || { ef: 2.5, interval: 0, reps: 0, lapses: 0 };
     const next = sm2Preview(prev, rating);
     map[id] = {
@@ -879,11 +892,11 @@ window.__CIA_BOOT__ = function () {
       lastReviewed: todayStr(0),
       updatedAt: Date.now(),
     };
-    saveState();
+    if (!skipSave) saveState();
     return map[id];
   }
 
-  function recordAnswer(qid, chosenIdx, { fromReview = false } = {}) {
+  function recordAnswer(qid, chosenIdx, { fromReview = false, skipSave = false } = {}) {
     const q = Q_MAP[qid];
     if (!q) return false;
     const ok = chosenIdx === q.answer;
@@ -908,9 +921,10 @@ window.__CIA_BOOT__ = function () {
       };
     } else if (STATE.wrongSrs[qid] && !fromReview) {
       // Answered right in regular practice -> bump SRS gently
-      sm2Apply(STATE.wrongSrs, qid, 2);
+      sm2Apply(STATE.wrongSrs, qid, 2, {}, { skipSave: true });
     }
-    logActivity('q', 1);
+    logActivity('q', 1, { skipSave: true });
+    if (!skipSave) saveState();
     return ok;
   }
 
@@ -1166,7 +1180,7 @@ window.__CIA_BOOT__ = function () {
   function toggleTheme() {
     const cur = document.documentElement.getAttribute('data-theme');
     STATE.settings.theme = cur === 'dark' ? 'light' : 'dark';
-    saveState();
+    saveState({ silent: true });
     applyTheme();
   }
   function applyLangButtons() {
@@ -1186,7 +1200,7 @@ window.__CIA_BOOT__ = function () {
     applyLangButtons();
     const names = { bilingual: '中英对照模式', zh: '中文为主模式', en: '纯英文模考模式' };
     toast(`已切换：${names[next]}`);
-    window.CIA.rerender();
+    window.CIA.rerender({ preserveScroll: true });
   }
 
   // ---------- GIAS 2024 Quick-Reference Modal ----------
@@ -1301,6 +1315,8 @@ window.__CIA_BOOT__ = function () {
   let syncStatus = syncCfg.enabled ? 'idle' : 'off'; // 'off' | 'idle' | 'syncing' | 'synced' | 'offline' | 'unavailable' | 'error'
   let syncMessage = '';
   let syncInFlight = false;
+  let pendingSync = false;
+  let pendingForcePush = false;
   const syncListeners = new Set();
 
   function maskSecret(val) {
@@ -1383,9 +1399,17 @@ window.__CIA_BOOT__ = function () {
       resetAt: Math.max(lReset, rReset),
     };
 
-    const rPlanNewer = Number(R.meta.planAt || 0) > Number(L.meta.planAt || 0);
+    const lPlanAt = Number(L.meta.planAt || 0);
+    const rPlanAt = Number(R.meta.planAt || 0);
+    const rPlanNewer = rPlanAt > lPlanAt || (
+      rPlanAt === lPlanAt && rUpd > 0 && (
+        lUpd === 0 || (R.plan.startDate && L.plan.startDate && R.plan.startDate < L.plan.startDate)
+      )
+    );
     out.plan = { ...(rPlanNewer ? R.plan : L.plan) };
-    const rSetNewer = Number(R.meta.settingsAt || 0) > Number(L.meta.settingsAt || 0);
+    const lSetAt = Number(L.meta.settingsAt || 0);
+    const rSetAt = Number(R.meta.settingsAt || 0);
+    const rSetNewer = rSetAt > lSetAt || (rSetAt === lSetAt && lUpd === 0 && rUpd > 0);
     out.settings = { ...(rSetNewer ? R.settings : L.settings), theme: L.settings.theme };
 
     const les = mergeTimestampSet(L.lessonsDone, R.lessonsDone, L.tombstones.lessons, R.tombstones.lessons);
@@ -1459,9 +1483,25 @@ window.__CIA_BOOT__ = function () {
     return out;
   }
 
+  function canonicalize(val) {
+    if (Array.isArray(val)) return val.map(canonicalize);
+    if (val && typeof val === 'object') {
+      const out = {};
+      for (const k of Object.keys(val).sort()) {
+        if (val[k] !== undefined) out[k] = canonicalize(val[k]);
+      }
+      return out;
+    }
+    return val;
+  }
+
   function stateSignature(st) {
     const s = normalizeState(st);
-    return JSON.stringify({ ...s, settings: { ...s.settings, theme: '' } });
+    return JSON.stringify(canonicalize({
+      ...s,
+      meta: { ...s.meta, updatedAt: 0 },
+      settings: { ...s.settings, theme: '' },
+    }));
   }
 
   function fmtRelativeTime(ts) {
@@ -1514,6 +1554,22 @@ window.__CIA_BOOT__ = function () {
     }, 2500);
   }
 
+  async function fetchWithTimeout(url, opts = {}, timeoutMs = 15000) {
+    if (typeof AbortController !== 'function') return fetch(url, opts);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...opts, signal: ctrl.signal });
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error('连接云端超时，请检查网络后重试');
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   function ghHeaders() {
     return {
       Authorization: `Bearer ${syncCfg.token}`,
@@ -1531,7 +1587,7 @@ window.__CIA_BOOT__ = function () {
     let gist = null;
 
     if (syncCfg.gistId) {
-      const r = await fetch(`${base}/gists/${encodeURIComponent(syncCfg.gistId)}`, { method: 'GET', headers, cache: 'no-store' });
+      const r = await fetchWithTimeout(`${base}/gists/${encodeURIComponent(syncCfg.gistId)}`, { method: 'GET', headers, cache: 'no-store' });
       if (r.status === 401 || r.status === 403) throw new Error('GitHub 令牌无效或未勾选 gist 权限，请重新生成 Token');
       if (r.status === 404) {
         syncCfg.gistId = '';
@@ -1544,15 +1600,20 @@ window.__CIA_BOOT__ = function () {
     }
 
     if (!gist) {
-      const listRes = await fetch(`${base}/gists?per_page=100`, { method: 'GET', headers, cache: 'no-store' });
-      if (listRes.status === 401 || listRes.status === 403) throw new Error('GitHub 令牌无效或未勾选 gist 权限，请重新生成 Token');
-      if (!listRes.ok) throw new Error(`GitHub HTTP ${listRes.status}`);
-      const list = await listRes.json();
-      const found = Array.isArray(list) ? list.find(g => g && g.files && g.files[GIST_FILE]) : null;
+      let found = null;
+      for (let page = 1; page <= 3 && !found; page++) {
+        const listRes = await fetchWithTimeout(`${base}/gists?per_page=100&page=${page}`, { method: 'GET', headers, cache: 'no-store' });
+        if (listRes.status === 401 || listRes.status === 403) throw new Error('GitHub 令牌无效或未勾选 gist 权限，请重新生成 Token');
+        if (!listRes.ok) throw new Error(`GitHub HTTP ${listRes.status}`);
+        const list = await listRes.json();
+        if (!Array.isArray(list) || !list.length) break;
+        found = list.find(g => g && g.files && g.files[GIST_FILE]) || null;
+        if (list.length < 100) break;
+      }
       if (!found) return null;
       syncCfg.gistId = found.id;
       saveSyncCfg();
-      const gRes = await fetch(`${base}/gists/${encodeURIComponent(found.id)}`, { method: 'GET', headers, cache: 'no-store' });
+      const gRes = await fetchWithTimeout(`${base}/gists/${encodeURIComponent(found.id)}`, { method: 'GET', headers, cache: 'no-store' });
       if (!gRes.ok) throw new Error(`GitHub HTTP ${gRes.status}`);
       gist = await gRes.json();
     }
@@ -1561,11 +1622,17 @@ window.__CIA_BOOT__ = function () {
     if (!file) return null;
     let text = file.content || '';
     if (file.truncated && file.raw_url) {
-      const rawRes = await fetch(file.raw_url, { cache: 'no-store' });
-      if (rawRes.ok) text = await rawRes.text();
+      const rawRes = await fetchWithTimeout(file.raw_url, { cache: 'no-store' });
+      if (!rawRes.ok) throw new Error(`拉取云端存档内容失败 (HTTP ${rawRes.status})`);
+      text = await rawRes.text();
     }
     if (!text) return null;
-    const parsed = JSON.parse(text);
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      throw new Error('云端存档格式异常，请勿手动修改 Gist 内容');
+    }
     return parsed && parsed.data ? parsed.data : parsed;
   }
 
@@ -1575,7 +1642,7 @@ window.__CIA_BOOT__ = function () {
     const content = JSON.stringify({ data: merged, serverUpdatedAt: Date.now() });
 
     if (syncCfg.gistId) {
-      const res = await fetch(`${base}/gists/${encodeURIComponent(syncCfg.gistId)}`, {
+      const res = await fetchWithTimeout(`${base}/gists/${encodeURIComponent(syncCfg.gistId)}`, {
         method: 'PATCH',
         headers,
         body: JSON.stringify({ files: { [GIST_FILE]: { content } } }),
@@ -1587,7 +1654,7 @@ window.__CIA_BOOT__ = function () {
       syncCfg.gistId = '';
     }
 
-    const createRes = await fetch(`${base}/gists`, {
+    const createRes = await fetchWithTimeout(`${base}/gists`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
@@ -1607,7 +1674,7 @@ window.__CIA_BOOT__ = function () {
   }
 
   async function netlifyPull() {
-    const res = await fetch(SYNC_ENDPOINT, {
+    const res = await fetchWithTimeout(SYNC_ENDPOINT, {
       method: 'GET',
       headers: { 'X-Sync-Key': syncCfg.keyId },
       cache: 'no-store',
@@ -1623,7 +1690,7 @@ window.__CIA_BOOT__ = function () {
   }
 
   async function netlifyPush(merged) {
-    const res = await fetch(SYNC_ENDPOINT, {
+    const res = await fetchWithTimeout(SYNC_ENDPOINT, {
       method: 'POST',
       headers: { 'X-Sync-Key': syncCfg.keyId, 'Content-Type': 'application/json' },
       body: JSON.stringify({ data: merged }),
@@ -1634,7 +1701,16 @@ window.__CIA_BOOT__ = function () {
 
   async function syncNow({ manual = false, forcePush = false } = {}) {
     if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
-    if (syncInFlight) return { ok: false, reason: 'busy' };
+    if (syncInFlight) {
+      pendingSync = true;
+      if (forcePush) pendingForcePush = true;
+      if (manual) toast('正在同步中，完成后会自动补传最新改动');
+      return { ok: false, reason: 'busy' };
+    }
+    if (syncDebounceTimer) {
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = null;
+    }
     if (!navigator.onLine) {
       syncStatus = 'offline';
       syncMessage = '当前离线，联网后将自动合并同步。';
@@ -1652,7 +1728,9 @@ window.__CIA_BOOT__ = function () {
 
     try {
       const remoteData = syncCfg.provider === 'github' ? await githubPull() : await netlifyPull();
+      if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
 
+      const seqAtMerge = localStateSeq;
       const localSigBefore = stateSignature(STATE);
       let merged = normalizeState(STATE);
       let pulledChanges = false;
@@ -1667,21 +1745,38 @@ window.__CIA_BOOT__ = function () {
         if (syncCfg.provider === 'github') await githubPush(merged);
         else await netlifyPush(merged);
       }
+      if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
 
-      if (pulledChanges) {
-        STATE = merged;
-        saveState({ silent: true });
-        applyLangButtons();
-        window.CIA.updateNavBadges();
-        const busyExam = window.CIA.hasActiveExam && window.CIA.hasActiveExam();
-        const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
-        if (!busyExam && !typing) window.CIA.rerender();
-      } else if (needsPush) {
-        STATE = merged;
-        saveState({ silent: true });
+      const mutatedDuringPush = localStateSeq !== seqAtMerge;
+      if (mutatedDuringPush) {
+        // User answered more questions / edited state while push was in flight:
+        // preserve all new local edits by re-merging instead of overwriting with stale snapshot!
+        if (pulledChanges) {
+          STATE = mergeStates(STATE, merged);
+          saveState({ silent: true });
+        }
+        syncDirty = true;
+        pendingSync = true;
+      } else {
+        if (pulledChanges || needsPush) {
+          STATE = merged;
+          saveState({ silent: true });
+        }
+        syncDirty = false;
       }
 
-      syncDirty = false;
+      if (pulledChanges) {
+        applyLangButtons();
+        window.CIA.updateNavBadges();
+        const busySession = window.CIA.hasActiveStudySession
+          ? window.CIA.hasActiveStudySession()
+          : (window.CIA.hasActiveExam && window.CIA.hasActiveExam());
+        const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+        if (!busySession && !typing) {
+          window.CIA.rerender({ preserveScroll: true });
+        }
+      }
+
       syncCfg.lastSyncAt = Date.now();
       saveSyncCfg();
       syncStatus = 'synced';
@@ -1697,6 +1792,7 @@ window.__CIA_BOOT__ = function () {
       if (manual) toast(syncMessage);
       return { ok: true, pulledChanges, pushed: needsPush };
     } catch (err) {
+      if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
       syncStatus = err && err.code === 'UNAVAILABLE' ? 'unavailable' : 'error';
       syncMessage = `同步失败：${err && err.message ? err.message : '网络异常'}（本机进度已安全保存）`;
       updateSyncIndicators();
@@ -1704,12 +1800,21 @@ window.__CIA_BOOT__ = function () {
       return { ok: false, reason: syncStatus, error: err };
     } finally {
       syncInFlight = false;
+      if ((pendingSync || pendingForcePush) && hasSyncCreds() && navigator.onLine) {
+        const nextForce = pendingForcePush;
+        pendingSync = false;
+        pendingForcePush = false;
+        setTimeout(() => {
+          syncNow({ manual: false, forcePush: nextForce });
+        }, nextForce ? 100 : 400);
+      }
     }
   }
 
   async function enableGitHubSync(token) {
-    const clean = String(token || '').trim();
+    const clean = String(token || '').replace(/\s+/g, '');
     if (clean.length < 12) throw new Error('请粘贴完整的 GitHub 同步令牌（Token）');
+    if (!/^[\x21-\x7E]+$/.test(clean)) throw new Error('令牌包含无效字符，请重新复制纯英文数字的 GitHub Token');
     const prev = { ...syncCfg };
     syncCfg = {
       ...defaultSyncCfg(),
@@ -1751,6 +1856,8 @@ window.__CIA_BOOT__ = function () {
 
   function disableCloudSync() {
     if (syncDebounceTimer) { clearTimeout(syncDebounceTimer); syncDebounceTimer = null; }
+    pendingSync = false;
+    pendingForcePush = false;
     syncCfg = defaultSyncCfg();
     saveSyncCfg();
     syncStatus = 'off';
@@ -1786,7 +1893,15 @@ window.__CIA_BOOT__ = function () {
     }
   });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && hasSyncCreds() && navigator.onLine) {
+    if (!hasSyncCreds() || !navigator.onLine) return;
+    if (document.hidden) {
+      if (syncDirty && !syncInFlight) syncNow({ manual: false });
+    } else {
+      syncNow({ manual: false });
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    if (syncDirty && hasSyncCreds() && navigator.onLine && !syncInFlight) {
       syncNow({ manual: false });
     }
   });
@@ -1831,7 +1946,7 @@ window.__CIA_BOOT__ = function () {
 
     const start = plan.startDate || C.todayStr(0);
     const end = plan.examDate || C.todayStr(84);
-    const totalDays = Math.max(7, C.diffDays(start, end));
+    const totalDays = C.clamp(C.diffDays(start, end), 7, 730);
     const daysPerWeek = C.clamp(Number(plan.daysPerWeek) || 5, 1, 7);
 
     // Pick study dates between start and end respecting daysPerWeek
@@ -2495,7 +2610,7 @@ window.__CIA_BOOT__ = function () {
       bySection[q.sectionId].total++;
       const chosen = s.answers[i];
       if (chosen !== undefined) {
-        const ok = C.recordAnswer(q.id, chosen);
+        const ok = C.recordAnswer(q.id, chosen, { skipSave: true });
         if (ok) { correct++; bySection[q.sectionId].correct++; }
       } else {
         // Unanswered counts as wrong in exam, also add to wrongSrs
@@ -2709,6 +2824,10 @@ window.__CIA_BOOT__ = function () {
     }
   }
 
+  function scrollTopFast() {
+    try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
+  }
+
   // ---------- Render Active Practice Session ----------
   function renderPracticeSession(el) {
     const s = activeSession;
@@ -2717,11 +2836,12 @@ window.__CIA_BOOT__ = function () {
       const wrongList = [];
       for (let i = 0; i < s.qids.length; i++) {
         const q = C.Q_MAP[s.qids[i]];
+        if (!q) continue;
         if (s.answers[i] === q.answer) okCount++;
         else wrongList.push({ q, chosen: s.answers[i] });
       }
-      const pct = Math.round((okCount / s.qids.length) * 100);
-      const secSpent = Math.round((Date.now() - s.startedAt) / 1000);
+      const pct = Math.round((okCount / Math.max(1, s.qids.length)) * 100);
+      const secSpent = Math.round(((s.finishedAt || Date.now()) - s.startedAt) / 1000);
       el.innerHTML = `
         <div class="quiz fade-in stack">
           <div class="card" style="text-align:center;padding:34px 24px">
@@ -2760,11 +2880,12 @@ window.__CIA_BOOT__ = function () {
       if (wrongList.length) {
         document.getElementById('redo-wrong').onclick = () => startPractice(wrongList.map(w => w.q.id), `${s.title} · 错题重做`);
       }
-      document.getElementById('back-setup').onclick = () => { activeSession = null; C.go('#/practice'); window.CIA.rerender(); };
+      document.getElementById('back-setup').onclick = () => { activeSession = null; C.go('#/practice'); };
       return;
     }
 
     const q = C.Q_MAP[s.qids[s.idx]];
+    if (!q) { activeSession = null; renderSetup(el); return; }
     const chosen = s.answers[s.idx];
     const answered = chosen !== undefined;
     const lang = C.state.settings.lang;
@@ -2841,7 +2962,7 @@ window.__CIA_BOOT__ = function () {
       </div>
     `;
 
-    document.getElementById('q-exit').onclick = () => { activeSession = null; C.go('#/practice'); window.CIA.rerender(); };
+    document.getElementById('q-exit').onclick = () => { activeSession = null; C.go('#/practice'); };
     document.getElementById('q-bm').onclick = () => {
       if (C.state.bookmarks[q.id]) { delete C.state.bookmarks[q.id]; C.markRemoved('bookmarks', q.id); C.toast('已取消收藏'); }
       else { C.state.bookmarks[q.id] = Date.now(); C.toast('已收藏本题'); }
@@ -2849,16 +2970,17 @@ window.__CIA_BOOT__ = function () {
       renderPracticeSession(el);
     };
     el.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+      if (s.answers[s.idx] !== undefined) return;
       const idx = Number(b.dataset.opt);
       s.answers[s.idx] = idx;
       C.recordAnswer(q.id, idx);
       window.CIA.updateNavBadges();
       renderPracticeSession(el);
     });
-    document.getElementById('q-prev').onclick = () => { if (s.idx > 0) { s.idx--; renderPracticeSession(el); } };
+    document.getElementById('q-prev').onclick = () => { if (s.idx > 0) { s.idx--; renderPracticeSession(el); scrollTopFast(); } };
     document.getElementById('q-next').onclick = () => {
-      if (s.idx < s.qids.length - 1) { s.idx++; renderPracticeSession(el); }
-      else { s.finished = true; renderPracticeSession(el); }
+      if (s.idx < s.qids.length - 1) { s.idx++; renderPracticeSession(el); scrollTopFast(); }
+      else { s.finished = true; s.finishedAt = Date.now(); renderPracticeSession(el); scrollTopFast(); }
     };
   }
 
@@ -2870,6 +2992,7 @@ window.__CIA_BOOT__ = function () {
       return;
     }
     const q = C.Q_MAP[s.qids[s.idx]];
+    if (!q) { clearExamTimer(); activeSession = null; renderSetup(el); return; }
     const chosen = s.answers[s.idx];
     const flagged = !!s.flags[s.idx];
     const answeredCount = Object.keys(s.answers).length;
@@ -2931,9 +3054,9 @@ window.__CIA_BOOT__ = function () {
       else s.flags[s.idx] = true;
       renderMockSession(el);
     };
-    document.getElementById('m-prev').onclick = () => { if (s.idx > 0) { s.idx--; renderMockSession(el); } };
+    document.getElementById('m-prev').onclick = () => { if (s.idx > 0) { s.idx--; renderMockSession(el); scrollTopFast(); } };
     document.getElementById('m-next').onclick = () => {
-      if (s.idx < s.qids.length - 1) { s.idx++; renderMockSession(el); }
+      if (s.idx < s.qids.length - 1) { s.idx++; renderMockSession(el); scrollTopFast(); }
       else openNavigator(el, s);
     };
     document.getElementById('m-grid').onclick = () => openNavigator(el, s);
@@ -2949,7 +3072,7 @@ window.__CIA_BOOT__ = function () {
       `);
       document.getElementById('mq-no').onclick = C.closeModal;
       document.getElementById('mq-yes').onclick = () => {
-        clearExamTimer(); activeSession = null; C.closeModal(); C.go('#/practice'); window.CIA.rerender();
+        clearExamTimer(); activeSession = null; C.closeModal(); C.go('#/practice');
       };
     };
   }
@@ -2979,7 +3102,7 @@ window.__CIA_BOOT__ = function () {
     document.getElementById('nav-close').onclick = C.closeModal;
     document.getElementById('nav-sub').onclick = () => { C.closeModal(); confirmSubmitMock(s); };
     document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
-      s.idx = Number(b.dataset.jump); C.closeModal(); renderMockSession(el);
+      s.idx = Number(b.dataset.jump); C.closeModal(); renderMockSession(el); scrollTopFast();
     });
   }
 
@@ -3080,7 +3203,7 @@ window.__CIA_BOOT__ = function () {
       </div>
     `;
 
-    document.getElementById('mr-back').onclick = () => { activeSession = null; C.go('#/practice'); window.CIA.rerender(); };
+    document.getElementById('mr-back').onclick = () => { activeSession = null; C.go('#/practice'); };
     el.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => {
       s.reviewFilter = b.dataset.rf; renderMockReport(el, s);
     });
@@ -3131,6 +3254,8 @@ window.__CIA_BOOT__ = function () {
   // Global keyboard handler for Practice / Mock
   document.addEventListener('keydown', e => {
     if (!activeSession || activeSession.finished) return;
+    if (window.CIA.getRouteKey && window.CIA.getRouteKey() !== 'practice') return;
+    if (document.getElementById('modal-bg')) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     const k = e.key.toLowerCase();
     const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
@@ -3156,6 +3281,7 @@ window.__CIA_BOOT__ = function () {
   window.CIA.renderPractice = renderPractice;
   window.CIA.startPractice = startPractice;
   window.CIA.hasActiveExam = hasActiveExam;
+  window.CIA.hasActivePracticeOrMock = () => !!activeSession;
   window.CIA.clearExamTimer = clearExamTimer;
 })();
 
@@ -3196,6 +3322,12 @@ window.__CIA_BOOT__ = function () {
       }
       const qid = s.queue[s.idx];
       const q = C.Q_MAP[qid];
+      if (!q) {
+        s.idx++;
+        s.chosen = undefined;
+        renderReview(el);
+        return;
+      }
       const rec = C.state.wrongSrs[qid] || { ef: 2.5, interval: 0, reps: 0 };
       const answered = s.chosen !== undefined;
       const ok = answered && s.chosen === q.answer;
@@ -3244,7 +3376,7 @@ window.__CIA_BOOT__ = function () {
 
             ${answered ? `
               <div class="explain">
-                <div class="verdict ${ok ? 'ok' : 'bad'}">${ok ? '答对了！选择你对本题的掌握程度以安排下次复习' : `再次答错 — 正确答案是 ${C.LETTERS[q.answer]}，本题将在本次队列末尾重练`}</div>
+                <div class="verdict ${ok ? 'ok' : 'bad'}">${ok ? '答对了！选择你对本题的掌握程度以安排下次复习' : `再次答错 — 正确答案是 ${C.LETTERS[q.answer]}（点下方「重来」将在本轮末尾重练）`}</div>
                 <p style="margin:0;font-size:14.5px;line-height:1.75">${C.inlineMd(q.explanationZh)}</p>
                 ${q.whyWrongZh ? `<ul class="why-list">${q.whyWrongZh.map((w, i) => `<li class="${i === q.answer ? 'is-ans' : ''}"><b>${C.LETTERS[i]}.</b> ${C.inlineMd(C.cleanWhy(w, i))}</li>`).join('')}</ul>` : ''}
               </div>
@@ -3268,11 +3400,15 @@ window.__CIA_BOOT__ = function () {
 
       document.getElementById('rs-exit').onclick = () => { revState.session = null; renderReview(el); };
       el.querySelectorAll('[data-ropt]').forEach(b => b.onclick = () => {
+        if (s.chosen !== undefined) return;
         s.chosen = Number(b.dataset.ropt);
         C.recordAnswer(qid, s.chosen, { fromReview: true });
         renderReview(el);
       });
+      let rated = false;
       el.querySelectorAll('[data-rrate]').forEach(b => b.onclick = () => {
+        if (rated) return;
+        rated = true;
         const rating = Number(b.dataset.rrate);
         C.sm2Apply(C.state.wrongSrs, qid, rating);
         if (rating === 0) s.queue.push(qid);
@@ -3281,9 +3417,12 @@ window.__CIA_BOOT__ = function () {
         s.chosen = undefined;
         window.CIA.updateNavBadges();
         renderReview(el);
+        try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
       });
       const rem = document.getElementById('rs-remove');
       if (rem) rem.onclick = () => {
+        if (rated) return;
+        rated = true;
         delete C.state.wrongSrs[qid];
         C.markRemoved('wrongSrs', qid);
         C.saveState();
@@ -3293,6 +3432,7 @@ window.__CIA_BOOT__ = function () {
         window.CIA.updateNavBadges();
         C.toast('已移出错题本');
         renderReview(el);
+        try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
       };
       return;
     }
@@ -3622,10 +3762,13 @@ window.__CIA_BOOT__ = function () {
       if (cardEl) cardEl.onclick = flipFn;
       const flipBtn = document.getElementById('fc-flip-btn');
       if (flipBtn) flipBtn.onclick = flipFn;
+      let fcRated = false;
       el.querySelectorAll('[data-fcr]').forEach(b => b.onclick = () => {
+        if (fcRated) return;
+        fcRated = true;
         const rating = Number(b.dataset.fcr);
         const cid = fcState.queue[fcState.idx];
-        C.sm2Apply(C.state.cardSrs, cid, rating);
+        C.sm2Apply(C.state.cardSrs, cid, rating, {}, { skipSave: true });
         C.logActivity('cards', 1);
         if (rating === 0) fcState.queue.push(cid);
         else fcState.sessionDone++;
@@ -3662,12 +3805,13 @@ window.__CIA_BOOT__ = function () {
   // Keyboard shortcuts for Flashcards
   document.addEventListener('keydown', e => {
     if (currentRouteKey !== 'cards' || fcState.tab !== 'study') return;
+    if (document.getElementById('modal-bg')) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (!fcState.queue[fcState.idx]) return;
     if (e.code === 'Space') {
       e.preventDefault();
       fcState.flipped = !fcState.flipped;
-      window.CIA.rerender();
+      window.CIA.rerender({ preserveScroll: true });
     } else if (fcState.flipped && ['1', '2', '3', '4'].includes(e.key)) {
       document.querySelector(`[data-fcr="${Number(e.key) - 1}"]`)?.click();
     }
@@ -4105,7 +4249,7 @@ window.__CIA_BOOT__ = function () {
   let currentRouteKey = 'home';
   let currentHash = (location.hash && location.hash.startsWith('#/')) ? location.hash : '#/home';
 
-  function route(explicitHash) {
+  function route(explicitHash, { preserveScroll = false } = {}) {
     if (typeof explicitHash === 'string' && explicitHash.startsWith('#/')) {
       currentHash = explicitHash;
     } else if (location.hash && location.hash.startsWith('#/')) {
@@ -4117,6 +4261,7 @@ window.__CIA_BOOT__ = function () {
     const key = segs[0] || 'home';
     const params = new URLSearchParams(qs || '');
     const view = document.getElementById('view');
+    const prevScrollY = preserveScroll ? (window.scrollY || document.documentElement.scrollTop || 0) : 0;
 
     // Warn if leaving an active mock exam
     if (key !== 'practice' && C.hasActiveExam()) {
@@ -4125,7 +4270,9 @@ window.__CIA_BOOT__ = function () {
 
     currentRouteKey = NAV_ITEMS.some(n => n.key === key) ? key : 'home';
     renderNav(currentRouteKey);
-    try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
+    if (!preserveScroll) {
+      try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
+    }
 
     if (currentRouteKey === 'home') C.renderHome(view);
     else if (currentRouteKey === 'learn') {
@@ -4136,6 +4283,10 @@ window.__CIA_BOOT__ = function () {
     else if (currentRouteKey === 'review') renderReview(view);
     else if (currentRouteKey === 'cards') renderCards(view, params);
     else if (currentRouteKey === 'plan') renderPlanStats(view, params);
+
+    if (preserveScroll) {
+      try { window.scrollTo({ top: prevScrollY, behavior: 'instant' }); } catch { window.scrollTo(0, prevScrollY); }
+    }
   }
 
   window.CIA.go = hash => {
@@ -4150,8 +4301,17 @@ window.__CIA_BOOT__ = function () {
   };
   window.CIA.getHash = () => currentHash;
   window.CIA.getRouteKey = () => currentRouteKey;
-  window.CIA.rerender = () => route(currentHash);
+  window.CIA.rerender = opts => route(currentHash, opts);
   window.CIA.updateNavBadges = () => renderNav(currentRouteKey);
+  window.CIA.hasActiveStudySession = () => {
+    if (document.getElementById('modal-bg')) return true;
+    if (C.hasActiveExam && C.hasActiveExam()) return true;
+    if (currentRouteKey === 'practice' && C.hasActivePracticeOrMock && C.hasActivePracticeOrMock()) return true;
+    if (currentRouteKey === 'review' && (revState.session || document.querySelector('#view details.wq[open]'))) return true;
+    if (currentRouteKey === 'cards' && fcState.tab === 'study' && !!fcState.queue[fcState.idx]) return true;
+    if (currentRouteKey === 'learn' && /^#\/learn\/[^?]+/.test(currentHash)) return true;
+    return false;
+  };
 
   // Delegated click handler for all internal #/ links (immune to iframe srcdoc / <base> quirks)
   document.addEventListener('click', e => {
@@ -4187,13 +4347,17 @@ window.__CIA_BOOT__ = function () {
 
   window.addEventListener('themechange', C.applyTheme);
   const onNavSync = () => {
-    if (location.hash && location.hash.startsWith('#/') && location.hash !== currentHash) {
-      route(location.hash);
+    const target = (location.hash && location.hash.startsWith('#/')) ? location.hash : '#/home';
+    if (target !== currentHash) {
+      route(target);
     }
   };
   window.addEventListener('hashchange', onNavSync);
   window.addEventListener('popstate', onNavSync);
 
+  try {
+    if (!location.hash) history.replaceState(null, '', currentHash);
+  } catch {}
   C.applyTheme();
   C.applyLangButtons();
   C.updateSyncIndicators();
@@ -4243,11 +4407,17 @@ window.__CIA_BOOT__ = function () {
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
+      if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && navigator.onLine && reg && typeof reg.update === 'function') {
+          reg.update().catch(() => {});
+        }
+      });
       const notifyReady = () => {
         if (window.CIA && typeof window.CIA.toast === 'function') {
           try {
-            if (!localStorage.getItem('cia_pwa_cached_v2')) {
-              localStorage.setItem('cia_pwa_cached_v2', '1');
+            if (!localStorage.getItem('cia_pwa_cached_v3')) {
+              localStorage.setItem('cia_pwa_cached_v3', '1');
               window.CIA.toast('离线缓存已就绪，断网也能直接刷题');
             }
           } catch {}
