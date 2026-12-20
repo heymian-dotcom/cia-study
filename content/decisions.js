@@ -108,10 +108,11 @@ window.CIA_DECISIONS = {
     ["限制访问与防止意外泄露","05 06 B2 B3 Sb1 LC01 LT01","5.2","发现分享链接仍向离任顾问开放，应及时撤销不再需要的权限，并按适用的事故程序检查使用情况及处理后果。","An old share link still lets a former consultant open sensitive files. Revoke unnecessary access promptly and follow applicable incident procedures to assess and address any exposure."]
   ],
   "1C1": [
-    ["董事会监督与问责","01 07 08 T1 A1 A3 A4 B1 B2 B3 C1 C2 C4 LA02 LA03 LA04 LB01 LB02 LB03 LC01 LT01","GOV_CODES 9.1","董事会要求解释为何接受集中采购风险，属于监督。若亲自决定每日向哪家供应商下单，就介入了日常管理。","Asking why a sourcing concentration risk was accepted is oversight. Choosing each day's supplier moves into operational management."],
+    ["董事会监督与问责","01 07 08 T1 A1 A3 A4 B1 B2 C1 C4 LA03 LA04 LB02 LB03 LC01","GOV_CODES 9.1","董事会要求解释为何接受集中采购风险，属于监督。若亲自决定每日向哪家供应商下单，就介入了日常管理。","Asking why a sourcing concentration risk was accepted is oversight. Choosing each day's supplier moves into operational management."],
     ["三道线角色","02 03 09 C3 LC02 LT02","THREE_LINES","风险部门可以质询销售团队的信用限额。若要独立评价双方的工作，应安排不负责管理这些风险的确认方。","Risk staff may challenge sales credit limits. Independent assurance over both teams calls for someone who does not manage those risks."],
     ["协调与依赖","04 10 LA01 LC03 LT03","9.5","另一团队已测总部，却没有覆盖分行。即使工作可靠，内审仍须处理分行风险的覆盖缺口。","Another team did sound work at headquarters but left branches out. The branch coverage gap remains even if headquarters testing is reliable."],
-    ["治理原则与框架","05 06 A2 B4 LB04 LC04 LT04","GOV_CODES","海外子公司采用集团治理守则前，先查当地对董事会组成的强制规定，再判断哪些建议可直接沿用。","Before applying a group governance code overseas, check local board composition laws and identify which recommendations can be used unchanged."]
+    ["治理原则与框架","05 B4 LB04 LC04","GOV_CODES","海外子公司采用集团治理守则前，先查当地对董事会组成的强制规定，再判断哪些建议可直接沿用。","Before applying a group governance code overseas, check local board composition laws and identify which recommendations can be used unchanged."],
+    ["代理冲突与独立质询","06 A2 B3 C2 LA02 LB01 LT01 LT04","GOV_CODES","董事退出收购表决，若仍能选估值顾问和决定披露哪些情境，利益关系仍可左右决策。要保护表决前的资料和讨论过程。","A director abstains from an acquisition vote but can still choose the valuer and select scenarios for the board. Protect independence during preparation and discussion as well as voting."]
   ],
   "1C2": [
     ["管理基调与激励","01 02 03 A1 B2 C2 Sb1 LA01 LA03 LB01 LC01 LC04 LT01","COSO_IC 9.1","公司要求如实报告退货，却按未扣退货的销售额发奖金。查临近期末的退货延记，可检验实际诱因。","A company demands accurate return reporting but rewards gross sales. Look for delayed recording of returns near period end to test the incentive in practice."],
