@@ -124,7 +124,9 @@ test('library renders every lesson, standards, frameworks and definitions, inclu
   for(const a of links){
     nav(a.hash.slice(2));const id=new URL(a.href).hash.split('id=')[1],lesson=u.w.payload.lessons[id];
     const block=$('.key-lesson');
-    assert.ok(block,id);assert.doesNotMatch($('.prose').textContent,/\[object Object\]|undefined|NaN/);
+    assert.ok(block,id);assert.doesNotMatch($('.prose').textContent,/\[object Object\]|undefined|NaN|\*\*|<br\s*\/?>|###|\|---/,id);
+    for(const table of all('.prose table'))for(const row of table.rows)
+      assert.equal(row.cells.length,table.rows[0].cells.length,id+' table');
     assert.equal(all('.key-lesson>ul>li').length,lesson.keyPoints.length);
     assert.equal(all('.key-lesson [lang=en] li').length,lesson.keyPoints.length);
     for(const {zh,en} of lesson.keyPoints)for(const value of [zh,en])

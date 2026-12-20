@@ -45,7 +45,13 @@ def cases():
             yield q
 def data(complete):
     data=load('curriculum')
-    data['terms']=data.pop('flashcards')
+    # Terms are passive reference entries. The practice pool only contains four-option questions.
+    assert len({t['id'] for t in data['terms']})==len(data['terms'])
+    for t in data['terms']:
+        assert t['topicId'] in data['lessons'] and all(t[k] for k in ('frontZh','frontEn','backZh','backEn')),t['id']
+    for tid,lesson in data['lessons'].items():
+        assert lesson['content'] and lesson['keyPoints'] and lesson['examTips'],tid
+        assert all(p['zh'] and p['en'] for p in lesson['keyPoints']),tid
     data['gias']=load('standards')
     data['questions']=load('training')+list(cases())
     qs=data['questions']

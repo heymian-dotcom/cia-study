@@ -1408,8 +1408,8 @@
       "badge": "IPPF 2024",
       "titleZh": "国际专业实务框架（IPPF 2024）与专题要求（Topical Requirements）",
       "titleEn": "International Professional Practices Framework (IPPF 2024) & Topical Requirements",
-      "summaryZh": "2024 年新版 IPPF 将全部权威指引精简为「强制性要素」与「补充性全球指南」两大层级，确立《全球内部审计准则》与《专题要求》的协同强制地位。",
-      "summaryEn": "The 2024 IPPF streamlines IIA authoritative guidance into Mandatory Elements and Supplemental Global Guidance, integrating GIAS with Topical Requirements.",
+      "summaryZh": "2024版IPPF包括《全球内部审计准则》、专题要求和全球指南。先判断文件的地位，再按服务性质、评估的风险及生效日确定适用要求。",
+      "summaryEn": "The 2024 IPPF includes the Global Internal Audit Standards, Topical Requirements and Global Guidance. Check the type of service, risk assessment and effective dates.",
       "sections": [
         {
           "headingZh": "一、强制性要素（Mandatory Elements）",
@@ -1420,8 +1420,8 @@
               "en": "Global Internal Audit Standards (GIAS): 5 Domains, 15 Principles, 52 Standards. “Requirements” use “must” and are universally mandatory; Domain III “Essential Conditions” define governance foundations with the board and senior management."
             },
             {
-              "zh": "《专题要求》（Topical Requirements）：针对特定高风险主题（如网络安全、第三方风险、组织行为等）制定的专门强制要求。确认业务（Assurance Services）在涉及相关风险领域时必须评估适用性并强制遵循，且须留存适用性与执行文档以接受每 5 年一次的外部质量评估（EQA）验证；咨询业务（Advisory Services）中则属建议参考（Recommended）而非强制。",
-              "en": "Topical Requirements: Risk-specific mandatory requirements (e.g., Cybersecurity, Third-Party Risk). Mandatory to assess and conform with in assurance engagements (with documented evidence retained for EQA); recommended—not mandatory—for advisory engagements."
+              "zh": "专题要求适用于相关风险的确认服务。核对已生效的文件，按风险逐项判断并保留记录，注明排除理由。业务中途识别的新风险也要考虑。咨询服务建议参考。",
+              "en": "For assurance, check applicable, effective Topical Requirements against the risks, including those identified during the engagement. Document applicability and reasons for exclusions. Use in advisory work is recommended."
             }
           ]
         },
@@ -1430,12 +1430,12 @@
           "headingEn": "2. Supplemental Guidance (Non-Mandatory)",
           "items": [
             {
-              "zh": "《全球指南》（Global Guidance）：包括全球实务指南（Global Practice Guides）与全球技术审计指南（GTAGs），提供具体实施方法、流程与实务案例；属于非强制性参考指引（使用“应当 Should / 可以 May”），辅助审计师更高效地达成准则遵循。",
-              "en": "Global Guidance: Includes Global Practice Guides and Global Technology Audit Guides (GTAGs). Non-mandatory supplemental guidance providing detailed methodologies, processes, and examples."
+              "zh": "全球指南提供实务及技术方面的建议。例如可参考适当的全球技术审计指南，设计适合本机构的程序。",
+              "en": "Global Guidance offers recommended practices. For instance, a Global Technology Audit Guide can help tailor audit procedures."
             },
             {
-              "zh": "标准内部「实施考量（Considerations for Implementation）」与「遵循证据示例（Examples of Evidence of Conformance）」：属于准则文本内的推荐实践与示例，而非强制性条文（强制条款仅限 Requirements 部分）。",
-              "en": "Within each Standard, “Considerations for Implementation” and “Examples of Evidence of Conformance” are recommended practices and illustrations—only the “Requirements” section is mandatory."
+              "zh": "准则内的实施考虑及遵循证据示例有助实际执行。它们是建议与例子。若准则使用“必须”，则属于要求。",
+              "en": "Implementation considerations and examples of evidence within the Standards illustrate how to conform. The word “must” identifies a requirement."
             }
           ]
         }
@@ -1444,10 +1444,10 @@
     "GLOSSARY": {
       "id": "GLOSSARY",
       "badge": "GIAS Glossary",
-      "titleZh": "GIAS 2024 官方核心术语定义表",
-      "titleEn": "GIAS 2024 Key Official Glossary Definitions",
-      "summaryZh": "《全球内部审计准则》附录术语表界定了考试中最容易混淆的核心专业概念，2024 版重点更新了咨询服务、内部审计职能、确认、舞弊及必须/应当等术语。",
-      "summaryEn": "The GIAS Glossary establishes authoritative definitions for high-frequency exam concepts, updating key terms such as Advisory Services, Internal Audit Function, Assurance, Fraud, and Must/Should.",
+      "titleZh": "GIAS 2024 术语研习摘要",
+      "titleEn": "GIAS 2024 glossary study notes",
+      "summaryZh": "根据准则术语表整理的中英对照。理解角色、服务性质和判断依据时，可查准则原文确认定义。",
+      "summaryEn": "Bilingual study notes on roles, services and judgments. Consult the Standards for the full definitions.",
       "sections": [
         {
           "headingZh": "核心服务与组织治理术语",
@@ -1480,28 +1480,28 @@
           "headingEn": "Risk, Control, Fraud & Finding Terms",
           "items": [
             {
-              "zh": "舞弊（Fraud）：任何以欺骗（deceit）、隐瞒（concealment）、违背信任（violation of trust）或虚假陈述为特征的故意行为（intentional act），无需依赖暴力或武力威胁；由内部或外部人员实施，旨在获取金钱、财产、服务、避免付款/损失，或谋取个人/商业利益。",
-              "en": "Fraud — Any intentional act characterized by deceit, concealment, dishonesty, misappropriation of assets or information, forgery, or violation of trust, perpetrated by individuals or organizations to secure unjust or illegal personal or business advantage."
+              "zh": "舞弊（Fraud）涉及个人或组织故意欺骗、隐瞒、伪造、侵占财物或信息、违背信任等，以获取不当或非法的个人或商业利益。",
+              "en": "Fraud involves deliberate conduct such as deception, concealment, forgery, misappropriation of assets or information, or abuse of trust for unjust or illegal personal or business advantage."
             },
             {
               "zh": "风险（Risk）、固有风险（Inherent Risk）与剩余风险（Residual Risk）：风险指不确定性对目标实现产生的正面或负面影响（通常以发生可能性与影响程度衡量）；固有风险指管理层未采取任何控制措施前的原始风险；剩余风险指管理层实施控制和风险应对后依然留存的风险。",
               "en": "Risk, Inherent Risk & Residual Risk — Risk is the positive or negative effect of uncertainty on objectives; Inherent risk is the combination of internal and external risk factors in their pure, uncontrolled state; Residual risk is the portion of inherent risk remaining after management executes risk responses."
             },
             {
-              "zh": "风险偏好（Risk Appetite） vs. 风险容忍度（Risk Tolerance）：风险偏好是组织在追求战略与目标时总体愿意接受的风险类型与总量；风险容忍度是对特定目标或指标偏离预期的可接受变动幅度（具体量化边界）。",
-              "en": "Risk Appetite vs. Risk Tolerance — Risk appetite is the types and amount of risk an organization is willing to accept in pursuit of its strategies and objectives; Risk tolerance is the acceptable variation in outcomes related to specific performance measures."
+              "zh": "风险偏好指组织为追求战略和目标而愿意接受的风险种类及程度。风险容忍度指与实现目标相关的可接受绩效变化。",
+              "en": "Risk appetite concerns the types and amount of risk the organization is willing to accept in pursuing objectives. Risk tolerance concerns acceptable variation in performance related to those objectives."
             },
             {
               "zh": "控制（Control）与控制流程：管理层、董事会及其他各方为管理风险、提高既定目标实现可能性而采取的任何措施；包括预防性（Preventive）、检查性（Detective）、纠正性（Corrective）和指导性（Directive）控制。",
               "en": "Control — Any action taken by management, the board, and other parties to manage risk and increase the likelihood that established objectives and goals will be achieved."
             },
             {
-              "zh": "发现（Finding）、根本原因（Root Cause）与重要性（Significance）：发现指经分析识别出被审计现状与评价标准之间存在差距的问题；根本原因指导致差异产生的底层核心起因；重要性指基于发生可能性与影响程度评定的相对重要水平。",
-              "en": "Finding, Root Cause & Significance — A finding is the determination that a gap exists between criteria and condition; Root cause is the core underlying issue causing the gap; Significance is the relative importance of a matter within the context in which it is being considered."
+              "zh": "发现指现状与评价标准之间的差距。根因解释为何有差距。重要性须按情境考虑金额、性质、相关性和影响等定量及定性因素。",
+              "en": "A finding reflects a gap between condition and criteria. A root cause explains that gap. Significance depends on context, with quantitative and qualitative factors such as size, nature, relevance and impact."
             },
             {
-              "zh": "“必须（Must）” vs. “应当（Should）”：在 GIAS 中，“必须（Must）”表示无条件强制性要求；“应当（Should）”表示期望遵守但允许在具备正当理由时采取替代做法的建议实践。",
-              "en": "“Must” vs. “Should” — “Must” specifies an unconditional mandatory requirement; “Should” specifies recommended/expected practices where conformance is expected unless circumstances justify deviation."
+              "zh": "准则以 must 表示强制要求。实施考虑中的 should 表示优先考虑的建议做法，may 表示可选做法。",
+              "en": "In the Standards, “must” indicates a requirement. In implementation considerations, “should” indicates a preferred practice and “may” an optional one."
             }
           ]
         }
@@ -1510,10 +1510,10 @@
     "THREE_LINES": {
       "id": "THREE_LINES",
       "badge": "Three Lines 2020",
-      "titleZh": "IIA《三道防线模型》（The IIA’s Three Lines Model, 2020）",
-      "titleEn": "The IIA’s Three Lines Model (2020 Update)",
-      "summaryZh": "2020 年版由“三道防线（Three Lines of Defense）”更新为“三道防线模型（Three Lines Model）”，从单纯防御转向“价值创造与保护并重”，确立 6 项核心原则与清晰角色分工。",
-      "summaryEn": "Updated in 2020 from “Three Lines of Defense” to “Three Lines Model,” shifting from purely defensive silos to value creation and protection via 6 core principles and clear accountability.",
+      "titleZh": "IIA《三道线模型》（2020）",
+      "titleEn": "The IIA’s Three Lines Model (2020)",
+      "summaryZh": "三道线模型说明治理机构、管理层和内部审计怎样协作，既创造也保护价值。应按实际职责区分角色。",
+      "summaryEn": "The Three Lines Model explains how the governing body, management and internal audit work together to create and protect value. Identify roles by their actual responsibilities.",
       "sections": [
         {
           "headingZh": "一、六项核心原则（6 Principles of the Three Lines Model）",
@@ -1528,15 +1528,15 @@
               "en": "Principle 2: Governing Body Roles — Ensures appropriate structures/processes, determines organizational objectives and risk appetite, delegates authority and resources to management, and establishes/oversees an independent internal audit function."
             },
             {
-              "zh": "原则 3：管理层与第一、二道防线角色（Management and First & Second Line Roles）——管理层负责实现组织目标，涵盖第一道防线（直接提供产品/服务及管理风险）与第二道防线（提供风险管理专业支持、监控与质询）；一道与二道防线均隶属于管理层，可融合或分设。",
+              "zh": "原则 3：管理层与第一、二道线角色（Management and First & Second Line Roles）——管理层负责实现组织目标，涵盖第一道线（直接提供产品/服务及管理风险）与第二道线（提供风险管理专业支持、监控与质询）；一道与二道线均隶属于管理层，可融合或分设。",
               "en": "Principle 3: Management and First & Second Line Roles — Management achieves organizational objectives across First Line (direct delivery of products/services and risk management) and Second Line (complementary risk expertise, support, monitoring, and challenge)."
             },
             {
-              "zh": "原则 4：第三道防线的角色（Third Line Roles）——内部审计就治理和风险管理（含内控）的充分性与有效性提供独立、客观的确认与建议，直接向治理机构负责以支持持续改进。",
+              "zh": "原则 4：第三道线的角色（Third Line Roles）——内部审计就治理和风险管理（含内控）的充分性与有效性提供独立、客观的确认与建议，直接向治理机构负责以支持持续改进。",
               "en": "Principle 4: Third Line Roles — Internal audit provides independent and objective assurance and advice on the adequacy and effectiveness of governance and risk management, reporting directly to the governing body."
             },
             {
-              "zh": "原则 5：第三道防线的独立性（Third Line Independence）——内部审计独立于管理层的经营决策与日常职责，是其保持客观性、权威性与公信力的根本前提；独立并不意味着孤立，仍须与管理层定期沟通协作。",
+              "zh": "原则 5：第三道线的独立性（Third Line Independence）——内部审计独立于管理层的经营决策与日常职责，是其保持客观性、权威性与公信力的根本前提；独立并不意味着孤立，仍须与管理层定期沟通协作。",
               "en": "Principle 5: Third Line Independence — Independence from management responsibilities is critical to objectivity, authority, and credibility; independence does not imply isolation—regular interaction with management is required."
             },
             {
@@ -1554,16 +1554,16 @@
               "en": "Governing Body (Board): Accountable to stakeholders; approves strategy, risk appetite, and IA charter; oversees management and internal audit."
             },
             {
-              "zh": "第一道防线（管理层—业务运营）：直接面向客户交付产品/服务，拥有并管理日常业务风险，设计、执行并维护日常内部控制。",
+              "zh": "第一道线（管理层—业务运营）：直接面向客户交付产品/服务，拥有并管理日常业务风险，设计、执行并维护日常内部控制。",
               "en": "First Line (Operational Management): Delivers products/services, owns and manages operational risks, designs and operates day-to-day internal controls."
             },
             {
-              "zh": "第二道防线（管理层—风控/合规/质控/信息安全）：建立风险与合规政策框架，向第一道防线提供专业指导、合规监控、数据分析与独立质询，但仍向管理层负责（非绝对独立于管理层）。",
+              "zh": "第二道线（管理层—风控/合规/质控/信息安全）：建立风险与合规政策框架，向第一道线提供专业指导、合规监控、数据分析与独立质询，但仍向管理层负责（非绝对独立于管理层）。",
               "en": "Second Line (Risk, Compliance, InfoSec, QA): Provides complementary expertise, frameworks, monitoring, and challenge on risk-related matters; remains part of management."
             },
             {
-              "zh": "第三道防线（内部审计）与外部确认提供者：内部审计向治理机构直接汇报，提供独立客观确认与建议；外部审计师与监管机构则依法履行法定外部确认职责（三道防线之外）。",
-              "en": "Third Line (Internal Audit) & External Assurance Providers: Internal audit reports directly to the governing body for independent assurance/advice; external auditors and regulators provide statutory external assurance."
+              "zh": "内部审计是第三线，向治理机构直接负责并提供独立客观的确认和建议。外部审计机构和监管机构可能提供额外确认，位于组织三道线以外。",
+              "en": "Internal audit is the third line and provides independent and objective assurance and advice to the governing body. External auditors and regulators can provide additional assurance outside the organization’s three lines."
             }
           ]
         }
@@ -1572,10 +1572,10 @@
     "COSO_IC": {
       "id": "COSO_IC",
       "badge": "COSO 2013",
-      "titleZh": "COSO《内部控制——整合框架》（2013）五大要素与 17 项原则全文",
-      "titleEn": "COSO Internal Control—Integrated Framework (2013): 5 Components & 17 Principles",
-      "summaryZh": "内部控制是由董事会、管理层及其他人员实施的过程，旨在为实现【运营、报告、合规】三类目标提供合理保证（非绝对保证）。有效内控要求 5 大要素与 17 项原则同时“存在（Present）且有效运行（Functioning）”，并协同运作。",
-      "summaryEn": "Internal control is a process effected by an entity’s board, management, and other personnel to provide reasonable assurance regarding Operations, Reporting, and Compliance objectives. Effective IC requires all 5 components and 17 principles to be Present, Functioning, and Operating Together.",
+      "titleZh": "COSO《内部控制——整合框架》（2013）五要素与17项原则概要",
+      "titleEn": "COSO Internal Control—Integrated Framework (2013) in brief",
+      "summaryZh": "内部控制为实现运营、报告及合规目标提供合理保证。评价有效性时，检查每个要素及相关原则是否存在并发挥作用，以及五个要素是否协同运作。",
+      "summaryEn": "Internal control provides reasonable assurance over operations, reporting and compliance objectives. Assess whether components and relevant principles are present and functioning and whether the components work together.",
       "sections": [
         {
           "headingZh": "一、控制环境（Control Environment）— 原则 1–5",
@@ -1616,8 +1616,8 @@
               "en": "Principle 7: The organization identifies risks to the achievement of its objectives across the entity and analyzes risks as a basis for determining how the risks should be managed."
             },
             {
-              "zh": "原则 8【舞弊必考】：组织在评估影响目标实现的风险时，专门考虑潜在的舞弊风险（Assesses fraud risk）。",
-              "en": "Principle 8 [Key Fraud Principle]: The organization considers the potential for fraud in assessing risks to the achievement of objectives."
+              "zh": "原则8，评估组织实现目标的风险时须考虑潜在舞弊，例如管理层凌驾控制。",
+              "en": "Principle 8. Consider potential fraud, including management override, in assessing risks to objectives."
             },
             {
               "zh": "原则 9：组织识别并评估可能对内部控制系统产生重大影响的外部、业务及领导层变更（Identifies and analyzes significant change）。",
@@ -1844,24 +1844,24 @@
       "badge": "ACFE / Fraud Guide",
       "titleZh": "ACFE 职业舞弊分类树、舞弊三角与 COSO/ACFE《舞弊风险管理指南》",
       "titleEn": "ACFE Occupational Fraud Tree, Fraud Triangle & COSO/ACFE Fraud Risk Management Guide",
-      "summaryZh": "CIA 舞弊考题核心权威参考：涵盖 ACFE 三大类职业舞弊树、Donald Cressey 舞弊三角理论以及 COSO/ACFE 五项舞弊风险管理原则。",
-      "summaryEn": "Authoritative fraud framework covering the ACFE Occupational Fraud Tree, Cressey’s Fraud Triangle, and the 5 COSO/ACFE Fraud Risk Management Principles.",
+      "summaryZh": "比较常见职业舞弊手法、舞弊发生的诱因与机会，以及机构怎样治理和管理舞弊风险。",
+      "summaryEn": "Compare occupational fraud schemes, conditions that enable fraud and organizational responses to fraud risk.",
       "sections": [
         {
           "headingZh": "一、ACFE 职业舞弊分类树（Occupational Fraud Tree）三大分支",
           "headingEn": "1. ACFE Occupational Fraud Tree (3 Primary Categories)",
           "items": [
             {
-              "zh": "① 资产侵占（Asset Misappropriation — 发生频率最高，单案中位损失最低）：涵盖现金盗窃（入账前截留 Skimming、入账后盗取 Cash Larceny）、欺诈性现金支出（空壳公司虚假账单 Billing Schemes、幽灵员工/虚报工时 Payroll、虚假报销 Expense Reimbursements、篡改支票 Check Tampering）及存货与其他资产滥用/盗窃。",
-              "en": "(1) Asset Misappropriation (Most Frequent, Lowest Median Loss): Cash theft (Skimming before recording, Cash Larceny after recording), Fraudulent Disbursements (Billing/shell companies, Payroll/ghost employees, Expense reimbursements, Check tampering), and Inventory/Other Asset misuse or theft."
+              "zh": "① 资产侵占。入账前截留收款（skimming）、盗取已入账现金（cash larceny）、用虚假供应商或幽灵员工收款、虚报费用、盗用存货。",
+              "en": "1. Asset misappropriation includes skimming before recording, cash larceny after recording, payments to fictitious vendors or ghost employees, false claims and inventory theft."
             },
             {
-              "zh": "② 腐败（Corruption — 频率与损失居中）：涵盖利益冲突（Conflicts of Interest，如采购/销售回扣）、贿赂（Bribery，含商业回扣 Kickbacks 与围标串标 Bid Rigging）、非法酬金（Illegal Gratuities）及经济勒索（Economic Extortion）。",
-              "en": "(2) Corruption (Mid Frequency & Loss): Conflicts of Interest (purchasing/sales schemes), Bribery (kickbacks, bid rigging), Illegal Gratuities, and Economic Extortion."
+              "zh": "② 腐败。包括未披露的利益冲突（采购员隐瞒自己持有供应商股份）、贿赂（回扣或串标）、非法酬金与经济勒索。",
+              "en": "2. Corruption includes undisclosed conflicts of interest, such as undisclosed ownership in a vendor, bribery, including kickbacks and bid rigging, illegal gratuities and economic extortion."
             },
             {
-              "zh": "③ 财务报表舞弊（Financial Statement Fraud — 发生频率最低，但单案中位损失最高）：涵盖资产与收入高估（时间性差异/提前确认收入、虚构收入、隐瞒负债与费用、不当资产估值、不当披露）及资产与收入低估（如偷逃税款）。",
-              "en": "(3) Financial Statement Fraud (Least Frequent, Highest Median Loss): Asset/Revenue Overstatements (timing differences, fictitious revenues, concealed liabilities/expenses, improper valuations, improper disclosures) and Asset/Revenue Understatements."
+              "zh": "③ 财务报表舞弊。故意高估或低估财务信息，例如虚构销售、提前确认收入、隐瞒负债、不当估值或故意遗漏关键披露。",
+              "en": "3. Financial statement fraud involves intentional overstatement or understatement, for instance fictitious sales, premature revenue, hidden liabilities, improper valuation or misleading omissions."
             }
           ]
         },
@@ -1886,16 +1886,16 @@
       "badge": "Governance Codes",
       "titleZh": "权威公司与组织治理准则（G20/OECD、King IV、ISO 37000）",
       "titleEn": "Authoritative Governance Frameworks (G20/OECD, King IV, ISO 37000)",
-      "summaryZh": "CIA 治理考纲引用的三大国际权威治理标准，分别从上市公司股东与董事会治理、原则导向综合治理及全类型组织治理角度提供评价标准。",
-      "summaryEn": "Three international governance benchmarks cited in the CIA syllabus providing authoritative evaluation criteria for boards, stakeholders, and organizational governance.",
+      "summaryZh": "治理框架研习举例。作为评价标准前，先检查所在司法管辖区、机构性质、适用版本及生效期。",
+      "summaryEn": "Examples of governance frameworks. Check jurisdiction, organization type, applicable edition and effective date when selecting evaluation criteria.",
       "sections": [
         {
           "headingZh": "一、G20/OECD《公司治理原则》（2023 修订版）六大篇章",
           "headingEn": "1. G20/OECD Principles of Corporate Governance (2023 Revision)",
           "items": [
             {
-              "zh": "① 确保有效公司治理框架的基础；② 股东权利、公平待遇与关键所有权职能；③ 机构投资者、股票市场及其他中介机构；④ 可持续发展与韧性（2023 新增重点篇章，强化气候与 ESG 披露）；⑤ 信息披露与透明度（及时准确披露财务、所有权、治理与关联交易信息）；⑥ 董事会的职责（战略指导、有效监督管理层、忠实与勤勉义务、向公司与股东负责）。",
-              "en": "(1) Effective Corporate Governance Framework; (2) Rights and Equitable Treatment of Shareholders; (3) Institutional Investors, Stock Markets & Intermediaries; (4) Sustainability and Resilience; (5) Disclosure and Transparency; (6) Responsibilities of the Board (strategic guidance, monitoring management, fiduciary accountability)."
+              "zh": "① 有效治理框架的基础。② 股东权利、公平待遇与关键所有权职能。③ 机构投资者、股票市场及其他中介。④ 披露及透明度。⑤ 董事会责任。⑥ 可持续发展与韧性。",
+              "en": "The 2023 chapters cover (1) foundations of the governance framework, (2) shareholder rights, equitable treatment and key ownership functions, (3) institutional investors, stock markets and intermediaries, (4) disclosure and transparency, (5) board responsibilities, and (6) sustainability and resilience."
             }
           ]
         },
@@ -1904,8 +1904,8 @@
           "headingEn": "2. King IV Report & ISO 37000:2021 Governance of Organizations",
           "items": [
             {
-              "zh": "【King IV 核心亮点】强调「道德且有效的领导力（Ethical and Effective Leadership）」与利益相关者包容模式；推行「适用并解释（Apply and Explain）」机制（取代僵化的“遵守或解释”）；提出 17 项原则及四大治理成果（道德文化、良好绩效、有效控制、合法性/公信力），并大力倡导「联合确认（Combined Assurance）」。",
-              "en": "[King IV] Emphasizes ethical and effective leadership, stakeholder inclusivity, “Apply and Explain” regime (17 Principles), four governance outcomes (ethical culture, good performance, effective control, legitimacy), and Combined Assurance."
+              "zh": "King IV（2016年版）用“应用并解释”说明治理实践如何达成道德文化、良好绩效、有效控制与合法性四种成果，并重视联合确认。题目指定版本时据此作答。",
+              "en": "King IV (2016) uses “apply and explain” to link governance practices to ethical culture, good performance, effective control and legitimacy. Its approach includes combined assurance. Use the edition specified in the scenario."
             },
             {
               "zh": "【ISO 37000:2021】首个面向所有类型组织的国际治理标准，以「组织宗旨（Purpose）」为核心，提出 11 项治理原则：宗旨、价值创造、战略、监督、问责、利益相关者参与、领导力、数据与决策、风险治理、社会责任、长期生存力与绩效。",

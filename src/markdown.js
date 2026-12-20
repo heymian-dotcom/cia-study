@@ -1,5 +1,5 @@
 function inlineMd(s) {
-    let out = esc(s);
+    let out = esc(s).replace(/&lt;br\s*\/?&gt;/gi, '<br>');
     out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
     out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
@@ -8,7 +8,8 @@ function inlineMd(s) {
 
   function renderMd(md) {
     if (!md) return '';
-    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    const lines = md.replace(/\r\n/g, '\n').split('\n').map(l=>l.replace(/^\s+(?=\d+\.\s)/,''));
+    const tableAt = k => lines[k].includes('|') && k + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[k+1]);
     const out = [];
     let i = 0;
     while (i < lines.length) {
@@ -31,7 +32,7 @@ function inlineMd(s) {
       }
 
       // Pipe table
-      if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+      if (tableAt(i)) {
         const parseRow = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
         const head = parseRow(line);
         i += 2;
@@ -78,7 +79,7 @@ function inlineMd(s) {
 
       // Paragraph
       const p = [];
-      while (i < lines.length && lines[i].trim() && !lines[i].startsWith('###') && !lines[i].startsWith('> ') && !/^\s*[-*]\s+/.test(lines[i]) && !/^\d+\.\s+/.test(lines[i]) && !(lines[i].includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1]))) {
+      while (i < lines.length && lines[i].trim() && !/^#{3,4} /.test(lines[i]) && !lines[i].startsWith('> ') && !/^\s*[-*]\s+/.test(lines[i]) && !/^\d+\.\s+/.test(lines[i]) && !tableAt(i)) {
         p.push(inlineMd(lines[i]));
         i++;
       }
