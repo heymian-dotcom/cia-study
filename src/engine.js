@@ -491,8 +491,8 @@ function createEngine(data, random = Math.random) {
     return String(text||'').replace(/(选项\s*)([A-D])(?![a-zA-Z])/g,(_,p,l)=>p+'ABCD'[order.indexOf(String('ABCD'.indexOf(l)))]);
   }
   function cleanWhy(text,idx,order) {
-    const s=String(text||'').replace(new RegExp('^'+ 'ABCD'[idx]+'[\\s.、:：\\-]+'), '')
-      .replace(/^(正确|错误|对|错)[：:]\s*/,'');
+    // Only strip legacy choice labels, never RACI explanations such as "A 表示…".
+    const s=String(text||'').replace(/^(?:[A-D][\s.、:：\-]+)?(?:正确|错误|对|错)[：:。]\s*/,'');
     return itemLabel(s,order);
   }
 

@@ -1,24 +1,59 @@
 const G=DATA.gias,terms=DATA.terms;
 let libType='lessons',libSearch='',libSection='all',libLimit=45;
-const refMatch=x=>[...new Set((String(x||'').match(/\b\d{1,2}\.\d+\b/g)||[]).filter(k=>own(G.standards,k)))];
-function refsFor(q){
-  const found=refMatch(q.ref||q.explanationZh);
-  return (found.length?found:refMatch(DATA.lessons[q.topicId].standardsRef)).slice(0,3);
+const refMatch=x=>{
+  const quoted=String(x||'').replace(/(\d{1,2})\.(\d)[–-]\1\.(\d)/g,(_,n,lo,hi)=>
+    Object.keys(G.standards).filter(k=>k.startsWith(n+'.')&&+k.split('.')[1]>=+lo&&+k.split('.')[1]<=+hi).join(' '));
+  return [...new Set((quoted.match(/\b\d{1,2}\.\d+\b/g)||[]).filter(k=>own(G.standards,k)))];
+};
+// Use explicit references only. A figure such as 7.2 in a calculation is not a standard.
+const refsFor=q=>refMatch(q.ref);
+const standardBank=Object.fromEntries(Object.keys(G.standards).map(k=>[k,[]]));
+for(const id of P[0].bank)for(const k of refsFor(Q[id]))standardBank[k].push(id);
+function standardSet(n){
+  return (standardBank[n]||[]).filter(id=>libSection==='all'||Q[id].sec===libSection);
+}
+function standardDrill(n){
+  const ids=E.shuffle(standardSet(n)).sort((a,b)=>Number(!!m.seen[a])-Number(!!m.seen[b])||
+    (m.items[a]?.lastAt||0)-(m.items[b]?.lastAt||0)).slice(0,7);
+  const k=ids.length&&ids.every(id=>Q[id].part===Q[ids[0]].part)?Q[ids[0]].part:0;
+  launch(ids,k,'topic');
+}
+const refFramework={'Three Lines':'THREE_LINES','Glossary':'GLOSSARY','Topical Requirements':'IPPF_2024',
+  'COSO ERM':'COSO_ERM','ISO 31000':'ISO_31000','COSO IC':'COSO_IC','COSO 2013':'COSO_IC','Fraud triangle':'ACFE_FRAUD'};
+function frameworkText(v){
+  return `<div class="prose"><p>${esc(v.summaryZh)}</p><p class="muted" lang="en">${esc(v.summaryEn)}</p>
+    ${v.sections.map(s=>`<h3>${esc(s.headingZh)}</h3>${s.items.map(it=>`<p>${inlineMd(it.zh)}<span class="trans" lang="en">${inlineMd(it.en)}</span></p>`).join('')}`).join('')}
+    ${v.id==='IPPF_2024'?outside(official.topical,'IIA 专题要求及生效日期'):''}</div>`;
+}
+function purposeText(){
+  const v=G.domains[0].purpose;
+  return `<div class="prose"><p>${esc(v.statementZh)}</p><p lang="en">${esc(v.statementEn)}</p>${listing(v.enhancesZh)}${listing(v.effectiveZh)}
+    ${outside(official.gias+'#page=15','IIA 领域一原文')}</div>`;
+}
+function frameworkBtn(q){
+  if(q.ref==='Domain I')return btn('domain-pop','GIAS 领域一','','text-btn');
+  const f=G.frameworks[refFramework[q.ref]];
+  return f?btn('framework-pop',esc(f.badge||q.ref),f.id,'text-btn'):'';
 }
 function listing(items,tag='ul'){
-  return `<${tag} class="simple-list">${items.map(x=>`<li>${inlineMd(x)}</li>`).join('')}</${tag}>`;
+  return `<${tag} class="simple-list">${items.map(x=>`<li>${inlineMd(x).replace(/\n\s*-?\s*/g,'<br>')}</li>`).join('')}</${tag}>`;
 }
-function standardText(v){
-  return `<div class="prose"><p class="eyebrow">GIAS ${v.id} · ${v.titleEn}</p><h3>${v.titleZh}</h3>${listing(v.reqZh)}
+function standardText(v,practice=false){
+  const count=practice?Math.min(7,standardSet(v.id).length):0;
+  return `<div class="prose standard-entry"><p class="eyebrow">GIAS ${v.id} · ${v.titleEn}</p><h3>${v.titleZh}</h3>${listing(v.reqZh)}
     <details><summary>English</summary>${listing(v.reqEn)}</details>
     ${v.examNote?`<div class="tip">${esc(v.examNote)}</div>`:''}
-    <p class="muted">内容为研习摘要，具体要求以 IIA 准则原文为准。 ${outside(official.gias,'查阅准则')}</p></div>`;
+    <p class="muted">研习摘要，具体要求以准则原文为准。</p><div class="actions">
+    ${outside(official.gias+'#page='+v.page,'IIA 原文 · 第 '+v.page+' 页')}
+    ${count?btn('std-drill','练习 '+count+' 题',v.id,'btn small'):''}</div></div>`;
 }
 function lessonSummary(id,full=false){
   const d=DATA.lessons[id],t=T[id],refs=refMatch(d.standardsRef);
   return `<div class="prose"><p class="muted">${t.titleEn}</p>
     ${!full?`<h3>${t.titleZh}</h3>`:''}
-    <div class="key-lesson"><h3>判断要点</h3>${listing(d.keyPoints)}</div>
+    <div class="key-lesson"><h3>判断要点</h3>${listing(d.keyPoints.map(k=>k.zh))}
+      <details ${state.settings.lang==='en'?'open':''}><summary>English · Key points</summary>
+      <div lang="en">${listing(d.keyPoints.map(k=>k.en))}</div></details></div>
     ${full?renderMd(d.content):''}
     <details ${full?'open':''}><summary>作答提示</summary>${listing(d.examTips)}</details>
     <details><summary>大纲涵盖范围</summary>${listing(t.scope)}</details>
@@ -65,13 +100,13 @@ function libraryResults(){
     const map=new Set((S[libSection]?.topics||[]).flatMap(t=>refMatch(DATA.lessons[t.id].standardsRef)));
     const purpose=G.domains[0].purpose;
     if((libSection==='all'||libSection==='1A')&&find('Domain I',purpose.statementZh,purpose.statementEn,'内部审计的目的')){
-      results.push(`<details><summary>领域一 · 内部审计的目的</summary><p>${esc(purpose.statementZh)}</p><p lang="en">${esc(purpose.statementEn)}</p>${listing(purpose.enhancesZh)}${listing(purpose.effectiveZh)}</details>`);
+      results.push(`<details><summary>领域一 · 内部审计的目的</summary>${purposeText()}</details>`);
     }
     for(const pr of G.principles){
       const vs=pr.standards.map(k=>G.standards[k]).filter(v=>(libSection==='all'||map.has(v.id))&&find(pr.titleZh,pr.titleEn,v.id,v.titleZh,v.titleEn,v.reqZh.join(' '),v.reqEn.join(' ')));
       if(vs.length)results.push(`<section class="lib-section"><h3>${pr.titleZh}</h3>
         <p class="muted">${esc(pr.statementZh)}</p>
-        ${vs.map(v=>`<details><summary>${v.id}　${v.titleZh} · ${v.titleEn}</summary>${standardText(v)}</details>`).join('')}</section>`);
+        ${vs.map(v=>`<details><summary>${v.id}　${v.titleZh} · ${v.titleEn}</summary>${standardText(v,true)}</details>`).join('')}</section>`);
     }
   }
   if(libType==='terms'){
@@ -92,8 +127,7 @@ function libraryResults(){
   if(libType==='frameworks'){
     for(const v of Object.values(G.frameworks)){
       if(!find(v.titleZh,v.titleEn,v.summaryZh,v.summaryEn,JSON.stringify(v.sections)))continue;
-      results.push(`<details><summary>${esc(v.titleZh)}</summary><div class="prose"><p>${esc(v.summaryZh)}</p><p class="muted" lang="en">${esc(v.summaryEn)}</p>
-        ${v.sections.map(s=>`<h3>${esc(s.headingZh)}</h3>${s.items.map(it=>`<p>${inlineMd(it.zh)}<span class="trans" lang="en">${inlineMd(it.en)}</span></p>`).join('')}`).join('')}</div></details>`);
+      results.push(`<details><summary>${esc(v.titleZh)}</summary>${frameworkText(v)}</details>`);
     }
   }
   return results.length?results.slice(0,libLimit).join('')+(results.length>libLimit?btn('lib-more','显示更多','','btn full'):''):

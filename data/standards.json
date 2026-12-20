@@ -310,22 +310,17 @@
       "titleZh": "诚实与职业勇气",
       "titleEn": "Honesty and Professional Courage",
       "reqZh": [
-        "内部审计师必须以诚实和职业勇气开展工作。",
-        "在所有职业关系与沟通中，必须保持真实、准确、清晰、开放与尊重，即使在表达职业怀疑或提出反对意见时亦然。",
-        "不得作出虚假、误导或欺骗性陈述，也不得在沟通中隐瞒或遗漏审计发现及其他重要信息。",
-        "必须披露其知悉的所有重大事实——若未披露，可能影响组织作出明智决策的能力或歪曲对被审计活动的报告。",
-        "必须展现职业勇气：即使面临两难处境、压力或困难局面，仍坚持如实沟通并采取适当行动。",
-        "首席审计执行官必须在内部审计职能内部营造并维护支持诚实与职业勇气的工作环境，并明确规定对不道德行为的升级上报途径。"
+        "如实、准确、清楚、坦诚而尊重地沟通，提出质疑或反对意见时亦然。",
+        "不得作误导陈述或隐藏相关结果。公开已知而足以影响决策的重大事实，遇到压力仍采取适当行动。",
+        "CAE 要营造支持按证据如实报告的工作环境，包括有利及不利结果。"
       ],
       "reqEn": [
-        "Internal auditors must perform their work with honesty and professional courage.",
-        "Internal auditors must be truthful, accurate, clear, open, and respectful in all professional relationships and communications, even when expressing skepticism or offering an opposing viewpoint.",
-        "Internal auditors must not make false, misleading, or deceptive statements, nor conceal or omit findings or other pertinent information from communications.",
-        "Internal auditors must disclose all material facts known to them that, if not disclosed, could affect the organization’s ability to make well-informed decisions or distort reporting of the activity under review.",
-        "Internal auditors must exhibit professional courage by communicating truthfully and taking appropriate action even when confronted with dilemmas, pressure, or difficult situations.",
-        "The CAE must maintain a work environment where internal auditors feel supported when expressing legitimate, evidence-based results and must establish escalation channels for unethical pressure."
+        "Communicate candidly, clearly and respectfully, even in disagreement.",
+        "Do not mislead or suppress relevant results. Disclose known facts material to decisions and act with courage under pressure.",
+        "The CAE must back staff who report evidence-based results, favorable or otherwise."
       ],
-      "examNote": "高频考点：遭遇管理层施压要求删减重大发现时，不得妥协隐瞒；坚持基于事实披露全部重大信息即“职业勇气（Professional Courage）”。"
+      "examNote": "面对删减报告的压力，先看有关事实会否左右决策。必须保留会影响判断的重大信息。",
+      "page": 17
     },
     "1.2": {
       "id": "1.2",
@@ -334,18 +329,15 @@
       "titleZh": "组织的道德期望",
       "titleEn": "Organization’s Ethical Expectations",
       "reqZh": [
-        "内部审计师必须理解、尊重、满足并促进组织的合法与道德期望，且能够识别违背这些期望的行为。",
-        "必须鼓励并倡导组织内部基于道德的决策文化。",
-        "若识别出违背组织道德期望的行为，必须依照组织既定政策与流程，与恰当层级的个人沟通并持续跟进。",
-        "若违背道德期望的行为涉及高级管理层或内部治理层，首席审计执行官必须按既定升级机制直接向董事会（审计委员会）报告。"
+        "理解、遵守及协助落实组织正当且合乎道德的期望，促进道德文化。",
+        "识别与这些期望不符的行为，依适用政策和程序报告。"
       ],
       "reqEn": [
-        "Internal auditors must understand, respect, meet, and contribute to the legitimate and ethical expectations of the organization and must be able to recognize conduct that is contrary to those expectations.",
-        "Internal auditors must encourage and promote an ethics-based culture within the organization.",
-        "If conduct contrary to the organization’s ethical expectations is identified, internal auditors must communicate with appropriate individuals in accordance with established policies and processes.",
-        "Where ethical violations involve senior management or governance leadership, the CAE must escalate directly to the board."
+        "Understand and meet legitimate ethical expectations and help build an ethical culture.",
+        "Recognize conduct that conflicts with those expectations and report it through the prescribed channels."
       ],
-      "examNote": "注意“合法且合乎道德（legitimate and ethical）”双重限定：若组织自身目标违法或不道德，审计师不得协助达成。"
+      "examNote": "行为即使未触犯法例，也可能违反道德要求。先查适用的通报程序。",
+      "page": 18
     },
     "1.3": {
       "id": "1.3",
@@ -354,16 +346,17 @@
       "titleZh": "合法与道德行为",
       "titleEn": "Legal and Ethical Behavior",
       "reqZh": [
-        "内部审计师不得参与或成为任何非法活动的当事人，不得从事任何损害组织或内部审计职业声誉的行为，也不得从事可能伤害组织或其员工的活动。",
-        "必须充分了解与组织及内部审计职业相关的适用法律法规与监管要求，以确保自身行为合法合规。",
-        "若识别出涉嫌违法违规行为，必须评估其对组织的影响，并依照适用法律、法规及组织政策向适当层级（必要时向董事会或外部法定机构）报告与跟进。"
+        "不得参与违法、损害组织或专业声誉，或可能伤害组织及员工的活动。",
+        "掌握并遵守适用司法管辖区及行业的法规，履行规定的披露义务。",
+        "识别违法违规时，按法律、规定及内部程序向有权采取适当行动的对象报告。"
       ],
       "reqEn": [
-        "Internal auditors must not engage in or be a party to any activity that is illegal or discreditable to the organization or the profession of internal auditing, or that may harm the organization or its employees.",
-        "Internal auditors must understand and abide by laws and regulations relevant to the industry, jurisdiction, and the internal audit profession.",
-        "When legal or regulatory violations are identified, internal auditors must assess the impact and communicate/follow up with appropriate individuals (including the board or legal counsel/regulators where required by law)."
+        "Avoid participation in unlawful or discreditable activity or conduct that may harm the organization or staff.",
+        "Know the laws applicable to the industry and jurisdictions involved and comply with disclosure duties.",
+        "Report breaches to parties empowered to act as specified by law, regulation and policy."
       ],
-      "examNote": "不仅涵盖工作时间，个人私下违法或不光彩行为若损害内部审计职业声誉（discreditable to the profession），同样违反 Standard 1.3。"
+      "examNote": "怀疑高管涉案时，先核对法规及举报政策指定的接收人，保护证据和保密性。",
+      "page": 19
     },
     "2.1": {
       "id": "2.1",
@@ -372,18 +365,15 @@
       "titleZh": "个人客观性",
       "titleEn": "Individual Objectivity",
       "reqZh": [
-        "内部审计师在执行内部审计服务的各个环节均必须保持职业客观性。",
-        "职业客观性要求内部审计师秉持不偏不倚、无偏见的态度，基于对所有相关情况的平衡评估作出专业判断。",
-        "必须意识到并主动管理个人偏见（如确认偏误、熟悉偏见、自我复核偏见等），避免其扭曲证据评估与审计结论。",
-        "不得在审计判断上屈从于他人意愿，不得因个人利益或人际关系偏袒或刻意苛责被审计对象。"
+        "在所有内审服务中保持公正，平衡考虑全部相关情况后作专业判断。",
+        "识别并处理可能影响判断的偏见，包括自己原有的看法。"
       ],
       "reqEn": [
-        "Internal auditors must maintain professional objectivity when performing all aspects of internal audit services.",
-        "Professional objectivity requires applying an impartial and unbiased mindset and making judgments based on balanced assessments of all relevant circumstances.",
-        "Internal auditors must recognize and manage personal biases (e.g., confirmation, familiarity, self-review biases) so they do not impair evaluation of evidence or conclusions.",
-        "Internal auditors must not subordinate their professional judgment on audit matters to that of others."
+        "Exercise impartial judgment in every service after weighing all relevant circumstances.",
+        "Identify potential bias in your own judgment and manage its effects."
       ],
-      "examNote": "必考区分：客观性（Objectivity）是审计师“个人”的精神态度；独立性（Independence，7.1）是内部审计职能“组织层面”的条件。"
+      "examNote": "问个人判断有否偏见，看客观性。问内审能否不受干预履行授权，看组织独立性。",
+      "page": 20
     },
     "2.2": {
       "id": "2.2",
@@ -392,22 +382,19 @@
       "titleZh": "维护客观性",
       "titleEn": "Safeguarding Objectivity",
       "reqZh": [
-        "内部审计师必须识别并避免或缓解实际的、潜在的以及表面上（形式上）的客观性受损情形。",
-        "必须避免与被审计活动存在利益冲突、 undue influence（不当影响）或自我复核威胁。",
-        "【12个月冷静期规则】内部审计师在过去 12 个月内曾负责某项特定业务活动，或曾对该活动提供过导致承担管理责任的服务，则不得对该活动执行确认服务（Assurance Services）。",
-        "若内部审计师曾向某活动提供未承担管理责任的咨询服务（Advisory Services），随后对其进行确认服务时，首席审计执行官必须评估客观性受损风险并指派其他未参与该咨询的审计师（或采取有效防范措施）。",
-        "不得接受来自被审计对象、客户、供应商或员工的可能损害（或被合理认为可能损害）专业判断的礼品、款待或好处；应遵循组织政策与首席审计执行官制定的客观性防范方法论。",
-        "首席审计执行官必须建立并维护用于识别、规避和缓解客观性受损的方法论（如定期利益冲突声明、审计人员轮换、独立复核）。"
+        "识别并避免或减轻实际、潜在及观感上的受损。避免利益冲突、权力或政治压力，以及可能令人质疑客观性的礼物、回报或人情。",
+        "避免评价曾由自己负责的具体活动。过去 12 个月内负有该责任而提供确认，推定客观性受损。若拟就曾负责的活动提供咨询，接受前须向委托方披露潜在受损。",
+        "若内审先前提供过咨询，CAE 须确认咨询性质不会损害客观性，调配合适人员管理个人客观性。对 CAE 负责的职能提供确认，须有内审职能以外的独立方督导。",
+        "CAE 建立处理受损的方法，内审人员依方法讨论及采取行动。"
       ],
       "reqEn": [
-        "Internal auditors must recognize and avoid or mitigate actual, potential, and perceived impairments to objectivity.",
-        "Internal auditors must avoid conflicts of interest, undue influence, and self-review threats.",
-        "[12-Month Cooling-Off Rule] Internal auditors must refrain from assessing specific operations for which they were previously responsible within the past 12 months (providing assurance services for an activity they had responsibility for within the prior year is presumed to impair objectivity).",
-        "If internal auditors previously provided advisory services to an area, the CAE must confirm objectivity is not impaired (e.g., assign different auditors to subsequent assurance engagements).",
-        "Internal auditors must not accept gifts, favors, or hospitality that impair—or could reasonably be presumed to impair—professional judgment.",
-        "The CAE must establish methodologies to identify, avoid, and mitigate objectivity impairments (e.g., periodic conflict declarations, staff rotation, independent supervision)."
+        "Guard against real, potential and perceived impairments, including conflicts, pressure and favors that could cast doubt on impartiality.",
+        "Refrain from assessing activities formerly your responsibility. Assurance within 12 months carries a presumption of impairment. Disclose potential impairment to the requester before accepting related advisory work.",
+        "After advisory work, the CAE must check its nature and manage assignments to preserve objectivity. An independent party outside internal audit oversees assurance over areas the CAE manages.",
+        "The CAE establishes procedures that auditors use to discuss and address impairments."
       ],
-      "examNote": "核心数值：调入内审部门或曾负责某业务后的确认业务冷静期严格为 12 个月（咨询业务不适用12个月硬性禁令，但仍须披露任何潜在受损）。"
+      "examNote": "分清过去是负责营运还是提供咨询。12 个月推定针对前者的确认服务，期满仍须评价其他威胁。",
+      "page": 22
     },
     "2.3": {
       "id": "2.3",
@@ -416,18 +403,15 @@
       "titleZh": "披露客观性受损",
       "titleEn": "Disclosing Impairments to Objectivity",
       "reqZh": [
-        "若内部审计师的客观性在实质上（in fact）或形式上（in appearance）受损，必须及时向适当的相关方披露受损的具体细节。",
-        "当在业务开展前或执行过程中发现客观性受损时，内部审计师必须立即向首席审计执行官（或指定督导人员）报告；首席审计执行官须评估是否需要重新指派人员或调整安排。",
-        "若客观性受损已影响到某项具体业务，且在业务完成后才发现，首席审计执行官必须与业务管理层、高级管理层及/或董事会讨论影响，并按 Standard 11.4 要求向原报告接收方发出更正沟通。",
-        "若受损涉及首席审计执行官本人，首席审计执行官必须直接向董事会披露该受损情况及拟采取的防范措施。"
+        "实际或表面受损须及时向适当对象披露。审计师向 CAE 或指定督导报告可能影响自己的情况。CAE 本人受损则向董事会披露。",
+        "如影响履职，CAE 与受审管理层、董事会或高级管理层等适当对象讨论并决定处置。若事后发现影响结果可靠性或其观感，也要与受影响的相关方讨论补救。"
       ],
       "reqEn": [
-        "If objectivity is impaired in fact or appearance, the details of the impairment must be disclosed promptly to the appropriate parties.",
-        "Internal auditors must notify the CAE (or engagement supervisor) immediately upon identifying an actual, potential, or perceived impairment so work can be reassigned or safeguards applied.",
-        "If an impairment affecting an engagement is discovered after the engagement is completed, the CAE must evaluate the impact with management and/or the board and communicate corrected information to original recipients.",
-        "If the CAE’s own objectivity is impaired, the CAE must disclose the impairment directly to the board."
+        "Disclose actual or apparent impairment promptly. Auditors notify the CAE or designated supervisor. The CAE discloses personal impairment to the board.",
+        "Where duties are affected, the CAE discusses remedies with the appropriate management or board. Reliability concerns found after completion also call for discussion with affected stakeholders."
       ],
-      "examNote": "实质受损（in fact）与形式/表面受损（in appearance）同等重要，二者均须及时披露，不得隐瞒。"
+      "examNote": "业务完成后才发现问题也要处理。对可靠性的观感受损已足以触发讨论，无须等到证实结论错误。",
+      "page": 24
     },
     "3.1": {
       "id": "3.1",
@@ -436,18 +420,15 @@
       "titleZh": "胜任能力",
       "titleEn": "Competency",
       "reqZh": [
-        "内部审计师必须具备或获取成功履行其职责所需的胜任能力（知识、技能与能力）。",
-        "仅应承接自身具备必要专业知识、技能和能力的内部审计服务；若缺乏特定领域专业能力，必须向首席审计执行官说明并在获取恰当指导、协助或外部专家支持后方可开展。",
-        "内部审计职能整体必须具备（或通过联合外包/外部专家获取）履行内部审计章程和年度审计计划所需的全部胜任能力，包括对治理、风险管理、控制、舞弊风险及信息技术风险的理解。",
-        "内部审计师无需具备舞弊调查专家或专职 IT 安全专家同等深度的专精技能，但必须具备足以识别舞弊迹象（red flags）和评估关键技术风险的知识。"
+        "具备或取得与岗位、经验及职责相称的知识、技能和能力，包括对准则的认识。持续发展并应用这些能力。",
+        "只承担已有或能取得所需能力的业务。CAE 要确保团队整体具备或能取得履行章程所需能力。"
       ],
       "reqEn": [
-        "Internal auditors must possess or obtain the competencies (knowledge, skills, and abilities) to perform their responsibilities successfully.",
-        "Internal auditors must engage only in services for which they have or can obtain the necessary competencies; where competencies are lacking, they must inform the CAE and obtain appropriate supervision, training, or external specialist assistance.",
-        "Collectively, the internal audit function must possess or obtain the competencies needed to fulfill the mandate and internal audit plan, including understanding GRC, fraud risks, and IT risks.",
-        "Internal auditors are not expected to have the expertise of a dedicated fraud investigator or IT specialist, but must possess sufficient knowledge to evaluate fraud risk and recognize red flags."
+        "Develop and apply the knowledge, skills and abilities suited to your role and experience, including knowledge of the Standards.",
+        "Only undertake work for which competence is available or attainable. The CAE secures the collective skills needed to fulfill the charter."
       ],
-      "examNote": "高频陷阱：内审师“不必”具备专职舞弊调查员或外部估价师同等专精能力，但若整个职能缺乏所需专业技能，CAE 必须婉拒业务或引入合格外部专家。"
+      "examNote": "个人只做胜任或可取得所需能力的工作。整个团队缺技能时，CAE 可安排培训、调配或取得专业支援。",
+      "page": 26
     },
     "3.2": {
       "id": "3.2",
@@ -456,16 +437,15 @@
       "titleZh": "持续职业发展",
       "titleEn": "Continuing Professional Development",
       "reqZh": [
-        "内部审计师必须通过持续职业发展（CPD）维持并不断提升自身的胜任能力，以提高内部审计服务的有效性与质量。",
-        "必须积极追踪并学习新兴风险、行业动态、技术工具（如数据分析与 AI）以及《全球内部审计准则》和专题要求的更新。",
-        "持有专业资格认证（如注册内部审计师 CIA）的内部审计师，必须遵守认证机构规定的持续专业教育（CPE）学时与年度申报要求，以维持有效执业状态。"
+        "通过持续教育和培训维持并提升胜任能力，改善服务成效及质量。",
+        "持有专业内审认证的执业人员还要遵循相关证书的持续教育规定。"
       ],
       "reqEn": [
-        "Internal auditors must maintain and continually develop their competencies to improve the effectiveness and quality of internal audit services.",
-        "Internal auditors must stay current with emerging risks, industry practices, technologies, and updates to the Global Internal Audit Standards and Topical Requirements.",
-        "Internal auditors holding professional certifications (such as the CIA) must fulfill the continuing professional education (CPE) requirements established by the certifying body to keep credentials active."
+        "Continue learning and training to maintain competence and improve audit quality.",
+        "Practicing holders of audit credentials must meet the continuing education rules for those credentials."
       ],
-      "examNote": "持有 CIA 证书者需持续完成 IIA 规定的年度 CPE 学时要求（在职 CIA 每年 40 小时，其中含至少 2 小时道德培训）。"
+      "examNote": "持续发展适用于全体审计师。证书的年度学时及更新要求另查相应认证政策。",
+      "page": 28
     },
     "4.1": {
       "id": "4.1",
@@ -474,18 +454,17 @@
       "titleZh": "遵循全球内部审计准则",
       "titleEn": "Conformance with the Global Internal Audit Standards",
       "reqZh": [
-        "内部审计师必须依据《全球内部审计准则》规划和执行内部审计服务。",
-        "首席审计执行官制定的方法论必须与《全球内部审计准则》保持一致；若准则与适用法律法规发生冲突，内部审计师必须遵守法律法规，同时仍须遵循未发生冲突的其他全部准则条款。",
-        "当因法律法规限制或特殊情形导致无法遵循某项准则要求时，必须记录原因、说明该不遵循事项的影响，并向董事会和高级管理层披露。",
-        "内部审计师仅可在有质量保证与改进程序（QAIP，包含每 5 年一次的外部质量评估）结果支持的情况下，方可声称其工作“遵循《全球内部审计准则》（conforms with the Global Internal Audit Standards）”。"
+        "内审方法要与准则一致，形成文件并持续维护。规划、执行及沟通时遵从两者。如并用其他权威要求，在适当时注明来源。",
+        "法律法规禁止遵循某部分时，仍须遵循其余部分及作适当披露。",
+        "无法遵循某项要求时，CAE 必须记录并沟通具体情形、所采取的替代行动、行动影响和理由。"
       ],
       "reqEn": [
-        "Internal auditors must plan and perform internal audit services in accordance with the Global Internal Audit Standards.",
-        "The internal audit function’s methodologies must align with the Standards. If laws or regulations prohibit conformance with certain parts of the Standards, internal auditors must comply with the law and conform with all other parts of the Standards.",
-        "When unable to achieve conformance with a specific requirement due to legal constraints or other circumstances, internal auditors must document the rationale, assess the impact, and disclose the nonconformance to the board and senior management.",
-        "Internal auditors may state that the function “conforms with the Global Internal Audit Standards” only when supported by the results of the Quality Assurance and Improvement Program (including an EQA at least every five years)."
+        "Keep documented methods aligned with the Standards and apply both throughout the work. Cite other authoritative requirements when used, as appropriate.",
+        "If law precludes a requirement, comply with the rest and make appropriate disclosures.",
+        "When conformance is impossible, the CAE records and explains the circumstances, alternatives taken, effects and rationale."
       ],
-      "examNote": "必考要点：法律法规 > 准则；仅部分冲突时仍须遵守其余全部准则，且须披露不遵循的原因与影响；未经 QAIP（含5年 EQA）证实不得宣称“遵循准则”。"
+      "examNote": "职能整体范围或运作受影响，另看 12.1。单项业务的最终披露看 15.1。",
+      "page": 29
     },
     "4.2": {
       "id": "4.2",
@@ -494,18 +473,15 @@
       "titleZh": "应有的职业审慎",
       "titleEn": "Due Professional Care",
       "reqZh": [
-        "内部审计师必须通过评估所提供服务的性质、具体环境及要求，行使应有的职业审慎（Due Professional Care）。",
-        "在规划和执行业务时，必须综合考量：组织战略与目标、利益相关者利益、治理/风险管理/控制流程的充分性与有效性、实现业务目标所需工作的复杂性与重要性、重大错报/舞弊/不合规的可能性，以及审计保证成本与潜在收益的权衡。",
-        "必须考虑运用恰当的技术工具与数据分析方法以提升审计效率与覆盖度。",
-        "应有的职业审慎并不意味着永不出错（infallibility），也不提供绝对保证（absolute assurance），而是要求审计师达到合理审慎且胜任的同行在相同或类似情境下应具备的勤勉与谨慎水准。"
+        "按服务性质、环境及要求判断工作范围和时机，考虑战略、目标、相关方利益及治理、风险管理和控制成效。",
+        "衡量成本与潜在效益、复杂性及风险重要性，包括重大错误、舞弊和违规的可能性。选择合适方法、工具及技术。"
       ],
       "reqEn": [
-        "Internal auditors must exercise due professional care by assessing the nature, circumstances, and requirements of the services to be provided.",
-        "Internal auditors must consider the organization’s strategy and objectives, stakeholder interests, adequacy and effectiveness of GRC processes, complexity and materiality/significance of the work needed, probability of significant errors, fraud, or noncompliance, and cost of assurance relative to potential benefits.",
-        "Internal auditors must consider the use of appropriate technology and data analysis techniques.",
-        "Due professional care implies the care and competence expected of a reasonably prudent and competent internal auditor—it does not imply infallibility or provide absolute assurance."
+        "Tailor the work and timing to the circumstances, objectives, stakeholder interests and effectiveness of governance, risk management and control.",
+        "Weigh costs against benefits, complexity and exposure to significant error, fraud and noncompliance. Select appropriate methods and technology."
       ],
-      "examNote": "高频考点：应有的职业审慎 = 合理审慎（reasonable prudence & competence）+ 成本效益权衡，≠ 绝对保证（absolute assurance）或永不出错。"
+      "examNote": "合理审慎需要考虑重要性与成本效益，无法保证发现每一宗舞弊或错误。",
+      "page": 31
     },
     "4.3": {
       "id": "4.3",
@@ -514,18 +490,15 @@
       "titleZh": "职业怀疑态度",
       "titleEn": "Professional Skepticism",
       "reqZh": [
-        "内部审计师在规划和执行内部审计服务时必须始终保持职业怀疑态度（Professional Skepticism）。",
-        "必须以审慎质疑的心态客观评价所收集信息的可靠性、完整性与真实性，不得轻信未经佐证的口头陈述或表面证据。",
-        "当信息存在矛盾、异常趋势、不合逻辑的解释或舞弊迹象（red flags）时，必须保持警觉并获取额外佐证证据以核实真伪。",
-        "必须在“合理信赖管理层诚实”与“独立批判性验证”之间保持平衡，既不预设管理层不诚实，也不盲目假定其绝对诚实。"
+        "规划与执行时保持好奇和质疑，批判性评估资料的可靠性，坦诚指出疑点。",
+        "发现资料可能不完整、矛盾、虚假或误导时，寻找更多证据以支持判断。"
       ],
       "reqEn": [
-        "Internal auditors must exercise professional skepticism when planning and performing internal audit services.",
-        "Internal auditors must maintain a questioning mind and critically assess the reliability, accuracy, and completeness of information rather than accepting uncorroborated statements at face value.",
-        "Internal auditors must remain alert to contradictory evidence, anomalies, questionable explanations, or fraud red flags and seek additional corroborating evidence.",
-        "Internal auditors must balance neither assuming management is dishonest nor assuming unquestioned honesty."
+        "Stay inquisitive when planning and performing work, assess reliability critically and question discrepancies openly.",
+        "Seek further evidence where information may be incomplete, inconsistent, false or misleading."
       ],
-      "examNote": "2024 GIAS 新增独立准则！职业怀疑是评估证据可靠性（Standard 14.1）和识别舞弊迹象的核心心理状态。"
+      "examNote": "两份记录相互矛盾，先问原因、补取证据再判断。单凭职位或直觉采信都不够。",
+      "page": 33
     },
     "5.1": {
       "id": "5.1",
@@ -534,16 +507,15 @@
       "titleZh": "信息的使用",
       "titleEn": "Use of Information",
       "reqZh": [
-        "内部审计师在使用信息时必须遵守相关政策、程序、法律和法规。",
-        "不得将履职过程中获取的信息用于个人私利（如内幕交易、谋取私人商业利益），也不得以违背或损害组织合法与道德目标的方式使用信息。",
-        "仅应出于履行内部审计职责的正当目的访问和使用组织信息，并遵守数据隐私与知识产权限制。"
+        "使用资料时遵守有关法律法规、政策和程序。",
+        "不得用作个人获利，或以违背或损害组织正当道德目标的方式使用。"
       ],
       "reqEn": [
-        "Internal auditors must follow relevant policies, procedures, laws, and regulations when using information.",
-        "Information must not be used for personal gain or in any manner contrary or detrimental to the organization’s legitimate and ethical objectives.",
-        "Internal auditors must access and use organizational information solely for legitimate internal audit purposes while respecting privacy and intellectual property rules."
+        "Use information in line with applicable laws, policies and procedures.",
+        "Never exploit it for personal gain or against the organization’s legitimate ethical objectives."
       ],
-      "examNote": "典型考题：利用审计中获知的未公开并购信息买卖股票、或把客户名单带给外部朋友，均直接违反 Standard 5.1。"
+      "examNote": "即使没有把消息告诉第三方，自己利用未公开资料获利亦涉及不当使用。",
+      "page": 34
     },
     "5.2": {
       "id": "5.2",
@@ -552,18 +524,17 @@
       "titleZh": "信息的保护",
       "titleEn": "Protection of Information",
       "reqZh": [
-        "内部审计师必须明确自身保护信息的责任，并尊重在提供内部审计服务或职业关系中获取信息的机密性、隐私性与所有权。",
-        "必须了解并遵守组织及适用法律法规关于信息安全、分类分级、加密传输、存储保留及销毁的控制要求。",
-        "未经适当授权，不得向未经授权的内部或外部人士披露机密信息，除非存在法定或职业强制披露义务（如法院传票或监管法定要求；遇到法定要求时应先征询法律顾问意见）。",
-        "在跨部门沟通、使用外包专家或采用云端/AI工具处理审计数据时，必须确保信息保护与保密协议到位。"
+        "尊重保密、私隐和资料所有权。遵循法律及政策处理保管、保存期限、销毁、存取、复本及内外分发。",
+        "防止意外泄露。不得向未经授权者披露机密资料，除非负有法律或专业责任。",
+        "CAE 要确保内审团队及协助工作的人士均遵守相同保护要求。"
       ],
       "reqEn": [
-        "Internal auditors must be aware of their responsibilities for protecting information and demonstrate respect for the confidentiality, privacy, and ownership of information acquired during internal audit services or professional relationships.",
-        "Internal auditors must understand and comply with laws, regulations, and organizational policies governing information security, classification, retention, and disposal.",
-        "Internal auditors must not disclose confidential information to unauthorized parties unless legally or professionally obligated to do so (and should consult legal counsel before external disclosure).",
-        "Internal auditors must safeguard audit data and working papers when collaborating with third-party specialists or using digital/cloud/AI tools."
+        "Respect confidentiality, privacy and ownership. Apply security rules to access, copies, retention, disposal and release.",
+        "Guard against accidental exposure. Disclosure to unauthorized parties is barred unless a legal or professional duty requires it.",
+        "The CAE extends the same safeguards to audit staff and those assisting them."
       ],
-      "examNote": "保密义务的唯一例外：存在法律或职业强制披露义务（legal or professional obligation），对外披露前应先咨询法律顾问（Legal Counsel）。"
+      "examNote": "区分使用目的与资料保护。取得资料的权限不代表可以任意复制、保留或转发。",
+      "page": 35
     },
     "6.1": {
       "id": "6.1",
@@ -572,16 +543,14 @@
       "titleZh": "内部审计授权",
       "titleEn": "Internal Audit Mandate",
       "reqZh": [
-        "首席审计执行官必须向董事会和高级管理层提供确立内部审计授权（Mandate）所需的必要信息，说明内部审计的权限、角色和职责。",
-        "必须将经批准的内部审计授权正式写入内部审计章程（Internal Audit Charter）。",
-        "必须定期评估环境变化（如组织战略调整、监管变化、公共部门法定职权变更）是否需要更新内部审计授权，并及时与董事会及高级管理层讨论修订。",
-        "在公共部门或特定受监管行业中，若授权由法律法规直接规定，首席审计执行官仍须与治理层确认如何在章程中落实该法定授权。"
+        "CAE 向董事会和高级管理层提供制订授权所需资料，与内外确认提供者协调，厘清服务范围与类型。",
+        "在章程内记录或引用授权，列入适用法定条款。定期评估情况变化是否值得重新讨论，有需要时与双方讨论。",
+        "必要条件包括董事会与高管及 CAE 商议并批准载有授权的章程，高管提出期望及支持授权。"
       ],
       "reqEn": [
-        "The chief audit executive must provide the board and senior management with the information necessary to establish the internal audit mandate (specifying the authority, role, and responsibilities of the function).",
-        "The chief audit executive must document or reference the mandate in the internal audit charter.",
-        "The chief audit executive must periodically assess whether changes in circumstances require updating the mandate and discuss proposed revisions with the board and senior management.",
-        "In the public sector or regulated industries where laws specify the mandate, the CAE must align the charter with statutory requirements."
+        "The CAE informs discussions of the mandate, coordinating with other assurance providers to clarify roles and service coverage.",
+        "Document or reference the mandate in the charter, including legal provisions. Reassess periodically and discuss changed needs with both parties when warranted.",
+        "Essential conditions include board approval of the charter after discussion and senior management support for the mandate."
       ],
       "ecBoardZh": [
         "与首席审计执行官和高级管理层共同讨论并明确内部审计职能的权限、角色和职责；",
@@ -599,7 +568,8 @@
         "Participate in discussions with the board and CAE and provide input on expectations for the internal audit function’s authority, role, and responsibilities.",
         "Support the internal audit mandate throughout the organization."
       ],
-      "examNote": "区分 Mandate（授权：权限/角色/职责的实质赋予）与 Charter（章程：承载授权与治理条款的正式书面文件）。"
+      "examNote": "授权说明内审获赋予的权力、角色和职责。章程是载明或引用这些内容的正式文件。",
+      "page": 39
     },
     "6.2": {
       "id": "6.2",
@@ -608,16 +578,14 @@
       "titleZh": "内部审计章程",
       "titleEn": "Internal Audit Charter",
       "reqZh": [
-        "首席审计执行官必须制定并维护一份正式的《内部审计章程》（Internal Audit Charter），并报请董事会批准。",
-        "内部审计章程至少必须明确载明以下四项核心要素：① 内部审计的目的（Domain I Purpose Statement）；② 遵循《全球内部审计准则》的承诺；③ 内部审计授权（含业务范围、提供的确认与咨询服务类型，以及董事会职责与对管理层支持的期望）；④ 组织定位与汇报关系（职能向董事会汇报、行政向高管汇报，见 Standard 7.1）。",
-        "首席审计执行官必须与董事会及高级管理层就章程中包含的其他治理安排达成一致（如不受限制的接触权、非审计职责防范机制、质量保证与改进程序汇报等）。",
-        "首席审计执行官必须定期（实务中通常每年一次）与董事会和高级管理层共同审阅内部审计章程，确认其内容仍然适当并能支持履职。"
+        "CAE 拟订及维护章程，起码说明内审目的、遵循准则的承诺、授权、组织定位与汇报关系。",
+        "授权部分包括服务范围与类型、董事会职责及其对管理层支持的期望。",
+        "CAE 与董事会及高级管理层讨论草案。必要条件包括董事会批准并与 CAE 检讨变化，高管提出期望。"
       ],
       "reqEn": [
-        "The chief audit executive must develop and maintain an internal audit charter and obtain board approval.",
-        "At a minimum, the charter must specify: (1) Purpose of Internal Auditing; (2) Commitment to adhering to the Global Internal Audit Standards; (3) Internal audit mandate, including scope and types of services to be provided, and the board’s responsibilities and expectations regarding management’s support; (4) Organizational position and reporting relationships (see Standard 7.1).",
-        "The CAE must discuss other governance arrangements with the board and senior management (such as unrestricted access, safeguards for non-audit roles, and QAIP reporting).",
-        "The CAE must periodically review the internal audit charter with the board and senior management to confirm it continues to enable the function to accomplish its objectives."
+        "The CAE maintains a charter stating the purpose, commitment to the Standards, mandate, position and reporting lines.",
+        "The mandate covers service scope and types, board responsibilities and expectations of management support.",
+        "Discuss the draft with both groups. Essential conditions include board approval and review with the CAE, with senior management input."
       ],
       "ecBoardZh": [
         "与首席审计执行官和高级管理层讨论内部审计章程的具体条款；",
@@ -633,7 +601,8 @@
       "ecMgmtEn": [
         "Communicate with the board and CAE about senior management’s expectations to be considered in the charter and abide by the approved charter."
       ],
-      "examNote": "必考四要素：Purpose（目的）+ Commitment to GIAS（遵循承诺）+ Mandate（授权/范围/服务类型）+ Organizational Position & Reporting（定位与汇报线）；由董事会最终批准，非 CEO/CFO 批准！"
+      "examNote": "CAE 起草并维护，高级管理层参与讨论，董事会批准。遇到重大人事或风险变化要考虑修订。",
+      "page": 42
     },
     "6.3": {
       "id": "6.3",
@@ -642,14 +611,14 @@
       "titleZh": "董事会与高级管理层支持",
       "titleEn": "Board and Senior Management Support",
       "reqZh": [
-        "首席审计执行官必须向董事会和高级管理层提供所需信息，以便其在整个组织内支持并提升对内部审计职能的认可与配合。",
-        "必须协调管理层在审计计划制定、信息获取及整改落实方面的支持，确保内部审计师拥有不受限制的接触权（Unrestricted Access），可自由接触与履职相关的全部数据、记录、信息、人员及实物资产。",
-        "若高级管理层或被审计部门限制审计接触权或阻碍内部审计履职，首席审计执行官必须及时与高级管理层沟通解决；若无法解决，必须向董事会报告该限制及其影响。"
+        "CAE 提供资料协助董事会及高级管理层支持内审，并与高管协调向董事会的沟通。",
+        "必要条件包括双方支持内审取得履职所需资料、记录、人员及实物资产的接触权，不受不当限制。",
+        "董事会支持适当汇报层级，批准章程、审计计划、预算及资源计划，查询限制，并定期在高管不在场时与 CAE 会面。"
       ],
       "reqEn": [
-        "The chief audit executive must provide the board and senior management with the information needed to support and promote recognition of the internal audit function throughout the organization.",
-        "The chief audit executive must coordinate support so internal auditors maintain unrestricted access to data, records, information, personnel, and physical properties necessary to fulfill the internal audit mandate.",
-        "If management restricts access or impedes the internal audit function, the CAE must address the issue with senior management and, if unresolved, escalate the restriction and its impact to the board."
+        "The CAE informs both groups and coordinates board communications with senior management.",
+        "Essential conditions include board and management support for unrestricted access to needed information, records, people and property.",
+        "The board backs suitable reporting lines, approves the charter, plan, budget and resource plan, probes restrictions and meets privately with the CAE periodically."
       ],
       "ecBoardZh": [
         "支持首席审计执行官定期开展组织层面沟通，树立内部审计职能的权威地位；",
@@ -667,7 +636,8 @@
         "Support recognition of the internal audit function throughout the organization.",
         "Work with the board and management throughout the organization to enable unrestricted access to data, records, information, personnel, and physical properties."
       ],
-      "examNote": "高频考点：Unrestricted Access（不受限制的接触权）覆盖四类对象——数据/记录/信息、人员、实物资产。"
+      "examNote": "董事会定期私下会见 CAE 是必要条件。实施考虑建议至少每年一次，勿与准则 7.1 明文规定的年度独立性确认混淆。",
+      "page": 44
     },
     "7.1": {
       "id": "7.1",
@@ -676,18 +646,16 @@
       "titleZh": "组织独立性",
       "titleEn": "Organizational Independence",
       "reqZh": [
-        "首席审计执行官必须至少每年一次向董事会确认内部审计职能的组织独立性（Organizational Independence）。",
-        "首席审计执行官必须将内部审计职能的汇报关系正式记录在章程中——职能上（Functional）直接向董事会汇报，行政上（Administrative）向高级管理层（理想为 CEO）汇报。",
-        "若组织架构或汇报关系发生变更，首席审计执行官必须评估对独立性的影响并向董事会报告。",
-        "若组织独立性在实质上或形式上受到损害（例如范围受限、预算被不当削减、向被审计对象如 CFO 职能汇报），首席审计执行官必须及时向董事会披露受损详情及其影响。",
-        "【非审计职责与12个月独立第三方确认规则】若首席审计执行官被要求承担内部审计之外的管理或运营职责（如兼任合规、风控或内控设计职责），首席审计执行官必须在承接前与董事会和高级管理层讨论独立性损害及防范措施，在章程中明确记录职责性质与防范安排，并在履职期间及卸任该职责后的至少 12 个月内，对涉及该领域的确认服务安排独立的外部或内部非隶属第三方执行。"
+        "CAE 至少每年向董事会确认组织独立性，报告可能受损的事件及保障。把董事会确定的组织定位及汇报关系写入章程，记录治理结构的限制及可用保障。",
+        "与董事会及高管讨论可能损害独立性或其观感的现有及拟议职责，建议保障。长期兼任须在章程列明工作、职责及保障，涉及审计时另设确认安排。",
+        "临时兼任时，该领域须由独立第三方在任内及其后 12 个月提供确认，CAE 另须制订移交管理层的计划。",
+        "必要条件包括直接向董事会汇报、免受干预、私下讨论敏感事项及妥善处理任免和额外职责。"
       ],
       "reqEn": [
-        "The chief audit executive must confirm to the board the organizational independence of the internal audit function at least annually.",
-        "The chief audit executive must document the reporting relationships in the charter—reporting functionally directly to the board and administratively to senior management (ideally the CEO).",
-        "If the governance structure does not support organizational independence, the CAE must document the characteristics causing the limitation and any safeguards applied, and disclose the impairment to the board.",
-        "The chief audit executive must disclose any interference in determining scope, performing work, or communicating results, along with its implications, to the board.",
-        "[Non-Audit Roles & 12-Month Third-Party Assurance] Before assuming roles or responsibilities beyond internal auditing, the CAE must discuss potential independence impairments and safeguards with the board and senior management, document them in the charter, and ensure independent third-party assurance over those areas while holding the role and for at least 12 months after relinquishing it."
+        "Confirm independence to the board at least annually, including incidents and responses. Record positioning and reporting in the charter and document governance constraints and safeguards.",
+        "Discuss conflicting roles and safeguards with both parties. Record ongoing extra duties and safeguards in the charter and arrange alternative assurance where audited.",
+        "For temporary duties, secure independent third-party assurance during the assignment and for 12 months afterward. Plan the transition to management.",
+        "Essential conditions include direct board access, freedom from interference, private discussion and appropriate oversight of appointments and extra duties."
       ],
       "ecBoardZh": [
         "确立与首席审计执行官的直接职能汇报关系，使内部审计职能免受管理层不当干扰；",
@@ -713,7 +681,8 @@
         "Recognize the CAE’s direct reporting relationship with the board and engage with the board regarding the CAE’s appointment, removal, performance evaluation, and remuneration.",
         "Refrain from interfering in determining scope, performing internal audit work, or communicating results."
       ],
-      "examNote": "Part 1 & Part 3 超级高频考点！记住三组数字/要点：① 至少每年确认一次独立性；② 职能向董事会、行政向 CEO（向 CFO 职能汇报即受损）；③ CAE 兼任非审计职责后，该领域确认工作须由独立第三方承担且延续至卸任后 12 个月。"
+      "examNote": "董事会授权任免 CAE，对其考绩及薪酬提供意见。临时兼任的额外 12 个月要求不可一概套用于长期职责。",
+      "page": 46
     },
     "7.2": {
       "id": "7.2",
@@ -722,14 +691,12 @@
       "titleZh": "首席审计执行官的任职资格",
       "titleEn": "Chief Audit Executive Qualifications",
       "reqZh": [
-        "首席审计执行官必须协助董事会理解有效管理内部审计职能所需的首席审计执行官任职资格与胜任能力，向董事会提供行业通行及领先实践的任职标准与示例。",
-        "首席审计执行官必须持续维持并提升自身履职所需的专业资格、领导力与胜任能力（例如专业认证、行业知识、风险管理与沟通能力），以满足董事会期望。",
-        "若外部聘用或由外包服务商代行首席审计执行官职能，同样必须满足相应的专业资格与胜任能力要求。"
+        "CAE 提供资历及能力的实例，协助董事会理解岗位要求，并持续维持及提升自己履职所需能力。",
+        "必要条件包括董事会批准职责、识别所需经验与资格，与高管合作任命胜任人选。高管通过人力资源程序支持任命、发展及薪酬安排。"
       ],
       "reqEn": [
-        "The chief audit executive must help the board understand the qualifications and competencies of a CAE necessary to manage the internal audit function by providing information and examples of common and leading qualifications and competencies.",
-        "The chief audit executive must maintain and enhance the qualifications and competencies necessary to fulfill the roles and responsibilities expected by the board (see Principle 3).",
-        "Qualifications and competencies apply equally when the CAE role is co-sourced or outsourced."
+        "The CAE illustrates suitable qualifications for the board and maintains and develops the skills the role demands.",
+        "Essential conditions include board approval of duties and collaboration with management on qualifications and appointment. Management supports development and pay through HR processes."
       ],
       "ecBoardZh": [
         "审查并确定首席审计执行官岗位所需的任职资格、胜任能力与岗位说明书；",
@@ -747,7 +714,8 @@
         "Engage with the board to determine the CAE’s qualifications, experience, and competencies.",
         "Enable the appointment, development, and retention of a qualified CAE in collaboration with the board."
       ],
-      "examNote": "2024 GIAS 新增独立准则！重点在于董事会与高管协同确定 CAE 岗位胜任标准、任命合格人选及做好继任计划。"
+      "examNote": "职位所需资历要配合授权、风险及组织复杂程度。准则 8.4 的有效 CIA 要求针对外评人员。",
+      "page": 50
     },
     "8.1": {
       "id": "8.1",
@@ -756,16 +724,14 @@
       "titleZh": "与董事会互动",
       "titleEn": "Board Interaction",
       "reqZh": [
-        "首席审计执行官必须向董事会提供其履行监督职责所需的全部信息——既包括董事会明确要求的信息，也包括首席审计执行官基于专业判断认为对董事会监督具有重要价值的信息。",
-        "首席审计执行官必须及时向董事会报告：内部审计计划及预算、计划的重大变更、可能影响独立性/客观性的问题、资源不足的影响、内部审计结果与重大风险/控制缺陷、管理层接受超容忍度风险的情形（Standard 11.5），以及质量保证与改进程序（QAIP）的结果。",
-        "首席审计执行官必须就关键治理与非财务风险（如战略举措、网络安全、舞弊、可持续发展、业务韧性与声誉风险）征询董事会视角与期望。",
-        "若高级管理层与首席审计执行官就向董事会汇报的范围或重大事项存在分歧，首席审计执行官必须直接向董事会呈现独立判断，不得被管理层过滤或删改。"
+        "CAE 主动提供董事会履行监督需要的资料，包括应要求提供和自己判断重要的资料。",
+        "向董事会及高管汇报计划、预算和重大修订、可能影响授权或章程的变化、独立性威胁、审计及跟进结果和质量计划结果。",
+        "必要条件包括与董事会商定沟通频率、重要事项升级准则及程序。高管亦参与有关沟通及提供风险观点。"
       ],
       "reqEn": [
-        "The chief audit executive must provide the board with the information needed to conduct its oversight responsibilities—whether specifically requested by the board or deemed valuable by the CAE’s professional judgment.",
-        "The chief audit executive must report on the internal audit plan and budget, significant changes to the plan, potential impairments to independence or objectivity, resource limitations, audit results and significant risk/control issues, management’s acceptance of unacceptable risk (Standard 11.5), and QAIP results.",
-        "The chief audit executive must seek board perspectives regarding governance and key risks (including strategic, cybersecurity, fraud, sustainability, and resilience risks).",
-        "If disagreements arise with senior management over reporting to the board, the CAE must communicate independently without management filtering."
+        "Give the board both requested information and other material the CAE considers valuable for oversight.",
+        "Inform both groups of plans and budgets, major revisions, mandate or charter changes, independence concerns, audit and follow-up results, and quality outcomes.",
+        "Essential conditions include agreeing frequency and escalation rules with the board and involving senior management in the process."
       ],
       "ecBoardZh": [
         "与首席审计执行官就沟通内容、形式、频率及重大事项升级标准达成共识；",
@@ -785,7 +751,8 @@
         "Communicate senior management’s perspective on the organization’s strategies, objectives, and risks to assist the CAE in determining internal audit priorities.",
         "Assist the board in understanding the effectiveness of governance, risk management, and control processes, and collaborate on escalation criteria."
       ],
-      "examNote": "高频必考：董事会必须定期（实务及考纲强调至少每年一次）与 CAE 召开“无高级管理层在场的私下会议（Executive Session）”。"
+      "examNote": "若与高管的分歧已可能妨碍履职，CAE 应将事实及背景交董事会考虑是否介入。",
+      "page": 52
     },
     "8.2": {
       "id": "8.2",
@@ -794,14 +761,12 @@
       "titleZh": "资源",
       "titleEn": "Resources",
       "reqZh": [
-        "首席审计执行官必须评估内部审计职能的资源（人力、财务与技术资源）是否足以履行内部审计授权并完成内部审计计划。",
-        "若评估发现资源不足，首席审计执行官必须制定获取充分资源的应对策略（如申请追加预算、联合外包、引入外部专家或调整审计优先级）。",
-        "首席审计执行官必须及时向董事会和高级管理层说明资源不足对审计覆盖面、风险确认能力及授权履行的具体影响，以及拟采取的缺口弥补方案。"
+        "CAE 评估能否以现有资源履行授权及完成计划。不足时制订取得资源的策略，并让董事会了解影响与处理办法。",
+        "必要条件包括董事会至少每年与 CAE 讨论数量和能力，与高管共同提供所需资源并处理缺口。"
       ],
       "reqEn": [
-        "The chief audit executive must evaluate whether internal audit resources (human, financial, and technological) are sufficient to fulfill the internal audit mandate and achieve the internal audit plan.",
-        "If resources are insufficient, the CAE must develop a strategy to obtain sufficient resources (e.g., additional funding, co-sourcing, external specialists, or reprioritization).",
-        "The chief audit executive must inform the board and senior management about the impact of insufficient resources on fulfilling the mandate and plan, and how resource shortfalls will be addressed."
+        "Check resources against the mandate and plan. If insufficient, develop a strategy and tell the board the impact and how to address the shortfall.",
+        "Essential conditions include at least annual board discussion with the CAE on capacity and capability, and joint action with management on shortages."
       ],
       "ecBoardZh": [
         "与首席审计执行官及高级管理层协同，为内部审计职能提供实现其授权和计划所需的充分资源；",
@@ -821,7 +786,8 @@
         "Engage with the board to provide the internal audit function with sufficient resources to fulfill the internal audit mandate and achieve the internal audit plan.",
         "Engage with the CAE on issues regarding insufficient resources and how to remedy the situation."
       ],
-      "examNote": "资源不足时 CAE 不能默默缩减质量标准或直接放弃核心高风险审计而不告知董事会；必须评估影响、制定方案并向董事会和高管汇报。"
+      "examNote": "资源是否充足要同时看人数与能力。董事会至少每年与 CAE 讨论一次，资源出现缺口则要及时反映。",
+      "page": 54
     },
     "8.3": {
       "id": "8.3",
@@ -830,16 +796,14 @@
       "titleZh": "质量",
       "titleEn": "Quality",
       "reqZh": [
-        "首席审计执行官必须建立、实施并维护一套覆盖内部审计职能所有方面（包括确认与咨询服务、外包工作及适用专题要求）的质量保证与改进程序（Quality Assurance and Improvement Program, QAIP）。",
-        "QAIP 必须同时包含两类评估：① 内部评估（持续监控 + 定期自我评估，见 Standard 12.1）；② 外部评估（见 Standard 8.4）。",
-        "首席审计执行官必须至少每年一次向董事会和高级管理层汇报内部质量评估的结果，并汇报外部质量评估的结果及整改行动计划进展。",
-        "汇报内容必须涵盖：内部审计职能对《全球内部审计准则》及适用专题要求的遵循情况、绩效目标达成情况、已识别缺陷及改进机会，以及纠正行动计划与完成时间表。"
+        "CAE 建立、执行及维护覆盖整个内审职能的质量保证与改进计划（QAIP），涵盖内部及外部评估。",
+        "向董事会和高管报告内部评估结果至少每年一次，外评完成即报告。内容包括遵循及目标达成情况，适用时包括合规情况和改善计划。",
+        "必要条件包括董事会至少每年批准绩效目标及评价效率和成效，高管提供意见并参与年度评价。"
       ],
       "reqEn": [
-        "The chief audit executive must develop, implement, and maintain a quality assurance and improvement program (QAIP) that covers all aspects of the internal audit function.",
-        "The program must include two types of assessments: (1) Internal assessments (ongoing monitoring and periodic self-assessments, Standard 12.1); and (2) External assessments (Standard 8.4).",
-        "The CAE must communicate the results of internal assessments to the board and senior management at least annually, and communicate external assessment results upon completion.",
-        "Communications must include conformance with the Standards and Topical Requirements, achievement of performance objectives, identified deficiencies and improvement opportunities, and action plans with timelines."
+        "The CAE runs a function-wide QAIP that includes both internal and external assessments.",
+        "Report internally assessed results to the board and senior management at least annually and external results on completion. Address conformance, objectives, relevant compliance and improvements.",
+        "Essential conditions include board approval of performance objectives at least annually, oversight of effectiveness and efficiency, and management input and participation in annual evaluation."
       ],
       "ecBoardZh": [
         "与首席审计执行官讨论质量保证与改进程序（QAIP）；",
@@ -859,7 +823,8 @@
         "Provide input on the internal audit function’s performance objectives.",
         "Participate with the board in an annual assessment of the chief audit executive and internal audit function."
       ],
-      "examNote": "必考频率：QAIP 内部评估结果至少每年向董事会汇报一次；董事会至少每年审批一次内部审计绩效目标（Standard 8.3 + 12.2）。"
+      "examNote": "内部评估结果至少每年报告一次，外部评估完成时报告。外评的五年周期是另一项要求。",
+      "page": 55
     },
     "8.4": {
       "id": "8.4",
@@ -868,20 +833,14 @@
       "titleZh": "外部质量评估",
       "titleEn": "External Quality Assessment",
       "reqZh": [
-        "首席审计执行官必须制定外部质量评估（External Quality Assessment, EQA）计划，并与董事会和高级管理层讨论该计划。",
-        "外部质量评估必须至少每 5 年进行一次，由合格、独立的外部评估师或评估团队执行。",
-        "【强制 CIA 资质要求】外部质量评估团队中至少必须有一名成员持有有效的注册内部审计师（Active Certified Internal Auditor, CIA）资格证书。",
-        "外部质量评估可采取以下两种合规形式之一：① 全面外部评估（Full External Assessment）；② 经合格独立外部评估师验证的自我评估（Self-Assessment with Independent External Validation, SAIV）。",
-        "外部评估师/团队不得与组织、董事会、高级管理层或内部审计职能存在实际或表面的利益冲突（如过去曾在被评估期内担任该组织 CAE、内部审计人员或主要外包审计服务提供方）。",
-        "评估范围必须涵盖对《全球内部审计准则》以及适用专题要求（Topical Requirements）遵循情况的验证；首席审计执行官必须将外部评估师的完整报告直接提交给董事会和高级管理层，并制定缺陷整改行动计划与时间表。"
+        "CAE 拟订外评计划并与董事会讨论。至少每五年由胜任且独立的评估者或团队开展，亦可采用经独立验证的自评。",
+        "CAE 选择评估者或团队时须确保至少一人持有效 CIA 资格。",
+        "必要条件包括董事会审批外评计划、范围与频率、胜任及独立性和选择独立验证自评的理由，要求评估者直接提供完整结果，并审批和监察改善计划及时间表。高管协助规划和改善。"
       ],
       "reqEn": [
-        "The chief audit executive must develop a plan for an external quality assessment (EQA) and discuss the plan with the board.",
-        "An EQA must be performed at least once every five years by a qualified, independent assessor or assessment team.",
-        "[Mandatory Active CIA Requirement] At least one member of the EQA team must hold an active Certified Internal Auditor (CIA) designation.",
-        "The requirement may be met through either: (1) a full external assessment; or (2) a self-assessment with independent external validation (SAIV).",
-        "The assessor/team must have no actual or perceived conflict of interest and must be independent of the organization and its internal audit function.",
-        "The CAE must ensure the external assessor’s results (including conformance with GIAS and applicable Topical Requirements) are communicated directly to the board and senior management, accompanied by corrective action plans and timelines."
+        "The CAE plans and discusses external assessment with the board. Use qualified independent assessment at least every five years, including the option of self-assessment with independent validation.",
+        "At least one person selected for the independent assessment must hold an active CIA designation.",
+        "Essential conditions include board review and approval of the plan, assessor suitability and any validation rationale. The board requires full results directly and oversees corrective actions and timing with management input."
       ],
       "ecBoardZh": [
         "与首席审计执行官共同讨论外部质量评估计划（包括评估形式、频率、范围及时间安排）；",
@@ -899,7 +858,8 @@
       "ecMgmtEn": [
         "Review the results of the external quality assessment, collaborate with the CAE and board to agree on action plans addressing deficiencies and improvement opportunities, and agree on completion timelines."
       ],
-      "examNote": "2024 GIAS 最爱考的新规细节：① 至少每 5 年一次；② 全面外部评估 或 独立外部验证自评（SAIV）二选一；③ 团队至少须含 1 名有效 CIA（Active CIA，2024新增强制条款！）；④ EQA 结果须直接报送董事会，不得经由高管删减。"
+      "examNote": "外评人员至少一人持有效 CIA，全部评估安排仍须满足胜任和独立要求。董事会直接取得完整结果。",
+      "page": 57
     },
     "9.1": {
       "id": "9.1",
@@ -908,18 +868,15 @@
       "titleZh": "理解治理、风险管理和控制流程",
       "titleEn": "Understanding Governance, Risk Management, and Control Processes",
       "reqZh": [
-        "为制定有效的内部审计战略和内部审计计划，首席审计执行官必须深入理解组织的治理、风险管理和控制（GRC）流程。",
-        "【理解治理流程】必须了解董事会如何设立战略方向与道德文化、如何监督组织绩效与问责制、如何向内外部利益相关者传递风险与控制信息，以及各治理主体间如何协调。",
-        "【理解风险管理与控制流程】必须评估组织如何识别与评估重大风险（含舞弊风险与新兴技术风险），以及管理层如何选择、设计和运行恰当的控制流程以将风险控制在风险偏好与容忍度范围内。",
-        "必须评估组织的风险管理成熟度，以判断内部审计计划应采取基于管理层风险登记册的方法，还是由内部审计独立开展全组织风险评估。"
+        "CAE 理解组织如何设立目标、决策、监督、倡导道德文化、管理绩效和问责、安排组织架构及传递风险资讯。",
+        "了解董事会、管理层和内外确认提供者的协调方式。掌握重大风险识别、评估和控制选择，包括资讯可靠性与完整性、营运成效与效率、资产保护及合规。"
       ],
       "reqEn": [
-        "To develop an effective internal audit strategy and plan, the chief audit executive must understand the organization’s governance, risk management, and control (GRC) processes.",
-        "[Governance] The chief audit executive must consider how the organization sets strategic direction and ethical tone, oversees performance and accountability, communicates risk and control information, and coordinates among governance bodies.",
-        "[Risk Management & Control] The chief audit executive must consider how the organization identifies and assesses significant risks (including fraud and technology risks) and selects appropriate control processes to keep risks within appetite and tolerance.",
-        "The chief audit executive must assess the maturity of the organization’s risk management process to determine the extent to which internal audit can rely on management’s risk assessments."
+        "Understand strategy, decisions, oversight, ethical culture, accountability, organizational design and risk communications.",
+        "Examine coordination among governance, management and assurance providers, and how risks and controls are handled across information reliability, operations, assets and compliance."
       ],
-      "examNote": "高频考点：当组织风险管理成熟度较低时，CAE 不能盲目依赖管理层风险评估，而必须自行开展独立的风险识别与评估以制定审计计划。"
+      "examNote": "先了解组织如何作决定、管理风险和运行控制，才有基础设计内审战略和计划。",
+      "page": 61
     },
     "9.2": {
       "id": "9.2",
@@ -928,16 +885,15 @@
       "titleZh": "内部审计战略",
       "titleEn": "Internal Audit Strategy",
       "reqZh": [
-        "首席审计执行官必须制定并实施内部审计职能战略，以支持组织的战略目标与长期成功，并与董事会、高级管理层及其他关键利益相关者的期望保持一致。",
-        "内部审计战略必须明确包含三项核心要素：① 愿景（Vision，描绘未来 3–5 年理想状态）；② 战略目标（Strategic Objectives，可衡量的中长期目标）；③ 支持性举措（Supporting Initiatives，实现目标的具体行动如人才、技术与方法论升级）。",
-        "首席审计执行官必须定期（实务中通常每年或随组织重大战略调整时）与董事会和高级管理层共同审阅内部审计战略，并根据需要予以更新。"
+        "CAE 制订及执行支持组织战略和成功的内审战略，配合董事会、高管及主要相关方的期望。",
+        "内审战略包括愿景、战略目标及支持举措。CAE 须定期与董事会及高级管理层共同检讨。"
       ],
       "reqEn": [
-        "The chief audit executive must develop and implement a strategy for the internal audit function that supports the strategic objectives and success of the organization and aligns with the expectations of the board, senior management, and other key stakeholders.",
-        "The internal audit strategy must include: (1) a vision; (2) strategic objectives; and (3) supporting initiatives for the internal audit function.",
-        "The CAE must review the internal audit strategy with the board and senior management periodically and update it as needed."
+        "Set and implement an audit strategy that supports organizational success and reflects key stakeholder expectations.",
+        "Include a vision, strategic objectives and supporting initiatives. Periodically review the strategy with the board and senior management."
       ],
-      "examNote": "2024 GIAS 新增强制准则！必记三要素：Vision（愿景）+ Strategic Objectives（战略目标）+ Supporting Initiatives（支持举措）。"
+      "examNote": "内审战略说明要去哪里及如何实现。内审计划安排具体服务。准则对两者的检讨和批准用语不同。",
+      "page": 63
     },
     "9.3": {
       "id": "9.3",
@@ -946,16 +902,15 @@
       "titleZh": "方法论",
       "titleEn": "Methodologies",
       "reqZh": [
-        "首席审计执行官必须建立内部审计方法论（包括政策、流程与程序），以系统、规范的方式指导内部审计职能实施内部审计战略、制定内部审计计划并全面遵循《全球内部审计准则》。",
-        "必须定期评估方法论的有效性，并随组织规模、复杂度、风险状况及准则变化及时更新（小型职能可采用精简但完备的方法论）。",
-        "必须为内部审计师提供关于方法论的充分培训与指导，确保全团队执行标准一致。"
+        "CAE 建立系统且有纪律的工作方法，支持执行战略、制订内审计划及遵循准则。",
+        "评估方法是否有效，因应改善需要及重大变化更新，并为内审人员提供相关培训。"
       ],
       "reqEn": [
-        "The chief audit executive must establish methodologies (policies, processes, and procedures) to guide the internal audit function in a systematic and disciplined manner to implement the internal audit strategy, develop the internal audit plan, and conform with the Standards.",
-        "The chief audit executive must evaluate the effectiveness of the methodologies and update them when necessary to reflect changes in organizational size, complexity, risks, or the Standards.",
-        "The chief audit executive must provide internal auditors with training on the methodologies."
+        "The CAE establishes disciplined methods for carrying out the strategy, planning services and conforming with the Standards.",
+        "Assess how well the methods work, revise them for improvements or significant changes and train the team."
       ],
-      "examNote": "原 2017 版“政策与程序（2040）”升级为“方法论（Methodologies）”，贯穿于标准 2.2、9.3、11.2、12.3、14.3、14.6、15.2 等多项条款。"
+      "examNote": "只有手册而缺乏培训或成效检讨，未完整履行 CAE 对方法的职责。",
+      "page": 65
     },
     "9.4": {
       "id": "9.4",
@@ -964,22 +919,19 @@
       "titleZh": "内部审计计划",
       "titleEn": "Internal Audit Plan",
       "reqZh": [
-        "首席审计执行官必须制定支持组织目标实现的内部审计计划（Internal Audit Plan）。",
-        "内部审计计划必须建立在至少每年一次对组织战略、目标与风险的书面评估（documented risk assessment）基础之上，并充分征求董事会和高级管理层的意见，以及评估来自其他确认提供者的信息。",
-        "计划必须明确列示支持评估和改进组织治理、风险管理和控制流程的各项内部审计服务，并重点考量对信息技术治理（IT Governance）、舞弊风险（Fraud Risk）、合规与道德项目有效性以及其他高风险领域的覆盖。",
-        "必须确定执行计划所需的人力、财务与技术资源，确保计划与可用资源匹配。",
-        "内部审计计划必须保持动态性（Dynamic），随组织业务、战略或风险的重大变化及时修订更新。",
-        "首席审计执行官必须向董事会和高级管理层提交内部审计计划及其重大变更，并由董事会正式批准；在计划执行过程中须持续沟通计划完成进展与重大调整。"
+        "CAE 至少每年作书面评估，涵盖组织战略、目标及风险，结合董事会、高管意见及对治理、风险管理和控制的认识，以此制订内审计划。",
+        "考虑授权及已议定服务，列明支持评估和改善流程的工作及所需人力、财务和技术资源。考虑 IT 治理、舞弊、合规及道德计划成效与其他高风险范畴。",
+        "随业务、风险、系统、文化等变化及时调整。及时沟通资源限制的影响、高风险确认缺口的原因、服务需求冲突及范围或资料限制。",
+        "与董事会及高管讨论计划和重大变更，交董事会批准。"
       ],
       "reqEn": [
-        "The chief audit executive must create an internal audit plan that supports the achievement of the organization’s objectives.",
-        "The plan must be based on a documented assessment of the organization’s strategies, objectives, and risks performed at least annually, informed by input from the board, senior management, and other assurance providers.",
-        "The internal audit plan must specify internal audit services supporting GRC evaluation and improvement, and consider coverage of IT governance, fraud risk, effectiveness of compliance and ethics programs, and other high-risk areas.",
-        "The internal audit plan must identify the necessary human, financial, and technological resources to implement the plan.",
-        "The internal audit plan must be dynamic and updated timely in response to changes in the organization’s business, risks, operations, programs, systems, and controls.",
-        "The CAE must review and revise the plan as necessary and communicate timely to the board and senior management for board approval of the plan and significant changes."
+        "Base the plan on a documented assessment of strategy, objectives and risks at least annually, informed by board and management input and knowledge of governance, risk and controls.",
+        "Reflect the mandate and agreed services, specify coverage and resources, and consider IT governance, fraud, compliance and ethics programs and other significant risks.",
+        "Adapt promptly and flag resource effects, reasons for high-risk assurance gaps, competing requests, scope limits and access restrictions.",
+        "Discuss the plan and major changes with the board and senior management and obtain board approval."
       ],
-      "examNote": "高频要点：① 至少每年一次书面风险评估；② 必考覆盖维度：IT 治理、舞弊风险、合规与道德项目；③ 动态滚动更新（Dynamic）；④ 计划及重大变更须报董事会批准。"
+      "examNote": "「考虑覆盖」不等于每年逐项审计。没有安排高风险领域的确认业务，须及时向董事会及高管说明理由。",
+      "page": 66
     },
     "9.5": {
       "id": "9.5",
@@ -988,16 +940,15 @@
       "titleZh": "协调与依赖",
       "titleEn": "Coordination and Reliance",
       "reqZh": [
-        "首席审计执行官必须与内部和外部确认服务提供者（如合规、风控、信息安全、外部财务审计师、监管检查机构等）开展协调，共享信息、避免工作重复、消除确认盲区并提升整体确认覆盖价值（联合确认 Combined Assurance）。",
-        "若内部审计拟依赖（Rely Upon）其他内部或外部确认提供者的工作，首席审计执行官必须建立并记录评估依据，审慎评价该提供者的胜任能力（Competency）、客观性（Objectivity）及应有的职业审慎（Due Professional Care），包括其方法论、范围充分性与证据质量。",
-        "无论是否依赖其他提供者的工作，首席审计执行官始终对内部审计职能自身得出的结论和意见承担最终责任；若依赖其他提供者工作，必须在相关报告中适当说明依赖范围与依据。"
+        "CAE 与内外确认提供者协调并考虑使用其工作。协调不足时向高级管理层提出疑虑，有需要再报董事会。",
+        "决定依赖其他确认工作时，CAE 须记录依据，并保留对内部审计结论的责任。"
       ],
       "reqEn": [
-        "The chief audit executive must coordinate with internal and external providers of assurance services to minimize duplication of efforts, prevent coverage gaps, and enhance overall value.",
-        "When relying upon the work of another assurance provider, the CAE must establish and document a documented basis for reliance by evaluating the provider’s competency, objectivity, due professional care, scope, and quality of evidence.",
-        "The CAE retains ultimate responsibility for the internal audit function’s conclusions and opinions even when relying on others’ work."
+        "Coordinate with other providers and consider using their work. If coordination falls short, raise concerns with senior management and the board if necessary.",
+        "Document the basis for reliance and retain responsibility for the conclusions internal audit draws."
       ],
-      "examNote": "经典考点：依赖其他确认提供者（如二道防线或外部审计）前，必须评估其胜任能力、客观性与工作质量，且 CAE 绝不能转移对内审结论的最终责任！"
+      "examNote": "协调是避免重复和遗漏。依赖他人工作前要有依据，内审仍须对自己的结论负责。",
+      "page": 69
     },
     "10.1": {
       "id": "10.1",
@@ -1006,16 +957,15 @@
       "titleZh": "财务资源管理",
       "titleEn": "Financial Resource Management",
       "reqZh": [
-        "首席审计执行官必须有效管理内部审计职能的财务资源。",
-        "必须编制与内部审计战略、内部审计计划及授权相匹配的预算方案，并在预算获批后按既定财务管控要求合理分配、执行和监控预算支出。",
-        "若预算或资金出现重大不足，可能影响内部审计计划或授权的履行，首席审计执行官必须按 Standard 8.2 向董事会和高级管理层说明其影响及解决建议。"
+        "CAE 管理财务资源，按战略和计划编列营运、培训、技术及工具预算，向董事会寻求批准。",
+        "依预算有效率及有效果地管理日常运作，经费不足时及时向董事会和高管说明影响。"
       ],
       "reqEn": [
-        "The chief audit executive must manage the internal audit function’s financial resources.",
-        "The chief audit executive must develop a budget aligned with the internal audit strategy, internal audit plan, and mandate, and manage expenditures prudently to achieve the plan.",
-        "The chief audit executive must seek board approval of the budget (with senior management input) and communicate the impact of financial resource limitations (see Standard 8.2)."
+        "Develop a budget covering operations, training and technology for the strategy and plan. Seek board approval.",
+        "Run day-to-day work effectively within budget. Promptly inform the board and senior management of the impact of funding shortages."
       ],
-      "examNote": "预算由 CAE 编制，经高管协同后报请董事会审批，防止管理层借“削减预算”变相限制审计独立性。"
+      "examNote": "编制预算是 CAE 的职责。批准预算是董事会的职责。资源不足还须告知高管。",
+      "page": 72
     },
     "10.2": {
       "id": "10.2",
@@ -1024,16 +974,17 @@
       "titleZh": "人力资源管理",
       "titleEn": "Human Resources Management",
       "reqZh": [
-        "首席审计执行官必须建立一套招聘、培养和留用合格内部审计师的方法，以确保团队整体具备成功实施内部审计战略和完成内部审计计划所需的知识、技能和能力。",
-        "必须持续评估内部审计团队的集体胜任能力（Collective Competencies），识别能力缺口，并通过针对性培训、轮岗、指导、外部招聘或联合外包（Co-sourcing）/外部专家（Guest Auditors / Specialists）予以弥补。",
-        "必须建立公平透明的绩效评价与职业发展机制，鼓励持续专业发展（CPD）与专业资格认证。"
+        "CAE 建立招聘、发展及挽留人才的方式，力求技能组合适合、数量充足及调配有效。",
+        "与董事会及高管沟通人力的适当性和充足性。若不足，确定取得资源的办法或及时沟通限制影响。",
+        "评价个人能力，透过培训、督导反馈或指导协助发展。"
       ],
       "reqEn": [
-        "The chief audit executive must establish an approach to recruit, develop, and retain internal auditors who are qualified to successfully implement the internal audit strategy and achieve the internal audit plan.",
-        "The chief audit executive must continually evaluate the collective competencies of the internal audit function and address gaps through training, hiring, co-sourcing, outsourcing, or engaging qualified specialists.",
-        "The chief audit executive must evaluate internal auditor performance and support ongoing professional development."
+        "Recruit, develop and retain auditors with the right skills, sufficient capacity and effective assignment to the plan.",
+        "Discuss human resource suitability and capacity with the board and senior management. Identify how to fill gaps or communicate the consequences promptly.",
+        "Evaluate individual competence and support growth with training, supervision feedback or mentoring."
       ],
-      "examNote": "当内审团队缺少高度专业化技能（如精算、AI算法、反洗钱系统或特定国家税法）时，优先采用联合外包（Co-sourcing）或聘请独立外部专家，而非勉强让缺乏能力的人员审计。"
+      "examNote": "适当看能力组合，充足看人数和工时，有效调配看谁在何时做哪项工作。",
+      "page": 73
     },
     "10.3": {
       "id": "10.3",
@@ -1042,18 +993,15 @@
       "titleZh": "技术资源",
       "titleEn": "Technological Resources",
       "reqZh": [
-        "首席审计执行官必须努力确保内部审计职能拥有支持内部审计流程所需的适当技术资源（如审计管理系统、数据分析工具、持续审计/监控工具、自动化及 AI 工具等）。",
-        "必须定期评估内部审计职能所使用的技术，识别借助技术提升审计效率、覆盖深度与洞察力的机会。",
-        "在引入、部署和使用新技术时，必须与组织 IT 与信息安全部门协作，确保符合组织的信息安全、数据隐私、访问控制及治理政策，并向审计人员提供充分的技术培训。",
-        "若技术资源不足限制了内部审计履行授权的能力，首席审计执行官必须向董事会和高级管理层报告其影响与改进方案。"
+        "CAE 力求取得适合内审的技术，定期检讨现有工具并寻找提升成效与效率的机会。",
+        "引进技术要配合培训及与 IT 和资讯安全部门合作。向董事会及高级管理层说明技术限制的影响。"
       ],
       "reqEn": [
-        "The chief audit executive must strive to ensure that the internal audit function has technology to support the internal audit process.",
-        "The chief audit executive must regularly evaluate the technology used by the function and pursue opportunities to improve effectiveness and efficiency.",
-        "When implementing technology, the chief audit executive must collaborate with IT and information security to comply with organizational policies (including data privacy and security) and ensure auditors are trained to use it effectively.",
-        "The chief audit executive must communicate the impact of technological limitations to the board and senior management."
+        "Secure suitable technology and regularly assess opportunities to improve audit quality and efficiency.",
+        "Train users and coordinate implementation with IT and information security. Explain the impact of limitations to the board and senior management."
       ],
-      "examNote": "2024 GIAS 新增独立准则！重点：积极采用数据分析与自动化技术提升全量审计能力，同时严格守住信息安全与隐私红线（关联 Standard 5.2）。"
+      "examNote": "引入工具也须考虑资讯安全、人员培训及限制对审计效果的影响。",
+      "page": 76
     },
     "11.1": {
       "id": "11.1",
@@ -1062,14 +1010,15 @@
       "titleZh": "建立关系与利益相关者沟通",
       "titleEn": "Building Relationships and Communicating with Stakeholders",
       "reqZh": [
-        "首席审计执行官必须制定一套方法，促使内部审计职能与关键利益相关者——包括董事会、高级管理层、运营管理层、监管机构、内外部确认提供者及其他顾问——建立并维系建设性关系与信任。",
-        "必须倡导与各层级利益相关者开展正式与非正式的持续沟通，以增进双方对组织业务、新兴风险及内部审计价值的理解，同时严守独立性与客观性底线。"
+        "CAE 建立与董事会、高管、营运管理层、监管机构、其他确认提供者及顾问等主要相关方的互信关系。",
+        "鼓励正式及非正式沟通，互相了解关注事项、风险和确认方式、协作分工、法规及主要流程，包括财务报告。"
       ],
       "reqEn": [
-        "The chief audit executive must develop an approach for the internal audit function to build relationships and trust with key stakeholders—including the board, senior management, operational management, regulators, internal and external assurance providers, and other consultants.",
-        "The chief audit executive must promote ongoing formal and informal communication to deepen mutual understanding of organizational risks and internal audit’s value while safeguarding independence and objectivity."
+        "The CAE sets a strategy for trust with governance, management, regulators, assurance providers and advisers.",
+        "Use formal and informal contact to clarify priorities, risk practices, assurance roles, regulations and key processes including reporting."
       ],
-      "examNote": "建立信任（Trust）与良好关系是有效审计的前提，但绝不能以牺牲独立性或客观性为代价。"
+      "examNote": "保持关系有助及早了解风险。沟通不代表由受审方决定审计结论。",
+      "page": 77
     },
     "11.2": {
       "id": "11.2",
@@ -1078,26 +1027,15 @@
       "titleZh": "有效沟通",
       "titleEn": "Effective Communication",
       "reqZh": [
-        "首席审计执行官必须建立并实施沟通方法论，确保所有内部审计沟通具备以下七项核心质量属性（7 Attributes of Effective Communication）：",
-        "① 准确（Accurate）：无差错与歪曲，忠实于底层事实与证据；",
-        "② 客观（Objective）：公平、不偏不倚、无偏见，基于平衡评估全部相关事实与情形；",
-        "③ 清晰（Clear）：逻辑顺畅、易于理解，避免不必要的晦涩专业术语并提供充分背景；",
-        "④ 简洁（Concise）：直击要点，剔除冗余细节与无关赘述；",
-        "⑤ 建设性（Constructive）：有助于被审计单位和组织改进绩效，语气合作而非指责；",
-        "⑥ 完整（Complete）：未遗漏对目标受众至关重要的一切信息，涵盖全部重大发现、结论与支持依据；",
-        "⑦ 及时（Timely）：契合事项重要性与紧迫性，及时发出以便管理层采取恰当纠正行动。"
+        "CAE 建立并实施工作方法，促使内审沟通准确、客观、清晰、简洁、具建设性、完整、及时。",
+        "应用时核实事实、兼顾正反证据，按受众删去无关细节，同时保留作决定所需的资料。"
       ],
       "reqEn": [
-        "The chief audit executive must establish and implement methodologies to promote internal audit communications that satisfy seven mandatory quality attributes:",
-        "(1) Accurate — free from errors and distortions and faithful to underlying facts.",
-        "(2) Objective — fair, impartial, and unbiased, resulting from a balanced assessment of all relevant facts and circumstances.",
-        "(3) Clear — easily understood and logical, avoiding unnecessary technical jargon and providing sufficient context.",
-        "(4) Concise — to the point and free from unnecessary elaboration, superfluous detail, and redundancy.",
-        "(5) Constructive — helpful to the engagement client and organization, leading to improvements where needed.",
-        "(6) Complete — lacking nothing essential to the target audience and including all significant and relevant information and observations.",
-        "(7) Timely — opportune and expedient, depending on the significance of the issue, allowing management to take appropriate corrective action."
+        "The CAE implements methods for accurate, objective, clear, concise, constructive, complete and timely communication.",
+        "In practice, check facts, reflect both sides and tailor detail to what the audience needs to act."
       ],
-      "examNote": "CIA 必背七属性：Accurate, Objective, Clear, Concise, Constructive, Complete, Timely（准、客、清、简、建、全、时）。"
+      "examNote": "遗漏补偿控制可同时影响客观性及完整性。只有数字抄错时，最直接受损的是准确性。",
+      "page": 79
     },
     "11.3": {
       "id": "11.3",
@@ -1106,16 +1044,17 @@
       "titleZh": "沟通结果",
       "titleEn": "Communicating Results",
       "reqZh": [
-        "首席审计执行官必须定期（如按季度或年度）以及针对各项具体业务在适当时机，向董事会和高级管理层沟通内部审计服务的结果。",
-        "定期汇总沟通必须涵盖：内部审计结论与总体意见（若出具）、贯穿多项业务的共性/系统性主题（Themes）、根本原因趋势、重大风险暴露、控制缺陷与改进机会，以及前期重大行动计划的整改进展。",
-        "当在组织层面、业务条线层面或特定风险领域出具总体结论（Overall Conclusion / Macro Opinion）时，首席审计执行官必须确保其具备充分、可靠、相关且有用的证据支持，并明确说明结论涵盖的范围、时间期间、评价标准、范围限制以及所依赖的其他确认提供者工作。"
+        "CAE 了解董事会及高管对内容和时间的期望，定期并按个别业务需要汇报结论。发现多项业务的相关主题时，及时汇报及提供洞察、建议或结论。",
+        "发布前复核、批准并决定接收对象及方式。对外发布前按需要征询法律顾问及／或高管，法例另有规定或限制时从其规定。",
+        "单位或组织层面结论须有相关、可靠、充分的证据。沟通包括请求摘要、评价标准、范围、期间、限制、支持资料及依赖其他确认工作的情况。"
       ],
       "reqEn": [
-        "The chief audit executive must communicate the results of internal audit services to the board and senior management periodically and for each engagement as appropriate.",
-        "Periodic reporting must highlight overarching themes, systemic root causes, significant risk exposures, control issues, governance issues, and status of corrective action plans.",
-        "When issuing an overall conclusion (macro-level opinion) across the organization or a major segment, the CAE must ensure it is supported by sufficient, reliable, and relevant evidence and clearly state its scope, time period, criteria, scope limitations, and reliance on other assurance providers."
+        "Understand board and management expectations. Report periodically and as appropriate for each engagement, promptly highlighting patterns across engagements.",
+        "Approve the final communication and determine distribution before release. Seek legal or senior management advice for external release as required, subject to law.",
+        "Support broader conclusions with relevant, reliable, sufficient evidence. Include the request, criteria, coverage, period, limitations, support and reliance on others."
       ],
-      "examNote": "区分“单项业务结论（14.5/15.1）”与“组织/专题层面总体结论（11.3 Overall Conclusion）”；总体结论必须明确时间范围、评价标准、范围限制及外部依赖。"
+      "examNote": "可委派复核及分发工作，但 CAE 保留最终责任。有重大共通根源要及时沟通。",
+      "page": 80
     },
     "11.4": {
       "id": "11.4",
@@ -1124,16 +1063,15 @@
       "titleZh": "错误与遗漏",
       "titleEn": "Errors and Omissions",
       "reqZh": [
-        "若最终业务沟通（Final Engagement Communication）包含重大错误或遗漏（Significant Error or Omission），首席审计执行官必须及时向接收原沟通的所有相关方（All Parties Who Received the Original Communication）传达更正后的信息。",
-        "首席审计执行官必须制定确定错误或遗漏“重要性（Significance）”的方法论，并与董事会和高级管理层就重大错漏的判定标准及沟通机制达成一致。",
-        "在发现重大错误或遗漏后，必须同步评估产生原因（如底稿复核疏漏或数据错误）并落实质量改进措施以防再次发生。"
+        "按与董事会商定的标准判断最终沟通中的错误或遗漏是否重大。",
+        "属重大时，CAE 必须及时向所有原接收人传达更正资料。"
       ],
       "reqEn": [
-        "If a final engagement communication contains a significant error or omission, the chief audit executive must communicate corrected information promptly to all parties who received the original communication.",
-        "The CAE must establish a methodology for determining the significance of an error or omission (aligned with board/senior management expectations).",
-        "The chief audit executive must evaluate the root cause of the error or omission and implement corrective improvements within the internal audit function."
+        "Apply significance criteria agreed with the board to errors and omissions in final communications.",
+        "The CAE promptly provides corrected information to every original recipient when the issue is significant."
       ],
-      "examNote": "必考陷阱：发更正通知的对象是“接收原报告的所有人（ALL original recipients）”，不能仅通知被审计部门或高管！"
+      "examNote": "仅替换内联网文件或只告诉主要负责人，未必令所有原接收人及时收到更正。",
+      "page": 83
     },
     "11.5": {
       "id": "11.5",
@@ -1142,18 +1080,15 @@
       "titleZh": "沟通风险的接受",
       "titleEn": "Communicating the Acceptance of Risks",
       "reqZh": [
-        "首席审计执行官必须沟通管理层接受不可接受风险水平（Unacceptable Level of Risk）的情形。",
-        "当首席审计执行官判断管理层所接受的剩余风险水平超出了组织的风险偏好或风险容忍度（不可接受）时，【第一步】必须首先与高级管理层（Senior Management）讨论该事项。",
-        "【第二步】若经过讨论后高级管理层仍坚持接受该不可接受风险、且首席审计执行官认为问题未得到妥善解决，首席审计执行官必须将该事项升级上报至董事会（Board）予以决议。",
-        "注意：解决风险、决定接受或缓解风险是管理层与董事会的责任，内部审计师不得自行替管理层实施控制或强行替代管理决策。"
+        "CAE 必须沟通不可接受的风险水平。认定管理层接受超出组织风险偏好或容忍度的风险时，与高级管理层讨论。",
+        "若 CAE 判断高级管理层仍未解决问题，须向董事会提出。解决风险本身并非 CAE 的责任。"
       ],
       "reqEn": [
-        "The chief audit executive must communicate unacceptable levels of risk.",
-        "[Step 1] When the CAE concludes that management has accepted a level of risk that exceeds the organization’s risk appetite or tolerance, the CAE must first discuss the matter with senior management.",
-        "[Step 2] If the CAE determines that the matter has not been resolved after discussion with senior management, the CAE must escalate the matter to the board for resolution.",
-        "Determining how to resolve or accept risk is the responsibility of management and the board—not the CAE."
+        "Communicate unacceptable exposure. Discuss with senior management when management has accepted risk above appetite or tolerance.",
+        "Escalate to the board if senior management has not resolved the concern. The CAE does not own the risk response."
       ],
-      "examNote": "CIA 三科超级经典必考流程！永远记住两步顺序：① 先找高级管理层讨论；② 未解决再升级报告董事会（不可跳过高管直接报董事会，也不可强迫业务部门整改）。"
+      "examNote": "通常先与负责管理风险的人了解情况。若已认定管理层接受超限风险，下一步是高级管理层，仍未解决才报董事会。",
+      "page": 84
     },
     "12.1": {
       "id": "12.1",
@@ -1162,16 +1097,17 @@
       "titleZh": "内部质量评估",
       "titleEn": "Internal Quality Assessment",
       "reqZh": [
-        "首席审计执行官必须建立并开展内部质量评估，以持续评价内部审计职能对《全球内部审计准则》（及适用专题要求）的遵循程度以及绩效目标的实现进展。",
-        "内部评估必须包含两项组成要素：① 持续监控（Ongoing Monitoring）——融入日常审计管理与业务督导、底稿复核、质量检查表和利益相关者反馈之中；② 定期自我评估（Periodic Self-Assessments）——由具备充分 GIAS 知识的内部审计人员或组织内独立人员定期全面审查章程、方法论与抽样审计业务。",
-        "首席审计执行官必须制定针对内部评估所识别缺陷与改进机会的行动计划及完成时间表，并至少每年一次向董事会和高级管理层汇报内部质量评估结果（含遵循评价与改进进展）。"
+        "CAE 设计和执行内部质量评估，持续监控遵循和绩效进度，安排定期自评或由组织内熟悉内审的人士评估。",
+        "依据定期自评结果制订有时间表的改进计划，向董事会和高管沟通结果及计划。记录内部评估并纳入独立外评。",
+        "如未遵循影响内审职能的整体范围或运作，向董事会及高管披露该情况和影响。"
       ],
       "reqEn": [
-        "The chief audit executive must develop and conduct internal assessments of the internal audit function’s conformance with the Global Internal Audit Standards (and applicable Topical Requirements) and progress toward performance objectives.",
-        "Internal assessments must include both: (1) Ongoing monitoring (embedded in day-to-day supervision, workpaper review, checklists, and stakeholder feedback); and (2) Periodic self-assessments (conducted by knowledgeable internal auditors or independent organizational personnel).",
-        "The CAE must establish action plans with timelines to address deficiencies and communicate internal assessment results to the board and senior management at least annually."
+        "Run ongoing monitoring and periodic self-assessment or review by knowledgeable people inside the organization, covering conformance and progress.",
+        "Plan improvements with timelines and inform the board and senior management of results and actions. Document assessments for inclusion in external review.",
+        "Disclose nonconformance and its impact to both groups if the overall scope or operation is affected."
       ],
-      "examNote": "内部评估 = 持续监控（Ongoing Monitoring）+ 定期自评（Periodic Self-Assessment）；结果至少每年一次汇报董事会。"
+      "examNote": "持续监控和定期评估均属内部质量评估。经独立验证的自评可用作外评，不能混为一谈。",
+      "page": 86
     },
     "12.2": {
       "id": "12.2",
@@ -1180,18 +1116,15 @@
       "titleZh": "绩效衡量",
       "titleEn": "Performance Measurement",
       "reqZh": [
-        "首席审计执行官必须制定一套用于评价内部审计职能绩效的绩效目标（Performance Objectives）及衡量指标（KPIs/衡量方法）。",
-        "制定绩效目标时必须充分征询并纳入董事会和高级管理层的意见与期望，且绩效目标须至少每年提交董事会审批（见 Standard 8.3）。",
-        "绩效衡量体系必须同时涵盖量化指标（如审计计划完成率、报告及时率、高风险建议按期整改率、预算执行率）与质性指标（如利益相关者满意度、审计洞察价值、团队胜任力提升），并防止设计损害审计独立性或诱发“凑发现数量”的不当指标。",
-        "首席审计执行官必须定期向董事会和高级管理层汇报绩效目标的达成进度。"
+        "考虑董事会及高管的意见和期望，制订内审绩效目标及衡量方法，追踪进度和促进改善。",
+        "评估时按需要征询双方反馈，针对问题和改善机会制订行动计划。"
       ],
       "reqEn": [
-        "The chief audit executive must develop objectives to evaluate the internal audit function’s performance and establish a methodology to measure progress.",
-        "The chief audit executive must consider input and expectations from the board and senior management when developing performance objectives (board approves at least annually per Standard 8.3).",
-        "Performance measures should balance quantitative and qualitative metrics (e.g., plan completion, timeliness, action plan closure, stakeholder value) without creating perverse incentives such as finding-count quotas.",
-        "The chief audit executive must communicate performance results periodically to the board and senior management."
+        "Set objectives with board and management expectations in mind and establish a method to measure progress and improve performance.",
+        "Seek their feedback where appropriate and develop actions for problems and improvement opportunities."
       ],
-      "examNote": "常见考题陷阱：把“发现问题数量”或“追回金额”作为审计师核心 KPI 会损害客观性与职业审慎；应采用平衡计分卡式的质量、价值与效率指标。"
+      "examNote": "CAE 制订目标和衡量方法，董事会按 8.3 至少每年批准目标。单一数量指标可能诱发不当行为。",
+      "page": 88
     },
     "12.3": {
       "id": "12.3",
@@ -1200,18 +1133,17 @@
       "titleZh": "督导与改进业务绩效",
       "titleEn": "Oversee and Improve Engagement Performance",
       "reqZh": [
-        "首席审计执行官必须建立并实施针对业务督导（Engagement Supervision）、质量保证与团队胜任能力培养的方法论。",
-        "必须确保每一项业务自始至终获得恰当的督导，督导程度应根据审计人员的经验与胜任能力、以及业务的复杂程度灵活调整。",
-        "业务督导必须核实：业务工作方案在执行前已获批准、审计程序已按计划恰当执行、工作底稿充分支持审计发现与结论、业务目标已实现、质量得到保障且审计人员的专业能力获得培养。",
-        "所有督导复核的过程与证据（如复核签批记录、复核意见闭环）必须完整记录并保存在业务工作底稿中；首席审计执行官可指派具备适当经验与胜任能力的团队成员执行督导，但对整体业务质量承担最终责任。"
+        "CAE 建立并执行督导、质量保证及能力发展方法。CAE 或业务督导全程指导，查核方案是否完成及底稿能否支持发现、结论和建议。",
+        "CAE 核实准则与方法的遵循情况，提供绩效和改进反馈。按内审成熟度、人员经验和能力、业务复杂性决定督导程度。",
+        "可委派合资格者督导，外判亦然。CAE 保留最终责任并确保留存督导证据。"
       ],
       "reqEn": [
-        "The chief audit executive must establish and implement methodologies for engagement supervision, quality assurance, and the development of competencies.",
-        "The chief audit executive must ensure every engagement is properly supervised throughout, with the extent of supervision tailored to the auditors’ proficiency/experience and engagement complexity.",
-        "Supervision must verify that work programs are approved before execution, procedures are properly performed, documentation supports findings and conclusions, objectives are achieved, quality is assured, and staff competencies are developed.",
-        "Evidence of supervision must be documented and retained in engagement workpapers; while the CAE may delegate supervisory tasks to competent staff, the CAE retains overall responsibility for engagement quality."
+        "Implement supervision, quality and development methods. Guide the team, verify program completion and check support for results in the workpapers.",
+        "Check conformance and give feedback. Tailor oversight to function maturity, auditor skills, experience and complexity.",
+        "Qualified supervisors may assist, including on outsourced work. The CAE remains accountable and ensures evidence of supervision is retained."
       ],
-      "examNote": "原 2017 版 2340 业务督导移至 Domain IV Standard 12.3；必考细节：督导程度取决于“人员胜任度 + 业务复杂度”，且必须保留书面督导证据，最终责任永归 CAE！"
+      "examNote": "督导的深度可调整，责任不能因委派或外判而转移。",
+      "page": 90
     },
     "13.1": {
       "id": "13.1",
@@ -1220,18 +1152,15 @@
       "titleZh": "业务沟通",
       "titleEn": "Engagement Communication",
       "reqZh": [
-        "内部审计师必须在整个业务周期（规划、现场执行、中期通报、退出会议与最终报告）与被审计活动管理层及相关利益相关者保持有效沟通。",
-        "在业务规划阶段，必须与被审计管理层沟通业务目标、范围、时间安排、所需配合及预期沟通方式（涉及突击审计或秘密舞弊调查时可按方法论适当调整前期通知范围）。",
-        "在业务执行过程中，若发现需立即采取行动的重大紧急风险或控制失效、或需要变更业务目标与范围，必须及时进行中期沟通（Interim Communication）并记录范围变更审批。",
-        "对于咨询服务（Advisory Services），必须在开展前与委托方就目标、范围、各方角色职责及沟通预期达成明确书面一致。"
+        "内审人员全程有效沟通，与管理层说明业务目标、范围及时间，有变化须及时告知。",
+        "结束时如有分歧，须尝试增进理解。未达成共识也毋须无故修改结果，依既定方法让双方说明立场及分歧理由。"
       ],
       "reqEn": [
-        "Internal auditors must communicate effectively throughout the engagement (planning, fieldwork, interim updates, closing/exit meeting, and final communication).",
-        "During planning, internal auditors must communicate engagement objectives, scope, timing, expectations, and resource/access needs with management of the activity under review (adjusted for unannounced audits or fraud investigations).",
-        "Internal auditors must communicate timely interim updates if urgent high-risk issues arise or if engagement objectives/scope must be adjusted.",
-        "For advisory services, internal auditors must establish explicit agreement with relevant stakeholders on objectives, scope, respective responsibilities, and communication expectations."
+        "Discuss objectives, boundaries and timing with management. Communicate throughout the engagement and notify changes promptly.",
+        "Seek understanding on disputed results. Change them only for valid reasons and use the established process for both sides to explain their views."
       ],
-      "examNote": "业务沟通不是等到最后才发报告！涵盖全生命周期，紧急重大风险须立刻中期沟通（Interim Communication）。"
+      "examNote": "管理层反对不代表审计师必须改结论。先核实是否有新证据，再按程序说明分歧。",
+      "page": 93
     },
     "13.2": {
       "id": "13.2",
@@ -1240,18 +1169,17 @@
       "titleZh": "业务风险评估",
       "titleEn": "Engagement Risk Assessment",
       "reqZh": [
-        "内部审计师必须深入了解被审计活动（包括其业务目标、治理、流程、系统、历史审计结果及相关法律法规），以开展业务层面的风险评估（Engagement Risk Assessment）。",
-        "在业务风险评估中，必须识别与被审计活动目标相关的重大风险（包括舞弊风险、信息技术/网络安全风险及合规风险），评估现有控制的设计充分性，并据此确定高风险重点领域以指导业务目标与范围设定。",
-        "必须评估是否需要识别重大误差、舞弊或不合规风险，并针对关键风险设计审计重点。",
-        "【咨询服务例外】对于咨询服务（Advisory Services），是否需要进行正式、书面的业务风险评估，取决于与相关利益相关者达成的业务约定。"
+        "了解业务运作和目标，收集相关、可靠及充分的资料，涵盖战略和风险、既定容忍度、计划依据、治理风险控制流程及可用评价标准。",
+        "找出威胁目标的重大风险，特别考虑舞弊。评价风险重要性并排列审查次序，识别管理层衡量目标达成的标准。",
+        "可更新既有评估。咨询业务按相关方约定判断是否需要正式文件。"
       ],
       "reqEn": [
-        "Internal auditors must develop an understanding of the activity under review (its objectives, processes, governance, systems, prior results, and regulatory context) to assess the relevant risks.",
-        "Internal auditors must identify significant risks to the activity’s objectives (including fraud, IT/cybersecurity, and compliance risks), evaluate control design adequacy, and prioritize key risk areas to shape objectives and scope.",
-        "Internal auditors must assess the probability of significant errors, fraud, noncompliance, and other exposures.",
-        "[Advisory Exception] For advisory services, a formal, documented risk assessment may not be necessary, depending on the agreement with relevant stakeholders."
+        "Understand intended operations through sound information on strategy, risk, tolerance, planning, governance, controls and relevant frameworks.",
+        "Consider fraud specifically when identifying and prioritizing risks. Establish how management measures achievement of objectives.",
+        "Update prior assessments where applicable. Advisory agreements may not require a formal written assessment."
       ],
-      "examNote": "区分两个层次的风险评估：Standard 9.4 是“组织层面年度风险评估（用于定年度计划）”；Standard 13.2 是“单项业务层面风险评估（用于定本业务目标、范围与抽样重点）”。"
+      "examNote": "过去已评估同一活动的相关风险时，可复核并更新原评估。咨询业务是否需要正式书面评估，视约定而定。",
+      "page": 95
     },
     "13.3": {
       "id": "13.3",
@@ -1260,20 +1188,17 @@
       "titleZh": "业务目标与范围",
       "titleEn": "Engagement Objectives and Scope",
       "reqZh": [
-        "内部审计师必须为每一项业务确立并书面记录清晰的业务目标（Engagement Objectives）与业务范围（Engagement Scope）。",
-        "业务目标必须反映业务风险评估（Standard 13.2）的结果，并围绕被审计活动的治理、风险管理与控制流程制定。",
-        "业务范围必须充分足以实现业务目标，明确界定纳入与排除的系统、记录、人员、物理场所、业务流程及审计涵盖的时间期间（Time Period）。",
-        "若业务中存在任何范围限制（Scope Limitation，如无法获取必要数据、预算/时间受限或特定区域被排除），必须在最终业务沟通中清晰披露该限制及其对业务结论的潜在影响（见 Standard 15.1）。",
-        "业务目标、范围及执行过程中的重大调整必须由首席审计执行官或其授权的业务督导人员审查批准。"
+        "每项业务须记录目的、目标及足够的范围，涵盖法定要求、服务性质、流程、地点、系统及期间等边界。",
+        "资源或接触限制阻碍确认工作时，先与管理层讨论。未能解决，由 CAE 依既定方法向董事会提出。",
+        "业务可按需要调整。目标、范围及其变更须由 CAE 批准。"
       ],
       "reqEn": [
-        "Internal auditors must establish and document the objectives and scope for each engagement.",
-        "Engagement objectives must articulate the purpose of the engagement, reflect the engagement risk assessment (Standard 13.2), and address GRC processes of the activity under review.",
-        "Scope must be sufficient to achieve the objectives and clearly specify inclusions, exclusions, systems, records, personnel, physical locations, and the time period covered.",
-        "Any scope limitations and their potential impact on engagement conclusions must be documented and communicated (see Standard 15.1).",
-        "Objectives, scope, and any significant subsequent changes must be approved by the CAE or designated engagement supervisor."
+        "Record the purpose, objectives, legal requirements and sufficient scope for the service, identifying coverage and boundaries.",
+        "Address constraints on planned assurance work with management. If unresolved, the CAE takes the limitation to the board under the established method.",
+        "Adapt where necessary. Obtain CAE approval for objectives, scope and changes to either."
       ],
-      "examNote": "业务目标必须源自业务风险评估（13.2），且范围变更与范围限制必须经过督导批准并如实披露。"
+      "examNote": "正常界定边界与无法执行必要程序是两件事。确认业务如有范围限制，最终沟通也要说明。",
+      "page": 98
     },
     "13.4": {
       "id": "13.4",
@@ -1282,18 +1207,15 @@
       "titleZh": "评价标准",
       "titleEn": "Evaluation Criteria",
       "reqZh": [
-        "内部审计师必须识别最相关、恰当的评价标准（Evaluation Criteria），用于评估业务目标与范围所界定的被审计活动。",
-        "必须评估管理层既定评价标准（如内部政策、KPI、合同、合规标准）的充分性与适宜性；若管理层标准充分，应予采用；若管理层未建立标准或现有标准不充分，内部审计师必须与管理层讨论并识别权威外部基准、行业最佳实践、法律法规或公认框架（如 COSO、ISO、NIST）作为标准。",
-        "【强制专题要求（Topical Requirements）规则】当被审计领域涉及 IIA 发布的适用《专题要求》（Topical Requirements，如网络安全等）时：对于确认服务（Assurance Services），内部审计师必须评估其适用性并强制遵循相关专题要求（且留存适用性评估与处理记录以备 EQA 检查）；对于咨询服务（Advisory Services），专题要求属建议参考（Recommended）而非强制。",
-        "【咨询服务例外】对于咨询服务，是否需要识别正式评价标准，取决于与相关利益相关者达成的业务约定。"
+        "识别与目标和范围最相关的评价标准，评估董事会及高管已有的标准能否恰当衡量目标达成。",
+        "现有标准足够时须采用，不足时与董事会及／或高管讨论确定适当标准。咨询服务视约定可能不需识别此类标准。"
       ],
       "reqEn": [
-        "Internal auditors must identify the most relevant criteria to evaluate the aspects of the activity under review defined in the engagement objectives and scope.",
-        "Internal auditors must assess the adequacy of management’s existing criteria; if adequate, use them; if lacking or inadequate, discuss with management to identify appropriate internal/external benchmarks, laws, regulations, or authoritative frameworks.",
-        "[Topical Requirements Rule] When an engagement covers a risk area addressed by an IIA Topical Requirement, conformance is MANDATORY for assurance services (with applicability and treatment documented for EQA) and RECOMMENDED for advisory services.",
-        "[Advisory Exception] For advisory services, identifying formal evaluation criteria may not be necessary, depending on stakeholder agreement."
+        "Identify criteria relevant to the work and assess whether those set by the board and senior management adequately measure achievement.",
+        "Use adequate existing criteria. Otherwise identify suitable ones through discussion with the board or senior management. Advisory agreements may make this step unnecessary."
       ],
-      "examNote": "2024 GIAS 新增超级高频考点！记住两条铁律：① 先评管理层标准是否充分，不充分再找行业/权威标准并与管理层沟通；② Topical Requirements 在确认业务中“强制适用”，咨询业务中“建议参考”。"
+      "examNote": "本条是评价标准。专题要求的适用性须另按 IIA 的相关规定判断。",
+      "page": 100
     },
     "13.5": {
       "id": "13.5",
@@ -1302,16 +1224,15 @@
       "titleZh": "业务资源",
       "titleEn": "Engagement Resources",
       "reqZh": [
-        "在规划业务时，内部审计师必须识别实现业务目标所需的资源类型与数量（包括人力、财务与技术资源）。",
-        "必须重点评估指派人员是否具备执行该业务所需的专业胜任能力（知识、技能与经验，关联 Standard 3.1）、恰当的时间预算以及所需的数据分析或专业技术工具。",
-        "若可用资源不足以实现业务目标，必须及时报告首席审计执行官，由其通过补充资源、引入专家或调整业务范围予以解决。"
+        "规划时按业务性质、复杂程度和期限，判断达成目标所需资源的种类及数量。",
+        "评价财务、人力及技术资源是否适当和充足，有缺口须与 CAE 讨论以取得所需资源。"
       ],
       "reqEn": [
-        "When planning an engagement, internal auditors must identify the types and quantity of resources (human, financial, and technological) necessary to achieve the engagement objectives.",
-        "Internal auditors must consider the competencies and availability of assigned auditors, time budgets, and specialized tools or external experts needed.",
-        "If available resources are insufficient, internal auditors must inform the CAE to obtain additional resources or adjust the engagement scope."
+        "Determine resource types and quantities in light of the work, complexity and time available.",
+        "Evaluate the suitability and sufficiency of funds, people and technology. Discuss shortfalls with the CAE to secure resources."
       ],
-      "examNote": "对比 8.2 / 10.1–10.3（职能层面资源管理）与 13.5（单项业务层面资源规划）。"
+      "examNote": "单项业务缺专才或时间，先与 CAE 讨论。职能整体资源不足另看准则 8.2。",
+      "page": 101
     },
     "13.6": {
       "id": "13.6",
@@ -1320,16 +1241,17 @@
       "titleZh": "工作方案",
       "titleEn": "Work Program",
       "reqZh": [
-        "内部审计师必须制定并书面记录业务工作方案（Engagement Work Program），以系统化实现业务目标。",
-        "工作方案必须建立在业务风险评估、目标、范围与评价标准基础之上，并具体列明：需测试的评价标准、识别/收集/分析/评价和记录信息的具体审计程序（如访谈、观察、抽样、数据分析、重新执行）、抽样方法与样本量，以及各项程序的执行人员与进度安排。",
-        "【强制事前批准规则】业务工作方案在实施执行前，必须获得首席审计执行官或其授权的业务督导人员的正式批准；在现场执行过程中若对工作方案作出重大调整，同样必须及时报请批准并记录原因。"
+        "依据规划资料及适用的风险评估，制订并记录达成业务目标的工作方案。",
+        "逐项目标列明评价标准、任务、方法与分析程序、工具和获分派人员。",
+        "CAE 实施前复核及批准方案，之后的变更须及时复核及批准。"
       ],
       "reqEn": [
-        "Internal auditors must develop and document an engagement work program to achieve the engagement objectives.",
-        "The work program must be based on the engagement risk assessment, objectives, scope, and criteria, specifying the procedures for identifying, analyzing, evaluating, and documenting information, along with testing/sampling approaches.",
-        "[Prior Approval Rule] The work program must be approved by the CAE or designated engagement supervisor prior to implementation, and any significant adjustments during fieldwork must also be approved promptly."
+        "Build and document a program from planning information and any applicable risk assessment.",
+        "Specify criteria, tasks, methods, analyses, tools and assigned auditors for the objectives.",
+        "The CAE reviews and approves before implementation and promptly upon changes."
       ],
-      "examNote": "必考铁律：工作方案（Work Program）必须在现场实施之前获得批准，执行中的重大修订也须及时补批。"
+      "examNote": "初次工作方案须实施前获复核及批准。执行期间有变更，须及时再复核及批准。",
+      "page": 103
     },
     "14.1": {
       "id": "14.1",
@@ -1338,20 +1260,17 @@
       "titleZh": "为分析与评价收集信息",
       "titleEn": "Gathering Information for Analyses and Evaluation",
       "reqZh": [
-        "为开展分析与评价，内部审计师必须收集同时满足以下三项强制属性的信息（审计证据）：",
-        "① 相关（Relevant）：与业务目标保持一致、处于业务范围之内，并有助于形成业务结果与结论；",
-        "② 可靠（Reliable）：真实、准确且具有时效性（factual and current）——内部审计师必须运用职业怀疑态度（Standard 4.3）评价信息可靠性（如原始第三方外部文件 > 内部系统自动生成记录 > 内部手工记录 > 口头陈述）；",
-        "③ 充分（Sufficient）：数量与质量足以支持内部审计师完成分析与评价，且能使一位审慎、知情且胜任的专业人士（prudent, informed, and competent person）重复执行该工作方案并得出与内部审计师相同的结论。",
-        "若无法获取相关、可靠或充分的信息，必须评估其是否构成范围限制并及时向业务督导/CAE 报告。"
+        "收集并评价相关、可靠和充分的资料，使分析可合理支持发现及结论。",
+        "以职业怀疑态度考量事实及资料是否最新。直接取得、来源独立、交叉印证或取自有效受控的系统均有助提升可靠性。",
+        "证据不足以支持判断时决定是否补充。无法取得相关证据时判断是否将此列为发现。"
       ],
       "reqEn": [
-        "To perform analyses and evaluations, internal auditors must gather information that is:",
-        "(1) Relevant — consistent with engagement objectives, within the scope of the engagement, and contributes to the development of engagement results.",
-        "(2) Reliable — factual and current; internal auditors must use professional skepticism to evaluate reliability (e.g., independent external evidence and direct observation are generally more reliable than uncorroborated oral representations).",
-        "(3) Sufficient — enables internal auditors to perform analyses and complete evaluations, and enables a prudent, informed, and competent person to repeat the work program and reach the same conclusions.",
-        "If relevant, reliable, or sufficient information cannot be obtained, auditors must evaluate scope limitation implications with engagement leadership."
+        "Gather and evaluate relevant, reliable and sufficient information to provide a sound basis for findings and conclusions.",
+        "Challenge accuracy and currency. Direct access, independent sources, corroboration and well-controlled systems strengthen reliability.",
+        "Decide whether more information is needed. Where relevant evidence cannot be obtained, consider whether the gap itself is a finding."
       ],
-      "examNote": "2024 GIAS 证据属性精简为 3 项（取消了原 2017 版单独列出的 Useful，融入 Relevant）：Relevant（相关）、Reliable（可靠）、Sufficient（充分）！并牢记“充分性”的客观检验标准——审慎知情胜任第三方可复现相同结论。"
+      "examNote": "相关看是否切合目标，可靠看来源与可信性，充分看证据能否支持有能力的人重做并得出相同结论。",
+      "page": 104
     },
     "14.2": {
       "id": "14.2",
@@ -1360,20 +1279,17 @@
       "titleZh": "分析与潜在业务发现",
       "titleEn": "Analyses and Potential Engagement Findings",
       "reqZh": [
-        "内部审计师必须对收集到的相关、可靠且充分的信息进行分析，以判断现状是否符合评价标准，进而识别潜在业务发现（Potential Engagement Findings）。",
-        "分析过程必须将“现状（Condition，实际观察到的事实）”与“评价标准（Criteria，应当达到的标准）”进行系统比对；当二者存在差异（Gap）且可能产生不利影响时，即形成潜在发现。",
-        "内部审计师必须考虑借助计算机辅助审计技术（CAATs）和数据分析工具识别异常模式、控制失效及潜在舞弊迹象。",
-        "发现的完整要素通常涵盖：标准（Criteria）、现状（Condition）、原因/根本原因（Cause）及影响/潜在后果（Effect）。",
-        "【咨询服务例外】对于咨询服务（Advisory Services），是否需要收集证据以形成正式业务发现，取决于与相关利益相关者达成的约定。"
+        "分析适当证据，将现状与标准比较，记录及进一步评估差距。咨询业务是否需为形成发现而取证，视约定而定。",
+        "初步资料不足时审慎决定是否追加分析。需追加时调整工作方案并获 CAE 批准。",
+        "若无差距且无需进一步分析，在结论中对相关流程的成效提供确认。"
       ],
       "reqEn": [
-        "Internal auditors must analyze relevant, reliable, and sufficient information to develop potential engagement findings.",
-        "Analyses must compare the existing condition (actual facts observed) against established evaluation criteria to identify gaps, control deficiencies, anomalies, or improvement opportunities.",
-        "Auditors should consider analytical procedures and data analytics to detect patterns, control breakdowns, or fraud indicators.",
-        "Complete findings typically document Criteria, Condition, Cause (root cause), and Effect (actual or potential impact).",
-        "[Advisory Exception] For advisory services, gathering evidence to develop formal findings may not be necessary, depending on stakeholder agreement."
+        "Compare evidenced conditions with criteria, record gaps and investigate them. Advisory work depends on the agreed need for findings.",
+        "Assess the need for further analysis when evidence is weak. Update the program and obtain CAE approval when more analysis is needed.",
+        "When no gap or further need for analysis remains, provide assurance on the effectiveness of relevant processes."
       ],
-      "examNote": "审计发现四要素（4Cs/CCCE）：Criteria（标准）+ Condition（现状）+ Cause（根本原因）+ Effect（影响）；其中“根本原因”是提出治本建议的关键！"
+      "examNote": "标准描述应该怎样，现状由证据说明实际怎样。两者的差距先作为潜在发现，须进一步评价。",
+      "page": 106
     },
     "14.3": {
       "id": "14.3",
@@ -1382,18 +1298,17 @@
       "titleZh": "评价发现",
       "titleEn": "Evaluation of Findings",
       "reqZh": [
-        "内部审计师必须对每一项潜在业务发现进行评价，以确定其重要性（Significance，如高/中/低风险评级）。",
-        "在评价潜在业务发现时，内部审计师必须尽可能与管理层协作，共同识别问题的根本原因（Root Causes）、确定实际或潜在影响（Effects），并依据首席审计执行官制定的方法论（如结合发生可能性 Likelihood 与影响程度 Impact）评定发现的重要性等级。",
-        "必须综合评估多项看似孤立的单个发现叠加后是否构成系统性或重大控制缺陷（Aggregation of Findings）。",
-        "并非所有微小偏差均须写入正式最终报告；依据重要性评级，重大发现必须正式报告并跟进整改，极低风险/轻微观察事项可按方法论采用口头或非正式沟通处理。"
+        "逐项评价潜在发现的重要性，与管理层合作，在可行时查明根源，判断潜在影响及重要程度。",
+        "考虑发生可能性及对治理、风险管理或控制的影响。重大风险须作为发现记录及沟通，其他风险按情况和方法决定。",
+        "按 CAE 订立的方法依重要性排列发现的优先次序。"
       ],
       "reqEn": [
-        "Internal auditors must evaluate each potential engagement finding to determine its significance.",
-        "When evaluating potential findings, internal auditors must collaborate with management to identify root causes when possible, determine actual or potential effects, and rate significance using methodologies established by the CAE (typically likelihood × impact).",
-        "Internal auditors must consider whether multiple individually minor findings aggregate into a systemic or significant weakness.",
-        "Findings must be prioritized by significance so final communications focus management and board attention on material risks."
+        "Evaluate each potential finding with management, identify causes where possible and consider potential consequences.",
+        "Assess likelihood and impact on governance, risk or control. Record and report significant risks as findings. Use context and methodology for others.",
+        "Prioritize findings by significance using the CAE’s methodology."
       ],
-      "examNote": "高频考点：评价发现时须与管理层合作识别“根本原因（Root Cause）”而非仅停留于表面症状，并按 CAE 统一的风险评级标准判定重要性。"
+      "examNote": "重大风险要记录并作为发现沟通。其他风险要看具体情况及既定方法，不能单凭出现次数评级。",
+      "page": 107
     },
     "14.4": {
       "id": "14.4",
@@ -1402,16 +1317,15 @@
       "titleZh": "建议与行动计划",
       "titleEn": "Recommendations and Action Plans",
       "reqZh": [
-        "内部审计师必须决定是提出审计建议（Recommendations）、要求管理层提交整改行动计划（Action Plans），还是与管理层协作共同商定整改措施，以实现以下四项目标之一或多项：① 消除既定评价标准与现状之间的差距；② 将已识别风险缓解至可接受水平；③ 从源头解决发现的根本原因（Root Cause）；④ 改进或优化被审计活动。",
-        "提出建议时必须与管理层讨论其可行性与成本效益（Cost-Benefit），避免提出执行成本远高于风险收益的建议。",
-        "管理层对选择并实施具体整改措施承担最终责任；若内部审计师与管理层就建议或行动计划未能达成一致，首席审计执行官必须按既定升级方法论处理（若涉及接受不可接受风险，须严格按 Standard 11.5 先与高管讨论、未解决再升级至董事会）。"
+        "决定提出建议、要求管理层提供行动计划，或与管理层共同商议措施，消除差距、减低风险、处理根源及改善业务。",
+        "提出建议时与受审管理层讨论。如意见不一，按既定方法让双方表达立场和理据并寻求解决。"
       ],
       "reqEn": [
-        "Internal auditors must determine whether to develop recommendations, request action plans from management, or collaborate with management to agree on actions to: (1) resolve differences between criteria and condition; (2) mitigate identified risks to an acceptable level; (3) address the root cause; and/or (4) enhance or improve the activity under review.",
-        "Recommendations should be feasible and consider cost-benefit trade-offs.",
-        "Management is responsible for deciding and implementing corrective actions; if disagreements arise over recommendations or action plans, the CAE must follow an established escalation methodology (and Standard 11.5 if unacceptable risk is accepted)."
+        "Choose recommendations, management plans or agreed actions to close gaps, mitigate risk, address causes and improve performance.",
+        "Discuss recommendations with the management responsible. Use the agreed process to hear both sides and resolve disagreements."
       ],
-      "examNote": "内审师可以提建议，也可以直接接受管理层提出且能有效解决根因的替代行动计划（只要能将风险降至可接受水平，不必强求管理层照搬内审原方案）。"
+      "examNote": "可提出具体建议或多种可选办法。分析成本效益时，也要考虑措施能否处理根源并把风险降到可接受水平。",
+      "page": 109
     },
     "14.5": {
       "id": "14.5",
@@ -1420,16 +1334,15 @@
       "titleZh": "业务结论",
       "titleEn": "Engagement Conclusions",
       "reqZh": [
-        "内部审计师必须针对每一项业务形成业务结论（Engagement Conclusion），结合业务目标与管理层经营目标总结全部业务结果。",
-        "业务结论必须概括内部审计师就所有汇总业务发现（Aggregated Engagement Findings）整体重要性的专业判断（例如：令人满意 / 需要改进 / 不令人满意等评级）。",
-        "业务结论必须与具体审计发现及其重要性等级逻辑一致，并由充分、可靠和相关的审计证据全面支持；同时也应公平认可被审计领域运行良好的正面表现（Satisfactory Performance）。"
+        "对照业务及管理层的目标汇总结果，就发现综合后的整体重要性作职业判断。",
+        "确认结论须评价相关治理、风险管理及／或控制流程的成效，有效时也要予以肯定。"
       ],
       "reqEn": [
-        "Internal auditors must develop an engagement conclusion that summarizes the engagement results relative to the engagement objectives and management’s objectives.",
-        "The engagement conclusion must summarize the internal auditors’ professional judgment about the overall significance of the aggregated engagement findings.",
-        "Conclusions must align logically with individual findings and supporting evidence, and should acknowledge satisfactory performance where appropriate."
+        "Conclude against engagement and management objectives, judging the overall significance of findings in combination.",
+        "Assurance conclusions assess relevant governance, risk and control effectiveness and acknowledge processes that work."
       ],
-      "examNote": "2024 GIAS 将“业务结论（Engagement Conclusion）”设为独立强制准则：每项确认业务都必须形成与汇总发现相匹配的总体结论！"
+      "examNote": "可用等级帮助表达判断，准则没有强制使用某一种评分表。个别中风险亦可能共同造成重大影响。",
+      "page": 110
     },
     "14.6": {
       "id": "14.6",
@@ -1438,18 +1351,15 @@
       "titleZh": "业务文档（工作底稿）",
       "titleEn": "Engagement Documentation",
       "reqZh": [
-        "内部审计师必须完整记录支持业务结果的信息与证据（业务工作底稿，Engagement Documentation / Workpapers）。",
-        "工作底稿必须清晰、完整、有序，使一位审慎、知情且胜任的专业人士（包括外部评估师或后续审计人员）无需额外口头解释即可理解所开展的工作并得出相同结论。",
-        "业务文档必须记录：业务规划与风险评估、业务目标与范围、评价标准（含专题要求适用性判断）、经批准的工作方案、测试与分析证据、发现与根因评价、业务结论、最终沟通副本，以及业务督导复核签批记录（见 Standard 12.3）。",
-        "首席审计执行官必须制定关于业务文档访问控制、安全保护、保留期限（符合法律法规与组织政策）及外部人士请求调阅审批程序的明确方法论（对外提供底稿前应经 CAE 批准并视需要征询高级管理层与法律顾问意见）。"
+        "记录支持业务结果的证据、分析及评价，详尽程度足以让具资格者重做并得出相同结果。",
+        "审计师及督导复核准确性、相关性和完整性。CAE 复核及批准。按相关法规、内审及组织政策程序保存。"
       ],
       "reqEn": [
-        "Internal auditors must document information and evidence to support the engagement results (working papers).",
-        "Documentation must be clear, complete, and organized so a prudent, informed, and competent person can understand the work performed and reach the same conclusions without oral explanation.",
-        "Engagement documentation must include planning/risk assessment, objectives/scope, criteria (including Topical Requirements assessment), approved work program, analyses/evidence, findings, conclusions, final communications, and evidence of supervisory review.",
-        "The CAE must establish methodologies governing access, security, retention (consistent with laws/regulations), and release of engagement documentation to external parties (requiring appropriate approval and legal counsel review where applicable)."
+        "Document evidence, analyses and evaluations so a capable informed reviewer can repeat the work and obtain the same results.",
+        "Auditors and supervisors check accuracy, relevance and completeness. The CAE reviews and approves. Retain records under applicable law and internal requirements."
       ],
-      "examNote": "高频考点：工作底稿归组织所有、由内部审计职能保管控制；未经授权不得向外部提供（提供给外部审计师、监管或诉讼方前需获 CAE/高管批准并咨询法律顾问）。"
+      "examNote": "重点是底稿让具备资料、审慎且有能力的人能够重做并得到相同结果。准则没有为所有机构规定相同保存年限。",
+      "page": 111
     },
     "15.1": {
       "id": "15.1",
@@ -1458,22 +1368,19 @@
       "titleZh": "最终业务沟通",
       "titleEn": "Final Engagement Communication",
       "reqZh": [
-        "针对每一项业务，内部审计师必须编制并发出最终业务沟通（Final Engagement Communication），其内容至少必须包括：① 业务目标（Objectives）；② 业务范围（Scope，含涵盖期间及任何范围限制）；③ 建议和/或管理层行动计划（若适用）；④ 业务结论（Conclusions）。",
-        "对于每项需要整改的审计发现，最终沟通必须明确列示：负责落实整改的责任人（Responsible Individual）、预计完成日期（Target Completion Date），以及管理层的回应意见。",
-        "在发出最终业务沟通前，内部审计师必须与被审计活动管理层复核沟通内容，以核实事实准确性并确认行动计划的可行性与承诺。",
-        "最终业务沟通必须经过首席审计执行官或其正式授权人员的审核批准，方可向能够确保对业务结果予以恰当重视的人员分发。",
-        "【遵循声明与不遵循披露】仅当 QAIP 结果支持时方可在报告中声明“遵循《全球内部审计准则》”；若某项业务未能遵循特定准则要求，最终沟通必须披露：未遵循的具体准则、不遵循的原因，以及该不遵循对业务和已沟通结果的影响。",
-        "若业务发生任何范围限制（Scope Limitation），必须在最终沟通中清晰披露限制的性质及对结论的潜在影响。"
+        "每项业务须说明目标、范围、结论以及适用的建议和／或行动计划。明确处理发现的责任人、计划完成日和已知的已启动或完成措施。",
+        "确认业务另须说明发现、重要性及优先次序、范围限制（如有）及相关流程成效的结论。",
+        "沟通符合 11.2，发布前经 CAE 复核批准，再由 CAE 分发给能确保结果获充分重视的对象。",
+        "若业务未遵循准则，披露涉及的准则、原因及对发现与结论的影响。"
       ],
       "reqEn": [
-        "For each engagement, internal auditors must develop a final communication that includes: (1) engagement objectives; (2) scope (including time period and any scope limitations); (3) recommendations and/or action plans (if applicable); and (4) conclusions.",
-        "For each finding requiring action, the final communication must specify the responsible individual(s) and target completion date(s) for management’s action plans.",
-        "Before issuing final communication, internal auditors must review findings and action plans with management of the activity under review to confirm factual accuracy and alignment.",
-        "Final communications must be reviewed and approved by the CAE (or designee) prior to issuance and distributed to parties who can ensure results receive due consideration.",
-        "[Conformance & Nonconformance Disclosure] A conformance statement may be included only when supported by QAIP results; if nonconformance affects a specific engagement, the final communication must disclose the specific standard(s) not conformed with, the reason(s), and the impact on the engagement and communicated results.",
-        "Any scope limitations and their impact must be disclosed in the final communication."
+        "State objectives, scope, conclusions and applicable recommendations or plans. Specify action owners and target dates and acknowledge action already underway or completed.",
+        "For assurance, include findings, significance, priorities, any scope limits and a conclusion on process effectiveness.",
+        "Meet communication quality requirements and obtain prior CAE review and approval. The CAE distributes to parties able to ensure proper consideration.",
+        "Where conformance failed, identify the standards involved, why and the effects on findings and conclusions."
       ],
-      "examNote": "2024 GIAS 必背清单：最终报告必须写明“整改责任人 + 预计完成日期”！如存在不遵循准则情形，必须三连披露：哪项准则 + 原因 + 影响！"
+      "examNote": "实施考虑说明，声称该业务遵循准则，须有业务督导和质量保证与改进计划两方面结果支持。",
+      "page": 113
     },
     "15.2": {
       "id": "15.2",
@@ -1482,20 +1389,17 @@
       "titleZh": "确认建议或行动计划的实施",
       "titleEn": "Confirming the Implementation of Recommendations or Action Plans",
       "reqZh": [
-        "内部审计师必须依据首席审计执行官建立的方法论，持续跟踪并确认管理层已有效实施内部审计建议或管理层既定行动计划（后续审计 / Follow-up）。",
-        "确认方法论必须基于发现的重要性与风险等级采用差异化验证方式：对于高风险或重大发现，必须通过独立重新测试、检查佐证文件或现场核验来确认控制已实际运行有效，不得仅轻信管理层的口头或书面自陈；对于低风险事项，可采用管理层书面确认配合抽查。",
-        "必须定期向管理层询问并追踪尚未完成行动计划的实施进展，及时评估延期原因及剩余风险变化。",
-        "【未实施时的升级机制】若管理层未按期落实高风险建议或行动计划、且导致组织继续暴露于不可接受的风险水平，首席审计执行官必须启动升级流程——先与高级管理层讨论解决；若仍未解决，则依据 Standard 11.5 升级上报至董事会。",
-        "【咨询服务例外】对于咨询服务（Advisory Services），是否开展后续跟踪确认取决于与委托方事先达成的业务约定。"
+        "依既定方法询问落实进度、按风险跟进评估并在追踪系统更新状态。工作深度须考虑发现的重要性。",
+        "若管理层未按期推进，内审人员须取得并记录其解释，与 CAE 讨论。",
+        "CAE 判断延误或不行动是否表示高级管理层已接受超出风险容忍度的风险。"
       ],
       "reqEn": [
-        "Internal auditors must confirm that management has implemented internal auditors’ recommendations or management’s action plans following an established methodology.",
-        "Confirmation procedures must be risk-based: high-risk findings require independent verification/re-testing of evidence rather than relying solely on management’s assertion; lower-risk items may use management attestation.",
-        "Internal auditors must inquire periodically about the status of open action plans and evaluate delays or residual risk changes.",
-        "[Escalation] If management has not progressed on high-risk action plans and consequently accepts an unacceptable level of risk, the CAE must follow Standard 11.5—discussing first with senior management and, if unresolved, escalating to the board.",
-        "[Advisory Exception] For advisory services, monitoring implementation is required only to the extent agreed upon with the client."
+        "Ask about progress, perform risk-based follow-up and update tracking records. Match the extent of work to the finding’s significance.",
+        "If management falls behind established dates, obtain and document its explanation and discuss the matter with the CAE.",
+        "The CAE determines whether delay or inaction represents senior management acceptance of risk beyond tolerance."
       ],
-      "examNote": "高风险发现的整改确认绝不能只凭管理层一封“已整改”邮件就结案（必须独立抽样复测/查验证据）；管理层拖延不改形成不可接受风险时，衔接 Standard 11.5 两步升级！"
+      "examNote": "逾期本身不等于接受超限风险。先查明和记录解释，再由 CAE 判断，符合条件才按 11.5 处理。",
+      "page": 114
     }
   },
   "frameworks": {

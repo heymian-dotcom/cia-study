@@ -121,8 +121,21 @@ test('library renders every lesson, standards, frameworks and definitions, inclu
   const u=fixture(t,{route:'library'});
   const {click,nav,$,all,input}=u;
   const links=all('.lesson-entry');assert.equal(links.length,62);
-  for(const a of links){nav(a.hash.slice(2));assert.ok($('.prose'));assert.ok($('.key-lesson'));}
-  nav('library');click('lib-tab','standards');assert.equal(all('#lib-results details .prose').length,52);
+  for(const a of links){
+    nav(a.hash.slice(2));const id=new URL(a.href).hash.split('id=')[1],lesson=u.w.payload.lessons[id];
+    const block=$('.key-lesson');
+    assert.ok(block,id);assert.doesNotMatch($('.prose').textContent,/\[object Object\]|undefined|NaN/);
+    assert.equal(all('.key-lesson>ul>li').length,lesson.keyPoints.length);
+    assert.equal(all('.key-lesson [lang=en] li').length,lesson.keyPoints.length);
+    for(const {zh,en} of lesson.keyPoints)for(const value of [zh,en])
+      assert.ok(block.textContent.includes(value.replace(/[*`]/g,'').slice(0,10)),id+' key point '+value);
+  }
+  nav('library');click('lib-tab','standards');assert.equal(all('#lib-results details .standard-entry').length,52);
+  assert.equal(all('#lib-results a[href*="#page="]').length,53);
+  for(const k of Object.values(u.w.payload.gias.standards)){
+    assert.ok(Number.isInteger(k.page)&&k.page>=17&&k.page<=114,k.id);
+    assert.equal(k.reqZh.length,k.reqEn.length,k.id);
+  }
   input('#lib-search','7.1');assert.match($('#lib-results').textContent,/7\.1/);input('#lib-search','');
   click('lib-tab','frameworks');assert.equal(all('#lib-results>details').length,8);
   click('lib-tab','terms');assert.ok(all('#lib-results>details').length>40);
@@ -209,3 +222,18 @@ test('WhatsApp 7 rejects invalid, repeated and reserved IDs without marking them
   u.click('packet-change');u.click('packet-confirm');assert.notEqual(u.w.location.href,old);
   assert.equal(u.$('#packet-input').value,'');
 });
+
+test('targeted drills from standards only use matching training questions, no decimal figures as links',t=>{
+  const u=fixture(t,{route:'library'});
+  u.click('lib-tab','standards');u.click('std-drill','15.2');
+  const r=u.run();
+  assert.equal(r.ids.length,7);
+  for(const id of r.ids){
+    const q=u.item(id);assert.ok(!q.form);assert.ok(q.ref.split(' ').includes('15.2'),id);
+  }
+  u.answer(false);u.click('std-pop','15.2');
+  assert.match(u.$('#modal a').href,/#page=114$/);
+  const b=fixture(t,{route:'practice?q=2B5-01&order=3021'});
+  b.answer(false);assert.equal(b.all('[data-act=std-pop][data-arg="1.2"]').length,0);
+});
+

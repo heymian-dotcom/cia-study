@@ -172,7 +172,7 @@ function correction(r,i,editable=false,allowShare=true){
     ${errors}
     <div class="ref-line"><span>${q.topicId} · ${esc(T[q.topicId].titleZh)}</span>
       <div class="actions">${btn('learn-pop',icon('book',16)+'看考点',q.topicId,'text-btn')}
-        ${stds.map(n=>btn('std-pop','GIAS '+n,n,'text-btn')).join('')}
+        ${stds.map(n=>btn('std-pop','GIAS '+n,n,'text-btn')).join('')}${frameworkBtn(q)}
         ${btn('note',icon('note',16)+(note?'改笔记':'记笔记'),id,'text-btn')}
         ${allowShare&&!q.form?btn('share',icon('chat',16)+'分享',id+'_'+order,'text-btn'):''}</div></div>
     ${note?`<div class="personal-note">${esc(note)}</div>`:''}

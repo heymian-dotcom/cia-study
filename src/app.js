@@ -148,6 +148,9 @@ function act(kind,arg,el){
     case 'studied':stampKV('lessons',arg,!state.lessons[arg]?.value);render(false);break;
     case 'learn-pop':pop('考点 '+arg,lessonSummary(arg),'wide');break;
     case 'std-pop':pop('准则摘要',standardText(G.standards[arg]),'wide');break;
+    case 'domain-pop':pop('领域一 · 内部审计的目的',purposeText(),'wide');break;
+    case 'std-drill':standardDrill(arg);break;
+    case 'framework-pop':pop(esc(G.frameworks[arg].titleZh),frameworkText(G.frameworks[arg]),'wide');break;
     case 'lib-tab':libType=arg;resetLib();break;
     case 'lib-more':libLimit+=60;updateLibrary();break;
     case 'clear-search':libSearch='';libSection='all';resetLib();break;
