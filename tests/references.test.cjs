@@ -44,3 +44,35 @@ test('Framework notes retain cyber application, glossary and review distinctions
   assert.match(db.standards['12.1'].reqZh.join(''),/范围或运作/);
   assert.match(db.standards['15.1'].reqEn.join(''),/findings and conclusions/);
 });
+
+require('../content/lessons.js');
+require('../content/flashcards.js');
+test('Each topic has an applied bilingual example, coherent tables and bilingual takeaways',()=>{
+  const lessons=Object.values(window.__CIA_DATA__.lessons);
+  assert.equal(lessons.length,62);
+  for(const k of ['mnemonic','mnemonicEn']) assert.equal(new Set(lessons.map(t=>t[k])).size,62);
+  for(const t of lessons) {
+    assert.match(t.mnemonic,/\p{Script=Han}/u);
+    assert.match(t.mnemonicEn,/\w{4}/);
+    assert.ok(t.keyPoints.length);
+    for(const p of t.keyPoints) {
+      assert.ok(p.zh.trim()&&p.en.trim());
+    }
+    let columns;
+    for (const line of t.content.split('\n')){
+      if (!line.startsWith('|')) { columns=0; continue; }
+      const n=line.split('|').length;
+      assert.equal(n,columns||n,line);
+      columns=n;
+    }
+  }
+  const d=window.__CIA_DATA__;
+  assert.match(d.lessons['1D1'].content,/不当或非法/);
+  assert.match(d.lessons['2A2'].keyPoints[3].en,/board and\/or senior management/);
+  assert.match(d.lessons['3C2'].content,/12.1/);
+  assert.match(d.flashcards.find(r=>r.id==='1D1-F01').backEn,/assets or information/);
+  assert.equal(d.flashcards.length,460);
+  for (const row of d.flashcards){
+    for (const k of ['frontEn','backEn','frontZh','backZh'])assert.ok(row[k]?.trim(),row.id);
+  }
+});
