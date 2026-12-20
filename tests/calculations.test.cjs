@@ -285,3 +285,17 @@ test('Part 3 · retained loss, group vs local limits and verified vs reported co
     assert.deepEqual(values,[27/40,32/40,27/32,(27+3)/40].map(r=>round(r*100,1)));
   }
 });
+
+test('Part 1 · distinguish peer rates from the entity’s own order mix in both languages',()=>{
+  const id='1A6-C3', q=items[id];
+  const mixCost=(share)=>share*8+(1-share)*24;
+  const values=[.25,.50,.75,1].map(s=>22-mixCost(s));
+  for(const lang of ['zh','en']){
+    const nums=Array.from({length:4},(_,i)=>parseFloat(q.options[(q.answer+i)%4][lang]));
+    assert.deepEqual(nums,values);
+  }
+  for (const s of [q.stemZh,q.stemEn]){
+    assert.deepEqual(s.match(/[0-9]+/g).map(Number),[8,24,75,22,25]);
+  }
+  assert.equal(q.options[q.answer].en,String(values[0]));
+});
