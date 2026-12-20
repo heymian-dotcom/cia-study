@@ -790,3 +790,85 @@ test('A 16-week run with errors can reach every topic, sub-item and decision wit
   assert.equal(new Set(known).size,7);
   assert.ok(known.every(id=>!map[id].form));
 });
+
+const Calendar=require('../calendar.js');
+function calendarC(){
+  const C=context(),today='2027-02-01';
+  C.todayStr=()=>today;
+  Object.assign(C.state,{plan:{startDate:today,examDate:P.addDay(today,84),scope:'all'},settings:{dailyGoalQ:15},meta:{},
+    activity:{},mockHistory:[]});
+  C.touchPlan=()=>C.state.meta.planAt=1;
+  C.touchSettings=()=>{};
+  C.saveState=()=>{};
+  return C;
+}
+test('Combined study calendar books distinct fresh forms with debriefs, non-study days and separate dates',()=>{
+  const C=calendarC(),m=Seven.analyze(C);
+  const b=Calendar.build(C,m);
+  assert.equal(b.remaining,112);
+  assert.equal(b.pace.minutes,13);
+  assert.equal(b.now.goal,14);
+  assert.equal(b.dates.length,96);
+  assert.equal(b.days.filter(x=>x.type==='practice').length,84);
+  assert.equal(b.slots.length,6);
+  assert.equal(b.needed,topics.reduce((total,t)=>total+Math.max(Exam.foundationTarget,t.objectiveIds.length),0));
+  assert.equal(b.tight,undefined);
+  assert.equal(Calendar.weeks(b).length,16);
+  Calendar.set(C,1,{exam:'2027-02-24'},false);
+  Calendar.set(C,2,{exam:'2027-04-05'},false);
+  Calendar.set(C,3,{exam:'2027-04-29'},false);
+  Calendar.set(C,0,{days:[1,3,5,6],minutes:13});
+  const a=Calendar.build(C,m);
+  assert.equal(a.slots.length,6);
+  assert.equal(a.pace.goal,7);
+  for(const d of a.dates)assert.ok(!a.blocked.has(d)&&[1,3,5,6].includes(Calendar.weekday(d)));
+  for(const t of a.slots){
+    assert.ok(t.d<t.next&&t.next<t.end);
+    assert.equal(a.task(t.next).type,'report');
+    assert.equal(a.task(t.next).part,t.part);
+    assert.equal(a.task(t.end).type,'exam');
+    for(const u of a.slots)if(t!==u)assert.ok(Math.abs(Calendar.span(t.d,u.d))>=(u.part===t.part?5:2));
+  }
+  assert.deepEqual(a.slots.map(v=>v.part+v.mode).sort(),['1A','1B','2A','2B','3A','3B']);
+  Calendar.set(C,2,{done:true},false);
+  assert.equal(Calendar.build(C,m).slots.filter(v=>v.part===2).length,0);
+  assert.deepEqual(Object.keys(Seven.split(C,m)),['1','3']);
+});
+test('Calendar flags overloaded deadlines and exhausted new forms without booking repeats',()=>{
+  const C=calendarC(),m=Seven.analyze(C);
+  for(const id of ['A','B','C'].map(f=>C.QUESTIONS.find(q=>q.form===f&&q.part===2).id))C.state.exposed[id]=1;
+  Calendar.set(C,1,{exam:'2027-02-03'},false);
+  Calendar.set(C,2,{exam:'2027-03-08'},false);
+  const a=Calendar.build(C,m);
+  assert.equal(a.tight.part,1);
+  assert.ok(a.tight.need>a.tight.cap);
+  assert.ok(a.shortfall>=1);
+  assert.equal(a.missing.find(s=>s.part===2&&s.why==='stock').n,2);
+  assert.ok(a.slots.every(v=>v.part===3));
+  Calendar.set(C,2,{days:[1,5],minutes:10});
+  const b=Calendar.build(C,m);
+  assert.equal(b.now.goal,5);
+  assert.ok(b.week.some(x=>x.type==='exam'));
+  assert.equal(C.state.plan.scope,'2');
+  Calendar.set(C,0,{});
+  assert.deepEqual(C.state.plan.routes[2].days,[1,5]);
+});
+test('Retain v1 schedule on scope changes, use timed evidence, reserve actual debrief days',()=>{
+  const C=calendarC();
+  Object.assign(C.state.plan,{scope:'1',daysPerWeek:3,examDate:'2027-03-15'});
+  C.state.settings.dailyGoalQ=20;
+  C.state.meta.planAt=1;
+  const m=Seven.analyze(C);
+  assert.equal(Calendar.build(C,m).now.goal,20);
+  Calendar.set(C,0,{});
+  assert.equal(C.state.plan.routes[1].exam,'2027-03-15');
+  assert.equal(C.state.plan.routes[1].goal,20);
+  const timed={date:'2027-01-30',mode:'A',part:1,total:125,id:'M1',detail:{answers:Array(40).fill(2),spent:Array(40).fill(59)}};
+  C.state.mockHistory.push(timed);
+  const a=Calendar.build(C,m);
+  assert.equal(a.pace.pace,59);
+  assert.equal(a.now.type,'report');
+  assert.equal(a.now.id,'M1');
+  assert.ok(a.slots.filter(v=>v.part===1).every(t=>t.mode!=='A'));
+  assert.equal(Calendar.build(C,Seven.analyze(C,'2027-02-02')).now.type,'practice');
+});

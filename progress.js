@@ -127,6 +127,7 @@
         start:p.start,exam:validDay(p.exam)?p.exam:'',
         minutes:Number.isInteger(p.minutes)?Math.min(600,Math.max(5,p.minutes)):25,
         days:days.length?days:[1,2,3,4,5,6],done:!!p.done,
+        ...(Number.isInteger(p.goal)&&p.goal>0?{goal:Math.min(300,p.goal)}:{}),
         weeks:Number.isInteger(p.weeks)?Math.max(1,Math.min(104,p.weeks)):16,
         updated:timestamp(p.updated)
       };

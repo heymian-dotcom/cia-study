@@ -142,8 +142,7 @@ window.installTraining = function(C) {
           ${StudyRounds.links(C)}
           <div class="card seven-panel">
             <div><h2>每组 7 题</h2><p>交替练新考点和到期题，作答后立即看解析。</p></div>
-            <div class="row"><button class="btn primary" id="daily-seven">${setup.part?'Part '+setup.part:'三科综合'} · 开始 7 题 ${C.IC.arrowR}</button>
-            <a class="btn" href="#/whatsapp?part=${setup.part}">WhatsApp 7 题</a></div>
+            <div class="row"><button class="btn primary" id="daily-seven">${setup.part?'Part '+setup.part:'三科综合'} · 开始 7 题 ${C.IC.arrowR}</button></div>
           </div>
           <div class="card stack">
             <h2>自选练习</h2>
