@@ -196,10 +196,11 @@ window.CIA_DECISIONS = {
     ["保护举报人及独立受理","01 08 LC01","1.2 COSO_IC","即使热线允许匿名通话，若系统仍向被举报人的部门转发原始录音，也可能暴露身份。将身份资料与个案分开，按需要授权查阅。","A hotline may allow anonymous calls yet disclose a voice recording to the department under investigation. Restrict access to identifying information and use an independent intake route."]
   ],
   "1D5": [
-    ["调查授权及协作","01 02 08 09 A2 B3 C2 Sa1 Se1 LB03 LC01 LT02 Pa1 Pa2 Pe1 Pe3","6.1 3.1","发现舞弊迹象先查授权和程序。调查若由法务负责，内审可在授权范围内保护资料并提供专业协助。","Check the mandate and procedures when fraud indicators emerge. If legal leads the investigation, audit can preserve information and assist within its authority."],
+    ["调查分工与权限","01 02 A2 B3 Sa1 LB03 LC01 LT02 Pa1 Pa2 Pe1","6.1 3.1","发现舞弊迹象先查授权和程序。调查若由法务负责，内审可在授权范围内保护资料并提供专业协助。","Check the mandate and procedures when fraud indicators emerge. If legal leads the investigation, audit can preserve information and assist within its authority."],
     ["访谈次序与提问","03 07 A1 B1 C1 Sb1 LA02 LB02 LC02 LT01","5.2","访谈知情人时先请其独立叙述经过，再问具体时间及记录。过早透露他人的说法可能影响记忆。","Start by inviting a witness's own account, then clarify dates and records. Revealing other accounts too early can influence recall."],
     ["证据保全与移交","04 10 T1 B2 C3 Sc1 LA01 LA03 LC03 LT03 Pe2","5.2 14.6","一张截图能提示异常。若资料可能用于诉讼，还要按程序保存原件、取得方式、时间和每次移交记录。","A screenshot may flag an anomaly. For possible litigation, preserve the original, acquisition method, timing and custody transfers under the applicable protocol."],
-    ["异常检测与验证","05 06 A3 C4 Sd1 LA04 LB01 LB04 LC04 LT04","4.3 14.1","同一银行账户收取多名员工薪金可能有合理原因。核实授权、身份及原始记录后才判断是否涉及虚构员工。","One account receiving several salaries may have a legitimate explanation. Verify authorization, identities and source records before inferring fictitious employees."]
+    ["异常检测与验证","05 06 A3 C4 Sd1 LA04 LB01 LB04 LC04 LT04","4.3 14.1","同一银行账户收取多名员工薪金可能有合理原因。核实授权、身份及原始记录后才判断是否涉及虚构员工。","One account receiving several salaries may have a legitimate explanation. Verify authorization, identities and source records before inferring fictitious employees."],
+    ["调查趋势与审计计划","08 09 C2 Se1 Pe3","9.4 9.5","若连续三宗采购舞弊均涉及同类临时供应商，可在获准范围内提取共同特征，测试其他地区的准入控制。已追回的损失不能代表剩余风险。","Three procurement cases involve temporary vendors. Use permitted information on the pattern to test onboarding at other sites. Recovering the loss does not show that exposure has ended."]
   ],
   "2A1": [
     ["业务目标与范围边界","01 03 08 T1 A2 A5 A8 B1 B3 B4 C1 C6 C7 LA01 LA02 LA07 LA08 LB01 LB04 LB07 LC01 LC02 LC03 LT01","13.3","评价退款是否及时，是目标。只查上季网上订单，是范围。若柜台交易风险有重大差异，结论也须限定渠道。","Assessing refund timeliness is an objective. Covering only last quarter's online orders sets scope. Keep conclusions channel-specific if store risks differ."],
