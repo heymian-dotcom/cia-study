@@ -243,3 +243,5 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .first-sets td small {display:block;font-size:12px;margin-top:5px;}
 .first-sets .row .btn {max-width:100%;white-space:normal;text-align:left;}
 #report-filters {scroll-margin-top:90px;}
+.term-source { font:600 12px/1.6 var(--mono); color:var(--primary); text-decoration:underline; text-underline-offset:3px; }
+.term-note .term-source { display:inline-block; }

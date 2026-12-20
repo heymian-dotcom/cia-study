@@ -362,7 +362,7 @@ async function checklist(browser,base) {
     ids.add(id);
     assert.equal(await p.locator('.skill-note').count(),0);
     await option(p,id,i!==2);
-    await p.locator('.skill-note a').click();
+    await p.locator('.skill-note a[href*="learn/checklist"]').click();
     assert.match(await search.inputValue(),/1A4c/);
     assert.equal(await rows.count(),1);
     assert.match(await rows.locator('.badge').innerText(),[/練習中/,/兩題首次答對/,/待複習|待復習/][i]);
@@ -520,7 +520,10 @@ async function glossary(browser,base){
   const p=await pageIn(ctx,base);
   await p.locator('.lab-links a[href*="tab=terms"]').click();
   const search=p.locator('#term-search'),rows=p.locator('[data-term]');
-  assert.equal(await rows.count(),100);
+  assert.equal(await rows.count(),145);
+  await search.fill('AI');
+  assert.equal(await rows.count(),1);
+  assert.ok(await rows.locator('[href$="2-syllabus-cht.pdf#page=5"]').count());
   for(const [term,id] of [['風險胃納','1C5b'],['風險偏好','1C5b'],['Risk appetite','1C5b'],
     ['风险偏好','1C5b'],['規範分析','2B4e'],['稽核體系','3B1a'],['風險承受','3D6c']]){
     await search.fill(term);
@@ -555,7 +558,7 @@ async function glossary(browser,base){
   await p.locator('.lab-links a[href*="tab=terms"]').click();
   assert.equal(await search.inputValue(),'1C5');
   await p.locator('#term-clear').click();
-  assert.equal(await rows.count(),100);
+  assert.equal(await rows.count(),145);
   await go(p,'cards');
   await p.locator('#fct-gloss').click();
   const body=p.locator('#gl-tbody tr'),more=p.locator('#gl-more');
@@ -569,7 +572,7 @@ async function glossary(browser,base){
   await p.locator('#gl-search').fill('');
   assert.equal(await body.count(),60);
   await ctx.close();
-  console.log('OK 100 outline terms, script retention, 460 flashcard glossary entries and targeted practice');
+  console.log('OK 145 outline terms, script retention, 460 flashcard glossary entries and targeted practice');
 }
 
 async function agenda(browser,base){

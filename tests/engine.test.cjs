@@ -567,7 +567,13 @@ test('Plan exercises cover every scheduled topic and item without using mock que
 
 test('Traditional outline vocabulary links to live skills and practice in every part',()=>{
   const {rows,has}=require('../terms.js');
-  assert.ok(rows.length>=100);
+  assert.equal(rows.length,145);
+  assert.deepEqual(new Set(rows.map(r=>r.id.slice(0,3))),new Set(topics.map(t=>t.id)));
+  for(const r of rows){
+    assert.equal(r.pages[0][0],r.part);
+    for(const [p,n] of r.pages)assert.ok(n>=1 && n<=[0,10,8,9][p],r.official);
+    for(const k of r.topics)assert.ok(topics.some(t=>t.id===k)&&has(k),k);
+  }
   assert.equal(new Set(rows.map(r=>r.official)).size,rows.length);
   for(const r of rows){
     assert.ok(r.id && r.en && r.official && r.alias && r.local && r.tip.length>=10, r.official);
