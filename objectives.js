@@ -216,6 +216,7 @@
         ${d.more.length?`<div class="ref-item"><span>延伸阅读</span>${refButtons(C,d.more)}</div>`:''}
       </details>
       ${u?StudyTerms.note(u.id):''}
+      ${StudyNotebook.note(C,q.id)}
       ${u?`<a class="btn sm" href="${href(u.part,u.id)}">查看细项与练习</a>`:''}
     </div>`;
   }

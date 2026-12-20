@@ -10,12 +10,12 @@ window.installTraining = function(C) {
   let examInterval = null;
   let setup = {
     tab: 'practice', // 'practice' | 'mock'
-    part: StudyCoach.focus(C),
+    part: 0,
     section: '',
     topic: '',
     status: 'all',   // 'all' | 'unseen' | 'wrong' | 'bookmarked'
     diff: 0,         // 0 | 1 | 2 | 3
-    count: 15,
+    count: 7,
     mockPart: StudyCoach.focus(C),
     mockVariant: 'T',
   };
@@ -28,6 +28,54 @@ window.installTraining = function(C) {
     return activeSession && activeSession.kind === 'mock' && !activeSession.finished;
   }
 
+  const live=()=>activeSession?.kind==='practice'&&!activeSession.finished;
+  function stillHere(s){
+    if(s!==activeSession)return false;
+    if(StudyRounds.owns(s))return true;
+    activeSession=null;
+    if(C.getRouteKey?.()==='practice')C.rerender();
+    C.toast('练习已在另一个页面开启。可以从练习列表继续。');
+    return false;
+  }
+  function trackQuestion(s){
+    if(!s.since)return;
+    // Include reading and mental work. Exclude feedback, background tabs,
+    // visits to other pages and unattended screens.
+    const add=Math.min(600000,Math.max(0,Date.now()-s.since))/1000;
+    s.spent[s.idx]=(s.spent[s.idx]||0)+add;
+    s.since=0;
+  }
+  function shelvePractice(){
+    const s=activeSession;
+    if(!live()||!stillHere(s))return;
+    trackQuestion(s);
+    StudyRounds.persist(C,s);
+  }
+  function resumeOnReload(){
+    if(!StudyRounds.current(C)?.paused)activeSession=StudyRounds.resume(C);
+  }
+  function watchPractice(){
+    if(!live()||!stillHere(activeSession))return;
+    if(document.hidden){shelvePractice();return;}
+    const s=activeSession;
+    if(C.getRouteKey()==='practice'&&s.answers[s.idx]===undefined&&!s.since)s.since=Date.now();
+  }
+  addEventListener('pagehide',shelvePractice);
+  addEventListener('pageshow',watchPractice);
+  document.addEventListener('visibilitychange',watchPractice);
+  addEventListener('storage',e=>{
+    if(e.key===StudyRounds.key&&live()&&activeSession.stored)stillHere(activeSession);
+  });
+  function startSeven(part=0,transfer=false,previous=[]){
+    const model=StudySeven.analyze(C),n=StudySeven.SIZE;
+    const reserved=StudyRounds.list(C).flatMap(s=>s.qids);
+    const without=previous.concat(reserved);
+    const make=transfer?StudySeven.transfer:StudySeven.session;
+    let ids=make(C,model,part,n,without);
+    if(ids.length<n&&!transfer)ids=make(C,model,part,n,previous);
+    if(!ids.length){C.toast('暂时没有到期的换题，先练一组新题。');return startSeven(part,false,previous);}
+    return startPractice(ids,(part?'Part '+part:'综合')+(transfer?' · 隔日换题':' · 每组七题'),{subject:part,transfer});
+  }
   // ---------- Question pool filter ----------
   function filterQuestions(cfg) {
     return C.QUESTIONS.filter(q => {
@@ -48,13 +96,14 @@ window.installTraining = function(C) {
     });
   }
 
-  function startPractice(qids, title = '专项练习', { skipRerender = false } = {}) {
+  function startPractice(qids, title = '专项练习', { skipRerender = false, subject, transfer=false } = {}) {
     if (hasActiveExam()) return;
     setup.tab = 'practice';
     if (!qids.length) { C.toast('当前筛选条件下没有题目'); return; }
     clearExamTimer();
-    activeSession = {
-      id:StudyProgress.key('P'), kind: 'practice',
+    if(live())shelvePractice();
+    const s = {
+      id:StudyProgress.key(subject==null?'P':(transfer?'X':'D')+subject), kind: 'practice', subject,
       title,
       qids,
       idx: 0, orders: {}, doubts: {}, fresh: {},
@@ -62,7 +111,10 @@ window.installTraining = function(C) {
       finished: false,
       startedAt: Date.now(),
     };
+    if(!StudyRounds.claim(C,s))return;
+    activeSession=s;
     if (!skipRerender) window.CIA.rerender();
+    scrollTopFast();
   }
 
   function renderSetup(el) {
@@ -87,7 +139,14 @@ window.installTraining = function(C) {
         </div>
 
         ${setup.tab === 'practice' ? `
+          ${StudyRounds.links(C)}
+          <div class="card seven-panel">
+            <div><h2>每组 7 题</h2><p>交替练新考点和到期题，作答后立即看解析。</p></div>
+            <div class="row"><button class="btn primary" id="daily-seven">${setup.part?'Part '+setup.part:'三科综合'} · 开始 7 题 ${C.IC.arrowR}</button>
+            <a class="btn" href="#/whatsapp?part=${setup.part}">WhatsApp 7 题</a></div>
+          </div>
           <div class="card stack">
+            <h2>自选练习</h2>
             <div class="grid g3">
               <label class="field">科目 (Part)
                 <select id="f-part">
@@ -128,7 +187,7 @@ window.installTraining = function(C) {
               </label>
               <label class="field">本次题量
                 <select id="f-count">
-                  ${[5, 10, 15, 25, 40, C.QUESTIONS.length].map(n => `<option value="${n}" ${setup.count === n ? 'selected' : ''}>${n === C.QUESTIONS.length ? '全部匹配题目' : `${n} 题`}</option>`).join('')}
+                  ${[5, 7, 10, 15, 25, 40, C.QUESTIONS.length].map(n => `<option value="${n}" ${setup.count === n ? 'selected' : ''}>${n === C.QUESTIONS.length ? '全部匹配题目' : `${n} 题`}</option>`).join('')}
                 </select>
               </label>
             </div>
@@ -152,6 +211,7 @@ window.installTraining = function(C) {
     document.getElementById('tab-mock').onclick = () => { setup.tab = 'mock'; if (setup.part) setup.mockPart = setup.part; setup.mockVariant=preferredMode(setup.mockPart); if (C.replaceHash) C.replaceHash('#/practice'); renderSetup(el); };
 
     if (setup.tab === 'practice') {
+      $('daily-seven').onclick=()=>startSeven(setup.part);
       document.getElementById('f-part').onchange = e => {
         setup.part = Number(e.target.value); setup.section = ''; setup.topic = ''; if (C.replaceHash) C.replaceHash('#/practice'); renderSetup(el);
       };
@@ -196,16 +256,19 @@ window.installTraining = function(C) {
         if (!correct || s.doubts[i]) wrongList.push({ q, chosen:s.answers[i], correct });
       }
       const pct = Math.round((okCount / Math.max(1, s.qids.length)) * 100);
-      const secSpent = Math.round(((s.finishedAt || Date.now()) - s.startedAt) / 1000);
+      const secSpent = Math.round((s.spent||[]).reduce((n,t)=>n+(t||0),0));
+      const confident=s.qids.length-wrongList.length;
+      const part=s.subject??(new Set(s.qids.map(id=>C.Q_MAP[id].part)).size===1?C.Q_MAP[s.qids[0]].part:0);
       el.innerHTML = `
         <div class="quiz fade-in stack">
           <div class="card" style="text-align:center;padding:34px 24px">
             <span class="eyebrow">${esc(s.title)} · 练习完成</span>
             <div class="score-big" style="margin:12px 0;color:${pct >= 75 ? 'var(--ok)' : 'var(--amber)'}">${pct}%</div>
-            <p class="muted">答对 <b>${okCount}</b> / ${s.qids.length} 题 · 用时 ${C.fmtTime(secSpent)}${wrongList.length ? ` · ${wrongList.length} 道错题或猜对题已安排复习` : ' · 全部答对！'}</p>
+            <p class="muted">答对 <b>${okCount}</b> / ${s.qids.length} 题 · 有把握答对 <b>${confident}</b> 题${secSpent?' · 作答用时 '+C.fmtTime(secSpent):''}${wrongList.length ? ` · ${wrongList.length} 道错题或猜对题已安排复习` : ' · 全部答对！'}</p>
             <div class="row" style="justify-content:center;margin-top:20px">
+              <button id="next-seven" class="btn primary">下一组 7 题 ${C.IC.arrowR}</button>
               ${wrongList.length ? `<button class="btn" id="transfer">同考点换题练</button>` : ''}
-              ${wrongList.length ? `<button class="btn primary" id="redo-wrong">重做本组 ${wrongList.length} 道待巩固题</button>` : ''}
+              ${wrongList.length ? `<button class="btn" id="redo-wrong">重做本组 ${wrongList.length} 道待巩固题</button>` : ''}
               <button class="btn" id="back-setup">返回题库设置</button>
               ${new Set(s.qids.map(id=>C.Q_MAP[id].part)).size===1?`<a class="btn" href="${Objectives.href(C.Q_MAP[s.qids[0]].part)}">检查考纲进度</a>`:''}
               <a class="btn ghost" href="#/home">回学习中心</a>
@@ -215,6 +278,7 @@ window.installTraining = function(C) {
           ${wrongList.length ? `
             <div class="card">
               <h3>本组待巩固题</h3>
+              <p class="muted">先看选错的原因。今天再答对表示已订正，隔天再试同一考点的新情境，才能检查是否记得。</p>
               <div style="margin-top:12px">
                 ${wrongList.map(({ q, chosen, correct }) => `
                   <details class="wq" open>
@@ -237,6 +301,7 @@ window.installTraining = function(C) {
           ` : ''}
         </div>
       `;
+      $('next-seven').onclick=()=>startSeven(part,false,s.qids);
       if (wrongList.length) {
         $('transfer').onclick = () => {
           const pool=Objectives.remedy(C,wrongList.map(w=>w.q),Math.min(10,wrongList.length*3),s.qids);
@@ -249,6 +314,7 @@ window.installTraining = function(C) {
       return;
     }
 
+    if(!stillHere(s))return;
     const original = C.Q_MAP[s.qids[s.idx]];
     const order = s.orders[s.idx] ||= Exam.shuffled(original, C.shuffle);
     const q = original && Exam.display(original, order);
@@ -262,6 +328,8 @@ window.installTraining = function(C) {
     }
     const chosen = s.answers[s.idx];
     const answered = chosen !== undefined;
+    if(!answered&&!s.since&&!document.hidden)s.since=Date.now();
+    StudyRounds.persist(C,s);
     const lang = C.state.settings.lang;
     const isBm = !!C.state.bookmarks[q.id];
     const diffNames = { 1: '基础', 2: '应用', 3: '分析' };
@@ -270,7 +338,8 @@ window.installTraining = function(C) {
     el.innerHTML = `
       <div class="quiz fade-in">
         <div class="quiz-top">
-          <button class="btn sm ghost" id="q-exit">${C.IC.arrowL} 退出</button>
+          <button class="btn sm ghost" id="q-save">${C.IC.arrowL} 稍后继续</button>
+          <button class="btn sm ghost" id="q-exit" title="结束本组，保留所有作答记录">结束</button>
           <span class="faint" style="font-size:13px">${esc(s.title)}</span>
           <div class="bar"><i style="width:${pct}%"></i></div>
           <span class="mono" style="font-size:13px">${s.idx + 1} / ${s.qids.length}</span>
@@ -332,24 +401,44 @@ window.installTraining = function(C) {
 
     PracticeCalculator.bind(el,s);
     bindReasons(el);
-    document.getElementById('q-exit').onclick = () => { activeSession = null; C.go('#/practice'); };
+    $('q-save').onclick=()=>{
+      if(!stillHere(s))return;
+      s.paused=true;
+      shelvePractice();
+      if(!s.stored){s.paused=false;return;}
+      activeSession=null;
+      C.go('#/home');
+    };
+    $('q-exit').onclick = () => {
+      if(!stillHere(s))return;
+      StudyRounds.remove(s);activeSession=null;C.go('#/practice');
+    };
     document.getElementById('q-bm').onclick = () => {
       toggleBookmark(q.id);
       renderPracticeSession(el);
     };
     if ($('q-doubt')) $('q-doubt').onclick = () => { s.doubts[s.idx] = !s.doubts[s.idx]; renderPracticeSession(el); };
     el.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
-      if (s.answers[s.idx] !== undefined) return;
+      if (s.answers[s.idx] !== undefined||!stillHere(s)) return;
+      trackQuestion(s);
       const idx = Number(b.dataset.opt);
       s.answers[s.idx] = idx;
-      C.recordAnswer(q.id, order[idx], {uncertain: !!s.doubts[s.idx], fresh:s.fresh[s.idx], session:s.id});
+      C.recordAnswer(q.id, order[idx], {uncertain: !!s.doubts[s.idx], fresh:s.fresh[s.idx], session:s.id, spent:s.spent[s.idx]});
       window.CIA.updateNavBadges();
       renderPracticeSession(el);
+      const feedback=el.querySelector('.explain');
+      if(feedback&&feedback.getBoundingClientRect().bottom>innerHeight-90){
+        window.scrollBy({top:Math.max(0,feedback.getBoundingClientRect().top-Math.min(180,innerHeight*.24)),behavior:'instant'});
+      }
     });
-    document.getElementById('q-prev').onclick = () => { if (s.idx > 0) { s.idx--; renderPracticeSession(el); scrollTopFast(); } };
+    document.getElementById('q-prev').onclick = () => { if (s.idx > 0&&stillHere(s)) { trackQuestion(s);s.idx--; renderPracticeSession(el); scrollTopFast(); } };
     document.getElementById('q-next').onclick = () => {
+      if(!stillHere(s)||s.answers[s.idx]===undefined)return;
       if (s.idx < s.qids.length - 1) { s.idx++; renderPracticeSession(el); scrollTopFast(); }
-      else { s.finished = true; s.finishedAt = Date.now(); renderPracticeSession(el); scrollTopFast(); }
+      else if(s.qids.some((_,i)=>s.answers[i]===undefined)){
+        s.idx=s.qids.findIndex((_,i)=>s.answers[i]===undefined);renderPracticeSession(el);scrollTopFast();
+      }
+      else { StudyRounds.remove(s);s.finished = true; s.finishedAt = Date.now(); renderPracticeSession(el); scrollTopFast(); }
     };
   }
 
@@ -914,9 +1003,18 @@ window.installTraining = function(C) {
       const mode = params.get('mode');
       const tid = params.get('topic'), sid = params.get('section');
       const reportId = params.get('report');
+      const scope=params.get('part')==='0'||!params.has('part')?0:part;
+      if(live())shelvePractice();
       activeSession = null;
       C.replaceHash('#/practice');
-      if (reportId) {
+      if(mode==='resume'){
+        activeSession=StudyRounds.resume(C,params.get('id'));
+        setup.tab='practice';
+        if(!activeSession)C.toast('这组已完成或未能读取。');
+      }else if(mode==='seven'||mode==='transfer'){
+        setup.part=scope;setup.section='';setup.topic='';
+        return startSeven(scope,mode==='transfer');
+      }else if (reportId) {
         const r = C.state.mockHistory.find(m=>m.id===reportId);
         if (r && Object.hasOwn(Exam.modeName,r.mode) && validDetail(r.detail,r.part,r.mode) &&
             C.PART_MAP[r.part].sections.every(sec=>r.bySection?.[sec.id])) {
@@ -967,7 +1065,7 @@ window.installTraining = function(C) {
         setup.tab='practice'; setup.part=sec.part; setup.section=sid; setup.topic='';
         return startPractice(C.shuffle(sec.questionIds).slice(0,20),`${sid} ${sec.titleZh} 强化`);
       } else {
-        setup.tab='practice'; setup.part=part; setup.section=''; setup.topic='';
+        setup.tab='practice'; setup.part=scope; setup.section=''; setup.topic='';
       }
     }
     if (!activeSession) renderSetup(el);
@@ -1006,7 +1104,7 @@ window.installTraining = function(C) {
 
 
   Object.assign(C,{
-    renderPractice, startPractice, hasActiveExam, clearExamTimer, restoreExam,
+    renderPractice, startPractice, hasActiveExam, clearExamTimer, restoreExam, resumeOnReload, shelvePractice,
     hasActivePracticeOrMock: () => !!activeSession,
     practiceReturnLink() {
       const s=activeSession;
@@ -1014,6 +1112,6 @@ window.installTraining = function(C) {
       const label=s.kind==='mock'?'返回试卷复盘':s.finished?'返回练习总结':'继续练习';
       return `<a class="btn sm" href="#/practice" id="return-practice">${C.IC.arrowL} ${label}</a>`;
     },
-    clearPracticeSession() { clearExamTimer(); if (hasActiveExam() && ownsDraft(activeSession)) removeDraft(); activeSession=null; }
+    clearPracticeSession() { clearExamTimer(); StudyRounds.clear(); if (hasActiveExam() && ownsDraft(activeSession)) removeDraft(); activeSession=null; }
   });
 };

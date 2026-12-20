@@ -108,5 +108,26 @@
       }catch{C.toast('未能读取 CIA 备份，原有记录未变。');}
     };
   }
-  root.StudyNotebook={migrate,bind,warn,exportCopy,merged,download,EXAM,PRACTICE};
+  function note(C,id){
+    const text=C.state.notes?.[id]?.value||'';
+    return `<details class="skill-tip diary"><summary>我的笔记 <small>${text?'已记录':'选填'}</small></summary>
+      <label>哪个条件改变了判断？<textarea rows="3" maxlength="3000" data-note="${C.esc(id)}" spellcheck="false">${C.esc(text)}</textarea></label>
+      <span class="faint" role="status">会自动储存，最多 3,000 字</span></details>`;
+  }
+  function init(C){
+    document.addEventListener('input',e=>{
+      const field=e.target.closest('textarea[data-note]');
+      if(!field||C.hasActiveExam()||!Object.hasOwn(C.Q_MAP,field.dataset.note))return;
+      const id=field.dataset.note;
+      const value=field.value.slice(0,3000);
+      (C.state.notes||={})[id]={at:Date.now(),value};
+      const ok=C.saveState(),d=field.closest('.diary');
+      d.querySelector('summary small').textContent=value?'已记录':'选填';
+      d.querySelector('[role="status"]').textContent=ok?(value?'已储存 · '+value.length+' / 3,000':'已删除笔记'):'本机储存失败，请先导出备份';
+      for(const other of document.querySelectorAll('textarea[data-note]')){
+        if(other!==field&&other.dataset.note===id)other.value=value;
+      }
+    });
+  }
+  root.StudyNotebook={note,init,migrate,bind,warn,exportCopy,merged,download,EXAM,PRACTICE};
 })(globalThis);
