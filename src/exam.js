@@ -86,7 +86,7 @@ function reportPage(id){
   const duration=exam?Math.floor((r.finish-r.start)/1000):Math.round(a.sec);
   const elapsed=exam&&duration>=r.duration;
   const label=modeNames[r.mode]+(r.form?' '+r.form:'');
-  const skip=focus.map(x=>r.ids.indexOf(x));
+  // The recommendation below only uses unseen training cases.
   const fact=exam?elapsed?'时间到，已交卷':'已交卷':'已完成';
   const fresh=a.n===a.unseen,desc=exam?(r.mode==='quick'?'短测':fresh?'全卷初见':'包含见过的题'):'第 '+dayText(date(r.finish))+' 组';
   const cand=E.variants(m,focus,r.ids);
@@ -135,7 +135,7 @@ function reportIndices(r,kind){
 }
 function checkPage(id){
   const r=own(state.runs,id)&&state.runs[id];if(!r?.finish)return missing();
-  const choices=timed(r)?{all:'全部',weak:'错漏',flag:'标记',slow:'超时题',blank:'未答'}:{all:'全部',weak:'答错或估中'};
+  const choices=timed(r)?{all:'全部',weak:'错漏',flag:'标记',slow:'超过 90 秒',blank:'未答'}:{all:'全部',weak:'答错或估中'};
   if(!own(choices,nowReview))nowReview='all';
   const idx=reportIndices(r,nowReview),n=idx.length;
   summaryIndex=clamp(summaryIndex,0,Math.max(0,n-1));

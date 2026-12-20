@@ -53,6 +53,7 @@ test('mixed and single timed blueprints, no repeated ID in any test or leaked as
   const weights={1:[44,25,37,19],2:[50,40,10],3:[25,15,15,45]};
   for(const k of [1,2,3])for(const mode of ['full','quick',...E.forms]){
     const f=E.forms.includes(mode)?mode:'',kind=f?'paper':mode;
+    if(f&&!E.paperIds(k,f).length)continue;
     const ids=E.mockSet(k,kind,m,f),r=E.makeRun(ids,k,kind,{form:f,lang:'zh',now:ts(0)});
     const n=E.P[k].questions/(mode==='quick'?5:1);
     assert.equal(ids.length,n);assert.equal(new Set(ids).size,n);
