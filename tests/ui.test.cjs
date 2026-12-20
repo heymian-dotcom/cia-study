@@ -1,0 +1,159 @@
+// DOM tests run entirely in memory. No browser, network calls or authentication.
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),zlib=require('node:zlib'),path=require('node:path');
+const {JSDOM,VirtualConsole}=require('jsdom');
+const STORE='cia-study-v3',DRAFT='cia-study-current-v3';
+const pages={};
+function fixture(t,opt={}){
+  const name=opt.name||'index.html';
+  if(!pages[name]){
+    const html=fs.readFileSync(path.join(__dirname,'../'+name),'utf8');
+    const bank=JSON.parse(zlib.gunzipSync(Buffer.from(html.match(/id="dataset">([^<]+)<\/script>/)[1],'base64')));
+    const source=html.split('<script>')[1].split('boot().catch')[0];
+    pages[name]={bank,source,html:html.split('<script type="application/octet-stream"')[0]+'</body></html>'};
+  }
+  const {bank,source,html}=pages[name],errors=[];
+  const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.detail||e));
+  const dom=new JSDOM(html,{url:'https://study.example/'+name+'#/'+(opt.route||'home'),virtualConsole:vc,runScripts:'outside-only'});
+  const w=dom.window,d=w.document;
+  const noop=()=>{};w.scrollBy=w.scrollTo=w.HTMLElement.prototype.scrollIntoView=noop;
+  w.matchMedia=()=>({matches:true});w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+  let time=Math.max(Date.now(),opt.draft?.updated||0);w.Date.now=()=>time;
+  Object.defineProperty(d,'hidden',{configurable:true,value:false});
+  const advance=n=>{time+=n*1000;};
+  if(opt.store)w.localStorage.setItem(STORE,JSON.stringify(opt.store));
+  if(opt.legacy)w.localStorage.setItem('cia_study_app_v1',JSON.stringify(opt.legacy));
+  if(opt.draft)w.localStorage.setItem(DRAFT,JSON.stringify(opt.draft));
+  t.after(()=>{w.close();if(errors.length)throw errors[0];});
+  const $=sel=>d.querySelector(sel),all=sel=>Array.from(d.querySelectorAll(sel));
+  const run=()=>JSON.parse(w.localStorage.getItem(DRAFT));
+  const saved=()=>JSON.parse(w.localStorage.getItem(STORE));
+  const check=()=>{if(errors.length)throw errors[0];};
+  const click=(a,k)=>{
+    const sel='[data-act="'+a+'"]'+(k===undefined?'':'[data-arg="'+k+'"]');
+    const el=$(sel);assert.ok(el&&!el.disabled,'expected enabled '+sel+' on '+w.location.hash);
+    el.click();check();
+  };
+  const nav=hash=>{
+    w.history.replaceState(null,'','#/'+hash);w.dispatchEvent(new w.HashChangeEvent('hashchange'));check();
+  };
+  const form=(id)=>{
+    const el=$('form[data-form="'+id+'"]');assert.ok(el,id+' form');
+    el.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));check();
+  };
+  const select=(s,v)=>{const el=$(s);el.value=v;el.dispatchEvent(new w.Event('change',{bubbles:true}));check();};
+  const bankCopy=JSON.parse(JSON.stringify(bank));w.payload=bankCopy;
+  w.eval(source+'\nrunApp(window.payload);');check();
+  const item=id=>bankCopy.questions.find(x=>x.id===id);
+  function answer(correct=true){
+    const r=run(),q=item(r.ids[r.index]);
+    const i=r.orders[r.index].indexOf(String((q.answer+(correct?0:1))%4));advance(20);click('answer',i);
+  }
+  const input=(s,v)=>{const el=$(s);el.value=v;el.dispatchEvent(new w.Event('input',{bubbles:true}));check();};
+  return {dom,w,d,$,all,click,nav,form,answer,run,saved,advance,select,input,check,item};
+}
+test('mixed seven, feedback, choices cannot be revised, cause, notes and correct shuffling',t=>{
+  const {$,all,click,run,saved,answer,input,form,nav,w}=fixture(t);
+  assert.match($('h1').textContent,/今日/);assert.equal(all('.course').length,3);
+  click('daily',0);assert.equal(run().ids.length,7);assert.equal(all('button.choice').length,4);
+  click('guess');click('mark');answer(true);
+  assert.equal(all('button.choice').length,0);
+  assert.ok($('#feedback.good'));assert.equal(all('.right-choice').length,1);
+  click('note');input('textarea[name="note"]','<img src=x onerror=alert(1)>理解');form('note');
+  assert.ok(!$('.personal-note img'));assert.match($('.personal-note').textContent,/onerror/);
+  click('next');answer(false);assert.ok($('.you-chose'));
+  click('cause',run().id+'_1_role');assert.equal(run().errors[1],'role');
+  click('next');for(let i=2;i<7;i++){answer(true);click('next');}
+  assert.equal(run(),null);assert.ok($('.result'));
+  const id=Object.keys(saved().runs)[0],rec=saved().runs[id];
+  assert.equal(rec.ids.length,7);assert.match($('.result-score').textContent,/86%/);
+  click('check-report',id+'_weak');nav('check?id='+id);
+  assert.ok($('#feedback'));assert.match($('.review-steps').textContent,/1 \/ 2/);
+  click('check-next');assert.ok($('.wrong-choice'));
+  nav('report?id='+id);click('new-cases');
+  const v=run();assert.ok(v.ids.every(x=>!rec.ids.includes(x)));assert.equal(v.mode,'transfer');
+  assert.equal(v.ids.length,2);assert.equal(new Set(v.ids.map(x=>x.split('-')[0])).size,new Set(rec.ids.slice(0,2).map(x=>x.split('-')[0])).size);
+  assert.ok(w.location.hash.endsWith('run'));
+});
+test('drill resume keeps answer order and time, staged practice, ending a partial run',t=>{
+  const one=fixture(t,{name:'zh-cn.html',route:'practice?mode=daily'});
+  one.answer(false);one.click('next');one.click('session-lang','en');
+  const draft=one.run();const two=fixture(t,{store:one.saved(),draft,route:'run'});
+  assert.deepEqual(two.run().orders,draft.orders);assert.equal(two.run().index,1);
+  assert.ok(!two.$('.trans'));two.click('prev');assert.ok(two.$('.wrong-choice'));
+  two.click('next');two.click('leave');two.click('end');
+  const saved=two.saved();assert.ok(saved.runs[draft.id].finish);
+  two.nav('review');assert.equal(two.all('.review-row').length,1);
+  two.click('review-start');assert.equal(two.run().ids.length,1);
+});
+test('timed flow keeps grading hidden, rewrites answers, marks questions, navigation, calculator and auto-submit',t=>{
+  const f=fixture(t,{route:'exam?part=2'}),{click,answer,run,$,all,w}=f;
+  click('exam-lang','en');click('begin-exam','2_quick');click('launch-exam','2_quick');
+  assert.equal(run().ids.length,20);assert.equal(run().duration,1440);
+  assert.equal(run().lang,'en');assert.ok(!$('.trans'));assert.ok(!$('.feedback'));
+  answer(false);answer(true);assert.equal(all('button.choice').length,4);
+  assert.ok(!$('.right-choice'));assert.ok(!$('.feedback'));
+  click('flag');click('next');click('navigator');click('nav-filter','flag');
+  assert.equal(all('.num').length,1);click('number',0);assert.ok($('.choice.picked'));
+  click('calc');['4','÷','2','='].forEach(k=>click('calc-key',k));assert.equal($('#readout').textContent,'2');
+  click('close');click('pad');f.input('#exam-pad','10 and 5');click('close');click('pad');assert.equal($('#exam-pad').value,'10 and 5');click('close');
+  const d=run();const j=fixture(t,{store:f.saved(),draft:d,route:'home'});
+  assert.equal(j.run().deadline,d.deadline);assert.equal(j.run().orders[0],d.orders[0]);assert.ok(j.$('#timer'));
+  j.advance(1500);j.w.document.dispatchEvent(new j.w.Event('visibilitychange'));j.check();
+  assert.equal(j.run(),null);assert.equal(j.saved().runs[d.id].finish,d.deadline);
+  assert.match(j.$('.result-score').textContent,/5%/);assert.match(j.$('.result-score').textContent,/19/);
+  j.nav('review');assert.equal(j.all('.review-row').length,19);
+  assert.ok(w.location.hash.endsWith('run'));
+});
+test('opening a complete independent exam flags it as used and repeat attempts do not count as fresh',t=>{
+  const u=fixture(t,{route:'exam?part=1'});if(!u.$('.sealed'))return t.skip('Development build without complete papers');
+  const {click,run,saved,nav}=u;
+  click('begin-exam','1_paper_A');click('launch-exam','1_paper_A');
+  assert.equal(run().ids.length,125);assert.ok(run().seen.every(x=>!x));assert.ok(saved().used['1A']);
+  const id=run().id;u.answer();click('submit');click('end');
+  const s=saved();assert.equal(s.runs[id].form,'A');assert.ok(s.runs[id].finish);
+  nav('exam?part=1');click('begin-exam','1_paper_A');click('launch-exam','1_paper_A');
+  assert.ok(run().seen.every(Boolean));assert.equal(run().ids.length,125);
+});
+test('library renders every lesson, standards, frameworks and definitions, including “123.” paragraphs safely',t=>{
+  const u=fixture(t,{route:'library'});
+  const {click,nav,$,all,input}=u;
+  const links=all('.lesson-entry');assert.equal(links.length,62);
+  for(const a of links){nav(a.hash.slice(2));assert.ok($('.prose'));assert.ok($('.key-lesson'));}
+  nav('library');click('lib-tab','standards');assert.equal(all('#lib-results details .prose').length,52);
+  input('#lib-search','7.1');assert.match($('#lib-results').textContent,/7\.1/);input('#lib-search','');
+  click('lib-tab','frameworks');assert.equal(all('#lib-results>details').length,8);
+  click('lib-tab','terms');assert.ok(all('#lib-results>details').length>40);
+  input('#lib-search','mandate');assert.match($('#lib-results').textContent,/mandate/i);
+  nav('sources');assert.ok(all('.prose a[target="_blank"]').length>=11);
+});
+test('all filters, study plan editor and script-independent preferences',t=>{
+  const u=fixture(t,{route:'practice'});
+  const {nav,$,click,select,run,form,saved}=u;
+  select('select[name=range]','2C');select('select[name=topic]','2C1');
+  select('select[name=count]','7');select('select[name=lang]','zh');
+  form('practice');assert.ok(run().ids.every(x=>x.startsWith('2C1-')));assert.equal(run().lang,'zh');
+  click('leave');click('end');nav('plan');
+  click('edit-plan');$('input[name=minutes]').value=45;
+  $('input[name=done2]').checked=true;
+  form('plan');assert.ok(saved().plans[2].done);assert.equal(saved().plans[0].minutes,45);
+  nav('plan?tab=progress');assert.equal(u.all('.evidence').length,3);
+  nav('settings');click('theme','dark');assert.equal(u.d.documentElement.dataset.theme,'dark');
+  click('scale','large');click('part',3);assert.equal(saved().settings.part,3);
+  nav('home');click('daily',3);assert.ok(run().ids.every(x=>x[0]==='3'));
+});
+test('WhatsApp preview shares only item and order, link reproduces exact choices and rejects a fabricated key',t=>{
+  const f=fixture(t);
+  f.click('share');const preview=f.$('#share-text').value;
+  assert.match(preview,/order=/);assert.ok(!preview.includes('token='));
+  assert.ok(f.$('a[href^="https://wa.me/"]'));
+  const url=preview.split('\n').at(-1),hash=new URL(url).hash;
+  const share=fixture(t,{route:hash.slice(2)});
+  assert.equal(share.run().mode,'shared');assert.equal(share.run().ids.length,1);
+  assert.equal(share.run().orders[0],hash.split('=').at(-1));
+  for(const el of share.all('.choice-body>span:first-child'))assert.ok(preview.includes(el.textContent));
+  const bad=fixture(t,{route:'practice?q=1A1-01&order=1233'});assert.ok(!bad.run());
+  const reserved=fixture(t,{route:'practice?q=1A1-A01&order=0123'});assert.ok(!reserved.run());
+});

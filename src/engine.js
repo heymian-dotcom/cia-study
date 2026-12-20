@@ -1,0 +1,504 @@
+// The study engine has no network or DOM dependencies. All date keys are local dates.
+function createEngine(data, random = Math.random) {
+  const ROUND = 7;
+  const P = {}, S = {}, T = {}, Q = {};
+  const parts = data.syllabus.parts;
+  for (const p of parts) {
+    P[p.part] = p;
+    p.topics = []; p.bank = []; p.ids = [];
+    for (const s of p.sections) {
+      s.part = p.part; s.bank = []; S[s.id] = s;
+      for (const t of s.topics) {
+        T[t.id] = t; t.part = p.part; t.sec = s.id; t.bank = [];
+        p.topics.push(t);
+      }
+    }
+  }
+  for (const q of data.questions) {
+    const t = T[q.topicId];
+    if (!t || Q[q.id]) throw new Error('Invalid question ' + q.id);
+    q.part = t.part; q.sec = t.sec;
+    Q[q.id] = q;
+    P[t.part].ids.push(q.id);
+    if (q.form) continue;
+    P[t.part].bank.push(q.id); S[t.sec].bank.push(q.id); t.bank.push(q.id);
+  }
+  P[0]={part:0,titleZh:'三科联练',titleEn:'All three parts',sections:parts.flatMap(p=>p.sections),
+    topics:parts.flatMap(p=>p.topics),ids:parts.flatMap(p=>p.ids),bank:parts.flatMap(p=>p.bank)};
+  const forms = [...new Set(data.questions.filter(q=>q.form).map(q=>q.form))].sort();
+  const own = (o,k) => o != null && Object.prototype.hasOwnProperty.call(o,k);
+  const date = (ts = Date.now()) => {
+    const d = new Date(ts);
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  };
+  const validDay = v => typeof v==='string' && /^\d{4}-\d\d-\d\d$/.test(v) && date(v+'T12:00:00')===v;
+  const add = (v,n) => { const d=new Date(v+'T12:00:00'); d.setDate(d.getDate()+n); return date(d); };
+  const span = (a,b) => Math.round((Date.parse(b) - Date.parse(a))/86400000);
+  const weekday = day => new Date(day+'T12:00:00').getDay() || 7;
+  const shuffle = list => {
+    const a = [...list];
+    for(let i=a.length-1;i>0;i--){ const j = Math.floor(random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  };
+  const pct = (k,n) => n ? Math.round(100*k/n)+'%' : '—';
+  const positive = n => Number.isFinite(n) && n>0;
+  const ratio = (k,n) => n ? k/n : 0;
+  const clamp = (n,lo,hi) => Math.min(hi,Math.max(lo,n));
+  const clocks = n => {
+    const x = Math.max(0,Math.floor(n)||0);
+    return [Math.floor(x/3600),Math.floor(x/60)%60,x%60].slice(x>=3600?0:1)
+      .map(v=>String(v).padStart(2,'0')).join(':');
+  };
+  const intervals = [0,1,3,7,14,30,60];
+  const modes = ['daily','transfer','mistakes','custom','topic','recall','shared','quick','full','paper'];
+  const timed = r => ['quick','full','paper'].includes(r?.mode);
+  const picked = v => Number.isInteger(v) && v>=0 && v<4;
+  const choiceOrder = s => typeof s==='string' && /^[0-3]{4}$/.test(s) && new Set(s).size===4;
+  const partOf = id => Q[id]?.part;
+  const studyDays = [1,2,3,4,5,6];
+
+  function defaultPlan(day) {
+    return {start:day, exam:'', weeks:16, done:false, minutes:25, days:[...studyDays], updated:0};
+  }
+  function initial(day = date()) {
+    return {version:3,settings:{part:0,scale:'normal',examPart:1,lang:'both',examLang:'zh',theme:'auto',updated:0},
+      plans:{0:defaultPlan(day),1:defaultPlan(day),2:defaultPlan(day),3:defaultPlan(day)},
+      runs:{},marks:{},notes:{},lessons:{},opened:{},used:{},baseline:null, reset:0, updated:0};
+  }
+  // Every run has a stable order and stores choices by original option index.
+  // The timestamp per answer is used for spaced recall and daily activity.
+  function makeRun(ids, part, mode, options = {}) {
+    const now=options.now || Date.now();
+    const token=now.toString(36)+'-'+Math.floor(random()*0x100000000).toString(36);
+    const limit=timed({mode}) ? 72*ids.length : 0;
+    return {id:token,part,mode,form:options.form || '',lang:options.lang||'both',start:now,
+      duration:limit,deadline:limit ? now+limit*1000 : 0,finish:0,updated:now,
+      ids:[...ids], orders:ids.map(()=>shuffle([0,1,2,3]).join('')),
+      answers:ids.map(()=>null),flags:{},guesses:{},errors:{},times:ids.map(()=>0),
+      at:ids.map(()=>0), visited:{0:true}, index:0, seen:ids.map(id=>!!options.seen?.[id])};
+  }
+  function remaining(r,now=Date.now()) {
+    return clamp(Math.ceil((r.deadline-now)/1000),0,r.duration);
+  }
+  function allocate(part,total) {
+    const secs = P[part].sections;
+    const quotas = secs.map(s=>({id:s.id,n:Math.floor(s.weight*total/100),rem:s.weight*total%100}));
+    let extra=total-quotas.reduce((n,x)=>n+x.n,0);
+    // Use a fixed tie break so a paper has the same blueprint across sittings.
+    for(const x of [...quotas].sort((a,b)=>b.rem-a.rem)) if(extra-- >0) x.n++;
+    return Object.fromEntries(quotas.map(x=>[x.id,x.n]));
+  }
+  function paperIds(part, form) {
+    return P[part].ids.filter(id=>Q[id].form===form);
+  }
+  function mockSet(part, mode, m, form='') {
+    if (mode==='paper') {
+      const ids=paperIds(part,form);
+      if(!forms.includes(form) || ids.length!==P[part].questions) throw new Error('Paper unavailable');
+      return shuffle(ids);
+    }
+    const n = mode==='quick' ? P[part].questions/5 : P[part].questions;
+    const targets=allocate(part,n);
+    const list=[];
+    for (const sec of P[part].sections) {
+      const pool=shuffle(sec.bank).sort((a,b)=>
+        Number(!!m.seen[a])-Number(!!m.seen[b]) ||
+        (m.items[a]?.tries||0)-(m.items[b]?.tries||0) ||
+        (m.items[a]?.lastAt||0)-(m.items[b]?.lastAt||0));
+      list.push(...pool.slice(0,targets[sec.id]));
+    }
+    if (new Set(list).size!==n) throw new Error('Insufficient question coverage');
+    return shuffle(list);
+  }
+  function stat() {
+    return {tries:0, correct:0, first:0, firstOK:0, delayed:0, delayedOK:0, weak:0, due:0,
+      covered:0, latestOK:0, stable:0, seconds:0, timedCount:0, bankSeen:0, uncovered:0};
+  }
+  function blankItem(){
+    return {tries:0, correct:0, first:null, delayed:0, delayedOK:0, streak:0, lastDay:'',
+      lastAt:0, lastOK:false, lastPick:null, guess:false, omitted:false, trouble:false, level:0,
+      due:'', mistake:'', lastMiss:0, lastRun:'', missCount:0};
+  }
+  // A same-day retry fixes today's error but cannot demonstrate retention.
+  function record(item, {day,ts,runId,pick,guess,error,ok,blank,exposed}) {
+    const delayed = !!item.lastDay && item.lastDay<day && !!item.due && item.due<=day && !blank;
+    if(!item.tries && !item.omitted && !blank && !exposed) item.first=ok;
+    if(!blank) { item.tries++; if(ok) item.correct++; }
+    if(delayed) {item.delayed++; if(ok&&!guess) item.delayedOK++;}
+    if(!ok || guess) {
+      item.level=guess&&ok ? 1 : 0;
+      item.streak=0; item.due=add(day,intervals[item.level]);
+      item.trouble=true;
+      item.mistake=blank?'omitted':error || (guess&&ok?'guess':'wrong');
+      if(!blank && !ok) item.missCount++;
+      item.lastMiss=ts;
+    } else if(!item.due || item.due<=day) {
+      if(delayed) item.streak++;
+      item.level=!item.trouble && !item.due ? 2 : Math.min(item.level+1,intervals.length-1);
+      item.due=add(day,intervals[item.level]);
+      if(item.streak>=2) item.trouble=false;
+    }
+    Object.assign(item,{lastDay:day,lastAt:ts,lastOK:ok,lastPick:pick,guess,omitted:blank,lastRun:runId});
+    return delayed;
+  }
+  function report(r){
+    const section={}, topic={};
+    function empty(){return {n:0,ok:0,blank:0,unseen:0,freshOK:0,flagged:0,unsure:0,sec:0,slow:0};}
+    const all=empty(), wrong=[], blanks=[], flagged=[];
+    r.ids.forEach((id,i)=>{
+      const q=Q[id], sel=r.answers[i], ok=sel===q.answer, blank=!picked(sel);
+      if(blank&&!timed(r))return;
+      if(blank)blanks.push(i); else if(!ok)wrong.push(i);
+      if(r.flags[i])flagged.push(i);
+      const s=section[q.sec] ||= empty(), t=topic[q.topicId] ||= empty();
+      for(const x of [all,s,t]) {
+        x.n++; if(ok)x.ok++; if(blank)x.blank++;
+        if(!r.seen[i]){x.unseen++; if(ok)x.freshOK++;}
+        if(r.flags[i]) x.flagged++;
+        if(r.guesses[i]&&ok)x.unsure++;
+        x.sec+=r.times[i]||0;
+        if(r.times[i]>90)x.slow++;
+      }
+    });
+    return {all,section,topic,wrong,blanks,flagged};
+  }
+  function baselineItem(v, w) {
+    const x=blankItem();
+    x.tries=Number(v?.attempts)||0; x.correct=Number(v?.correct)||0;
+    x.lastAt=v?.lastAt||w?.updatedAt||0; x.lastDay=x.lastAt?date(x.lastAt):'';
+    x.lastOK=!!v?.lastCorrect; x.lastPick=picked(v?.lastAns)?v.lastAns:null;
+    x.first=typeof v?.firstCorrect==='boolean'?v.firstCorrect:null;
+    x.guess=!!w?.uncertain; x.trouble=!!w||!x.lastOK;
+    x.missCount=Math.max(0,x.tries-x.correct);
+    x.level=w?clamp(w.reps||0,0,4):2;
+    x.due=w?.due||v?.recallDue||(x.lastDay?add(x.lastDay,x.trouble?0:3):'');
+    if(x.trouble){x.lastMiss=x.lastAt;x.mistake=x.guess?'guess':'wrong';}
+    return x;
+  }
+  function analyze(state, today=date()) {
+    const items={}, seen={...state.opened}, bySec={}, byPart={},byTopic={},activity={},mock=[],runs=[], misses={};
+    for(const [id,t] of Object.entries(T)) byTopic[id]=stat();
+    for(const [id,s] of Object.entries(S)) bySec[id]=stat();
+    for(const p of parts) byPart[p.part]=stat();
+    byPart[0]=stat();
+    const base=state.baseline;
+    if(base){
+      for(const id of new Set([...Object.keys(base.qStats),...Object.keys(base.wrongSrs)])) {
+        if(!own(Q,id))continue;
+        items[id]=baselineItem(base.qStats[id],base.wrongSrs[id]);seen[id]=true;
+      }
+    }
+    const events=[];
+    for(const r of Object.values(state.runs).sort((a,b)=>a.start-b.start)){
+      if(timed(r)&&!r.finish)continue;
+      runs.push(r); if(timed(r))mock.push(r);
+      r.ids.forEach((id,i)=>{
+        if(r.visited[i])seen[id]=true;
+        if(!picked(r.answers[i])&&(!timed(r)||!r.finish))return;
+        events.push([timed(r)?r.finish:r.at[i]||r.start,r,i]);
+      });
+    }
+    events.sort((a,b)=>a[0]-b[0]);
+    for(const [ts,r,i] of events){
+      const day=date(ts),id=r.ids[i],q=Q[id],pick=r.answers[i],blank=!picked(pick);
+      const x=items[id] ||= blankItem(),ok=pick===q.answer,guess=!!r.guesses[i] && ok;
+      seen[id]=true;
+      const delay=record(x,{day,ts,runId:r.id,pick,ok,guess,error:r.errors[i],blank,exposed:r.seen[i]});
+      const a=activity[day] ||= {};
+      const act=a[q.part] ||= {n:0,ok:0,sec:0,delayed:0,delayedOK:0,first:0,firstOK:0};
+      if(!blank){
+        act.n++; if(ok)act.ok++;
+        if(delay){act.delayed++;if(ok&&!guess)act.delayedOK++;}
+        if(!r.seen[i]){act.first++;if(ok)act.firstOK++;}
+      }
+      act.sec+=r.times[i]||0;
+      if(r.times[i]>0)for(const d of [byPart[q.part],bySec[q.sec],byTopic[q.topicId]]){
+        d.seconds+=r.times[i];d.timedCount++;
+      }
+    }
+    for(const [id,x] of Object.entries(items)){
+      const q=Q[id];
+      if(x.trouble){const tags=misses[q.part] ||= {};tags[x.mistake]=(tags[x.mistake]||0)+1;}
+      for(const d of [byPart[q.part],bySec[q.sec],byTopic[q.topicId]]){
+        d.tries+=x.tries;d.correct+=x.correct;
+        if(x.first!==null){d.first++;if(x.first)d.firstOK++;}
+        d.delayed+=x.delayed;d.delayedOK+=x.delayedOK;
+        if(x.trouble)d.weak++;
+        if(x.due&&x.due<=today)d.due++;
+        if(x.tries){d.covered++;if(!q.form)d.bankSeen++;if(x.lastOK)d.latestOK++;}
+        if(x.streak>=2&&!x.trouble)d.stable++;
+      }
+    }
+    for(const t of Object.values(T))if(!byTopic[t.id].covered){
+      byPart[t.part].uncovered++;bySec[t.sec].uncovered++;
+    }
+    for(const p of parts)for(const k of Object.keys(byPart[0]))byPart[0][k]+=byPart[p.part][k];
+    misses[0]={};
+    for(const p of parts)for(const [key,n] of Object.entries(misses[p.part]||{}))misses[0][key]=(misses[0][key]||0)+n;
+    return {items,seen,bySec,byPart,byTopic,activity,mock:mock.reverse(),runs:runs.reverse(),misses,today};
+  }
+  function reviewOrder(m,part,filter='due'){
+    const xs=m.items;
+    return Object.keys(xs).filter(id=>!part||partOf(id)===part)
+      .filter(id=>filter==='trouble'?xs[id].trouble:filter==='guess'?xs[id].guess:filter==='omitted'?xs[id].omitted:
+        filter==='stable'?xs[id].streak>=2&&!xs[id].trouble:!!xs[id].due&&xs[id].due<=m.today)
+      .sort((a,b)=>Number(xs[b].trouble)-Number(xs[a].trouble)||xs[a].due.localeCompare(xs[b].due)
+        ||xs[b].missCount-xs[a].missCount||xs[a].lastAt-xs[b].lastAt);
+  }
+  // Use exam weight and a small prior to avoid overreacting to one lucky response.
+  function priority(m,sec) {
+    const s=m.bySec[sec.id];
+    const miss=(s.first-s.firstOK+s.delayed-s.delayedOK+1)/(s.first+s.delayed+3);
+    return sec.weight*(miss + s.uncovered/sec.topics.length*.55 + Math.min(.4,s.weak/Math.max(s.covered,4)));
+  }
+  function priorities(m,part) {
+    return [...P[part].sections].sort((a,b)=>priority(m,b)-priority(m,a));
+  }
+  function weightedPick(list,weights){
+    let x=random()*weights.reduce((a,b)=>a+b,0);
+    for(let i=0;i<list.length;i++){x-=weights[i];if(x<=0)return list[i];}
+    return list.at(-1);
+  }
+  function variants(m,ids,skip=[],limit=ROUND){
+    if(limit<=0)return [];
+    const used=new Set([...ids,...skip]), result=[];
+    for(const id of ids){
+      const choices=shuffle(T[Q[id].topicId].bank.filter(q=>!used.has(q)&&!m.seen[q]));
+      const other=choices.find(k=>Q[k].difficulty>=2)||choices[0];
+      if(other){result.push(other);used.add(other);}
+      if(result.length>=limit)break;
+    }
+    return result;
+  }
+  function dailySet(m,part,previous=[],count=ROUND){
+    const p=P[part], skip=new Set(previous);
+    const last=m.runs.find(r=>r.part===part&&!timed(r) && r.finish);
+    if(!previous.length && last && date(last.finish)===m.today) for(const id of last.ids)skip.add(id);
+    const due=reviewOrder(m,part).filter(id=>!skip.has(id));
+    const out=due.slice(0,Math.min(due.length>14?4:3,count));
+    // Test transfer with a different item on a recent mistake, even when the
+    // original is being held back for a later spaced attempt.
+    const recent=reviewOrder(m,part,'trouble').sort((a,b)=>m.items[b].lastMiss-m.items[a].lastMiss);
+    out.push(...variants(m,recent,[...skip,...out],Math.min(2,Math.max(0,count-out.length))));
+    const fresh=p.bank.filter(id=>!m.seen[id]&&!skip.has(id)&&!out.includes(id));
+    const topics=new Set(out.map(id=>Q[id].topicId));
+    const weights=Object.fromEntries(p.sections.map(sec=>[sec.id,priority(m,sec)/sec.bank.length]));
+    while(out.length<count && fresh.length){
+      const prev=Q[out.at(-1)];
+      const w=fresh.map(id=>{
+        const q=Q[id],s=m.byTopic[q.topicId];
+        return weights[q.sec]*(s.covered?1:3)*(topics.has(q.topicId) ? .09 : 1)
+          *(q.sec===prev?.sec ? .4 : 1)*(q.kind==='case'?1.5:1);
+      });
+      const pick=weightedPick(fresh,w);out.push(pick);topics.add(Q[pick].topicId);fresh.splice(fresh.indexOf(pick),1);
+    }
+    const oldest=shuffle(p.bank.filter(id=>!skip.has(id))).sort((a,b)=>
+      (m.items[a]?.lastAt||0)-(m.items[b]?.lastAt||0));
+    return [...new Set([...out,...due,...oldest])].slice(0,count);
+  }
+
+  // The plan uses actual available days, never a fixed time percentage of the
+  // syllabus. Short sessions and full-length rehearsals are separate commitments.
+  function studyPlan(state,m,part) {
+    if(!part)return jointPlan(state,m);
+    const p=P[part],plan=state.plans[part],today=m.today;
+    const end=plan.exam||add(plan.start,plan.weeks*7);
+    const daysLeft=span(today,end);
+    const dates=[];
+    const maxDays=clamp(daysLeft,0,730);
+    for(let i=0;i<maxDays;i++){
+      const day=add(today,i);
+      if(plan.days.includes(weekday(day)))dates.push(day);
+    }
+    const finished=m.mock.filter(r=>r.part===part);
+    const exams=finished.filter(r=>r.mode==='paper'||r.mode==='full');
+    const independent=exams.filter(r=>r.seen.every(s=>!s));
+    const recent=independent.filter(r=>span(date(r.finish),today)<=45).slice(0,2).map(r=>({r,...report(r)}));
+    const s=m.byPart[part],skipped=s.uncovered,coverage=p.topics.length-skipped;
+    const pace=s.timedCount>=7?clamp(s.seconds/s.timedCount,35,120):72;
+    // ~35 seconds per answer for feedback in addition to personal reading time.
+    const roundMins=Math.ceil((pace+35)*ROUND/60);
+    const rounds=Math.max(1,Math.floor(plan.minutes/roundMins));
+    const limit=roundMins>plan.minutes?Math.max(1,Math.floor(60*plan.minutes/(pace+35))):rounds*ROUND;
+    const act=m.activity[today]?.[part]?.n||0;
+    const due=reviewOrder(m,part);
+    const need=Object.fromEntries(p.sections.map(sec=>{
+      const per=sec.weight*p.questions/100;
+      const a=m.bySec[sec.id];
+      return [sec.id, Math.max(a.uncovered,Math.ceil(per)-a.covered,0)];
+    }));
+    const prior=priorities(m,part);
+    // Backward scheduling leaves time after each full test to review mistakes.
+    // Suggest dates only. If there isn't enough space, don't pretend a full test fits.
+    const rehearsals=[];
+    let latest=Number.NEGATIVE_INFINITY;
+    for(let i=0;i<2-Math.min(2,recent.length);i++){
+      const target=add(end,i===0?-4:-12);
+      const options=dates.filter(d=>span(d,end)>=2 && span(d,end)>latest+4 && !finished.some(r=>date(r.finish)===d));
+      options.sort((a,b)=>Math.abs(span(target,a))-Math.abs(span(target,b))||a.localeCompare(b));
+      const d=options.find(d=>!rehearsals.includes(d));
+      if(!d)break;
+      rehearsals.push(d);
+      latest=span(d,end);
+    }
+    rehearsals.sort();
+    const candidates=Object.entries(m.items).filter(([id,x])=>Q[id].part===part&&x.due&&x.due<end);
+    const required=Object.values(need).reduce((a,b)=>a+b,0)+candidates.length;
+    const available=Math.max(0,(dates.length-rehearsals.length)*limit-(dates.includes(today)&&!rehearsals.includes(today)?Math.min(limit,act):0));
+    const stage=daysLeft<=0?(plan.exam?'exam':'ended'):daysLeft<=3?'light'
+      :daysLeft<=14||(!skipped&&s.covered>=p.questions)?'examPrep'
+      :coverage<p.topics.length/3?'diagnose':skipped?'breadth':'deepen';
+    const studiedToday=dates.includes(today);
+    const scheduledCount=limit;
+    const todayGoal=rehearsals.includes(today)?p.questions:studiedToday&&stage!=='light'?limit:Math.min(ROUND,limit);
+    const extraTime=Math.max(0,p.minutes-plan.minutes);
+    const week=[];
+    let step=0;
+    for(let i=0;i<7;i++){
+      const d=add(today,i),delta=span(d,end);
+      const exam=rehearsals.indexOf(d);
+      const load=candidates.filter(([,x])=>i===0?x.due<=today:x.due===d).length;
+      const target=prior[step%prior.length];
+      const type=delta<0?'after':!delta?(plan.exam?'exam':'end'):!dates.includes(d)?'rest':
+        exam!==-1?'mock':delta<=3?'light':
+        rehearsals.some(day=>span(day,d)>0 && !dates.some(dd=>dd>day&&dd<d))?'post':
+        load>=ROUND?'due':i===0?'daily':'domain';
+      if(['domain','daily'].includes(type))step++;
+      week.push({d,type,sec:target.id,load,exam});
+    }
+    // Practice criteria below are intentionally conservative learning targets,
+    // never a conversion to an IIA score or pass probability.
+    const recall=Object.entries(m.activity).filter(([day])=>span(day,today)<28 && day<=today)
+      .reduce((a,[,v])=>({ok:a.ok+(v[part]?.delayedOK||0),n:a.n+(v[part]?.delayed||0)}),{ok:0,n:0});
+    const nRecall=Math.min(30,Math.ceil(p.questions/5));
+    const weakSections=p.sections.filter(sec=>recent.length &&
+      recent.some(r=>{const x=r.section[sec.id];return x && x.ok/x.n<.7;}));
+    const repeated=recent.length===2&&recent.every(r=>r.all.ok/r.all.n>=.8&&r.all.blank===0);
+    const evidence=[
+      {key:'coverage',met:!skipped,score:coverage,total:p.topics.length},
+      {key:'recall',met:recall.n>=nRecall&&ratio(recall.ok,recall.n)>=.8,score:recall.ok,total:recall.n,min:nRecall},
+      {key:'papers',met:repeated,score:recent.filter(r=>r.all.ok/r.all.n>=.8&&!r.all.blank).length,total:2},
+      {key:'balance',met:recent.length===2&&!weakSections.length,score:recent.length?p.sections.length-weakSections.length:0,total:p.sections.length}
+    ];
+    return {plan,end,stage,dates,daysLeft,limit,scheduledCount,roundMins,rounds,act,coverage,skipped,due,
+      need,prior,required,available,evidence,recent,weakSections,independent,rehearsals,extraTime,week,todayGoal,
+      fullLength:exams,studiedToday,ready:evidence.every(e=>e.met)};
+  }
+
+  const focusParts=(state,today)=>parts.filter(p=>{
+    const plan=state.plans[p.part];return !plan.done&&(!plan.exam||plan.exam>today);
+  });
+  function splitStudy(state,m,count=ROUND,day=m.today) {
+    const available=focusParts(state,day);
+    const active=available.length?available:parts;
+    const total=active.reduce((n,p)=>n+p.questions,0);
+    const weights=active.map(p=>{
+      const k=p.part,plan=state.plans[k],s=m.byPart[k];
+      const remaining=plan.exam?span(day,plan.exam):120;
+      const urgency=remaining<=4?2.3:remaining<=14?1.8:remaining<=30?1.45:1;
+      const gaps=s.uncovered/p.topics.length;
+      const risk=(s.first-s.firstOK+1)/(s.first+3);
+      const pressure=Math.min(1,s.due/14);
+      const backlog=Math.max(0,(m.byPart[0].tries*p.questions/total-s.tries)/Math.max(14,m.byPart[0].tries));
+      return p.questions*urgency*(1+gaps*.5+risk*.65+pressure*.55+backlog);
+    });
+    const sum=weights.reduce((a,b)=>a+b,0);
+    const quotas=weights.map((w,i)=>({k:active[i].part,n:count>=active.length?1:0,w:w*count/sum}));
+    for(let i=quotas.reduce((n,v)=>n+v.n,0);i<count;i++){
+      const next=[...quotas].sort((a,b)=>(b.w-b.n)-(a.w-a.n))[0];
+      next.n++;
+    }
+    return Object.fromEntries(quotas.map(x=>[x.k,x.n]));
+  }
+  function sessionSet(state,m,part,previous=[],count=ROUND) {
+    if(part)return dailySet(m,part,previous,count);
+    const split=splitStudy(state,m,count),rows=[];
+    const last=m.runs.find(r=>r.finish&&!timed(r)&&date(r.finish)===m.today);
+    const skip=previous.length?previous:last?.ids||[];
+    for(const [k,n] of Object.entries(split))if(n)rows.push(dailySet(m,+k,skip,n));
+    const out=[];
+    while(rows.some(row=>row.length)){
+      const avail=shuffle(rows.filter(row=>row.length));
+      avail.sort((a,b)=>Number(Q[a[0]].part===Q[out.at(-1)]?.part)-Number(Q[b[0]].part===Q[out.at(-1)]?.part)||b.length-a.length);
+      out.push(avail[0].shift());
+    }
+    return out;
+  }
+  function jointPlan(state,m) {
+    const today=m.today,plan=state.plans[0],split=splitStudy(state,m);
+    const per=parts.map(p=>({...studyPlan(state,m,p.part),part:p.part}));
+    const left=focusParts(state,today).map(p=>p.part),active=per.filter(x=>left.includes(x.part));
+    const end=active.map(v=>v.end).sort().at(-1)||today;
+    const daysLeft=span(today,end), dates=[];
+    for(let i=0;i<clamp(daysLeft,0,730);i++) {
+      const day=add(today,i);
+      if(plan.days.includes(weekday(day))&&active.some(x=>x.end>day))dates.push(day);
+    }
+    const s=m.byPart[0],due=reviewOrder(m,0).filter(id=>left.includes(Q[id].part));
+    const roundMins=Math.ceil(((s.timedCount>=7?clamp(s.seconds/s.timedCount,35,120):72)+35)*ROUND/60);
+    const rounds=Math.max(1,Math.floor(plan.minutes/roundMins));
+    const limit=roundMins>plan.minutes?Math.max(1,Math.floor(plan.minutes*ROUND/roundMins)):rounds*ROUND;
+    const act=Object.values(m.activity[today]||{}).reduce((n,v)=>n+v.n,0);
+    const rehearsals=[],reserved=[];
+    const requests=active.flatMap(x=>Array.from({length:Math.max(0,2-x.recent.length)},(_,i)=>
+      ({part:x.part,end:x.end,index:i,target:add(x.end,-4-14*i)})))
+      .sort((a,b)=>a.target.localeCompare(b.target)||a.part-b.part);
+    const past=m.mock.filter(r=>r.mode!=='quick').map(r=>date(r.finish));
+    for(const v of requests){
+      const possible=dates.filter(d=>span(d,v.end)>=2&&span(d,v.end)<=44&&
+        past.every(dt=>Math.abs(span(dt,d))>=2)&&
+        reserved.every(r=>Math.abs(span(d,r.d))>=(v.part===r.part?5:2)));
+      const d=possible.sort((a,b)=>Math.abs(span(v.target,a))-Math.abs(span(v.target,b))||a.localeCompare(b))[0];
+      if(d){reserved.push({d,part:v.part});rehearsals.push(d);}
+    }
+    reserved.sort((a,b)=>a.d.localeCompare(b.d));rehearsals.sort();
+    const missed=requests.length-rehearsals.length;
+    const required=active.reduce((n,x)=>n+x.required,0);
+    const capacity=dates.map(d=>({d,n:rehearsals.includes(d)?0:Math.max(0,limit-(d===today?act:0))}));
+    const available=capacity.reduce((n,v)=>n+v.n,0);
+    // Capacity must be sufficient before each individual exam as well as overall.
+    const short=active.map(x=>({part:x.part,missing:active.filter(a=>a.end<=x.end).reduce((n,a)=>n+a.required,0)-
+      capacity.filter(v=>v.d<x.end).reduce((n,v)=>n+v.n,0)})).sort((a,b)=>b.missing-a.missing)[0];
+    const prior=active.map(x=>x.prior[0]).sort((a,b)=>priority(m,b)-priority(m,a));
+    const focus=active.slice().sort((a,b)=>a.end.localeCompare(b.end)||split[b.part]-split[a.part])[0];
+    const stage=!focus?'ended':focus.stage;
+    const coverage=P[0].topics.length-s.uncovered,skipped=s.uncovered;
+    const studiedToday=dates.includes(today);
+    const todaySlot=reserved.find(v=>v.d===today);
+    const todayGoal=todaySlot?P[todaySlot.part].questions:studiedToday?limit:Math.min(limit,ROUND);
+    const week=[];
+    const events=per.filter(x=>x.plan.exam&&!x.plan.done);
+    for(let i=0;i<7;i++) {
+      const d=add(today,i);
+      const exam=events.find(x=>x.end===d),mock=reserved.find(r=>r.d===d);
+      const after=reserved.find(r=>r.d<d&&!dates.some(dd=>dd>r.d&&dd<d));
+      const load=Object.entries(m.items).filter(([id,x])=>left.includes(Q[id].part)&&x.due&&(i===0?x.due<=today:x.due===d)).length;
+      const type=exam?'exam':d>=end?'after':!dates.includes(d)?'rest':mock?'mock':
+        after?'post':load>=ROUND?'due':i===0?'daily':'joint';
+      const k=exam?.part||mock?.part||after?.part||focus?.part||1;
+      week.push({d,type,part:k,sec:per[k-1].prior[0].id,load,split:splitStudy(state,m,ROUND,d)});
+    }
+    return {plan,end,stage,dates,daysLeft,limit,rounds,roundMins,act,coverage,skipped,due,prior,required,
+      available,missed,short,per,focus,split,reserved,rehearsals,week,todayGoal,studiedToday,
+      ready:!!active.length&&active.every(x=>x.ready)};
+  }
+
+  function newPaperCount(m,part){
+    const targets=allocate(part,P[part].questions);
+    return P[part].sections.reduce((n,s)=>n+Math.min(targets[s.id],s.bank.filter(id=>!m.seen[id]).length),0);
+  }
+  function itemLabel(text,order) {
+    return String(text||'').replace(/(选项\s*)([A-D])(?![a-zA-Z])/g,(_,p,l)=>p+'ABCD'[order.indexOf(String('ABCD'.indexOf(l)))]);
+  }
+  function cleanWhy(text,idx,order) {
+    const s=String(text||'').replace(new RegExp('^'+ 'ABCD'[idx]+'[\\s.、:：\\-]+'), '')
+      .replace(/^(正确|错误|对|错)[：:]\s*/,'');
+    return itemLabel(s,order);
+  }
+
+  return {parts,P,S,T,Q,forms,date,validDay,add,span,weekday,shuffle,pct,ratio,clamp,clocks,ROUND,stat,
+    modes,choiceOrder,own,positive,picked,timed,defaultPlan,initial,makeRun,remaining,allocate,
+    paperIds,mockSet,report,analyze,reviewOrder,priority,priorities,variants,dailySet,studyPlan,
+    focusParts,jointPlan,splitStudy,sessionSet,newPaperCount,itemLabel,cleanWhy,intervals};
+}
+if (typeof module !== 'undefined') module.exports = createEngine;
