@@ -31,7 +31,7 @@ def cases():
         for loc,t in rows(f):
             assert len(t)==12, f'{loc}: expected 12 fields, got {len(t)}'
             uid,diff,ref,stem,*tail=t
-            assert re.fullmatch(r'[1-3][A-D][1-9]\d*-[ABT]\d{2}',uid),f'{loc}: bad id {uid}'
+            assert re.fullmatch(r'[1-3][A-D][1-9]\d*-[ABCT]\d{2}',uid),f'{loc}: bad id {uid}'
             tid,suffix=uid.split('-')
             form=suffix[0]
             pos=(int(suffix[1:])+sum(ord(c) for c in tid)+ord(form))%4
