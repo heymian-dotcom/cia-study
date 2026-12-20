@@ -271,10 +271,12 @@ window.CIA_DECISIONS = {
     ["适用条款、政策与检查表","06 07 12 A3 B1 C4 LC03","14.1 13.4","去年的检查表覆盖本地业务。今年增加跨境销售，须先核实新政策的适用范围和生效日，再更新项目。全表打勾不能证明新义务已覆盖。","A checklist built for domestic sales may omit new cross-border duties. Verify which requirements applied on each transaction date before relying on completed checks."]
   ],
   "2B2": [
-    ["充分性及相关性","01 02 T1 A2 A5 B1 B4 C1 C4 C6 Sc1 LA02 LA03 LB01 LB03 LC01 LT01 Pc1 Pc2","14.1","一千张送货单能支持交货事实。要判断价格是否获批，仍须取得价目表、合同和相关审批。","A thousand delivery notes may support delivery. To test price authorization, obtain price schedules, contracts and applicable approvals."],
-    ["独立来源与可靠性","03 04 08 A1 A3 A6 B2 B3 B6 C2 C3 Sc2 LA01 LA04 LA05 LB02 LB04 LB05 LC02 LT02","14.1 4.3","同一封银行回函，由审计师控制收发通常较可靠。若经出纳转寄，要核实来源及内容是否完整。","An auditor-controlled bank confirmation is generally more reliable. For one forwarded by the cashier, verify provenance and completeness."],
+    ["相关性与证据覆盖","02 T1 A2 B1 C1 C4 Sc1 LA02 LA03 LB01 LC01 LT01","14.1","一千张送货单能支持交货事实。要判断价格是否获批，仍须取得价目表、合同和相关审批。","A thousand delivery notes may support delivery. To test price authorization, obtain price schedules, contracts and applicable approvals."],
+    ["独立来源与可靠性","03 04 08 A1 A6 B2 C3 LA01 LA05 LB02 LB05 LC02 LT02","14.1 4.3","同一封银行回函，由审计师控制收发通常较可靠。若经出纳转寄，要核实来源及内容是否完整。","An auditor-controlled bank confirmation is generally more reliable. For one forwarded by the cashier, verify provenance and completeness."],
     ["抽样选择与抽样风险","05 06 07 09 10 11 B5 LC03 LC04","14.1","样本恰好遗漏违规项目属抽样风险。已抽到却因程序选错而没有发现，属非抽样风险。","A sample missing the exceptions by chance creates sampling risk. Missing an exception already selected because the procedure was flawed is nonsampling risk."],
-    ["推断与证据界限","12 A4 C5 LC05 LT03 LT04 Pc3","14.1 14.2","只测试高风险地区，发现率可描述这些样本。不能直接用这个比率估算所有地区的错误总量。","The exception rate in selected high-risk regions describes those tests. It cannot directly estimate errors across all regions."]
+    ["推断与证据界限","12 A4 C5 LC05 LT03 LT04","14.1 14.2","只测试高风险地区，发现率可描述这些样本。不能直接用这个比率估算所有地区的错误总量。","The exception rate in selected high-risk regions describes those tests. It cannot directly estimate errors across all regions."],
+    ["重做测试所需的证据","01 A5 B4 C6 LB03 Pc1 Pc2 Pc3","14.1 14.6","底稿只保留测试代码和原始档案，复核人却得出不同的逾期天数。还要保留适用规则、外部参数、例外处理及版本，才能重做判断。","Two reviewers run the same code on the same file but calculate different late days. Keep the applicable rules, versioned parameters and exception decisions so the test can be repeated."],
+    ["核实数据总体与提取逻辑","A3 B3 B6 C2 Sc2 LA04 LB04","14.1","导出总额与总账相符，仍可能一笔重列、一笔同额遗漏。比对来源的唯一标识、笔数及正负金额小计，并验证日期和筛选条件。","A duplicate and an omission can offset each other in the net amount. Match unique IDs, counts and totals by sign to the source and verify date and filter logic."]
   ],
   "2B3": [
     ["持续监控与独立评价","01 12 A4 B4 LA04 LB03 LC01 LT01","THREE_LINES","业务部门每天处理异常付款提示，属于管理监控。内审另行验证规则是否遗漏重要异常，才提供独立评价。","Operations handling daily payment alerts performs monitoring. Internal audit independently testing whether the rules miss material exceptions provides assurance."],
