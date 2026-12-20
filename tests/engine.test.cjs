@@ -248,3 +248,48 @@ test('16 weeks of frequent misses still cover all decisions without repeating an
   for(const p of local.parts)for(const sec of p.sections)assert.ok(m.bySec[sec.id].covered>=local.allocate(p.part,p.questions)[sec.id]);
   assert.ok(m.checks.length&&m.byPart[0].delayed);
 });
+
+test('the full calendar excludes exam days and splits weekday capacity and dated meetings without conflicts',()=>{
+  const s=state();s.plans[0].days=[1,3,5,6];
+  [60,71,90].forEach((n,i)=>s.plans[i+1].exam=E.add(day,n));
+  const m=E.analyze(s,day),p=E.jointPlan(s,m),weeks=E.studyWeeks(s,m,0,p);
+  assert.equal(p.reserved.length,6);assert.equal(p.missed,0);
+  for(const k of [1,2,3]){
+    const d=s.plans[k].exam;assert.ok(!p.dates.includes(d));
+    assert.equal(weeks.flatMap(w=>w.exams).filter(x=>x.part===k).length,1);
+    assert.deepEqual(p.reserved.filter(x=>x.part===k).map(v=>v.supply),['A','B']);
+    for(const x of p.reserved){
+      assert.notEqual(x.d,E.add(d,-1));assert.notEqual(x.d,d);
+      assert.ok(s.plans[0].days.includes(E.weekday(x.d)));
+      if(x.part===k)assert.ok(E.span(x.d,d)>=2&&E.span(x.d,d)<45);
+      assert.equal(p.capacity.find(v=>v.d===x.d).n,0);
+    }
+  }
+  for(const [i,x] of p.reserved.entries())for(const other of p.reserved.slice(i+1)){
+    assert.ok(E.span(x.d,other.d)>=(x.part===other.part?5:2));
+  }
+  assert.equal(p.available,weeks.reduce((n,w)=>n+w.n,0));
+  assert.equal(p.reserved.length,weeks.flatMap(w=>w.mocks).length);
+  for(const w of weeks)assert.equal(w.n,Object.values(w.focus).reduce((n,a)=>n+a,0));
+});
+test('failed rehearsals need fresh evidence, a submitted mock links to next study day, and repeated scores do not qualify',()=>{
+  const s=state();s.plans[1].exam=E.add(day,33);
+  const run=(f,d,ok)=>{
+    const m=E.analyze(s,E.add(day,d)),ids=E.paperIds(1,f);
+    const r=E.makeRun(ids,1,'paper',{now:ts(d),form:f,seen:m.seen});
+    r.answers=ids.map(id=>(E.Q[id].answer+(ok?0:1))%4);r.finish=r.deadline;
+    s.runs[r.id]=r;s.used[1+f]=r.start;return r;
+  };
+  const first=run('A',0,false);
+  const at=i=>E.studyPlan(s,E.analyze(s,E.add(day,i)),1);
+  assert.equal(at(0).week[0].type,'completed');
+  assert.equal(at(1).week[0].type,'post');assert.equal(at(1).week[0].reportId,first.id);
+  assert.equal(at(1).reserved.length,2);assert.equal(at(1).reserved[0].supply,'B');
+  assert.ok(at(1).reserved[0].d>=E.add(day,5));
+  run('A',6,true);assert.equal(at(7).recent.length,1);
+  run('B',11,true);assert.equal(at(12).reserved.length,1);
+  if(E.forms.includes('C')){
+    assert.equal(at(12).reserved[0].supply,'C');run('C',18,true);
+    assert.equal(at(19).reserved.length,0);assert.ok(at(19).evidence[2].met&&at(19).evidence[3].met);
+  }
+});

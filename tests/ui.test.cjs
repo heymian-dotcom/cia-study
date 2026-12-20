@@ -302,3 +302,11 @@ test('delayed new scenarios are accessible from the plan and count separately fr
   answer();click('next');assert.match($('.result').textContent,/換情境再答/);
   nav('plan?tab=progress');assert.ok($('#content').textContent.includes(original+' → '+r.ids[0]));
 });
+
+test('full calendar tab renders six distinct mocks, excludes them from in-day goals and starts a daily set',t=>{
+  const {click,all,run,$}=fixture(t,{route:'plan'});
+  click('plan-tab','calendar');assert.equal(all('.week-line').length,16);
+  assert.equal(all('.week-line a[href*="exam?part="]').length,6);
+  assert.ok($('.weekly-list').textContent.includes('模擬卷'));
+  click('daily',0);assert.equal(run().ids.length,7);
+});

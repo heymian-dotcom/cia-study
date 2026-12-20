@@ -400,23 +400,79 @@ function createEngine(data, random = Math.random) {
     return {roundMins:Math.ceil(seconds/60),rounds,
       limit:rounds?rounds*ROUND:Math.max(1,Math.floor(minutes*60/(answer+35)))};
   }
-  // The plan uses actual available days, never a fixed time percentage of the
-  // syllabus. Short sessions and full-length rehearsals are separate commitments.
+  function studyDates(state,plan,today,end){
+    const dates=[],blocked=new Set(parts.map(p=>state.plans[p.part]).filter(x=>!x.done&&x.exam).map(x=>x.exam));
+    for(let i=0;i<clamp(span(today,end),0,730);i++){
+      const d=add(today,i);
+      if(plan.days.includes(weekday(d))&&!blocked.has(d))dates.push(d);
+    }
+    return dates;
+  }
+  // Full rehearsals use separate time. A low score still needs another fresh
+  // attempt. Repeated forms can train pacing but cannot replace unseen evidence.
+  function timetable(state,m,active,dates,plan,limit,act){
+    const actual=parts.map(p=>state.plans[p.part]).filter(x=>x.exam&&!x.done).map(x=>x.exam);
+    const requests=[],reserved=[],past=m.mock.filter(r=>r.mode!=='quick').map(r=>({d:date(r.finish),part:r.part,id:r.id}));
+    const supplies={};
+    for(const x of active){
+      const k=x.part;
+      let n=2;
+      for(const test of x.recent){
+        if(span(date(test.r.finish),x.end)>=45||test.all.blank||test.all.ok/test.all.n<.8||
+           Object.values(test.section).some(s=>s.ok/s.n<.7))break;
+        n--;
+      }
+      supplies[k]=forms.filter(f=>{
+        const ids=paperIds(k,f);
+        return !state.used[k+f]&&ids.length===P[k].questions&&ids.every(id=>!m.seen[id]);
+      });
+      if(newPaperCount(m,k)===P[k].questions)supplies[k].push('pool');
+      for(let i=0;i<n;i++){
+        const lead=n===2&&i===0?33:14;
+        requests.push({part:k,end:x.end,target:add(x.end,-lead)});
+      }
+    }
+    requests.sort((a,b)=>a.target.localeCompare(b.target)||a.part-b.part);
+    for(const v of requests){
+      const possible=dates.filter(d=>span(d,v.end)>=2&&span(d,v.end)<45&&
+        !actual.includes(add(d,1))&&
+        past.every(r=>Math.abs(span(r.d,d))>=(v.part===r.part?5:2))&&
+        reserved.every(r=>Math.abs(span(d,r.d))>=(v.part===r.part?5:2)));
+      const d=possible.sort((a,b)=>Math.abs(span(v.target,a))-Math.abs(span(v.target,b))||a.localeCompare(b))[0];
+      if(d)reserved.push({d,part:v.part});
+    }
+    reserved.sort((a,b)=>a.d.localeCompare(b.d));
+    for(const slot of reserved)slot.supply=supplies[slot.part].shift()||'repeat';
+    const rehearsals=reserved.map(v=>v.d),post={},doneToday=past.find(r=>r.d===m.today);
+    for(const event of [...past,...reserved]){
+      if(span(event.d,m.today)>8)continue;
+      for(let j=1;j<=8;j++){
+        const next=add(event.d,j);
+        if(!plan.days.includes(weekday(next))||actual.includes(next)||rehearsals.includes(next))continue;
+        if(dates.includes(next)&&active.some(x=>x.part===event.part&&next<x.end))post[next]=event;
+        break;
+      }
+    }
+    const capacity=dates.map(d=>{
+      const rest=rehearsals.includes(d)||d===m.today&&doneToday;
+      const light=active.every(x=>span(d,x.end)<=3);
+      return {d,n:rest?0:Math.max(0,(light?Math.min(ROUND,limit):limit)-(d===m.today?act:0))};
+    });
+    const available=capacity.reduce((n,v)=>n+v.n,0);
+    return {reserved,rehearsals,capacity,available,post,doneToday,missed:requests.length-reserved.length};
+  }
+  // The minimum counts current commitments. A separate estimate reserves
+  // two successful later reviews per new decision without forecasting scores.
   function studyPlan(state,m,part) {
     if(!part)return jointPlan(state,m);
     const p=P[part],plan=state.plans[part],today=m.today;
     const end=plan.exam||add(plan.start,plan.weeks*7);
     const daysLeft=span(today,end);
-    const dates=[];
-    const maxDays=clamp(daysLeft,0,730);
-    for(let i=0;i<maxDays;i++){
-      const day=add(today,i);
-      if(plan.days.includes(weekday(day)))dates.push(day);
-    }
+    const dates=plan.done?[]:studyDates(state,plan,today,end);
     const finished=m.mock.filter(r=>r.part===part);
     const exams=finished.filter(r=>r.mode==='paper'||r.mode==='full');
     const independent=exams.filter(r=>r.seen.every(s=>!s));
-    const recent=independent.filter(r=>span(date(r.finish),today)<=45).slice(0,2).map(r=>({r,...report(r)}));
+    const recent=independent.filter(r=>date(r.finish)<=today&&span(date(r.finish),today)<45).slice(0,2).map(r=>({r,...report(r)}));
     const s=m.byPart[part],skipped=s.uncovered,coverage=p.topics.length-skipped;
     const {roundMins,rounds,limit}=sessionTime(s,plan.minutes);
     const act=m.activity[today]?.[part]?.n||0;
@@ -427,30 +483,16 @@ function createEngine(data, random = Math.random) {
       return [sec.id,Math.max(scope-a.decisions,target[sec.id]-a.covered,0)];
     }));
     const prior=priorities(m,part);
-    // Backward scheduling leaves time after each full test to review mistakes.
-    // Suggest dates only. If there isn't enough space, don't pretend a full test fits.
-    const rehearsals=[];
-    let latest=Number.NEGATIVE_INFINITY;
-    for(let i=0;i<2-Math.min(2,recent.length);i++){
-      const target=add(end,i===0?-4:-12);
-      const options=dates.filter(d=>span(d,end)>=2 && span(d,end)>latest+4 && !finished.some(r=>date(r.finish)===d));
-      options.sort((a,b)=>Math.abs(span(target,a))-Math.abs(span(target,b))||a.localeCompare(b));
-      const d=options.find(d=>!rehearsals.includes(d));
-      if(!d)break;
-      rehearsals.push(d);
-      latest=span(d,end);
-    }
-    rehearsals.sort();
+    const appointments=timetable(state,m,plan.done||daysLeft<=0?[]:[{part,end,recent}],dates,plan,limit,act);
+    const {rehearsals,doneToday,post}=appointments;
     const candidates=Object.entries(m.items).filter(([id,x])=>Q[id].part===part&&x.due&&x.due<end);
     const required=Object.values(need).reduce((a,b)=>a+b,0)+candidates.length;
-    const available=Math.max(0,(dates.length-rehearsals.length)*limit-(dates.includes(today)&&!rehearsals.includes(today)?Math.min(limit,act):0));
-    const stage=daysLeft<=0?(plan.exam?'exam':'ended'):daysLeft<=3?'light'
-      :daysLeft<=14||(!skipped&&s.covered>=p.questions)?'examPrep'
+    const reinforced=required+(p.tags.length-s.decisions)*2+candidates.filter(([,x])=>!x.streak).length;
+    const stage=plan.done?'ended':daysLeft<=0?(plan.exam&&daysLeft===0?'exam':'ended'):daysLeft<=3?'light'
+      :daysLeft<=14||(!skipped&&s.decisions===p.tags.length)?'examPrep'
       :coverage<p.topics.length/3?'diagnose':skipped?'breadth':'deepen';
-    const studiedToday=dates.includes(today);
-    const scheduledCount=limit;
-    const todayGoal=rehearsals.includes(today)?p.questions:studiedToday&&stage!=='light'?limit:Math.min(ROUND,limit);
-    const extraTime=Math.max(0,p.minutes-plan.minutes);
+    const studiedToday=dates.includes(today)&&!plan.done;
+    const todayGoal=rehearsals.includes(today)||doneToday?.part===part?p.questions:studiedToday&&stage!=='light'?limit:Math.min(ROUND,limit);
     const week=[];
     let step=0;
     for(let i=0;i<7;i++){
@@ -458,12 +500,12 @@ function createEngine(data, random = Math.random) {
       const exam=rehearsals.indexOf(d);
       const load=candidates.filter(([,x])=>i===0?x.due<=today:x.due===d).length;
       const target=prior[step%prior.length];
-      const type=delta<0?'after':!delta?(plan.exam?'exam':'end'):!dates.includes(d)?'rest':
-        exam!==-1?'mock':delta<=3?'light':
-        rehearsals.some(day=>span(day,d)>0 && !dates.some(dd=>dd>day&&dd<d))?'post':
+      const type=plan.done||delta<0?'after':!delta?(plan.exam?'exam':'end'):
+        !i&&doneToday?.part===part?'completed':!dates.includes(d)?'rest':
+        exam!==-1?'mock':post[d]?'post':delta<=3?'light':
         load>=ROUND?'due':i===0?'daily':'domain';
       if(['domain','daily'].includes(type))step++;
-      week.push({d,type,sec:target.id,load,exam});
+      week.push({d,type,sec:target.id,load,exam,reportId:type==='completed'?doneToday.id:post[d]?.id});
     }
     // Practice criteria below are intentionally conservative learning targets,
     // never a conversion to an IIA score or pass probability.
@@ -479,8 +521,8 @@ function createEngine(data, random = Math.random) {
       {key:'papers',met:repeated,score:recent.filter(r=>r.all.ok/r.all.n>=.8&&!r.all.blank).length,total:2},
       {key:'balance',met:recent.length===2&&!weakSections.length,score:recent.length?p.sections.length-weakSections.length:0,total:p.sections.length}
     ];
-    return {plan,end,stage,dates,daysLeft,limit,scheduledCount,roundMins,rounds,act,coverage,skipped,due,
-      need,prior,required,available,evidence,recent,weakSections,independent,rehearsals,extraTime,week,todayGoal,
+    return {plan,end,stage,dates,daysLeft,limit,roundMins,rounds,act,coverage,skipped,due,
+      need,prior,required,reinforced,evidence,recent,weakSections,independent,week,todayGoal,...appointments,
       fullLength:exams,studiedToday,ready:evidence.every(e=>e.met)};
   }
 
@@ -528,31 +570,14 @@ function createEngine(data, random = Math.random) {
     const per=parts.map(p=>({...studyPlan(state,m,p.part),part:p.part}));
     const left=focusParts(state,today).map(p=>p.part),active=per.filter(x=>left.includes(x.part));
     const end=active.map(v=>v.end).sort().at(-1)||today;
-    const daysLeft=span(today,end), dates=[];
-    for(let i=0;i<clamp(daysLeft,0,730);i++) {
-      const day=add(today,i);
-      if(plan.days.includes(weekday(day))&&active.some(x=>x.end>day))dates.push(day);
-    }
+    const daysLeft=span(today,end),dates=studyDates(state,plan,today,end);
     const s=m.byPart[0],due=reviewOrder(m,0).filter(id=>left.includes(Q[id].part));
     const {roundMins,rounds,limit}=sessionTime(s,plan.minutes);
     const act=Object.values(m.activity[today]||{}).reduce((n,v)=>n+v.n,0);
-    const rehearsals=[],reserved=[];
-    const requests=active.flatMap(x=>Array.from({length:Math.max(0,2-x.recent.length)},(_,i)=>
-      ({part:x.part,end:x.end,index:i,target:add(x.end,-4-14*i)})))
-      .sort((a,b)=>a.target.localeCompare(b.target)||a.part-b.part);
-    const past=m.mock.filter(r=>r.mode!=='quick').map(r=>date(r.finish));
-    for(const v of requests){
-      const possible=dates.filter(d=>span(d,v.end)>=2&&span(d,v.end)<=44&&
-        past.every(dt=>Math.abs(span(dt,d))>=2)&&
-        reserved.every(r=>Math.abs(span(d,r.d))>=(v.part===r.part?5:2)));
-      const d=possible.sort((a,b)=>Math.abs(span(v.target,a))-Math.abs(span(v.target,b))||a.localeCompare(b))[0];
-      if(d){reserved.push({d,part:v.part});rehearsals.push(d);}
-    }
-    reserved.sort((a,b)=>a.d.localeCompare(b.d));rehearsals.sort();
-    const missed=requests.length-rehearsals.length;
+    const appointments=timetable(state,m,active,dates,plan,limit,act);
+    const {reserved,capacity,doneToday,post}=appointments;
     const required=active.reduce((n,x)=>n+x.required,0);
-    const capacity=dates.map(d=>({d,n:rehearsals.includes(d)?0:Math.max(0,limit-(d===today?act:0))}));
-    const available=capacity.reduce((n,v)=>n+v.n,0);
+    const reinforced=active.reduce((n,x)=>n+x.reinforced,0);
     // Capacity must be sufficient before each individual exam as well as overall.
     const short=active.map(x=>({part:x.part,missing:active.filter(a=>a.end<=x.end).reduce((n,a)=>n+a.required,0)-
       capacity.filter(v=>v.d<x.end).reduce((n,v)=>n+v.n,0)})).sort((a,b)=>b.missing-a.missing)[0];
@@ -561,23 +586,50 @@ function createEngine(data, random = Math.random) {
     const stage=!focus?'ended':focus.stage;
     const coverage=P[0].topics.length-s.uncovered,skipped=s.uncovered;
     const studiedToday=dates.includes(today);
-    const todaySlot=reserved.find(v=>v.d===today);
-    const todayGoal=todaySlot?P[todaySlot.part].questions:studiedToday?limit:Math.min(limit,ROUND);
+    const todaySlot=reserved.find(v=>v.d===today)||doneToday;
+    const todayGoal=todaySlot?P[todaySlot.part].questions:studiedToday&&daysLeft>3?limit:Math.min(limit,ROUND);
     const week=[];
     const events=per.filter(x=>x.plan.exam&&!x.plan.done);
-    for(let i=0;i<7;i++) {
-      const d=add(today,i);
-      const exam=events.find(x=>x.end===d),mock=reserved.find(r=>r.d===d);
-      const after=reserved.find(r=>r.d<d&&!dates.some(dd=>dd>r.d&&dd<d));
+    for(let i=0;i<7;i++){
+      const d=add(today,i),exam=events.find(x=>x.end===d),mock=reserved.find(r=>r.d===d);
+      const after=post[d],completed=!i&&doneToday;
       const load=Object.entries(m.items).filter(([id,x])=>left.includes(Q[id].part)&&x.due&&(i===0?x.due<=today:x.due===d)).length;
-      const type=exam?'exam':d>=end?'after':!dates.includes(d)?'rest':mock?'mock':
-        after?'post':load>=ROUND?'due':i===0?'daily':'joint';
-      const k=exam?.part||mock?.part||after?.part||focus?.part||1;
-      week.push({d,type,part:k,sec:per[k-1].prior[0].id,load,split:splitStudy(state,m,ROUND,d)});
+      const type=exam?'exam':completed?'completed':d>=end?'after':!dates.includes(d)?'rest':mock?'mock':
+        after?'post':span(d,end)<=3?'light':load>=ROUND?'due':i===0?'daily':'joint';
+      const k=exam?.part||completed?.part||mock?.part||after?.part||focus?.part||1;
+      week.push({d,type,part:k,sec:per[k-1].prior[0].id,load,split:splitStudy(state,m,ROUND,d),reportId:completed?.id||after?.id});
     }
     return {plan,end,stage,dates,daysLeft,limit,rounds,roundMins,act,coverage,skipped,due,prior,required,
-      available,missed,short,per,focus,split,reserved,rehearsals,week,todayGoal,studiedToday,
+      reinforced,...appointments,short,per,focus,split,week,todayGoal,studiedToday,
       ready:!!active.length&&active.every(x=>x.ready)};
+  }
+
+  // Publish a rolling workload, not made-up future performance. Ranges show
+  // only short practice capacity. Exam days and full mocks have separate rows.
+  function studyWeeks(state,m,part,info=studyPlan(state,m,part)){
+    const v=info,items=part?[{...v,part}]:v.per;
+    if(part&&v.plan.done)return [];
+    const spanDays=clamp(v.daysLeft+(items.some(x=>x.plan.exam===v.end&&!x.plan.done)?1:0),0,731);
+    const rows=[];
+    for(let i=0;i<spanDays;i+=7){
+      const first=add(m.today,i),last=add(m.today,Math.min(i+6,spanDays-1));
+      const inside=d=>first<=d&&d<=last;
+      const capacity=v.capacity.filter(x=>inside(x.d)&&x.n>0);
+      const exams=items.filter(x=>!x.plan.done&&x.plan.exam&&inside(x.end));
+      const mocks=v.reserved.filter(x=>inside(x.d));
+      const n=capacity.reduce((a,b)=>a+b.n,0);
+      const days=capacity.length;
+      const focus={};
+      for(const x of capacity){
+        for(let n=x.n;n>0;n-=ROUND){
+          const count=Math.min(ROUND,n),scores=part?{[part]:count}:splitStudy(state,m,count,x.d);
+          for(const [k,c] of Object.entries(scores))if(c)focus[k]=(focus[k]||0)+c;
+        }
+      }
+      const follow=Object.entries(v.post).filter(([d])=>inside(d)).map(([d,x])=>({d,part:x.part}));
+      rows.push({first,last,days,n,mocks,exams,follow,focus});
+    }
+    return rows;
   }
 
   function newPaperCount(m,part){
@@ -596,6 +648,6 @@ function createEngine(data, random = Math.random) {
   return {parts,P,S,T,Q,C,forms,date,validDay,add,span,weekday,shuffle,pct,ratio,clamp,clocks,ROUND,stat,
     modes,choiceOrder,own,positive,picked,timed,defaultPlan,initial,makeRun,remaining,allocate,
     paperIds,mockSet,report,analyze,reviewOrder,sessionTime,priority,priorities,variants,pendingChecks,transferStats,dailySet,studyPlan,
-    focusParts,jointPlan,splitStudy,sessionSet,newPaperCount,itemLabel,cleanWhy,intervals};
+    focusParts,jointPlan,studyWeeks,splitStudy,sessionSet,newPaperCount,itemLabel,cleanWhy,intervals};
 }
 if (typeof module !== 'undefined') module.exports = createEngine;

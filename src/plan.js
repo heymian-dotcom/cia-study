@@ -36,17 +36,18 @@ function agendaRow(v,i){
   const k=v.part||part,day=i===0?'今天':i===1?'明天':'周'+weekNames[weekday(v.d)],s=S[v.sec];
   const names={
     exam:partLabel(k)+' 考试日',end:'本阶段结束',after:'计划外日期',rest:'休息日',
-    mock:partLabel(k)+' · 独立模拟卷',light:'考前轻练',post:partLabel(k)+' · 检讨模考错因',
+    mock:partLabel(k)+' · 全卷模考',completed:partLabel(k)+' · 已交卷',light:'考前轻练',post:partLabel(k)+' · 检讨模考错因',
     due:'到期题优先',domain:'集中练习 '+s?.id,daily:'一组 7 题',joint:'三科交错练习'
   };
   const copy={
     exam:'以预约确认信为准，带齐规定证件。',end:'检视学习报告，决定下一阶段。',after:'可更新考期，再安排新一轮。',
-    rest:'按需要自由加练。',mock:'另留 '+(P[k]?.minutes||'')+' 分钟，完成后再看解析。',light:'重温常错判断，避免临时大量开新题。',
+    rest:'按需要自由加练。',completed:'先看报告，标记要跟进的判断。',mock:'另留 '+(P[k]?.minutes||'')+' 分钟，完成后再看解析。',light:'重温常错判断，避免临时大量开新题。',
     post:'先处理错题及漏答，试用新情境核对。',due:v.load+' 题到期，分组重做。',domain:esc(s?.titleZh),
     daily:part?'优先 '+esc(s?.titleZh):splitText(v.split),joint:splitText(v.split)
   };
   let action='';
-  if(v.type==='mock')action=link('exam?part='+k,'选卷','btn small');
+  if(v.reportId&&['completed','post'].includes(v.type))action=link('report?id='+v.reportId,'看报告','btn small');
+  else if(v.type==='mock')action=link('exam?part='+k,'选卷','btn small');
   else if(v.type==='domain')action=btn('topic','练这一章',v.sec,'btn small');
   else if(['post','due'].includes(v.type))action=link('review','看错题','btn small');
   else if(i===0&&['light','daily','joint','rest'].includes(v.type))action=btn('daily','做 7 题',part,'btn small');
@@ -56,31 +57,37 @@ function agendaRow(v,i){
     ${action}</div>`;
 }
 function scheduleInfo(){
-  const missing=part?Math.max(0,2-Math.min(2,plan.recent.length)-plan.rehearsals.length):plan.missed;
+  const missing=plan.missed;
   const shortage=Math.max(0,plan.required-plan.available,plan.short?.missing||0);
-  const appointments=part?plan.rehearsals.map(d=>({d,part})):plan.reserved;
+  const appointments=plan.reserved;
+  const repeat=appointments.some(a=>a.supply==='repeat'),pool=appointments.some(a=>a.supply==='pool');
+  const gap=plan.reinforced-plan.available;
   const time=appointments.reduce((n,a)=>n+P[a.part].minutes,0);
   return `<section class="panel">
     ${panelHead('时间够用吗？')}
-    <div class="row-stats">${valuePair(plan.available,'可安排题次')+valuePair(plan.required,'当前最低题次')}</div>
+    <div class="row-stats">${valuePair(plan.available,'可安排题次')+valuePair(plan.required,'最低题次')+valuePair(plan.reinforced,'连同重练')}</div>
     <p>按目前练习速度，一组约 ${plan.roundMins} 分钟。${plan.limit<7?'一天可先做 '+plan.limit+' 题，再从断点继续。':'普通学习日约 '+plan.rounds+' 组。'}</p>
     ${shortage?hint((plan.short?.missing>0?'到 Part '+plan.short.part+' 的预计期限，':'')+'至少还差 '+shortage+' 题次。建议增加每次时长或每周温习日。','warn'):''}
-    ${missing?hint('仍有 '+missing+' 场独立模考未能排入。请另留完整时段，或调整日程。','warn'):''}
-    <details><summary>估算方法</summary><p>以实际学习日扣除模考日，按答题均时及每题约 35 秒检讨估算容量。资料未足时用每题 72 秒。当前最低量按各章至少一轮考纲配额、未答过的判断细项及已排期的复习题估算。未包含未来新增的错题及多轮复习，达到最低量不代表已准备好。</p></details>
+    ${!shortage&&gap>0?hint('预留隔日重练后，时间预算还差约 '+gap+' 题次。可增加温习日或每天时间。','warn'):''}
+    ${missing?hint('仍有 '+missing+' 场全卷未能排入。请另留完整时段，或调整日程。','warn'):''}
+    <details><summary>估算方法</summary><p>以实际学习日扣除模考日，按答题均时及每题约 35 秒检讨估算容量。资料未足时用每题 72 秒。当前最低量按各章至少一轮考纲配额、未答过的判断细项及已排期的复习题估算。「连同重练」再为每个未答过的细项预留两次隔日复习，为尚未成功重练的排期题预留多一次。不包括未来新增的错误或模考检讨。题次够用也要有足够日数安排间隔。</p></details>
   </section>
   <section class="panel">
-    ${panelHead('独立模考日',pill(appointments.length+' 场'))}
+    ${panelHead('全卷模考日',pill(appointments.length+' 场'))}
     ${appointments.length?`<p class="muted">模考日另需合共 ${Math.floor(time/60)} 小时${time%60?' '+time%60+' 分钟':''}，不会塞进日常温习时间。</p>
-    <div class="list">${appointments.map(a=>link('exam?part='+a.part,`<b>${dayText(a.d)}</b><span>Part ${a.part} · ${P[a.part].minutes} 分钟</span>`,'list-row between')).join('')}</div>`:
+    <div class="list">${appointments.map(a=>link('exam?part='+a.part,`<b>${dayText(a.d)}</b><span>Part ${a.part} · ${a.supply==='repeat'?'重练':a.supply==='pool'?'训练卷':'卷 '+a.supply} · ${P[a.part].minutes} 分钟</span>`,'list-row between')).join('')}</div>`:
     '<p>暂无已排期模考。可以在模考页自行选择时间。</p>'}
+    ${repeat?hint('可用新卷不足。重练可练节奏，不计入初见全卷。','warn'):''}
+    ${pool?'<p class="muted">训练卷按当前题库估算，开卷前会再核对初见题数量。</p>':''}
+    <details><summary>模考安排规则</summary><p>以到期前约 33 天和 14 天为起点，按可用日调整。避开已填报的考试日及前一天。同一科至少相隔 5 天，不同科至少隔一天。交卷后根据分章表现、漏答及初见记录重新安排。</p></details>
   </section>`;
 }
 function planPage(tab='schedule'){
-  const a=tab==='progress',b=plan.plan;
+  const a=tab==='progress',full=tab==='calendar',b=plan.plan;
   const desc=part&&b.exam?'考试 '+dayText(b.exam,true):'暂定 '+b.weeks+' 周';
   return `${title('学习计划','根据每次作答重新分配',menuParts())}
-    ${group('plan-tab',{schedule:'日程安排',progress:'学习报告'},a?'progress':'schedule','tabs','学习计划页面')}
-    ${a?progressPage():`<section class="panel plan-summary">
+    ${group('plan-tab',{schedule:'未来 7 天',calendar:'完整周程',progress:'学习报告'},a?'progress':full?'calendar':'schedule','tabs','学习计划页面')}
+    ${a?progressPage():full?calendarPage():`<section class="panel plan-summary">
     <div class="flex between wrap"><div><div class="eyebrow">${partLabel(part)} · ${desc}</div>
     <h2>${stageNames[plan.stage]}${!part&&plan.focus?' · Part '+plan.focus.part+' 优先':''}</h2></div>
     ${btn('edit-plan',icon('settings',17)+'调整计划','','btn primary')}</div>
@@ -140,4 +147,30 @@ function progressPage(){
     </section>
     <section class="block panel">${panelHead('各章覆盖与初答表现')}${sectionBars(part,true)}</section>
     ${historyPanel(8)}`;
+}
+
+function calendarPage(){
+  const weeks=E.studyWeeks(state,m,part,plan);
+  if(!weeks.length)return empty('plan','当前没有待排的温习日','可以重新设定周期，已完成的练习都会保留。',btn('edit-plan','调整计划','','btn primary'));
+  const all=weeks.reduce((n,w)=>n+w.n,0),time=plan.reserved.reduce((n,a)=>n+P[a.part].minutes,0);
+  return `<section class="panel">
+    ${panelHead('由今天到目标日',btn('edit-plan','调整计划','','btn small'))}
+    <div class="row-stats">${valuePair(all,'日常练习题次')+valuePair(plan.reserved.length,'建议模考场次')+valuePair((time/60).toFixed(time%60?1:0)+' 小时','另留模考时间')}</div>
+    <p>每行从所列日期起计最多 7 天。分科题量按当前进度估算，做题后会更新。全卷模考和已填报的考试日不另加日常题量。</p>
+    <div class="weekly-list">${weeks.map((v,i)=>{
+      const events=[
+        ...v.mocks.map(x=>({d:x.d,text:partLabel(x.part)+' · '+(x.supply==='pool'?'训练全卷':x.supply==='repeat'?'重练全卷':'模拟卷 '+x.supply)+' · '+P[x.part].minutes+' 分钟',page:'exam?part='+x.part})),
+        ...v.follow.map(x=>({d:x.d,text:partLabel(x.part)+' · 复核错漏',page:'review'})),
+        ...v.exams.map(x=>({d:x.end,text:partLabel(x.part)+' · 考试日',exam:true}))
+      ].sort((a,b)=>a.d.localeCompare(b.d));
+      return `<article class="week-line">
+        <div><b>${!i?'本周':'第 '+(i+1)+' 周'}</b><small>${shortDay(v.first)}${v.first===v.last?'':'–'+shortDay(v.last)}</small></div>
+        <div class="grow"><strong>${v.n?'温习 '+v.days+' 天 · '+v.n+' 题次':'不另排练习'}</strong>
+          ${v.n&&!part?`<small>${splitText(v.focus)}</small>`:''}
+          ${events.map(x=>x.exam?`<div class="week-exam">${dayText(x.d)}　${x.text}</div>`:link(x.page,dayText(x.d)+'　'+x.text,'week-link')).join('')}
+        </div>
+        ${!i&&v.n?btn('daily','开始 7 题',part,'btn small'):''}
+      </article>`;
+    }).join('')}</div>
+  </section>`;
 }

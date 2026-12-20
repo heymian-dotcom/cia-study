@@ -555,3 +555,17 @@ html:has(dialog[open]){overflow:hidden}
   .vocab-row .grow{flex:1 1 100%}
   .vocab-links{width:100%;justify-content:space-between}
 }
+
+.weekly-list{margin-top:18px}
+.week-line{display:flex;align-items:flex-start;gap:22px;padding:18px 0;border-top:1px solid var(--rule)}
+.week-line:first-child{border-top:0}
+.week-line>div:first-child{flex:0 0 115px;color:var(--sub);font-variant-numeric:tabular-nums}
+.week-line small,.week-line .week-link,.week-exam{display:block;margin:4px 0 0;font-size:.9rem}
+.week-line .week-link{width:fit-content;padding:5px 0 1px;line-height:1.4}
+.week-exam{color:var(--accent);font-weight:650}
+@media(max-width:640px){
+  .week-line{gap:8px;flex-wrap:wrap}
+  .week-line .grow{flex:1 1 155px}
+  .week-line>div:first-child{flex-basis:98px}
+  .week-line small{font-size:.83rem}
+}
