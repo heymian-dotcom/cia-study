@@ -33,11 +33,23 @@ window.StudyCoach = (() => {
       const valid = r.detail && Object.hasOwn(Exam.modeName, r.mode);
       const mode = valid ? Exam.modeName[r.mode] : r.mode === 'full' ? '旧版全卷' : '旧版短练';
       return `<div class="history-entry">
-          <div><b>Part ${r.part} · ${mode}</b><small>${C.esc(r.date)} · ${C.fmtTime(+r.secSpent || 0)}${valid ? ` · 新题 ${+r.freshTotal || 0} 道` : ''}</small></div>
+          <div><b>Part ${r.part} · ${mode}</b><small>${C.esc(r.date)}${Exam.languageLabel(r.language)?' · '+Exam.languageLabel(r.language):''} · ${C.fmtTime(+r.secSpent || 0)}${valid ? ` · 新题 ${+r.freshTotal || 0} 道` : ''}</small></div>
           <div><b>${pct(r.correct,r.total)}</b><small>${r.correct} / ${r.total}</small></div>
           ${valid ? `<a class="btn sm" href="#/practice?report=${encodeURIComponent(r.id)}">复盘</a>` : '<span class="faint">旧记录</span>'}
         </div>`;
     }).join('')}</div>`;
+  }
+
+  function trialPanel(C,part) {
+    const trial=Exam.languageTrials(C.state.mockHistory,part);
+    return `<div class="trial-panel">
+      <h3>试试用哪种语言答题</h3>
+      <p>两次各选一种语言，用不同的 25 道新题。尽量在相同环境下完成，比较时间和有把握的正确率。</p>
+      <div class="signals">${trial.map(({lang,count,total,right,avg})=>`<div data-trial="${lang}">
+        ${Exam.languageLabel(lang)} · ${count} 组<b>${count?pct(right,total):'未完成'}</b>
+        <small>${count?`${right} / ${total} 题 · 平均 ${avg} 秒`:'每组 30 分钟'}</small></div>`).join('')}</div>
+      <small>仅比较此科近三组全新、全部作答且全程使用同一种语言的 30 分钟练习，猜对不计。题目难度可能不同，结果只供参考。</small>
+    </div>`;
   }
 
   const reasons = [
@@ -158,6 +170,7 @@ window.StudyCoach = (() => {
           <div class="weak-list">${ranks.map(r=>topicRow(C,r)).join('')}</div>
         </details>
         <div class="row lab-links">
+          <a href="${setup}&paper=sprint" class="btn sm">试用中英文 · 25 题</a>
           <a href="${StudyGuide.path(part)}" class="btn sm">易混考点对照</a>
           <a href="${StudyGuide.path(part,'calc')}" class="btn sm">计算练习</a>
           <a href="${StudyTopical.path(part)}" class="btn sm">专题要求</a>
@@ -170,5 +183,5 @@ window.StudyCoach = (() => {
       C.touchSettings(); C.saveState(); C.rerender({preserveScroll:true});
     });
   }
-  return {home, focus, method, history, reached:Exam.reached, pct, reasons, reasonItems, reasonPanel};
+  return {home, focus, method, history, trialPanel,reached:Exam.reached, pct, reasons, reasonItems, reasonPanel};
 })();

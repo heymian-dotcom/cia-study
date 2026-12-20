@@ -319,7 +319,7 @@ async function recovery(browser,base){
 }
 withSite(async(browser,site)=>{
   const base=app||site.base;
-  for(const task of [layouts,checklist,topical,practice,timed,recovery]) {
+  for(const task of [layouts,checklist,topical,practice,timed,recovery,sprint]) {
     if(!process.env.SUITE || process.env.SUITE===task.name) await task(browser,base);
     assert.deepEqual(errors,[]);
   }
@@ -427,4 +427,85 @@ async function topical(browser,base) {
   assert.deepEqual((await state(p)).qStats,{});
   await ctx.close();
   console.log('OK timed syllabus changes and all 12 supplemental risk cases');
+}
+
+async function sprint(browser,base) {
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width:320,height:680},locale:'zh-HK'});
+  const p=await pageIn(ctx,base,'practice?mode=mock&part=1&paper=sprint');
+  const choose=async lang=>{
+    await p.locator('#choose-lang').click();
+    await p.locator('[data-language="'+lang+'"]').click();
+    await p.locator('#lang-close').click();
+  };
+  await fit(p,'sprint introduction');
+  await choose('en');
+  await p.locator('#start-mock').click();
+  const d=await draft(p);
+  assert.equal(d.language,'en');
+  assert.equal(d.fresh.length,25);
+  assert.equal(d.totalSec,1800);
+  await p.keyboard.press('k');
+  const pad=p.locator('#keypad');
+  assert.ok(await pad.getAttribute('open')!==null);
+  for(const key of ['1','2','3','/','3','Enter']) await p.keyboard.press(key);
+  assert.equal(await pad.locator('output').innerText(),'41');
+  await fit(p,'English open keypad on a narrow phone');
+  assert.deepEqual((await draft(p)).answers,{});
+  await p.keyboard.press('Escape');
+  await p.keyboard.press('1');
+  await p.keyboard.press('2');
+  assert.deepEqual(Object.keys((await draft(p)).answers),['0']);
+  assert.equal((await draft(p)).picks.length,1);
+  await pad.locator('summary').click();
+  assert.equal(await pad.locator('output').innerText(),'41');
+  await pad.locator('[data-calc="clear"]').click();
+  for(const key of ['1','/','0','=']) await pad.locator('[data-calc="'+key+'"]').click();
+  assert.match(await pad.locator('output').innerText(),/不能除以零/);
+  await pad.locator('[data-fold]').click();
+  await p.locator('#m-next').click();
+  await pad.locator('summary').click();
+  assert.equal(await pad.locator('output').innerText(),'0');
+  await pad.locator('[data-fold]').click();
+  await p.reload();
+  await p.waitForSelector('#exam-timer');
+  assert.equal((await draft(p)).picks.length,1);
+  for(let i=1;i<25;i++){
+    await p.keyboard.press('a');
+    if(i<24) await p.keyboard.press('ArrowRight');
+  }
+  const submit=async()=>{
+    await p.locator('#m-submit').click();
+    await p.locator('#sub-yes').click();
+    await p.waitForSelector('.report');
+  };
+  await submit();
+  assert.equal(await p.locator('.pace-table tbody tr').count(),3);
+  assert.equal((await state(p)).mockHistory[0].detail.picks.length,25);
+  await fit(p,'small sprint report');
+  assert.match(await p.locator('[data-trial="en"]').innerText(),/1 組/);
+  await p.locator('.pace-card a').click();
+  await choose('zh');
+  await p.locator('#start-mock').click();
+  assert.equal((await draft(p)).language,'zh');
+  assert.equal(new Set([...(await draft(p)).qids,...d.qids]).size,50);
+  await p.locator('#m-lang').click();
+  await p.locator('[data-language="en"]').click();
+  await p.locator('#lang-close').click();
+  assert.equal((await draft(p)).language,'mixed');
+  await submit();
+  assert.match(await p.locator('[data-trial="zh"]').innerText(),/0 組/);
+  await go(p,'practice?topic=2B5');
+  await p.waitForSelector('#q-doubt');
+  await p.keyboard.press('k');
+  await p.keyboard.press('3');
+  await p.keyboard.press('+');
+  await p.keyboard.press('2');
+  await p.keyboard.press('Enter');
+  assert.equal(await pad.locator('output').innerText(),'5');
+  assert.equal(await p.locator('.explain').count(),0);
+  await p.keyboard.press('Escape');
+  await p.keyboard.press('a');
+  assert.equal(await p.locator('.explain').count(),1);
+  await ctx.close();
+  console.log('OK timed language trials, pace checkpoints, calculator and answer shortcut isolation');
 }

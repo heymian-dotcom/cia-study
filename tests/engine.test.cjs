@@ -434,3 +434,69 @@ test('Planning uses published CIA testing months separately from effective dates
     }
   }
 });
+
+test('30-minute pace trials are weighted and never draw from held-out papers',()=>{
+  for (const p of parts) {
+    const C=context();
+    const first=Exam.paper(C,p.part,'sprint');
+    assert.equal(first.size,25);
+    assert.equal(first.totalSec,1800);
+    assert.equal(first.full,false);
+    for(const qid of first.qids) C.state.exposed[qid]=1;
+    const second=Exam.paper(C,p.part,'sprint');
+    assert.equal(second.fresh.length,25);
+    assert.equal(new Set(first.qids.concat(second.qids)).size,50);
+    for(const s of [first,second]){
+      for(const id of s.qids) assert.equal(map[id].form,undefined);
+      for(const {id,n} of Exam.quotas(p,25)) assert.equal(s.qids.filter(q=>q.startsWith(id)).length,n);
+    }
+    for (const qid of p.sections[0].questionIds) C.state.exposed[qid]=1;
+    const third=Exam.paper(C,p.part,'sprint');
+    assert.equal(third.fresh.length,25-Exam.quotas(p,25)[0].n);
+  }
+});
+
+test('Pace follows first selections in answer order, including skipped positions and last partial blocks',()=>{
+  const picks=Array.from({length:24},(_,i)=>[(i+5)%25,(i+1)*75]);
+  const answers=Object.fromEntries(picks.map(([i])=>[i,1]));
+  const r={total:25,secSpent:1800,unanswered:1,detail:{picks,answers}};
+  assert.deepEqual(Exam.paceRows(r),[
+    {n:10,elapsed:750,split:750,delta:30},{n:20,elapsed:1500,split:750,delta:60},
+    {n:24,elapsed:1800,split:300,delta:72}
+  ]);
+  assert.deepEqual(Exam.paceRows({...r,detail:{answers}}),[]);
+  assert.deepEqual(Exam.paceRows({...r,secSpent:1799}),[]);
+  assert.deepEqual(Exam.paceRows({...r,detail:{answers,picks:[picks[1],...picks.slice(1)]}}),[]);
+  const all={total:125,unanswered:0,secSpent:9000,detail:{answers:{},picks:[]}};
+  for(let i=0;i<125;i++){
+    all.detail.answers[i]=0;
+    all.detail.picks.push([i,(i+1)*72]);
+  }
+  assert.deepEqual(Exam.paceRows(all).map(x=>x.n),[25,50,75,100,125]);
+  assert.ok(Exam.paceRows(all).every(x=>x.delta===0));
+});
+test('Language comparisons keep recent fully answered fresh monolingual runs, excluding guesses from numerator',()=>{
+  const r={part:1,mode:'sprint',total:25,freshTotal:25,unanswered:0,detail:{},language:'zh',secSpent:1500,correct:21,doubts:2};
+  const samples=[{...r,language:'mixed'},{...r,freshTotal:24},{...r,unanswered:1},{...r,mode:'quick'},
+    {...r,language:'bilingual'},{...r,language:'__proto__'},{...r,part:2},r,r,r,{...r,correct:8},
+    {...r,language:'en',secSpent:1800,correct:25}];
+  assert.deepEqual(Exam.languageTrials(samples,1),[
+    {lang:'zh',count:3,total:75,right:57,avg:60},
+    {lang:'en',count:1,total:25,right:23,avg:72}
+  ]);
+  assert.equal(Exam.languageLabel('toString'),'');
+});
+test('Question calculator handles decimals, replacements, sign, percentages, backspace and division errors',()=>{
+  const calculator=require('../calculator.js');
+  const calc=(keys)=>keys.reduce((state,k)=>calculator.input(state,k),calculator.empty());
+  for (const [seq,expected] of [
+    ['0.1+0.2=','0.3'],['2+3*4=','20'],['1/3=','0.3333333333333'],
+    ['123+-3=','120'],['-3=','-3'],['4.5.3','4.53'],['159/3=+7=','60'],
+    ['100*25%=','25'],['50%','0.5'],['8/0=14-2=','12'],
+    [['9','back','1','2','3','back','+','3','='],'15'],
+    [['4','*','sign','2','='],'-8'],[['3','sign','+','4','='],'1'],
+    [['5','*','clear','.','7','+','.','2','='],'0.9']
+  ])assert.equal(calc([...seq]).text,expected,String(seq));
+  assert.ok(calc([...'3/0=']).error);
+  assert.equal(calc([...'3/0=','clear']).error,'');
+});

@@ -46,18 +46,39 @@
   }
 
   const forms = ['A','B','C'];
-  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '限时短练' };
+  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '限时短练', sprint:'30 分钟练习' };
+  const isPractice = mode => mode === 'quick' || mode === 'sprint';
+  function paperSize(part,mode) {
+    if (mode === 'T') return part.topicIds.length;
+    if (mode === 'sprint') return 25;
+    if (mode === 'quick') return Math.round(part.questions*.4);
+    return part.questions;
+  }
   function paper(C, part, mode) {
     const p = C.PART_MAP[part];
     if (!p || !Object.hasOwn(modeName,mode)) throw new Error('无此试卷');
     const full = forms.includes(mode);
-    const size = full ? p.questions : mode === 'T' ? p.topicIds.length : Math.round(p.questions * .4);
+    const size = paperSize(p,mode);
     const ids = [];
-    if (mode === 'quick') {
+    if (isPractice(mode)) {
       for (const {id, n} of quotas(p, size)) {
         const pool = C.shuffle(C.SECTION_MAP[id].questionIds);
-        const priority = qid => (C.state.qStats[qid]?.attempts || C.state.exposed[qid] ? 5 : 0) - C.Q_MAP[qid].difficulty;
-        ids.push(...pool.sort((a,b) => priority(a) - priority(b)).slice(0, n));
+        const priority = qid => {
+          const prev=C.state.qStats[qid];
+          const exposed=prev?.attempts || C.state.exposed[qid];
+          return (exposed ? prev?.lastCorrect && !prev.uncertain ? 10 : 5 : 0) - C.Q_MAP[qid].difficulty;
+        };
+        const used=new Map();
+        // Short practice should sample different decisions in a section, even
+        // if several hard questions happen to share a learning objective.
+        for(let i=0;i<n;i++) {
+          const score=qid=>priority(qid)+Math.min(2,(used.get(C.Q_MAP[qid].topicId)||0)*.8);
+          const best=pool.reduce((a,b)=>score(a)<=score(b)?a:b);
+          const topic=C.Q_MAP[best].topicId;
+          used.set(topic,(used.get(topic)||0)+1);
+          ids.push(best);
+          pool.splice(pool.indexOf(best),1);
+        }
       }
     } else {
       for (const q of C.QUESTIONS) if (q.part === part && q.form === mode) ids.push(q.id);
@@ -115,6 +136,53 @@
   }
 
 
+  // The clock follows the order of first selections, even when a learner skips
+  // a question or changes their answer later. Older reports have no timeline.
+  function paceRows(r) {
+    const log=r?.detail?.picks, answers=r?.detail?.answers;
+    if (!Array.isArray(log) || !answers || !Number.isFinite(r.secSpent) ||
+        log.length!==Object.keys(answers).length || log.length!==r.total-r.unanswered) return [];
+    const done=new Set(), rows=[];
+    const step=r.total>=40 ? 25 : 10;
+    let last=0,previous=0;
+    for(const pair of log){
+      if(!Array.isArray(pair)) return [];
+      const [i,elapsed]=pair;
+      if (!Number.isInteger(i) || i<0 || i>=r.total || done.has(i) || answers[i]==null ||
+          !Number.isInteger(elapsed) || elapsed<last || elapsed>r.secSpent) return [];
+      done.add(i);
+      last=elapsed;
+      const n=done.size;
+      if(n%step===0 || n===log.length){
+        rows.push({n,elapsed,split:elapsed-previous,delta:elapsed-n*72});
+        previous=elapsed;
+      }
+    }
+    return rows;
+  }
+
+  const languages={bilingual:'中英对照', zh:'中文', en:'English', mixed:'曾切换语言'};
+  function languageLabel(code) {
+    return Object.hasOwn(languages,code) ? languages[code] : '';
+  }
+  // Exclude repeats and mixed sessions from comparisons. A paired comparison
+  // shows observations, never a preferred exam language or a pass prediction.
+  function languageTrials(history,part) {
+    const rows={zh:[],en:[]};
+    for (const r of history) {
+      if (r.mode!=='sprint' || !Object.hasOwn(rows,r.language) || r.part!==part ||
+          r.total!==25 || r.freshTotal!==25 || !r.detail || r.unanswered!==0 ||
+          !Number.isInteger(r.doubts) || r.doubts<0 || r.doubts>r.correct ||
+          !Number.isInteger(r.secSpent) || r.secSpent<0 || r.secSpent>1800) continue;
+      if(rows[r.language].length<3) rows[r.language].push(r);
+    }
+    return Object.entries(rows).map(([lang,sessions])=>{
+      const count=sessions.length,total=25*count;
+      const right=sessions.reduce((a,r)=>a+r.correct-r.doubts,0);
+      const avg=count? Math.round(sessions.reduce((a,r)=>a+r.secSpent,0)/total):0;
+      return {lang,count,total,right,avg};
+    });
+  }
   // A repeated answer cannot replace fresh evidence on a different example.
   // The study target is a coaching rule, not an estimate of passing probability.
   const foundationTarget = 3;
@@ -200,8 +268,9 @@
     return rows.filter(r=>!r.detail || retained++ < limit || first.get(r.part+r.mode)===r.id);
   }
 
-  const api = { parseBank, quotas, forms, modeName, paper, shuffled, display, isOrder, remaining, summarize,
-    foundationTarget, transferTarget, priorities, drill, reached, history };
+  const api = { parseBank, quotas, forms, modeName, paperSize, isPractice, paper, shuffled, display, isOrder, remaining, summarize,
+    foundationTarget, transferTarget, priorities, drill, reached, history,
+    paceRows, languageLabel, languageTrials };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Exam = api;
 })(globalThis);

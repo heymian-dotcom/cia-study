@@ -290,6 +290,7 @@ window.installTraining = function(C) {
           ${lang !== 'en' ? `<div class="qstem">${C.inlineMd(q.stemZh)}</div>` : ''}
           ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
 
+          ${PracticeCalculator.markup()}
           ${!answered ? `<button class="chip ${s.doubts[s.idx] ? 'on' : ''}" id="q-doubt" aria-pressed="${!!s.doubts[s.idx]}">${s.doubts[s.idx] ? '已标为没把握' : '没把握？先标记再作答'}</button>` : ''}
           <div class="opts">
             ${q.options.map((opt, idx) => {
@@ -342,6 +343,7 @@ window.installTraining = function(C) {
       </div>
     `;
 
+    PracticeCalculator.bind(el,s);
     bindReasons(el);
     document.getElementById('q-exit').onclick = () => { activeSession = null; C.go('#/practice'); };
     document.getElementById('q-bm').onclick = () => {
@@ -405,6 +407,7 @@ window.installTraining = function(C) {
     const paper = Exam.paper(C, part, mode);
     const info = {
       T:'每个考点抽查一次，找出需要先读的精讲。',
+      sprint:'每组 25 题。试用单一语言，检查答题速度和准确性。',
       quick:'按权重从基础题组卷，练习时间分配。',
       A:'独立新题。建议完成基础训练后再考。',
       B:'题目与 A 卷分开，建议复盘补弱后再考。',
@@ -415,12 +418,12 @@ window.installTraining = function(C) {
           <div class="seg">${C.PARTS.map(x => `<button class="${part === x.part ? 'on' : ''}" data-mpart="${x.part}">Part ${x.part}</button>`).join('')}</div>
           <b>${esc(p.titleZh)}</b>
         </div>
-        <div class="paper-options">${['T','quick',...Exam.forms].map(k => {
+        <div class="paper-options">${['T','sprint','quick',...Exam.forms].map(k => {
           const x = k === mode ? paper : Exam.paper(C,part,k);
           return `<button type="button" data-mode="${k}" aria-pressed="${mode === k}">
             <span class="row between"><b>${Exam.modeName[k]}</b><span>${x.size} 题 · ${Math.floor(x.totalSec / 60)} 分${x.totalSec%60 ? (x.totalSec%60)+" 秒" : ""}</span></span>
             <small>${info[k]}</small>
-            ${k !== 'quick' ? `<span class="fresh">未见 ${x.fresh.length} / ${x.size} 题</span>` : '<span class="fresh">不使用诊断与模拟卷</span>'}
+            <span class="fresh">${Exam.isPractice(k)?'基础题 · ':''}未见 ${x.fresh.length} / ${x.size} 题</span>
           </button>`;
         }).join('')}</div>
         <div class="allocation">
@@ -429,7 +432,9 @@ window.installTraining = function(C) {
             return `<span><b>${sec.id} · ${n} 题</b> ${esc(sec.titleZh)} <small>考纲 ${sec.weight}%</small></span>`;
           }).join('')}
         </div>
-        <p class="muted">每题平均 72 秒，可回看、改答和标记。计时不中断，刷新后本机续答，到时自动交卷。未答计错，猜对也会安排复习。</p>
+        <p class="muted">平均每题 72 秒，可回看、改答、标记和使用练习计算器。计时不中断，刷新后本机续答，到时自动交卷。答错不倒扣，建议答完所有题。未答计错，猜对也会安排复习。</p>
+        ${mode==='sprint'?StudyCoach.trialPanel(C,part):''}
+        ${mode==='sprint' && paper.fresh.length<25?'<p class="warning">按考纲比例已凑不齐 25 道新题。这次仍可练习，但不计入语言比较。</p>':''}
         ${paper.full && paper.fresh.length < paper.size ? '<p class="warning">这套卷已有看过的题，本次不计入首次全卷目标。</p>' : ''}
         <div class="row between">
           <button class="btn" id="choose-lang">题面 · ${({zh:'中文',bilingual:'中英对照',en:'English'})[C.state.settings.lang]}</button>
@@ -489,12 +494,12 @@ window.installTraining = function(C) {
     if (!p || !Object.hasOwn(Exam.modeName,mode) || !Array.isArray(d?.qids) ||
         !Array.isArray(d.fresh) || !Array.isArray(d.orders) ||
         ![d.answers,d.flags,d.doubts,d.spent].every(x=>x && typeof x==='object')) return false;
-    const size=mode==='T' ? p.topicIds.length : mode==='quick' ? Math.round(.4*p.questions) : p.questions;
+    const size=Exam.paperSize(p,mode);
     const ids=new Set(d.qids);
     if (d.qids.length!==size || ids.size!==size || !d.fresh.every(id=>ids.has(id)) ||
         new Set(d.fresh).size!==d.fresh.length) return false;
     return d.qids.every((id,i) => typeof id === 'string' && C.Q_MAP[id]?.part===part &&
-      (mode==='quick' ? !C.Q_MAP[id].form : C.Q_MAP[id].form===mode) &&
+      (Exam.isPractice(mode) ? !C.Q_MAP[id].form : C.Q_MAP[id].form===mode) &&
       Exam.isOrder(d.orders[i]) && (d.spent[i] == null || (Number.isFinite(d.spent[i]) && d.spent[i]>=0)) &&
       (d.answers[i] == null || [0,1,2,3].includes(d.answers[i])));
   }
@@ -509,6 +514,7 @@ window.installTraining = function(C) {
           !Array.isArray(s.fresh) || s.startedAt <= C.state.meta.resetAt || C.state.mockHistory.some(r => r.id === s.id)) {
         removeDraft(); return false;
       }
+      if (!Array.isArray(s.picks)) delete s.picks;
       s.owner=tab;
       delete s.warned;
       activeSession = s;
@@ -559,7 +565,7 @@ window.installTraining = function(C) {
     activeSession = {
       id: 'M'+now, kind:'mock', owner:tab, part, mode, qids, fresh, totalSec, leftSec:totalSec,
       idx:0, answers:{}, flags:{}, doubts:{}, spent:{}, orders:qids.map(id => Exam.shuffled(C.Q_MAP[id], C.shuffle)),
-      startedAt:now, checkpoint:now, finished:false,
+      startedAt:now, checkpoint:now, finished:false, language:C.state.settings.lang, picks:[],
     };
     saveDraft(activeSession);
     runTimer();
@@ -575,8 +581,8 @@ window.installTraining = function(C) {
     s.finished = true;
     const {qids,answers,flags,doubts,orders,spent,fresh} = s;
     const r = {
-      id:s.id, date:C.todayStr(), ...Exam.summarize(s,C.Q_MAP),
-      detail:{qids, answers, flags, doubts, orders, spent:qids.map((_,i) => Math.round(spent[i] || 0)), fresh},
+      id:s.id, date:C.todayStr(), ...Exam.summarize(s,C.Q_MAP), language:s.language,
+      detail:{qids, answers, flags, doubts, orders, spent:qids.map((_,i) => Math.round(spent[i] || 0)), fresh, picks:s.picks},
     };
     s.result = r;
     s.reviewFilter = 'needs';
@@ -603,8 +609,9 @@ window.installTraining = function(C) {
       C.state.exposed[id] = Date.now();
       C.saveState();
     }
-    saveDraft(s);
     const lang = C.state.settings.lang;
+    if (s.language && s.language!==lang) s.language='mixed';
+    saveDraft(s);
     const count = Object.keys(s.answers).length;
     el.innerHTML = `<div class="quiz">
       <div class="exam-bar">
@@ -625,6 +632,7 @@ window.installTraining = function(C) {
         </div>
         ${lang !== 'en' ? `<div class="qstem">${C.inlineMd(q.stemZh)}</div>` : ''}
         ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
+        ${PracticeCalculator.markup()}
         <div class="opts">${q.options.map((opt,idx) => `
           <button class="opt ${s.answers[i] === order[idx] ? 'sel' : ''}" data-mopt="${idx}" aria-pressed="${s.answers[i] === order[idx]}">
             <span class="L">${C.LETTERS[idx]}</span>
@@ -642,8 +650,10 @@ window.installTraining = function(C) {
         <button class="btn ghost sm" id="m-quit">放弃本场</button></div>
     </div>`;
     if (!checkClock()) return;
+    PracticeCalculator.bind(el,s);
     el.querySelectorAll('[data-mopt]').forEach(b => b.onclick = () => {
       if (!checkClock()) return;
+      if (s.answers[i]===undefined && Array.isArray(s.picks)) s.picks.push([i,s.totalSec-s.leftSec]);
       s.answers[i] = order[Number(b.dataset.mopt)];
       renderMockSession(el);
     });
@@ -725,6 +735,29 @@ window.installTraining = function(C) {
   }
 
 
+  function pacing(r) {
+    const rows=Exam.paceRows(r);
+    if(!rows.length) return '';
+    const last=rows.at(-1);
+    const behind=rows.find(row=>row.delta>=72);
+    const advice=behind ? `到首次答完 ${behind.n} 题时，比平均节奏慢了 ${C.fmtTime(behind.delta)}。卡住时先标记，做完有把握的题再回看。`:
+      r.unanswered ? '交卷时仍有空题。可从答题卡跳到下一道未答题，答错不会倒扣。' :
+      '各检查点均在平均进度附近或之前。可以把余下时间留给标记题和没把握的题。';
+    return `<section class="card pace-card">
+        <div class="row between"><h2>答题节奏</h2><span class="badge pri">${Exam.languageLabel(r.language)}</span></div>
+        <p class="muted">${advice}</p>
+        <table class="pace-table"><thead><tr><th>已答</th><th>本段用时</th><th>累计用时</th><th>与平均进度比较</th></tr></thead>
+          <tbody>${rows.map(({n,split,elapsed,delta})=>`<tr>
+              <th scope="row">${n} 题</th><td>${C.fmtTime(split)}</td><td>${C.fmtTime(elapsed)}</td>
+              <td class="${delta>0?'pace-late':''}">${delta===0?'持平':(delta>0?'慢 ':'快 ')+C.fmtTime(Math.abs(delta))}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+        <p class="faint">按首次选答案的顺序，每题预算 72 秒，改答不会重复计数。${r.unanswered ? '最后一次新作答后' : '全部题目首次作答后'}至交卷用时 ${C.fmtTime(r.secSpent-last.elapsed)}，包括离开页面的时间。</p>
+        <div class="row"><a class="btn sm" href="#/practice?mode=mock&part=${r.part}&paper=sprint">练习 25 题 · 30 分钟</a>
+        <button id="pace-slow" class="btn sm" type="button">看超时题</button></div>
+      </section>`;
+  }
+
   function renderMockReport(el,s) {
     const r = s.result;
     const p = C.PART_MAP[r.part];
@@ -787,6 +820,8 @@ window.installTraining = function(C) {
             </div></div>`;
         }).join('')}
       </section>
+      ${pacing(r)}
+      ${r.mode==='sprint'?`<section class="card">${StudyCoach.trialPanel(C,p.part)}</section>`:''}
       <section class="card">
         <h2>逐题复盘</h2>
         <div class="row filters">${Object.entries(filters).map(([id,[name,test]]) =>
@@ -846,6 +881,10 @@ window.installTraining = function(C) {
       renderMockReport(el,s);
       el.querySelector('.filters').scrollIntoView({block:'start'});
     });
+    if ($('pace-slow')) {
+      if (!items.some(filters.slow[1])) $('pace-slow').remove();
+      else $('pace-slow').onclick=()=>el.querySelector('[data-rf="slow"]').click();
+    }
     bindReasons(el);
   }
 
@@ -908,6 +947,7 @@ window.installTraining = function(C) {
     if (document.getElementById('modal-bg')) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (PracticeCalculator.keyboard(e)) return;
     const k = e.key.toLowerCase();
     const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
     if (activeSession.kind === 'practice') {
