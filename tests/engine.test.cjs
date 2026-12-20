@@ -618,3 +618,16 @@ test('Reviewed keys answer the question in both languages, including after optio
     }
   }
 });
+
+test('Short or generic feedback is flagged for editorial review, including distractors',()=>{
+  const legacy=new Set(data.questions);
+  for(const q of all){
+    // A length floor catches truncation, not accuracy. Keep substantive review manual.
+    const [correct,wrong]=q.form?[30,14]:(q.supplement||legacy.has(q))?[26,13]:[22,11];
+    for(const [i,text] of q.whyWrongZh.entries()){
+      const feedback=text.trim();
+      assert.ok(Array.from(feedback).length>=(i===q.answer?correct:wrong),q.id+' · '+feedback);
+      assert.doesNotMatch(feedback,/^(?:本项|此项|上述|该项|这是)?(?:答案)?(?:不?正确|错误|不适用|明显错误|不符合)(?:的选项)?[。！]?$/);
+    }
+  }
+});

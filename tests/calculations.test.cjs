@@ -209,3 +209,13 @@ test('Reporting windows, thresholds and dependent recovery times',()=>{
   assert.ok(2*60>30 && 4<=6);
   matches('2A3-LA02',/恢复点目标/,/recovery point|RPO/i);
 });
+
+test('External assessment deadlines use the latest qualifying assessment and its month',()=>{
+  for(const [id,year,month,en] of [['3C1-A2',2023,6,'June'],['3C1-LA06',2024,4,'April']]){
+    assert.ok(items[id].stemEn.includes(en+' '+year));
+    const due=year+5;
+    const answer=key(id);
+    assert.equal(answer.en.trim(),en+' '+due);
+    assert.equal(answer.zh.replaceAll(' ',''),due+'年'+month+'月');
+  }
+});
