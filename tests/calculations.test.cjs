@@ -344,3 +344,13 @@ test('A screening rate is distinct from verified misconduct',()=>{
   }
   matches(q.id,/时区.*审批.*单据/,/time zones.*approvals.*documents/i);
 });
+
+test('Refund schedules must preserve source-specific meanings of blank payment dates',()=>{
+  const q=items['2B4-Pd1'];
+  for(const stem of [q.stemZh,q.stemEn])assert.deepEqual(stem.match(/\d+/g).map(Number),[100,12,8]);
+  const n=2*100, open=12, cancelled=8;
+  for(const lang of ['zh','en']){
+    const rates=Array.from({length:4},(_,i)=>parseFloat(q.options[(q.answer+i)%4][lang]));
+    assert.deepEqual(rates,[open/(n-cancelled),open/n,0,(open+cancelled)/n].map(x=>round(100*x)));
+  }
+});
