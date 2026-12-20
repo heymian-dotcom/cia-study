@@ -24,6 +24,14 @@ function amount(id,n,i=0){
   }
 }
 const round=(n,d=2)=>Number(n.toFixed(d));
+const numbers=text=>(text.replaceAll(',','').match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+// Keep the stored answer position independent of language or visible option ordering.
+function checkChoices(q,expected){
+  for(const lang of ['zh','en']){
+    const actual=expected.map((_,i)=>numbers(q.options[(q.answer+i)%4][lang]));
+    assert.deepEqual(actual,expected,q.id+' '+lang);
+  }
+}
 const check=table=>Object.entries(table).forEach(([k,v])=>{
   (Array.isArray(v)?v:[v]).forEach((n,i)=>amount(k,n,i));
 });
@@ -371,7 +379,7 @@ test('The review note gives the amount, direction and applicable per-payment lim
 });
 
 test('Transfers cannot make up a net resource deficit across concurrent audits',()=>{
-  const q=items['3A1-LA04'],numbers=s=>s.match(/\d+/g).map(Number);
+  const q=items['3A1-LA04'];
   for(const lang of ['zh','en']){
     const [a,x,b,y,c,z]=numbers(lang==='zh'?q.stemZh:q.stemEn);
     const choice=i=>numbers(q.options[(i+q.answer)%4][lang]);
@@ -384,7 +392,7 @@ test('Transfers cannot make up a net resource deficit across concurrent audits',
 });
 
 test('Pay expectations use the effective months, and delegated limits apply by project',()=>{
-  const q=items['2B5-LC06'], numbers=t=>t.replaceAll(',','').match(/\d+(?:\.\d+)?/g).map(Number);
+  const q=items['2B5-LC06'];
   assert.deepEqual(numbers(q.stemZh),[100,7,1,10,1308]);
   assert.deepEqual(numbers(q.stemEn),[1,10,1,13.08]);
   assert.match(q.stemEn,/July 1/);
@@ -394,10 +402,9 @@ test('Pay expectations use the effective months, and delegated limits apply by p
   for(const lang of ['zh','en']){
     const actual=differences.map((_,i)=>{
       const choice=q.options[(q.answer+i)%4][lang];
-      return direction(choice)*(numbersSafe(choice))*(lang==='zh'?1e4:1);
+      return direction(choice)*(numbers(choice)[0]??0)*(lang==='zh'?1e4:1);
     });
     assert.deepEqual(actual,differences);
-    function numbersSafe(t){return /\d/.test(t)?numbers(t)[0]:0}
   }
   const r=items['1C1-LA04'];
   assert.deepEqual(numbers(r.stemZh),[500,300]);
@@ -405,4 +412,71 @@ test('Pay expectations use the effective months, and delegated limits apply by p
   assert.match(r.stemZh,/两份/);
   assert.match(r.stemEn,/two/);
   amount(r.id,2*3e6);
+});
+
+test('Cost per resolution includes system costs and counts a follow-up once with its issue',()=>{
+  const q=items['2A6-LT05'];
+  assert.deepEqual(numbers(q.stemZh),[10,1000,1000,1250,8,3]);
+  const inputs=numbers(q.stemEn);
+  assert.deepEqual(inputs,[100000,1000,1000,1250,80000,30000]);
+  const [before,previous,issues,tickets,labor,system]=inputs;
+  const perIssue=before/previous,after=labor+system;
+  const changes=[after/issues,labor/issues,after/tickets,labor/tickets].map(value=>round(100*(value/perIssue-1)));
+  for(const lang of ['zh','en']){
+    const actual=changes.map((_,i)=>{
+      const v=q.options[(q.answer+i)%4][lang];
+      return numbers(v)[0]*(/上升|Up/.test(v)?1:/下降|Down/.test(v)?-1:NaN);
+    });
+    assert.deepEqual(actual,changes);
+  }
+});
+
+test('False alarm and miss rates use the actual classes as denominators',()=>{
+  const q=items['2B3-LA02'];
+  const values=[1000,50,40,60];
+  for(const stem of [q.stemZh,q.stemEn])assert.deepEqual(numbers(stem),values);
+  const [n,violations,hits,falseAlarms]=values;
+  const missed=violations-hits,valid=n-violations;
+  const pct=(a,b)=>round(100*a/b);
+  const missRate=pct(missed,violations),falseAlarmRate=pct(falseAlarms,valid);
+  checkChoices(q,[
+    [missRate,falseAlarmRate],
+    [pct(missed,n),pct(falseAlarms,n)],
+    [missRate,pct(falseAlarms,hits+falseAlarms)],
+    [pct(hits,violations),falseAlarmRate]
+  ]);
+});
+
+test('Scorecard denominator includes all trainees, net growth counts distinct new customers and timely exits',()=>{
+  const s=items['3C3-LB03'],c=items['1A5-LT09'];
+  const [total,attempted,independent,failed]=numbers(s.stemZh);
+  assert.deepEqual(numbers(s.stemEn.replace('Three','3')),[total,attempted,independent,failed]);
+  const passed=independent-failed;
+  checkChoices(s,[passed/total,independent/total,attempted/total,passed/independent].map(t=>[round(t*100)]));
+  const [openings,repeats,exits]=numbers(c.stemZh);
+  assert.deepEqual(numbers(c.stemEn.replace('Fifteen','15')),[openings,repeats,exits]);
+  checkChoices(c,[[openings-repeats-exits],[openings-exits],[openings-repeats],[openings]]);
+});
+
+test('Reports distinguish verified closures, actual losses and annual exposure',()=>{
+  const q=items['3D4-LC03'];
+  const [initial,done,remaining]=numbers(q.stemZh);
+  assert.equal(remaining,initial-done);
+  assert.deepEqual(numbers(q.stemEn.replace('six','6')),[initial,done,remaining]);
+  for(const t of Object.values(key(q.id)))assert.deepEqual(numbers(t),[initial,done,remaining]);
+  const r=items['3D1-LB03'];
+  const [loss,exposure,misstated]=numbers(r.stemEn);
+  assert.equal(loss+exposure,misstated);
+  assert.deepEqual(numbers(r.stemZh).map(x=>x*1e4),[loss,exposure,misstated]);
+  amount(r.id,loss);
+  amount(r.id,exposure,1);
+  matches(r.id,/已损失.*未来每年/,/loss.*annual exposure/i);
+});
+
+test('Temporary nonaudit duties cover the assignment plus twelve months after handover',()=>{
+  const q=items['1A7-LT01'];
+  assert.match(q.stemZh,/四月一日至六月三十日/);
+  assert.match(q.stemEn,/April 1 through June 30/);
+  matches(q.id,/四月一日至翌年六月三十日/,/April 1 through June 30 of the following year/);
+  assert.match(q.explanationZh,/卸任后十二个月/);
 });
