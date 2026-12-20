@@ -250,10 +250,11 @@ window.CIA_DECISIONS = {
   ],
   "2A6": [
     ["顺查、逆查与截止","01 02 09 A1 A8 B1 B8 C3 LA01 LA07 LB03 LB04 LB08 LC01 LC02 LT01","13.6 14.1","从发货单查到销售账可找遗漏。从销售账查回签收资料可核实发生。测试截止还要比较双方日期和条款。","Trace dispatches to sales records for omissions. Vouch sales to receipts for occurrence. For cut-off, compare dates and delivery terms."],
-    ["设计与运行测试","03 05 06 07 T1 A4 A9 B2 B6 B9 C1 C2 C4 C8 Sa1 Sa2 LA03 LA05 LA08 LB01 LB02 LC03 LC04 Pa1","13.6 14.1","一次穿行有助理解审批设计。若要判断全年持续运行，须取覆盖相关期间和例外情形的证据。","A walkthrough can clarify approval design. Testing consistent operation through the year needs evidence across relevant periods and exception types."],
+    ["控制设计与边界验证","03 07 A4 B6 C1 C8 Sa1 Sa2 LA05 LB01 LC03 Pa1","13.6 14.1","一次穿行有助理解审批设计。若要判断全年持续运行，须取覆盖相关期间和例外情形的证据。","A walkthrough can clarify approval design. Testing consistent operation through the year needs evidence across relevant periods and exception types."],
     ["工作方案的内容与审批","04 10 A6 B7 C6 C7 Sd1 LA02 LA06 LB06 LB07 LC05 LC06 LT02","13.6","原工作方案在实施前经 CAE 复核批准。执行中若须追加分析，还要调整方案并取得批准。","The CAE reviews and approves the initial work program before implementation. Additional analyses during fieldwork require an adjusted and approved program."],
     ["抽样方法","11 12 A2 A3 A7 B3 B4 B5 LC07 LT03","13.6 14.1","只选最大十笔适合核查大额暴露。若要估计全体交易的偏差比例，应另设计有代表性的样本。","Testing the ten largest entries targets high-value exposure. Estimating a population deviation rate calls for a representative sampling design."],
-    ["流程效率与资源成本","08 A5 C5 Sc1 Sc2 LA04 LB05 LC08 LT04 LT05","13.5","自动测试节省每次 6 小时，但初次设置需 18 小时。只做两次会多花 6 小时，做四次则净省 6 小时。","An automated test saves six hours per run and takes 18 hours to set up. Two runs cost six extra hours. Four runs save six hours overall."]
+    ["流程效率与资源成本","08 A5 C5 Sc1 Sc2 LA04 LB05 LC08 LT04 LT05","13.5","自动测试节省每次 6 小时，但初次设置需 18 小时。只做两次会多花 6 小时，做四次则净省 6 小时。","An automated test saves six hours per run and takes 18 hours to set up. Two runs cost six extra hours. Four runs save six hours overall."],
+    ["运行成效与期间证据","05 06 T1 A9 B2 B9 C2 C4 LA03 LA08 LB02 LC04","13.6 14.1","从已签字的对账表抽样，漏做的月份不会入样。先从应完成的账户和月份出发，再核对复核痕迹、时点和异常跟进，才能发现遗漏。","A sample of signed reconciliations cannot reveal months with no reconciliation. Start from the accounts and months due and check for timely review and follow-up."]
   ],
   "2A7": [
     ["资源类别与使用技术","01 06 12 A2 B4 C4 Sc1 LA04 LB03 LC01 Pc1","13.5","有足够人手但拿不到数据库读取权，增加测试员无助于取数。要解决授权、工具和安全接入安排。","A staffed team without database access still cannot extract data. Address permissions, tools and secure access."],
