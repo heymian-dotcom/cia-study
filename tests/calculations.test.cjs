@@ -315,3 +315,32 @@ test('Part 2 · one shared loss, two files, and adequate existing evaluation cri
   }
   matches(benchmark.id,/已达到既定目标/,/target met/i);
 });
+
+test('Room-night mix and complimentary stays give an expectation independent of the ledger',()=>{
+  const q=items['2B5-07'];
+  const occupied=1900, free=100, premium=600, a=150, b=100, ledger=201000;
+  for(const stem of [q.stemZh,q.stemEn]) {
+    assert.deepEqual(stem.replaceAll(',','').match(/\d+/g).map(Number),[occupied,free,premium,a,b,ledger]);
+  }
+  const billable=occupied-free, expected=premium*a + (billable-premium)*b;
+  for (const lang of ['zh','en']){
+    const values=Array.from({length:4},(_,i)=>parseInt(q.options[(q.answer+i)%4][lang].replaceAll(',',''),10));
+    assert.deepEqual(values,[expected,expected+free*b,billable*(a+b)/2,ledger]);
+  }
+  require('../content/explanations.js');
+  for(const why of [q.explanationZh,window.CIA_REASON_EN[q.id][q.answer]]){
+    assert.ok(why.replaceAll(',','').includes(String(expected-ledger)));
+  }
+});
+
+test('A screening rate is distinct from verified misconduct',()=>{
+  require('../content/explanations.js');
+  const q=items['2B4-09'];
+  assert.match(q.stemZh,/50 万.*120/);
+  assert.match(q.stemEn,/120.*500,000/);
+  const rate=(120/500000*100).toFixed(3)+'%';
+  for(const why of [q.whyWrongZh,window.CIA_REASON_EN[q.id]]){
+    assert.ok(why[(q.answer+2)%4].includes(rate));
+  }
+  matches(q.id,/时区.*审批.*单据/,/time zones.*approvals.*documents/i);
+});
