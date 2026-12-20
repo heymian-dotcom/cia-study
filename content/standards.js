@@ -10,17 +10,20 @@ window.__CIA_STANDARDS_REF__ = {
       {
         "labelZh": "IIA 官方繁体中文版（全球内部审计准则 PDF）",
         "labelEn": "IIA GIAS 2024 (Traditional Chinese PDF)",
-        "url": "https://www.theiia.org/globalassets/site/standards/editable-versions/global-internal-audit-standards-chinese-traditional.pdf"
+        "url": "https://www.theiia.org/globalassets/site/standards/editable-versions/global-internal-audit-standards-chinese-traditional.pdf",
+        "edition": "hk"
       },
       {
         "labelZh": "IIA 官方英文版全文（GIAS 2024 PDF）",
         "labelEn": "IIA Official GIAS 2024 (English PDF)",
-        "url": "https://www.theiia.org/globalassets/site/standards/editable-versions/globalinternalauditstandards_2024january9_editable.pdf"
+        "url": "https://www.theiia.org/globalassets/site/standards/globalinternalauditstandards_2024january9.pdf",
+        "edition": "en"
       },
       {
         "labelZh": "IIA 官方简体中文版（全球内部审计准则 PDF）",
         "labelEn": "IIA Official GIAS 2024 (Simplified Chinese PDF)",
-        "url": "https://www.theiia.org/globalassets/site/standards/editable-versions/global-internal-audit-standards-chinese-simplified.pdf"
+        "url": "https://www.theiia.org/globalassets/site/standards/editable-versions/global-internal-audit-standards-chinese-simplified.pdf",
+        "edition": "cn"
       },
       {
         "labelZh": "IIA 原文与各语言版本",
@@ -45,8 +48,8 @@ window.__CIA_STANDARDS_REF__ = {
       "num": 1,
       "titleZh": "领域一：内部审计的目的",
       "titleEn": "Domain I: Purpose of Internal Auditing",
-      "summaryZh": "确立内部审计职业的根本使命、五大组织赋能领域及三大有效性前提；无编号准则，但必须载入内部审计章程。",
-      "summaryEn": "Establishes the fundamental purpose of internal auditing, five areas of organizational enhancement, and three effectiveness conditions; contains no numbered standards but must be included in the internal audit charter.",
+      "summaryZh": "说明内部审计的目的、对组织的五方面贡献与三项有效条件。领域一没有编号准则，章程须列明内部审计的目的。",
+      "summaryEn": "Domain I describes the purpose, five contributions and three conditions for effective internal auditing. It has no numbered standard. The charter must include the purpose.",
       "purpose": {
         "statementZh": "内部审计通过向董事会和管理层提供独立、基于风险且客观的确认、建议、洞察和前瞻，增强组织创造、保护和持续维持价值的能力。",
         "statementEn": "Internal auditing strengthens the organization’s ability to create, protect, and sustain value by providing the board and management with independent, risk-based, and objective assurance, advice, insight, and foresight.",
@@ -332,7 +335,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Disagree respectfully and communicate candidly and accurately. Avoid misleading statements and concealment. Include material facts needed for informed decisions.",
         "Professional courage involves truthful reporting and appropriate action under pressure. The CAE fosters an environment that supports evidence-based results, favorable or unfavorable."
       ],
-      "examNote": "面对删减不利发现的压力，先核实事实和重要性，不能把管理层不高兴当作删除依据。"
+      "examNote": "面对删减不利发现的压力，核实证据及重要性。隐瞒会改变决策的事实违背诚信。",
+      "page": 17,
+      "sourcePages": {
+        "hk": 17,
+        "cn": 15,
+        "en": 17
+      },
+      "examNoteEn": "When pressed to remove a finding, check the evidence and materiality. Hiding facts that could change a decision compromises integrity."
     },
     "1.2": {
       "id": "1.2",
@@ -348,7 +358,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Understand and support legitimate, ethical expectations. Meet them and recognize conduct that contradicts them.",
         "Promote an ethical culture and report deviations through the channels prescribed by applicable policies and procedures."
       ],
-      "examNote": "即使未发现违法，违反组织道德期望的行为也可能需要按政策报告。"
+      "examNote": "行为即使未触犯法例，也可能违反道德要求。先查适用的通报程序。",
+      "page": 18,
+      "sourcePages": {
+        "hk": 18,
+        "cn": 16,
+        "en": 18
+      },
+      "examNoteEn": "Conduct can violate ethical expectations without breaking a law. Check the applicable reporting procedure."
     },
     "1.3": {
       "id": "1.3",
@@ -357,14 +374,23 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "合法与道德行为",
       "titleEn": "Legal and Ethical Behavior",
       "reqZh": [
-        "不得参与违法、有损组织或内审职业声誉，或可能危害组织及员工的活动。",
-        "理解并遵守行业及所在司法辖区的法律法规，包括披露义务。按法律、法规及适用政策程序向有权采取行动的人或机构报告违规。"
+        "不得参与违法、损害组织或专业声誉，或可能伤害组织及员工的活动。",
+        "掌握并遵守适用司法管辖区及行业的法规，履行规定的披露义务。",
+        "识别违法违规时，按法律、规定及内部程序向有权采取适当行动的对象报告。"
       ],
       "reqEn": [
-        "Avoid involvement in unlawful, discreditable or potentially harmful conduct affecting the organization, its people or the profession.",
-        "Understand sector and jurisdictional rules, comply with required disclosures, and report violations to empowered recipients under those rules and applicable procedures."
+        "Avoid participation in unlawful or discreditable activity or conduct that may harm the organization or staff.",
+        "Know the laws applicable to the industry and jurisdictions involved and comply with disclosure duties.",
+        "Report breaches to parties empowered to act as specified by law, regulation and policy."
       ],
-      "examNote": "确认辖区、适用法规和有权采取行动的接收方，再选择报告途径。"
+      "examNote": "怀疑高管涉案时，先核对法规及举报政策指定的接收人，保护证据和保密性。",
+      "page": 19,
+      "sourcePages": {
+        "hk": 19,
+        "cn": 17,
+        "en": 19
+      },
+      "examNoteEn": "If executives may be involved, check the designated recipient under law and policy. Protect evidence and confidentiality."
     },
     "2.1": {
       "id": "2.1",
@@ -380,7 +406,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Maintain impartial judgment across all services by weighing relevant circumstances fairly.",
         "Identify and manage possible bias, including risks from seeking confirmation, familiarity and reviewing one's own work."
       ],
-      "examNote": "个人客观性看判断有否偏颇。组织独立性看职能有否受到干预，参见 7.1。"
+      "examNote": "个人客观性看判断有否偏颇。组织独立性看职能有否受到干预，参见 7.1。",
+      "page": 20,
+      "sourcePages": {
+        "hk": 20,
+        "cn": 19,
+        "en": 20
+      },
+      "examNoteEn": "Check for bias in an individual’s judgment under objectivity. Interference with the function’s work raises organizational independence issues under 7.1."
     },
     "2.2": {
       "id": "2.2",
@@ -389,18 +422,25 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "维护客观性",
       "titleEn": "Safeguarding Objectivity",
       "reqZh": [
-        "识别并避免或减轻实际、潜在及被认为存在的客观性受损。避免利益冲突和不当影响，拒收可能或被认为会影响客观性的礼物、回报和人情。",
+        "识别并避免或减轻实际、潜在及观感上的受损。避免利益冲突、权力或政治压力，以及可能令人质疑客观性的礼物、回报或人情。",
         "避免评价曾负责的具体活动。对过去 12 个月内曾负责的活动提供确认，推定客观性受损。为曾负责的活动提供咨询，要在接受前向请求方披露潜在受损。",
         "此前提供咨询而后提供确认，CAE 要确认原咨询的性质不会影响客观性，并妥善安排人选。对 CAE 负责的职能进行确认，要由内审职能以外的独立方督导。",
         "CAE 建立处理方法，内部审计师按该方法讨论并采取行动。"
       ],
       "reqEn": [
-        "Address actual, potential and perceived impairments. Avoid conflicts and undue influence, and refuse benefits that could compromise objectivity or appear to do so.",
+        "Identify and avoid or mitigate actual, potential and perceived impairment. Avoid conflicts and undue personal or political pressure. Refuse gifts, rewards or favors that could compromise objectivity or appear to do so.",
         "Avoid evaluating activities previously managed. Assurance over an activity for which the auditor was responsible in the past 12 months carries a presumption of impairment. For advice on a former responsibility, disclose potential impairment to the requester before acceptance.",
         "Before assurance follows advisory work, the CAE checks the nature of that advice and staffs the work to safeguard objectivity. Assurance over functions the CAE is responsible for requires independent oversight outside internal audit.",
         "The CAE sets methods for addressing impairments. Auditors discuss and act on them accordingly."
       ],
-      "examNote": "题目说「曾负责」时，先分清管理责任、咨询和确认。仅提供咨询与曾经管理该活动的后果不同。"
+      "examNote": "分清过去是负责营运还是提供咨询。12 个月推定针对前者的确认服务，期满仍须评价其他威胁。",
+      "page": 22,
+      "sourcePages": {
+        "hk": 22,
+        "cn": 20,
+        "en": 22
+      },
+      "examNoteEn": "Distinguish operational responsibility from prior advice. The 12-month presumption applies to assurance over former responsibilities. Reassess other threats even after 12 months."
     },
     "2.3": {
       "id": "2.3",
@@ -416,7 +456,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Promptly disclose actual or apparent impairment. An auditor informs the CAE or designated supervisor. An impaired CAE informs the board.",
         "When performance is affected, the CAE discusses remedies with appropriate management, the board and/or senior management. If a later discovery casts doubt on completed work, involve affected stakeholders in determining the response."
       ],
-      "examNote": "受损者是谁决定报告对象。发现得晚，仍要考虑已发结果的可信度。"
+      "examNote": "业务完成后才发现问题也要处理。对可靠性的观感受损已足以触发讨论，无须等到证实结论错误。",
+      "page": 24,
+      "sourcePages": {
+        "hk": 24,
+        "cn": 22,
+        "en": 24
+      },
+      "examNoteEn": "Act on late discoveries too. Doubt about the perceived reliability of results warrants discussion even before a conclusion is proven wrong."
     },
     "3.1": {
       "id": "3.1",
@@ -425,14 +472,21 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "胜任能力",
       "titleEn": "Competency",
       "reqZh": [
-        "个人应具备或取得岗位所需的知识、技能与能力，学习全球内部审计准则，持续发展并应用所需能力。",
-        "仅承接有能力或能够取得胜任能力的服务。CAE 确保团队整体具备或取得履行章程所列服务所需的能力。"
+        "具备或取得与岗位、经验及职责相称的知识、技能和能力，包括对准则的认识。持续发展并应用这些能力。",
+        "只承担已有或能取得所需能力的业务。CAE 要确保团队整体具备或能取得履行章程所需能力。"
       ],
       "reqEn": [
-        "Develop, obtain and apply role-appropriate knowledge, skills and abilities, including knowledge of the Standards.",
-        "Accept only work for which competence exists or can be obtained. The CAE secures collective capabilities for the services in the charter."
+        "Develop and apply the knowledge, skills and abilities suited to your role and experience, including knowledge of the Standards.",
+        "Only undertake work for which competence is available or attainable. The CAE secures the collective skills needed to fulfill the charter."
       ],
-      "examNote": "“能够取得”所需能力也可满足要求。只在报告加上能力不足声明无法弥补缺口。"
+      "examNote": "个人要能承担获派任务。团队缺少专长可培训、调配或取得专业支持，一句免责声明不足以补救。",
+      "page": 26,
+      "sourcePages": {
+        "hk": 26,
+        "cn": 24,
+        "en": 26
+      },
+      "examNoteEn": "Match skills to assignments. Training, reassignment or specialist help can address a team gap. A disclaimer alone cannot."
     },
     "3.2": {
       "id": "3.2",
@@ -441,14 +495,21 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "持续职业发展",
       "titleEn": "Continuing Professional Development",
       "reqZh": [
-        "内部审计师应持续发展专业能力，参与教育和培训，改善服务质量与成效。",
-        "执业并持有专业内审认证的人员还要遵守相应证书适用的持续教育政策及要求。"
+        "通过持续教育和培训维持并提升胜任能力，改善服务成效及质量。",
+        "持有专业内审认证的执业人员还要遵循相关证书的持续教育规定。"
       ],
       "reqEn": [
-        "Maintain and improve competence through ongoing professional learning, education and training to enhance service quality and effectiveness.",
-        "Practicing holders of internal audit certifications also meet the continuing education rules that apply to those credentials."
+        "Continue learning and training to maintain competence and improve audit quality.",
+        "Practicing holders of audit credentials must meet the continuing education rules for those credentials."
       ],
-      "examNote": "培训是否适合要看能力缺口与职责。具体学时和续证要求按对应证书政策及身份核对。"
+      "examNote": "持续发展适用于全体审计师。证书的年度学时及更新要求另查相应认证政策。",
+      "page": 28,
+      "sourcePages": {
+        "hk": 28,
+        "cn": 25,
+        "en": 28
+      },
+      "examNoteEn": "Continuing development applies to all internal auditors. Look up hours and renewal separately for the relevant designation."
     },
     "4.1": {
       "id": "4.1",
@@ -457,14 +518,23 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "遵循全球内部审计准则",
       "titleEn": "Conformance with the Global Internal Audit Standards",
       "reqZh": [
-        "依准则建立、记录和维护方法，按准则和方法规划、执行及沟通。并用其他权威要求时，在适当的沟通中一并说明。",
-        "若法律法规禁止遵循某部分，仍要遵循其余部分并适当披露。无法符合某项要求时，CAE 记录并沟通情形、替代行动、影响与理由。"
+        "内审方法要与准则一致，形成文件并持续维护。规划、执行及沟通时遵从两者。如并用其他权威要求，在适当时注明来源。",
+        "法律法规禁止遵循某部分时，仍须遵循其余部分及作适当披露。",
+        "无法遵循某项要求时，CAE 必须记录并沟通具体情形、所采取的替代行动、行动影响和理由。"
       ],
       "reqEn": [
-        "Maintain documented methods aligned with the Standards and follow both during planning, work and communication. Cite other authoritative requirements used alongside them when appropriate.",
-        "Where law bars part of the Standards, comply with the remainder and disclose appropriately. For unmet requirements, the CAE records and communicates the circumstances, alternatives taken, effects and rationale."
+        "Keep documented methods aligned with the Standards and apply both throughout the work. Cite other authoritative requirements when used, as appropriate.",
+        "If law precludes a requirement, comply with the rest and make appropriate disclosures.",
+        "When conformance is impossible, the CAE records and explains the circumstances, alternatives taken, effects and rationale."
       ],
-      "examNote": "法律禁止遵循某项要求时，先界定受限部分，再处理其他要求、替代措施和披露。"
+      "examNote": "职能整体范围或运作受影响，另看 12.1。单项业务的最终披露看 15.1。",
+      "page": 29,
+      "sourcePages": {
+        "hk": 29,
+        "cn": 27,
+        "en": 29
+      },
+      "examNoteEn": "For effects on the function’s overall scope or operations see 12.1. For disclosure in the final communication of an engagement see 15.1."
     },
     "4.2": {
       "id": "4.2",
@@ -480,7 +550,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Set the nature, extent and timing of work in light of organizational goals, stakeholder needs and the effectiveness of governance, risk management and controls.",
         "Weigh benefits against cost, complexity, significance and the likelihood of major errors, fraud, noncompliance and other risks. Consider appropriate techniques and technology."
       ],
-      "examNote": "可接受的工作深度取决于风险、复杂性、时效与成本效益。即使已尽审慎，也可能存在未发现的错误。"
+      "examNote": "可接受的工作深度取决于风险、复杂性、时效与成本效益。即使已尽审慎，也可能存在未发现的错误。",
+      "page": 31,
+      "sourcePages": {
+        "hk": 31,
+        "cn": 28,
+        "en": 31
+      },
+      "examNoteEn": "Risk, complexity, timing and the balance of costs and benefits determine the appropriate depth of work. Due care cannot guarantee detection."
     },
     "4.3": {
       "id": "4.3",
@@ -496,7 +573,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Plan and work with a questioning mind. Assess reliability critically and address inconsistencies openly.",
         "Seek more evidence before judging incomplete, conflicting, possibly false or misleading information."
       ],
-      "examNote": "两项证据互相矛盾时，追查来源并补证。管理层资历本身不能消除矛盾。"
+      "examNote": "两份记录相互矛盾，先问原因、补取证据再判断。单凭职位或直觉采信都不够。",
+      "page": 33,
+      "sourcePages": {
+        "hk": 33,
+        "cn": 29,
+        "en": 33
+      },
+      "examNoteEn": "Investigate conflicting records and seek more evidence. Rank or intuition alone cannot resolve the conflict."
     },
     "5.1": {
       "id": "5.1",
@@ -512,7 +596,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Use information within the bounds of applicable law, regulations, policies and procedures.",
         "Never exploit information for personal gain or use it against the organization’s legitimate, ethical objectives."
       ],
-      "examNote": "把未公开的交易消息用作个人投资，即使没有转发资料也触及信息使用问题。"
+      "examNote": "把未公开的交易消息用作个人投资，即使没有转发资料也触及信息使用问题。",
+      "page": 34,
+      "sourcePages": {
+        "hk": 34,
+        "cn": 31,
+        "en": 34
+      },
+      "examNoteEn": "Trading on nonpublic deal information concerns use of information even when the auditor shares nothing with anyone."
     },
     "5.2": {
       "id": "5.2",
@@ -528,7 +619,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Respect confidentiality, privacy and ownership. Control custody, retention, disposal, release, access and redundant copies under applicable information security and privacy rules.",
         "Keep information from unauthorized recipients unless legal or professional duties require disclosure. Manage accidental exposure. The CAE ensures that those assisting internal audit follow the same protection rules."
       ],
-      "examNote": "先判断接收方有无授权，再确认是否负有法律或职业披露责任。内部同事也未必有权查看。"
+      "examNote": "区分使用目的与资料保护。取得资料的权限不代表可以任意复制、保留或转发。",
+      "page": 35,
+      "sourcePages": {
+        "hk": 35,
+        "cn": 32,
+        "en": 35
+      },
+      "examNoteEn": "Distinguish the purpose of use from information protection. Access does not confer unrestricted copying, retention or sharing rights."
     },
     "6.1": {
       "id": "6.1",
@@ -556,7 +654,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Offer expectations for internal audit and promote recognition of its mandate and authority throughout the organization."
       ],
-      "examNote": "授权（mandate）界定权限、角色与职责，章程（charter）将其正式记载。"
+      "examNote": "授权说明内审获赋予的权力、角色和职责。章程是载明或引用这些内容的正式文件。",
+      "page": 39,
+      "sourcePages": {
+        "hk": 39,
+        "cn": 36,
+        "en": 39
+      },
+      "examNoteEn": "The mandate sets out authority, roles and responsibilities. The charter is the formal document that records or references them."
     },
     "6.2": {
       "id": "6.2",
@@ -584,7 +689,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Communicate management’s expectations for inclusion to the board and CAE."
       ],
-      "examNote": "CAE 拟订和维护，双方参与讨论，董事会批准。组织或风险有重大变化时重新审视。"
+      "examNote": "CAE 起草并维护，高级管理层参与讨论，董事会批准。遇到重大人事或风险变化要考虑修订。",
+      "page": 42,
+      "sourcePages": {
+        "hk": 42,
+        "cn": 38,
+        "en": 42
+      },
+      "examNoteEn": "The CAE drafts and maintains the charter, senior management contributes and the board approves it. Major leadership or risk changes can warrant revision."
     },
     "6.3": {
       "id": "6.3",
@@ -612,7 +724,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Promote recognition throughout the organization and work with the board and management to enable necessary access."
       ],
-      "examNote": "董事会定期与 CAE 单独会面。至少每年一次是此准则的实施建议，须与 7.1 的年度独立性确认区分。"
+      "examNote": "董事会定期私下会见 CAE 是必要条件。实施考虑建议至少每年一次，勿与准则 7.1 明文规定的年度独立性确认混淆。",
+      "page": 44,
+      "sourcePages": {
+        "hk": 44,
+        "cn": 40,
+        "en": 44
+      },
+      "examNoteEn": "Regular private meetings are an essential condition. Meeting at least annually is implementation guidance. Annual independence confirmation is required under 7.1."
     },
     "7.1": {
       "id": "7.1",
@@ -646,7 +765,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Implement appropriate positioning, respect direct reporting, help address impairments and apply safeguards. Advise the board on appointment and removal and seek board input on evaluation and pay."
       ],
-      "examNote": "持续兼任看章程及替代确认安排。临时兼任看独立第三方和移交计划。董事会授权任免，对薪酬提供意见。"
+      "examNote": "持续兼任看章程及替代确认。临时兼任看独立第三方、其后 12 个月及移交计划。",
+      "page": 46,
+      "sourcePages": {
+        "hk": 46,
+        "cn": 42,
+        "en": 46
+      },
+      "examNoteEn": "For ongoing additional roles check the charter and alternative assurance. For temporary roles check independent third-party assurance for the assignment and 12 months afterward, plus a handover plan."
     },
     "7.2": {
       "id": "7.2",
@@ -672,7 +798,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Work with the board on role requirements and support appointment, development and pay through HR processes."
       ],
-      "examNote": "先看岗位职责，再定资格与能力。不要把特定证书偏好当作适用于所有组织的统一任职门槛。"
+      "examNote": "任职资格取决于职责及风险。8.4 要求至少一人持有效 CIA 资格，针对外评人员。",
+      "page": 50,
+      "sourcePages": {
+        "hk": 50,
+        "cn": 45,
+        "en": 50
+      },
+      "examNoteEn": "Match qualifications to duties and risks. The requirement for at least one active CIA in 8.4 applies to the external assessment."
     },
     "8.1": {
       "id": "8.1",
@@ -700,7 +833,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Share perspectives on strategy, objectives and risks, support board understanding of governance and controls, and help define escalation processes."
       ],
-      "examNote": "影响履职的分歧须向董事会提供事实与背景，由董事会判断是否需要介入。"
+      "examNote": "若与高管的分歧已可能妨碍履职，CAE 应将事实及背景交董事会考虑是否介入。",
+      "page": 52,
+      "sourcePages": {
+        "hk": 52,
+        "cn": 47,
+        "en": 52
+      },
+      "examNoteEn": "If a disagreement with executives could interfere with the function, give the board the facts and context to decide whether to intervene."
     },
     "8.2": {
       "id": "8.2",
@@ -726,7 +866,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Work with the board and CAE to supply resources and address gaps."
       ],
-      "examNote": "预算减少时，先量化高风险领域的覆盖缺口，再提出选项和影响。"
+      "examNote": "数量足够不等于能力合适。说明短缺影响哪些风险与计划，并提出补足方案。",
+      "page": 54,
+      "sourcePages": {
+        "hk": 54,
+        "cn": 49,
+        "en": 54
+      },
+      "examNoteEn": "Headcount alone does not establish capability. Identify risks and planned work affected by shortages and propose solutions."
     },
     "8.3": {
       "id": "8.3",
@@ -754,7 +901,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Provide input on performance objectives and join the board in an annual evaluation of the CAE and function."
       ],
-      "examNote": "内部评估结果至少每年沟通，外部评估完成时报告。内部评估包括持续监督与定期自我评估。"
+      "examNote": "内部评估结果至少每年报告一次，外部评估完成时报告。外评的五年周期是另一项要求。",
+      "page": 55,
+      "sourcePages": {
+        "hk": 55,
+        "cn": 50,
+        "en": 55
+      },
+      "examNoteEn": "Communicate internal assessment results at least annually and external results on completion. The five-year assessment interval is a separate requirement."
     },
     "8.4": {
       "id": "8.4",
@@ -784,7 +938,14 @@ window.__CIA_STANDARDS_REF__ = {
       "ecMgmtEn": [
         "Help determine scope and frequency, review results and agree on corrective action and timing."
       ],
-      "examNote": "独立验证自评（SAIV）也须合格且独立，评估方中至少一人持有效 CIA。董事会直接收完整结果。"
+      "examNote": "独立验证自评（SAIV）也须合格且独立，评估方中至少一人持有效 CIA。董事会直接收完整结果。",
+      "page": 57,
+      "sourcePages": {
+        "hk": 57,
+        "cn": 51,
+        "en": 57
+      },
+      "examNoteEn": "Self-assessment with independent validation (SAIV) also needs qualified, independent assessment with at least one active CIA. Complete results go directly to the board."
     },
     "9.1": {
       "id": "9.1",
@@ -800,7 +961,14 @@ window.__CIA_STANDARDS_REF__ = {
         "For strategy and planning, the CAE understands decision-making, oversight of risks and controls, culture, structure, accountability, information sharing and assurance coordination.",
         "Understand how significant risks are assessed and controls selected for information integrity and reliability, operational performance, asset protection and legal compliance."
       ],
-      "examNote": "“能否依赖管理层的风险清单”取决于评估质量。结合流程、数据和外部变化查找遗漏。"
+      "examNote": "“能否依赖管理层的风险清单”取决于评估质量。结合流程、数据和外部变化查找遗漏。",
+      "page": 61,
+      "sourcePages": {
+        "hk": 61,
+        "cn": 55,
+        "en": 61
+      },
+      "examNoteEn": "Consider the quality of management’s risk assessment before using its register. Review processes, data and external developments for omissions."
     },
     "9.2": {
       "id": "9.2",
@@ -816,7 +984,14 @@ window.__CIA_STANDARDS_REF__ = {
         "The CAE develops and implements a strategy supporting organizational goals and aligning with expectations of the board, senior management and key stakeholders.",
         "Include a vision, strategic objectives and supporting initiatives. Review the strategy periodically with the board and senior management."
       ],
-      "examNote": "战略回答长期如何支持组织。计划则把服务、风险和资源具体排到时间内。"
+      "examNote": "内审战略由 CAE 定期与董事会及高管共同复核。内审计划及其重大变更按 9.4 由董事会批准。",
+      "page": 63,
+      "sourcePages": {
+        "hk": 63,
+        "cn": 57,
+        "en": 63
+      },
+      "examNoteEn": "The CAE reviews strategy periodically with the board and senior management. Under 9.4 the board approves the plan and significant changes to it."
     },
     "9.3": {
       "id": "9.3",
@@ -832,7 +1007,14 @@ window.__CIA_STANDARDS_REF__ = {
         "The CAE establishes systematic, disciplined methods for implementing strategy, developing the plan and conforming to the Standards.",
         "Evaluate effectiveness, update methods as necessary for improvement and change, and train auditors in their use."
       ],
-      "examNote": "有手册只说明方法已经记载。检查实际成效、培训与更新记录，才能评价能否适应变化。"
+      "examNote": "有手册只说明方法已经记载。检查实际成效、培训与更新记录，才能评价能否适应变化。",
+      "page": 65,
+      "sourcePages": {
+        "hk": 65,
+        "cn": 59,
+        "en": 65
+      },
+      "examNoteEn": "A manual shows methods were documented. Check effectiveness, training and updates to determine whether methods keep pace with change."
     },
     "9.4": {
       "id": "9.4",
@@ -850,7 +1032,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Reflect the mandate and agreed services. Specify work supporting governance, risk and controls. Consider IT governance, fraud, compliance and ethics programs and other high risks, identify required resources and adapt promptly.",
         "Promptly explain constraints, high-risk assurance omissions, conflicting demands and scope or access limits to the board and senior management. Discuss the plan and significant changes with both and obtain board approval."
       ],
-      "examNote": "先看变更对象是否为全职能计划。董事会批准计划及重大变更。单项业务工作方案见 13.6。"
+      "examNote": "「考虑覆盖」不等于每年逐项审计。没有安排高风险领域的确认业务，须及时向董事会及高管说明理由。",
+      "page": 66,
+      "sourcePages": {
+        "hk": 66,
+        "cn": 60,
+        "en": 66
+      },
+      "examNoteEn": "Considering coverage does not mean auditing every area annually. Explain high-risk assurance omissions promptly to the board and senior management."
     },
     "9.5": {
       "id": "9.5",
@@ -866,7 +1055,14 @@ window.__CIA_STANDARDS_REF__ = {
         "The CAE coordinates assurance providers and considers using their work to reduce overlap and uncover gaps. Raise inadequate coordination with senior management and, if needed, the board.",
         "Document the basis for reliance. The CAE retains responsibility for internal audit conclusions. Relevant checks include competence, objectivity, scope, methods and quality."
       ],
-      "examNote": "共享安排可以减少重复。若用他人结论缩减本次测试，另需评估并记录依赖依据。"
+      "examNote": "共享安排可以减少重复。若用他人结论缩减本次测试，另需评估并记录依赖依据。",
+      "page": 69,
+      "sourcePages": {
+        "hk": 69,
+        "cn": 62,
+        "en": 69
+      },
+      "examNoteEn": "Coordination can reduce duplication. Before reducing tests based on another provider’s work, assess and document the basis for reliance."
     },
     "10.1": {
       "id": "10.1",
@@ -875,14 +1071,21 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "财务资源管理",
       "titleEn": "Financial Resource Management",
       "reqZh": [
-        "CAE 制订支持战略和计划的预算，涵盖运营、培训、技术和工具所需资金，按预算有效率地管理日常活动。",
+        "CAE 管理财务资源，制订支持战略和计划的预算，涵盖日常运营、培训、技术和工具，依预算有效且高效地管理日常工作。",
         "向董事会申请预算批准，及时向董事会和高级管理层说明资金不足的影响。"
       ],
       "reqEn": [
-        "The CAE budgets for strategy, the plan and operations, including training and technology, and manages daily activities effectively within the budget.",
+        "The CAE manages financial resources and budgets for operations, training, technology and tools to support strategy and the plan. Manage daily work effectively and efficiently within budget.",
         "Seek board approval of the budget. Promptly explain funding shortfalls and consequences to the board and senior management."
       ],
-      "examNote": "预算不足影响计划覆盖时，既要及时报告影响，也要按 9.4 处理重大计划变更。"
+      "examNote": "预算不足影响计划覆盖时，既要及时报告影响，也要按 9.4 处理重大计划变更。",
+      "page": 72,
+      "sourcePages": {
+        "hk": 72,
+        "cn": 65,
+        "en": 72
+      },
+      "examNoteEn": "When funding gaps affect coverage, promptly explain the impact and handle significant plan changes under 9.4."
     },
     "10.2": {
       "id": "10.2",
@@ -891,16 +1094,23 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "人力资源管理",
       "titleEn": "Human Resources Management",
       "reqZh": [
-        "CAE 建立招聘、培养和保留合资格人员的方法，按计划需要优化能力组合、人数和部署。",
-        "与董事会及高管沟通人员适切性与数量。存在缺口时，明确补足途径或及时说明限制的影响。",
-        "评估个人能力，通过培训、督导反馈或导师指导协助专业发展。"
+        "CAE 建立招聘、发展及挽留人才的方式，力求技能组合适合、数量充足及调配有效。",
+        "与董事会及高管沟通人力的适当性和充足性。若不足，确定取得资源的办法或及时沟通限制影响。",
+        "评价个人能力，透过培训、督导反馈或指导协助发展。"
       ],
       "reqEn": [
-        "The CAE recruits, develops and retains qualified staff, working toward a suitable skill mix, sufficient capacity and effective assignment.",
-        "Discuss suitability and capacity with the board and senior management. Identify how to fill gaps or communicate their impact promptly.",
-        "Assess individual competencies and support development through training, feedback or mentoring."
+        "Recruit, develop and retain auditors with the right skills, sufficient capacity and effective assignment to the plan.",
+        "Discuss human resource suitability and capacity with the board and senior management. Identify how to fill gaps or communicate the consequences promptly.",
+        "Evaluate individual competence and support growth with training, supervision feedback or mentoring."
       ],
-      "examNote": "“合适”看能力组合，“足够”看数量，“有效配置”看如何分派。"
+      "examNote": "适当看能力组合，充足看人数和工时，有效调配看谁在何时做哪项工作。",
+      "page": 73,
+      "sourcePages": {
+        "hk": 73,
+        "cn": 66,
+        "en": 73
+      },
+      "examNoteEn": "Appropriateness concerns the mix of skills, sufficiency the people and hours, and effective deployment who does what and when."
     },
     "10.3": {
       "id": "10.3",
@@ -916,7 +1126,14 @@ window.__CIA_STANDARDS_REF__ = {
         "The CAE seeks suitable technology, evaluates it regularly and pursues improvements in effectiveness and efficiency.",
         "Implement technology with IT and security teams, provide suitable training and explain technology constraints and their effects to the board and senior management."
       ],
-      "examNote": "采用新工具要一并考虑能力建设、信息安全和实际成效。"
+      "examNote": "引入工具也须考虑资讯安全、人员培训及限制对审计效果的影响。",
+      "page": 76,
+      "sourcePages": {
+        "hk": 76,
+        "cn": 68,
+        "en": 76
+      },
+      "examNoteEn": "Consider security and staff training when adopting tools, and the effect of technology limits on audit effectiveness."
     },
     "11.1": {
       "id": "11.1",
@@ -932,7 +1149,14 @@ window.__CIA_STANDARDS_REF__ = {
         "The CAE develops an approach for trust and relationships with governance bodies, management, regulators, other assurance providers and advisers.",
         "Encourage formal and informal dialogue on concerns, approaches to risk and assurance, roles, cooperation, regulatory obligations and key processes such as financial reporting."
       ],
-      "examNote": "早期建立沟通渠道有助取得风险信息，仍要独立评估收集到的说法。"
+      "examNote": "保持关系有助及早了解风险。沟通不代表由受审方决定审计结论。",
+      "page": 77,
+      "sourcePages": {
+        "hk": 77,
+        "cn": 69,
+        "en": 77
+      },
+      "examNoteEn": "Sound relationships surface risks early. Communication does not give the reviewed party control of the audit conclusion."
     },
     "11.2": {
       "id": "11.2",
@@ -946,7 +1170,14 @@ window.__CIA_STANDARDS_REF__ = {
       "reqEn": [
         "The CAE puts methods in place for communications that are accurate, objective, clear, concise, constructive, complete and timely."
       ],
-      "examNote": "缺少关键背景涉及完整性，数据错涉及准确性，语带偏见涉及客观性，拖到无法行动涉及及时性。"
+      "examNote": "缺少关键背景涉及完整性，数据错涉及准确性，语带偏见涉及客观性，拖到无法行动涉及及时性。",
+      "page": 79,
+      "sourcePages": {
+        "hk": 79,
+        "cn": 70,
+        "en": 79
+      },
+      "examNoteEn": "Missing context affects completeness, wrong numbers affect accuracy, biased wording affects objectivity and a delay that prevents action affects timeliness."
     },
     "11.3": {
       "id": "11.3",
@@ -964,7 +1195,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Before issue, review, approve and decide recipients and distribution. The CAE remains accountable for delegated duties. For external release seek legal and/or senior management advice as required, subject to legal obligations and restrictions.",
         "Support unit or organization conclusions with relevant, reliable and sufficient information from multiple engagements. Summarize the request, criteria, scope, limits, period, supporting information and any reliance on other providers."
       ],
-      "examNote": "多个项目的共同根因可构成主题。组织层面结论还要说明覆盖范围与证据局限。"
+      "examNote": "多个项目的共同根因可构成主题。组织层面结论还要说明覆盖范围与证据局限。",
+      "page": 80,
+      "sourcePages": {
+        "hk": 80,
+        "cn": 71,
+        "en": 80
+      },
+      "examNoteEn": "Common causes across engagements can indicate themes. An organization-level conclusion also needs the extent of coverage and limits on the evidence."
     },
     "11.4": {
       "id": "11.4",
@@ -973,12 +1211,21 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "错误与遗漏",
       "titleEn": "Errors and Omissions",
       "reqZh": [
-        "最终沟通有重大错误或遗漏，CAE 须及时把更正资料发给收到原沟通的所有各方。重要性按与董事会商定的标准判断。"
+        "按与董事会商定的标准判断最终沟通中的错误或遗漏是否重大。",
+        "属重大时，CAE 必须及时向所有原接收人传达更正资料。"
       ],
       "reqEn": [
-        "For significant errors or omissions in a final communication, the CAE promptly sends corrected information to every original recipient. Assess significance using criteria agreed with the board."
+        "Apply significance criteria agreed with the board to errors and omissions in final communications.",
+        "The CAE promptly provides corrected information to every original recipient when the issue is significant."
       ],
-      "examNote": "只有把档案修正仍未解决原收件人的决策风险。"
+      "examNote": "仅替换内联网文件或只告诉主要负责人，未必令所有原接收人及时收到更正。",
+      "page": 83,
+      "sourcePages": {
+        "hk": 83,
+        "cn": 74,
+        "en": 83
+      },
+      "examNoteEn": "Replacing a file online or calling only the process owner may leave other original recipients unaware of a correction."
     },
     "11.5": {
       "id": "11.5",
@@ -987,14 +1234,21 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "沟通风险的接受",
       "titleEn": "Communicating the Acceptance of Risks",
       "reqZh": [
-        "CAE 认定管理层接受的风险超过组织风险偏好或容忍度时，必须与高级管理层讨论。",
-        "若高级管理层未解决，CAE 必须提请董事会处理。风险处置责任仍属于管理方。"
+        "CAE 必须沟通不可接受的风险水平。认定管理层接受超出组织风险偏好或容忍度的风险时，与高级管理层讨论。",
+        "若 CAE 判断高级管理层仍未解决问题，须向董事会提出。解决风险本身并非 CAE 的责任。"
       ],
       "reqEn": [
-        "If the CAE concludes that management has accepted exposure above appetite or tolerance, discuss it with senior management.",
-        "Escalate to the board if senior management has not resolved the matter. The CAE communicates the risk and does not take over its resolution."
+        "Communicate unacceptable exposure. Discuss with senior management when management has accepted risk above appetite or tolerance.",
+        "Escalate to the board if senior management has not resolved the concern. The CAE does not own the risk response."
       ],
-      "examNote": "“超出偏好或容忍度”触发讨论。“高级管理层未解决”触发向董事会升级。"
+      "examNote": "“超出偏好或容忍度”触发讨论。“高级管理层未解决”触发向董事会升级。",
+      "page": 84,
+      "sourcePages": {
+        "hk": 84,
+        "cn": 75,
+        "en": 84
+      },
+      "examNoteEn": "Risk accepted above appetite or tolerance triggers discussion with senior management. Failure to resolve the issue triggers escalation to the board."
     },
     "12.1": {
       "id": "12.1",
@@ -1012,7 +1266,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Document assessments for external evaluation. Plan improvements and proposed timing from periodic self-assessments and report results and actions to the board and senior management.",
         "Disclose nonconformance affecting the function’s overall scope or operation, including its impact, to the board and senior management."
       ],
-      "examNote": "整体范围或运作受影响时看此条。仅涉及个别业务的披露另看 15.1。"
+      "examNote": "整体范围或运作受影响时看此条。仅涉及个别业务的披露另看 15.1。",
+      "page": 86,
+      "sourcePages": {
+        "hk": 86,
+        "cn": 77,
+        "en": 86
+      },
+      "examNoteEn": "Apply 12.1 to effects on overall scope or operations. For disclosure specific to an engagement see 15.1."
     },
     "12.2": {
       "id": "12.2",
@@ -1028,7 +1289,14 @@ window.__CIA_STANDARDS_REF__ = {
         "The CAE sets objectives considering board and senior management expectations and develops methods for measuring progress and encouraging improvement.",
         "Seek their feedback as appropriate during assessment and plan actions for issues and opportunities."
       ],
-      "examNote": "单一指标可能引发反效果。完成率宜配合风险覆盖、质量与利益相关者反馈理解。"
+      "examNote": "CAE 制订目标和衡量方法，董事会按 8.3 至少每年批准目标。单一数量指标可能诱发不当行为。",
+      "page": 88,
+      "sourcePages": {
+        "hk": 88,
+        "cn": 79,
+        "en": 88
+      },
+      "examNoteEn": "The CAE develops targets and measures. The board approves the targets at least annually under 8.3. A single volume target may prompt undesirable behavior."
     },
     "12.3": {
       "id": "12.3",
@@ -1046,7 +1314,14 @@ window.__CIA_STANDARDS_REF__ = {
         "The CAE checks conformance and provides feedback. Tailor supervision to function maturity, auditor proficiency and experience, and complexity.",
         "Qualified delegates may supervise. The CAE remains ultimately responsible for in-house and outsourced engagements and ensures evidence of supervision is retained."
       ],
-      "examNote": "督导可委派给合资格人员。即使用外部服务商，CAE 仍承担最终督导责任。"
+      "examNote": "督导可委派给合资格人员。即使用外部服务商，CAE 仍承担最终督导责任。",
+      "page": 90,
+      "sourcePages": {
+        "hk": 90,
+        "cn": 80,
+        "en": 90
+      },
+      "examNoteEn": "Qualified people can supervise on delegation. The CAE retains ultimate supervisory responsibility, including for outsourced work."
     },
     "13.1": {
       "id": "13.1",
@@ -1062,7 +1337,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Communicate throughout the engagement. Discuss objectives, scope and timing with management and share subsequent changes promptly.",
         "Discuss disputed results to seek common understanding. Changes require a valid reason. Use established methods to let both parties present positions and reasoning."
       ],
-      "examNote": "管理层不同意时，先厘清证据和理解。保留双方立场的渠道比强求签字更重要。"
+      "examNote": "管理层反对不代表审计师必须改结论。先核实是否有新证据，再按程序说明分歧。",
+      "page": 93,
+      "sourcePages": {
+        "hk": 93,
+        "cn": 83,
+        "en": 93
+      },
+      "examNoteEn": "Disagreement does not itself require a different conclusion. Look for new evidence and use established procedures to describe remaining differences."
     },
     "13.2": {
       "id": "13.2",
@@ -1080,7 +1362,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Identify potentially significant risks to objectives, including specific fraud exposures. Assess and prioritize them and identify how management gauges achievement.",
         "Where risks were identified previously, review and update that assessment. Advisory agreements may dispense with a formal documented risk assessment."
       ],
-      "examNote": "过去已评估的风险可复核更新。咨询是否需要正式书面评估取决于约定。"
+      "examNote": "过去已评估同一活动的相关风险时，可复核并更新原评估。咨询业务是否需要正式书面评估，视约定而定。",
+      "page": 95,
+      "sourcePages": {
+        "hk": 95,
+        "cn": 84,
+        "en": 95
+      },
+      "examNoteEn": "Review and update an existing assessment when it covers the relevant risks of the same activity. The advisory agreement determines whether formal documentation is needed."
     },
     "13.3": {
       "id": "13.3",
@@ -1098,7 +1387,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Discuss assurance scope limitations with management when detected. The CAE escalates unresolved limitations to the board under established methods.",
         "Adapt objectives and scope as needed. The CAE approves both initially and for any changes."
       ],
-      "examNote": "目标说明要回答的问题，范围划定边界。不能接触关键记录时先商讨解决，仍无法解决才由 CAE 升级。"
+      "examNote": "正常界定边界与无法执行必要程序是两件事。确认业务如有范围限制，最终沟通也要说明。",
+      "page": 98,
+      "sourcePages": {
+        "hk": 98,
+        "cn": 87,
+        "en": 98
+      },
+      "examNoteEn": "Defining the boundaries differs from being unable to perform necessary work. Explain any scope limitations in the final assurance communication."
     },
     "13.4": {
       "id": "13.4",
@@ -1114,7 +1410,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Identify criteria best suited to the engagement objectives and scope. Advisory work may not require criteria under the agreed terms.",
         "Assess the adequacy of criteria set by the board and senior management. Use adequate criteria. Where deficient, establish suitable ones through discussion with the board and/or senior management."
       ],
-      "examNote": "评价标准是“应达到什么状态”。专题要求的强制性另由 IPPF 和适用专题文件规定。"
+      "examNote": "看已有标准能否衡量目标。若不足，须与董事会及／或高管讨论。专题要求的适用性另按相关规定判断。",
+      "page": 100,
+      "sourcePages": {
+        "hk": 100,
+        "cn": 88,
+        "en": 100
+      },
+      "examNoteEn": "Check whether existing criteria measure achievement of objectives. Discuss inadequate criteria with the board and/or senior management. Assess Topical Requirements separately."
     },
     "13.5": {
       "id": "13.5",
@@ -1130,7 +1433,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Identify types and quantities of resources using engagement nature, complexity and timing. Assess whether financial, human and technological resources are suitable and sufficient.",
         "Discuss gaps or mismatches with the CAE to obtain the required resources."
       ],
-      "examNote": "先找出缺的是时间、人手、专长、经费还是技术。不能静默缩小范围。"
+      "examNote": "单项业务缺专才或时间，先与 CAE 讨论。职能整体资源不足另看准则 8.2。",
+      "page": 101,
+      "sourcePages": {
+        "hk": 101,
+        "cn": 89,
+        "en": 101
+      },
+      "examNoteEn": "Discuss engagement-level shortages in expertise or time with the CAE. For function-wide resource gaps see 8.2."
     },
     "13.6": {
       "id": "13.6",
@@ -1139,14 +1449,23 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "工作方案",
       "titleEn": "Work Program",
       "reqZh": [
-        "依据规划资料和适用的风险评估制定书面工作方案，列明各目标的评价标准、完成目标的任务、负责各项任务的审计师、方法（含分析程序）及工具。",
-        "CAE 在实施前复核及批准方案，发生任何后续变更时及时复核及批准。督导职责可按 12.3 委派，最终责任仍在 CAE。"
+        "依据规划资料及适用的风险评估，制订并记录达成业务目标的工作方案。",
+        "逐项目标列明评价标准、任务、方法与分析程序、工具和获分派人员。",
+        "CAE 实施前复核及批准方案，之后的变更须及时复核及批准。"
       ],
       "reqEn": [
-        "Document a program based on planning information, including risk assessment where applicable. Identify criteria for each objective, tasks, assigned auditors, methods including analytical procedures, and tools.",
-        "The CAE reviews and approves the program before implementation and promptly reviews and approves any subsequent change. Delegating supervision under 12.3 leaves ultimate responsibility with the CAE."
+        "Build and document a program from planning information and any applicable risk assessment.",
+        "Specify criteria, tasks, methods, analyses, tools and assigned auditors for the objectives.",
+        "The CAE reviews and approves the work program before implementation, then promptly reviews and approves subsequent changes."
       ],
-      "examNote": "单项工作方案在实施前获批，后续任何变更都要及时复核批准。9.4 中“重大变更”的门槛属于职能计划。"
+      "examNote": "单项工作方案在实施前获批，后续任何变更都要及时复核批准。9.4 中“重大变更”的门槛属于职能计划。",
+      "page": 103,
+      "sourcePages": {
+        "hk": 103,
+        "cn": 90,
+        "en": 103
+      },
+      "examNoteEn": "Obtain approval before implementing the program. All subsequent changes need prompt review and approval. The significance threshold in 9.4 applies to the function’s plan."
     },
     "14.1": {
       "id": "14.1",
@@ -1162,7 +1481,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Use information relevant to objectives, scope and results. Check factual accuracy and currency with skepticism. Direct or independent sourcing, corroboration and effective source controls strengthen reliability.",
         "Gather enough for analysis, evaluation and replication by a prudent, informed, competent person. Decide on further evidence and whether inability to obtain relevant evidence warrants a finding."
       ],
-      "examNote": "相关性看是否回答问题，可靠性看可信程度，充分性看能否支持分析和复核。增加无关资料的数量无助补缺。"
+      "examNote": "相关性看是否回答问题，可靠性看可信程度，充分性看能否支持分析和复核。增加无关资料的数量无助补缺。",
+      "page": 104,
+      "sourcePages": {
+        "hk": 105,
+        "cn": 92,
+        "en": 104
+      },
+      "examNoteEn": "Relevance connects information to the objective. Reliability concerns trustworthiness. Sufficiency supports analysis and replication. More irrelevant data cannot fill a gap."
     },
     "14.2": {
       "id": "14.2",
@@ -1171,14 +1497,23 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "分析与潜在业务发现",
       "titleEn": "Analyses and Potential Engagement Findings",
       "reqZh": [
-        "用相关、可靠、充分的资料比较评价标准与有证据的现状。记录差异为潜在发现，进一步评价。",
-        "证据不足时审慎判断是否追加分析。需要时调整工作方案并取得 CAE 批准。无差异且无需更多分析时，在结论中就相关流程的有效性提供确认。"
+        "分析相关、可靠且充分的证据，将实际情况与标准比较，记录并进一步评价差距。咨询服务是否须为形成发现而取证，视约定而定。",
+        "初步资料不足时审慎决定是否追加分析。需追加时调整工作方案并获 CAE 批准。",
+        "若无差距且无需进一步分析，在结论中对相关流程的成效提供确认。"
       ],
       "reqEn": [
-        "Analyze relevant, reliable and sufficient evidence of actual conditions against criteria. Record gaps as potential findings for evaluation.",
-        "Consider further analysis where support is weak. If needed, amend the program with CAE approval. If there is no gap or need for further analysis, provide assurance on process effectiveness in the conclusion."
+        "Use relevant, reliable and sufficient evidence to compare conditions with criteria. Record gaps and investigate them. The advisory agreement may not require evidence to develop findings.",
+        "Assess the need for further analysis when evidence is weak. Update the program and obtain CAE approval when more analysis is needed.",
+        "When no gap or further need for analysis remains, provide assurance on the effectiveness of relevant processes."
       ],
-      "examNote": "发现差异是调查起点。先验证现状、标准和证据，再判断是否需要进一步分析。"
+      "examNote": "标准描述应该怎样，现状由证据说明实际怎样。两者的差距先作为潜在发现，须进一步评价。",
+      "page": 106,
+      "sourcePages": {
+        "hk": 106,
+        "cn": 93,
+        "en": 106
+      },
+      "examNoteEn": "Criteria define what should happen. Evidence establishes the actual condition. A gap is a potential finding that needs further evaluation."
     },
     "14.3": {
       "id": "14.3",
@@ -1187,14 +1522,23 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "评价发现",
       "titleEn": "Evaluation of Findings",
       "reqZh": [
-        "评价各潜在发现，尽可能与管理层查明根因，确定潜在后果，按可能性及对治理、风险管理或控制的影响评估重要程度。",
-        "重大风险须记录并作为发现沟通。其他风险按情况和既定方法决定是否报告，依照 CAE 的方法按重要性排序。"
+        "逐项评价潜在发现的重要性，与管理层合作，在可行时查明根源，判断潜在影响及重要程度。",
+        "考虑发生可能性及对治理、风险管理或控制的影响。重大风险须作为发现记录及沟通，其他风险按情况和方法决定。",
+        "按 CAE 订立的方法依重要性排列发现的优先次序。"
       ],
       "reqEn": [
-        "Evaluate possible findings with management, identifying root causes where feasible, potential effects, likelihood and impact on governance, risk management or controls.",
-        "Document and communicate significant exposures as findings. Exercise judgment under established methods for other risks and prioritize findings by significance using the CAE’s methodology."
+        "Evaluate each potential finding with management, identify causes where possible and consider potential consequences.",
+        "Assess likelihood and impact on governance, risk or control. Record and report significant risks as findings. Use context and methodology for others.",
+        "Prioritize findings by significance using the CAE’s methodology."
       ],
-      "examNote": "次数少也可能影响重大。结合发生可能性、影响以及现有控制评价。"
+      "examNote": "重大风险要记录并作为发现沟通。其他风险要看具体情况及既定方法，不能单凭出现次数评级。",
+      "page": 107,
+      "sourcePages": {
+        "hk": 108,
+        "cn": 95,
+        "en": 107
+      },
+      "examNoteEn": "Document and communicate significant risks as findings. Consider context and methods for other risks. Frequency alone cannot determine priority."
     },
     "14.4": {
       "id": "14.4",
@@ -1210,7 +1554,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Decide whether to recommend, request a management plan or agree actions together to close gaps, reduce exposure to an acceptable level, address root causes or improve the activity.",
         "Discuss proposed recommendations with management. Use the agreed process to hear both positions and rationales and determine a resolution when disputed."
       ],
-      "examNote": "可以提出建议、要求管理层提出行动计划或共同商定行动。负责实施的是管理层。"
+      "examNote": "可以提出建议、要求管理层提出行动计划或共同商定行动。负责实施的是管理层。",
+      "page": 109,
+      "sourcePages": {
+        "hk": 110,
+        "cn": 96,
+        "en": 109
+      },
+      "examNoteEn": "Auditors may recommend action, request a plan from management or agree on action together. Management implements it."
     },
     "14.5": {
       "id": "14.5",
@@ -1226,7 +1577,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Summarize results against engagement and management objectives and judge the overall significance of combined findings.",
         "For assurance, give a judgment on the relevant governance, risk and/or control processes, acknowledging effective processes too."
       ],
-      "examNote": "结论要回答目标，并考虑多项小问题是否反映同一系统性风险。"
+      "examNote": "可用等级帮助表达判断，准则没有强制使用某一种评分表。个别中风险亦可能共同造成重大影响。",
+      "page": 110,
+      "sourcePages": {
+        "hk": 111,
+        "cn": 97,
+        "en": 110
+      },
+      "examNoteEn": "Ratings can convey a judgment. No single scale is mandated. Moderate findings can have a significant combined effect."
     },
     "14.6": {
       "id": "14.6",
@@ -1242,7 +1600,14 @@ window.__CIA_STANDARDS_REF__ = {
         "Document analyses, evaluations and supporting evidence so a prudent, informed and competent practitioner can repeat the work and reach the same results.",
         "Auditors and supervisor check accuracy, relevance and completeness. The CAE reviews and approves. Retain according to law, regulation and organizational and audit policies and procedures."
       ],
-      "examNote": "复核者能否从底稿识别来源、样本、程序、结果与推断，重做并得出同一结果？"
+      "examNote": "重点是底稿让具备资料、审慎且有能力的人能够重做并得到相同结果。准则没有为所有机构规定相同保存年限。",
+      "page": 111,
+      "sourcePages": {
+        "hk": 112,
+        "cn": 98,
+        "en": 111
+      },
+      "examNoteEn": "A prudent, informed and competent reviewer should be able to repeat the work and reach the same result. There is no universal retention period."
     },
     "15.1": {
       "id": "15.1",
@@ -1251,16 +1616,25 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "最终业务沟通",
       "titleEn": "Final Engagement Communication",
       "reqZh": [
-        "每项业务的最终沟通包括目标、范围、结论及适用的建议和／或行动计划。确认业务还包括发现及其重要性与排序、任何范围限制和流程有效性的结论。",
-        "指明处理发现的责任人及计划完成日，在已知管理层开始或完成行动时予以说明。依 11.2 沟通，由 CAE 在发布前复核批准，分发给能确保结果获适当考虑的各方。",
-        "若业务未遵循准则，列明未遵循哪些准则、原因及对业务发现和结论的影响。"
+        "每项业务须说明目标、范围、结论以及适用的建议和／或行动计划。明确处理发现的责任人、计划完成日和已知的已启动或完成措施。",
+        "确认业务另须说明发现、重要性及优先次序、范围限制（如有）及相关流程成效的结论。",
+        "沟通符合 11.2，发布前经 CAE 复核批准，再由 CAE 分发给能确保结果获充分重视的对象。",
+        "若业务未遵循准则，披露涉及的准则、原因及对发现与结论的影响。"
       ],
       "reqEn": [
-        "Cover objectives, scope, conclusions and applicable recommendations and/or actions. For assurance, also cover findings, significance and priority, scope limitations and conclusions on process effectiveness.",
-        "Name responsible individuals and planned completion dates. Acknowledge known work started or completed. Apply 11.2 and obtain CAE review and approval before issue to parties able to ensure due consideration.",
-        "Disclose the Standards not met, the reasons and the effects on engagement findings and conclusions."
+        "State objectives, scope, conclusions and applicable recommendations or plans. Specify action owners and target dates and acknowledge action already underway or completed.",
+        "For assurance, include findings, significance, priorities, any scope limits and a conclusion on process effectiveness.",
+        "Meet communication quality requirements and obtain prior CAE review and approval. The CAE distributes to parties able to ensure proper consideration.",
+        "Where conformance failed, identify the standards involved, why and the effects on findings and conclusions."
       ],
-      "examNote": "已开始或完成行动要如实说明。单项不遵循的披露包括涉及准则、原因及对发现和结论的影响。"
+      "examNote": "单项不遵循须列准则、原因及对发现和结论的影响。声称遵循须有业务督导和质量保证与改进计划两方面的结果支持。",
+      "page": 113,
+      "sourcePages": {
+        "hk": 114,
+        "cn": 100,
+        "en": 113
+      },
+      "examNoteEn": "Disclose unmet standards, reasons and impact on findings and conclusions. A claim of conformance requires support from both engagement supervision and the QAIP."
     },
     "15.2": {
       "id": "15.2",
@@ -1269,14 +1643,23 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "确认建议或行动计划的实施",
       "titleEn": "Confirming the Implementation of Recommendations or Action Plans",
       "reqZh": [
-        "按既定方法确认管理层落实建议或行动计划，包括查询进度、按风险评估执行情况及更新跟踪系统。跟进深度取决于发现的重要性。",
-        "进度未符合既定期限时，索取并记录管理层解释，与 CAE 讨论。CAE 判断高级管理层是否因延误或不行动接受了超出风险容忍度的风险。"
+        "依既定方法询问落实进度、按风险跟进评估并在追踪系统更新状态。工作深度须考虑发现的重要性。",
+        "若管理层未按期推进，内审人员须取得并记录其解释，与 CAE 讨论。",
+        "CAE 判断延误或不行动是否表示高级管理层已接受超出风险容忍度的风险。"
       ],
       "reqEn": [
-        "Confirm implementation by asking about progress, conducting risk-based follow-up assessments and updating the tracking system. Tailor the extent to significance.",
-        "For missed commitments, obtain and document management’s explanation and discuss it with the CAE. The CAE determines whether delay or inaction means senior management accepted exposure beyond tolerance."
+        "Ask about progress, perform risk-based follow-up and update tracking records. Match the extent of work to the finding’s significance.",
+        "If management falls behind established dates, obtain and document its explanation and discuss the matter with the CAE.",
+        "The CAE determines whether delay or inaction represents senior management acceptance of risk beyond tolerance."
       ],
-      "examNote": "逾期先取证。风险是否超出容忍度需要另外判断，随后视情况依 11.5 升级。"
+      "examNote": "逾期本身不等于接受超限风险。先查明和记录解释，再由 CAE 判断，符合条件才按 11.5 处理。",
+      "page": 114,
+      "sourcePages": {
+        "hk": 115,
+        "cn": 101,
+        "en": 114
+      },
+      "examNoteEn": "Delay alone does not establish acceptance of excessive risk. Obtain and document the explanation, discuss it with the CAE and apply 11.5 if warranted."
     }
   },
   "frameworks": {
@@ -1285,8 +1668,8 @@ window.__CIA_STANDARDS_REF__ = {
       "badge": "IPPF 2024",
       "titleZh": "国际专业实务框架（IPPF 2024）与专题要求（Topical Requirements）",
       "titleEn": "International Professional Practices Framework (IPPF 2024) & Topical Requirements",
-      "summaryZh": "2024 年新版 IPPF 将全部权威指引精简为「强制性要素」与「补充性全球指南」两大层级，确立《全球内部审计准则》与《专题要求》的协同强制地位。",
-      "summaryEn": "The 2024 IPPF streamlines IIA authoritative guidance into Mandatory Elements and Supplemental Global Guidance, integrating GIAS with Topical Requirements.",
+      "summaryZh": "2024版IPPF包括《全球内部审计准则》、专题要求和全球指南。先判断文件的地位，再按服务性质、评估的风险及生效日确定适用要求。",
+      "summaryEn": "The 2024 IPPF includes the Global Internal Audit Standards, Topical Requirements and Global Guidance. Check the type of service, risk assessment and effective dates.",
       "sections": [
         {
           "headingZh": "一、强制性要素（Mandatory Elements）",
@@ -1297,22 +1680,26 @@ window.__CIA_STANDARDS_REF__ = {
               "en": "Global Internal Audit Standards (GIAS): 5 Domains, 15 Principles, 52 Standards. “Requirements” use “must” and are universally mandatory; Domain III “Essential Conditions” define governance foundations with the board and senior management."
             },
             {
-              "zh": "《专题要求》对适用的确认业务具有强制性，咨询业务建议采用。依据风险评估判断计划内确认、执行中识别的新主题或计划外请求是否涉及已生效专题。逐项评估适用性并记录、保留证据，排除某项须记录并保留理由。",
-              "en": "Apply relevant effective Topical Requirements for assurance. Use is recommended for advice. Assess relevance for planned work, topics identified during an engagement and new requests. Retain evidence of applicability for each requirement and reasons for exclusions."
+              "zh": "风险评估显示相关专题构成重大风险时，确认服务须考虑已生效的专题要求。计划时、业务中发现相关风险或另受委托时均要判断。记录每项条文的适用性及排除理由。咨询服务建议参考。",
+              "en": "For assurance on significant risks, consider effective Topical Requirements at planning, when risks emerge during fieldwork or when separately requested. Evaluate and document each provision’s applicability and explain exclusions. Use in advisory work is recommended."
+            },
+            {
+              "zh": "适用的条文构成确认工作的最低基准。可跨多项业务覆盖，但须能说明何时及如何评价适用的治理、风险管理和控制要求。",
+              "en": "Apply the relevant provisions as a minimum baseline for assurance. Coverage may span engagements, with records showing when and how governance, risk management and control requirements were assessed."
             }
           ]
         },
         {
-          "headingZh": "二、补充性指引（Supplemental Guidance）",
-          "headingEn": "2. Supplemental Guidance (Non-Mandatory)",
+          "headingZh": "二、全球指南与准则中的辅助材料",
+          "headingEn": "2. Global Guidance and supporting material in the Standards",
           "items": [
             {
-              "zh": "《全球指南》（Global Guidance）：包括全球实务指南（Global Practice Guides）与全球技术审计指南（GTAGs），提供具体实施方法、流程与实务案例；属于非强制性参考指引（使用“应当 Should / 可以 May”），辅助审计师更高效地达成准则遵循。",
-              "en": "Global Guidance: Includes Global Practice Guides and Global Technology Audit Guides (GTAGs). Non-mandatory supplemental guidance providing detailed methodologies, processes, and examples."
+              "zh": "全球指南提供实务及技术方面的建议。例如可参考适当的全球技术审计指南，设计适合本机构的程序。",
+              "en": "Global Guidance offers recommended practices. For instance, a Global Technology Audit Guide can help tailor audit procedures."
             },
             {
-              "zh": "标准内部「实施考量（Considerations for Implementation）」与「遵循证据示例（Examples of Evidence of Conformance）」：属于准则文本内的推荐实践与示例，而非强制性条文（强制条款仅限 Requirements 部分）。",
-              "en": "Within each Standard, “Considerations for Implementation” and “Examples of Evidence of Conformance” are recommended practices and illustrations—only the “Requirements” section is mandatory."
+              "zh": "准则内的实施考虑及遵循证据示例有助实际执行。它们是建议与例子。若准则使用“必须”，则属于要求。",
+              "en": "Implementation considerations and examples of evidence within the Standards illustrate how to conform. The word “must” identifies a requirement."
             }
           ]
         },
@@ -1339,10 +1726,10 @@ window.__CIA_STANDARDS_REF__ = {
     "GLOSSARY": {
       "id": "GLOSSARY",
       "badge": "GIAS Glossary",
-      "titleZh": "GIAS 2024 核心术语学习摘要",
-      "titleEn": "Key glossary terms · Study notes",
-      "summaryZh": "常用术语学习摘要。核实定义时请参阅准则术语表。",
-      "summaryEn": "Study notes on key terms. Consult the Standards glossary for formal definitions.",
+      "titleZh": "GIAS 2024 术语研习摘要",
+      "titleEn": "GIAS 2024 glossary study notes",
+      "summaryZh": "根据准则术语表整理的中英对照。理解角色、服务性质和判断依据时，可查准则原文确认定义。",
+      "summaryEn": "Bilingual study notes on roles, services and judgments. Consult the Standards for the full definitions.",
       "sections": [
         {
           "headingZh": "核心服务与组织治理术语",
@@ -1375,28 +1762,28 @@ window.__CIA_STANDARDS_REF__ = {
           "headingEn": "Risk, Control, Fraud & Finding Terms",
           "items": [
             {
-              "zh": "舞弊（Fraud）：任何以欺骗（deceit）、隐瞒（concealment）、违背信任（violation of trust）或虚假陈述为特征的故意行为（intentional act），无需依赖暴力或武力威胁；由内部或外部人员实施，旨在获取金钱、财产、服务、避免付款/损失，或谋取个人/商业利益。",
-              "en": "Fraud — Any intentional act characterized by deceit, concealment, dishonesty, misappropriation of assets or information, forgery, or violation of trust, perpetrated by individuals or organizations to secure unjust or illegal personal or business advantage."
+              "zh": "舞弊（Fraud）涉及个人或组织故意欺骗、隐瞒、不诚实、伪造、侵占财物或信息、违背信任等，以获取不当或非法的个人或商业利益。",
+              "en": "Fraud involves deliberate conduct such as deception, concealment, dishonesty, forgery, misappropriation of assets or information, or abuse of trust for unjust or illegal personal or business advantage."
             },
             {
               "zh": "风险（Risk）、固有风险（Inherent Risk）与剩余风险（Residual Risk）：风险指不确定性对目标实现产生的正面或负面影响（通常以发生可能性与影响程度衡量）；固有风险指管理层未采取任何控制措施前的原始风险；剩余风险指管理层实施控制和风险应对后依然留存的风险。",
               "en": "Risk, Inherent Risk & Residual Risk — Risk is the positive or negative effect of uncertainty on objectives; Inherent risk is the combination of internal and external risk factors in their pure, uncontrolled state; Residual risk is the portion of inherent risk remaining after management executes risk responses."
             },
             {
-              "zh": "风险偏好（Risk Appetite） vs. 风险容忍度（Risk Tolerance）：风险偏好是组织在追求战略与目标时总体愿意接受的风险类型与总量；风险容忍度是对特定目标或指标偏离预期的可接受变动幅度（具体量化边界）。",
-              "en": "Risk Appetite vs. Risk Tolerance — Risk appetite is the types and amount of risk an organization is willing to accept in pursuit of its strategies and objectives; Risk tolerance is the acceptable variation in outcomes related to specific performance measures."
+              "zh": "风险偏好指组织为追求战略和目标而愿意接受的风险种类及程度。风险容忍度指与实现目标相关的可接受绩效变化。",
+              "en": "Risk appetite concerns the types and amount of risk the organization is willing to accept in pursuing objectives. Risk tolerance concerns acceptable variation in performance related to those objectives."
             },
             {
               "zh": "控制（Control）与控制流程：管理层、董事会及其他各方为管理风险、提高既定目标实现可能性而采取的任何措施；包括预防性（Preventive）、检查性（Detective）、纠正性（Corrective）和指导性（Directive）控制。",
               "en": "Control — Any action taken by management, the board, and other parties to manage risk and increase the likelihood that established objectives and goals will be achieved."
             },
             {
-              "zh": "发现（Finding）、根本原因（Root Cause）与重要性（Significance）：发现指经分析识别出被审计现状与评价标准之间存在差距的问题；根本原因指导致差异产生的底层核心起因；重要性指基于发生可能性与影响程度评定的相对重要水平。",
-              "en": "Finding, Root Cause & Significance — A finding is the determination that a gap exists between criteria and condition; Root cause is the core underlying issue causing the gap; Significance is the relative importance of a matter within the context in which it is being considered."
+              "zh": "发现指现状与评价标准之间的差距。根因解释为何有差距。重要性须按情境考虑金额、性质、相关性和影响等定量及定性因素。",
+              "en": "A finding reflects a gap between condition and criteria. A root cause explains that gap. Significance depends on context, with quantitative and qualitative factors such as size, nature, relevance and impact."
             },
             {
-              "zh": "“必须（Must）” vs. “应当（Should）”：在 GIAS 中，“必须（Must）”表示无条件强制性要求；“应当（Should）”表示期望遵守但允许在具备正当理由时采取替代做法的建议实践。",
-              "en": "“Must” vs. “Should” — “Must” specifies an unconditional mandatory requirement; “Should” specifies recommended/expected practices where conformance is expected unless circumstances justify deviation."
+              "zh": "准则以 must 表示强制要求。实施考虑中的 should 表示优先考虑的建议做法，may 表示可选做法。",
+              "en": "In the Standards, “must” indicates a requirement. In implementation considerations, “should” indicates a preferred practice and “may” an optional one."
             }
           ]
         }
@@ -1405,10 +1792,10 @@ window.__CIA_STANDARDS_REF__ = {
     "THREE_LINES": {
       "id": "THREE_LINES",
       "badge": "Three Lines 2020",
-      "titleZh": "IIA《三道防线模型》（The IIA’s Three Lines Model, 2020）",
-      "titleEn": "The IIA’s Three Lines Model (2020 Update)",
-      "summaryZh": "2020 年版由“三道防线（Three Lines of Defense）”更新为“三道防线模型（Three Lines Model）”，从单纯防御转向“价值创造与保护并重”，确立 6 项核心原则与清晰角色分工。",
-      "summaryEn": "Updated in 2020 from “Three Lines of Defense” to “Three Lines Model,” shifting from purely defensive silos to value creation and protection via 6 core principles and clear accountability.",
+      "titleZh": "IIA《三道线模型》（2020）",
+      "titleEn": "The IIA’s Three Lines Model (2020)",
+      "summaryZh": "三道线模型说明治理机构、管理层和内部审计怎样协作，既创造也保护价值。应按实际职责区分角色。",
+      "summaryEn": "The Three Lines Model explains how the governing body, management and internal audit work together to create and protect value. Identify roles by their actual responsibilities.",
       "sections": [
         {
           "headingZh": "一、六项核心原则（6 Principles of the Three Lines Model）",
@@ -1423,15 +1810,15 @@ window.__CIA_STANDARDS_REF__ = {
               "en": "Principle 2: Governing Body Roles — Ensures appropriate structures/processes, determines organizational objectives and risk appetite, delegates authority and resources to management, and establishes/oversees an independent internal audit function."
             },
             {
-              "zh": "原则 3：管理层与第一、二道防线角色（Management and First & Second Line Roles）——管理层负责实现组织目标，涵盖第一道防线（直接提供产品/服务及管理风险）与第二道防线（提供风险管理专业支持、监控与质询）；一道与二道防线均隶属于管理层，可融合或分设。",
+              "zh": "原则 3：管理层与第一、二道线角色（Management and First & Second Line Roles）——管理层负责实现组织目标，涵盖第一道线（直接提供产品/服务及管理风险）与第二道线（提供风险管理专业支持、监控与质询）；一道与二道线均隶属于管理层，可融合或分设。",
               "en": "Principle 3: Management and First & Second Line Roles — Management achieves organizational objectives across First Line (direct delivery of products/services and risk management) and Second Line (complementary risk expertise, support, monitoring, and challenge)."
             },
             {
-              "zh": "原则 4：第三道防线的角色（Third Line Roles）——内部审计就治理和风险管理（含内控）的充分性与有效性提供独立、客观的确认与建议，直接向治理机构负责以支持持续改进。",
+              "zh": "原则 4：第三道线的角色（Third Line Roles）——内部审计就治理和风险管理（含内控）的充分性与有效性提供独立、客观的确认与建议，直接向治理机构负责以支持持续改进。",
               "en": "Principle 4: Third Line Roles — Internal audit provides independent and objective assurance and advice on the adequacy and effectiveness of governance and risk management, reporting directly to the governing body."
             },
             {
-              "zh": "原则 5：第三道防线的独立性（Third Line Independence）——内部审计独立于管理层的经营决策与日常职责，是其保持客观性、权威性与公信力的根本前提；独立并不意味着孤立，仍须与管理层定期沟通协作。",
+              "zh": "原则 5：第三道线的独立性（Third Line Independence）——内部审计独立于管理层的经营决策与日常职责，是其保持客观性、权威性与公信力的根本前提；独立并不意味着孤立，仍须与管理层定期沟通协作。",
               "en": "Principle 5: Third Line Independence — Independence from management responsibilities is critical to objectivity, authority, and credibility; independence does not imply isolation—regular interaction with management is required."
             },
             {
@@ -1449,16 +1836,16 @@ window.__CIA_STANDARDS_REF__ = {
               "en": "Governing Body (Board): Accountable to stakeholders; approves strategy, risk appetite, and IA charter; oversees management and internal audit."
             },
             {
-              "zh": "第一道防线（管理层—业务运营）：直接面向客户交付产品/服务，拥有并管理日常业务风险，设计、执行并维护日常内部控制。",
+              "zh": "第一道线（管理层—业务运营）：直接面向客户交付产品/服务，拥有并管理日常业务风险，设计、执行并维护日常内部控制。",
               "en": "First Line (Operational Management): Delivers products/services, owns and manages operational risks, designs and operates day-to-day internal controls."
             },
             {
-              "zh": "第二道防线（管理层—风控/合规/质控/信息安全）：建立风险与合规政策框架，向第一道防线提供专业指导、合规监控、数据分析与独立质询，但仍向管理层负责（非绝对独立于管理层）。",
+              "zh": "第二道线（管理层—风控/合规/质控/信息安全）：建立风险与合规政策框架，向第一道线提供专业指导、合规监控、数据分析与独立质询，但仍向管理层负责（非绝对独立于管理层）。",
               "en": "Second Line (Risk, Compliance, InfoSec, QA): Provides complementary expertise, frameworks, monitoring, and challenge on risk-related matters; remains part of management."
             },
             {
-              "zh": "第三道防线（内部审计）与外部确认提供者：内部审计向治理机构直接汇报，提供独立客观确认与建议；外部审计师与监管机构则依法履行法定外部确认职责（三道防线之外）。",
-              "en": "Third Line (Internal Audit) & External Assurance Providers: Internal audit reports directly to the governing body for independent assurance/advice; external auditors and regulators provide statutory external assurance."
+              "zh": "内部审计是第三线，向治理机构直接负责并提供独立客观的确认和建议。外部审计机构和监管机构可能提供额外确认，位于组织三道线以外。",
+              "en": "Internal audit is the third line and provides independent and objective assurance and advice to the governing body. External auditors and regulators can provide additional assurance outside the organization’s three lines."
             }
           ]
         }
@@ -1467,10 +1854,10 @@ window.__CIA_STANDARDS_REF__ = {
     "COSO_IC": {
       "id": "COSO_IC",
       "badge": "COSO 2013",
-      "titleZh": "COSO《内部控制——整合框架》（2013）五大要素与 17 项原则摘要",
-      "titleEn": "COSO Internal Control—Integrated Framework (2013): 5 Components & 17 Principles",
-      "summaryZh": "内部控制是由董事会、管理层及其他人员实施的过程，旨在为实现【运营、报告、合规】三类目标提供合理保证（非绝对保证）。有效内控要求五项组成部分及有关原则存在（Present）并有效运行（Functioning），五项组成部分还须协同运作。",
-      "summaryEn": "Internal control is a process effected by an entity’s board, management, and other personnel to provide reasonable assurance regarding Operations, Reporting, and Compliance objectives. Each of the five components and relevant principles must be present and functioning, and the five components must operate together.",
+      "titleZh": "COSO《内部控制——整合框架》（2013）五要素与17项原则概要",
+      "titleEn": "COSO Internal Control—Integrated Framework (2013) in brief",
+      "summaryZh": "内部控制为实现运营、报告及合规目标提供合理保证。评价有效性时，检查每个要素及相关原则是否存在并发挥作用，以及五个要素是否协同运作。",
+      "summaryEn": "Internal control provides reasonable assurance over operations, reporting and compliance objectives. Assess whether components and relevant principles are present and functioning and whether the components work together.",
       "sections": [
         {
           "headingZh": "一、控制环境（Control Environment）— 原则 1–5",
@@ -1511,8 +1898,8 @@ window.__CIA_STANDARDS_REF__ = {
               "en": "Principle 7: The organization identifies risks to the achievement of its objectives across the entity and analyzes risks as a basis for determining how the risks should be managed."
             },
             {
-              "zh": "原则 8【舞弊必考】：组织在评估影响目标实现的风险时，专门考虑潜在的舞弊风险（Assesses fraud risk）。",
-              "en": "Principle 8 [Key Fraud Principle]: The organization considers the potential for fraud in assessing risks to the achievement of objectives."
+              "zh": "原则8，评估组织实现目标的风险时须考虑潜在舞弊，例如管理层凌驾控制。",
+              "en": "Principle 8. Consider potential fraud, including management override, in assessing risks to objectives."
             },
             {
               "zh": "原则 9：组织识别并评估可能对内部控制系统产生重大影响的外部、业务及领导层变更（Identifies and analyzes significant change）。",
@@ -1581,8 +1968,8 @@ window.__CIA_STANDARDS_REF__ = {
       "badge": "COSO ERM 2017",
       "titleZh": "COSO《企业风险管理——与战略和绩效整合》（2017）5 要素与 20 项原则",
       "titleEn": "COSO Enterprise Risk Management—Integrating with Strategy and Performance (2017): 5 Components & 20 Principles",
-      "summaryZh": "2017 版 COSO ERM 跳出传统立方体，以双螺旋丝带结构强调风险管理深度融入战略设定与日常绩效管理，由 5 大相互关联要素及 20 项原则构成。",
-      "summaryEn": "COSO ERM (2017) integrates risk directly with strategy-setting and performance through 5 interrelated components and 20 principles.",
+      "summaryZh": "2017 年版 COSO ERM 将企业风险管理融入战略选择和绩效管理。五个要素和二十项原则涵盖治理、目标、绩效、复核及信息流通。",
+      "summaryEn": "COSO ERM 2017 integrates risk into strategy choices and performance. Five components and 20 principles address governance, objectives, performance, review and information flows.",
       "sections": [
         {
           "headingZh": "一、治理与文化（Governance and Culture）— 原则 1–5",
@@ -1699,10 +2086,10 @@ window.__CIA_STANDARDS_REF__ = {
     "ISO_31000": {
       "id": "ISO_31000",
       "badge": "ISO 31000:2018",
-      "titleZh": "ISO 31000:2018《风险管理——指南》完整结构",
+      "titleZh": "ISO 31000:2018《风险管理指南》概览",
       "titleEn": "ISO 31000:2018 Risk Management — Guidelines",
-      "summaryZh": "ISO 31000 将风险定义为「不确定性对目标的影响（Effect of uncertainty on objectives）」（含正面机遇与负面威胁），由「8 项原则、管理框架、6 步风险管理流程」三大支柱构成。",
-      "summaryEn": "Defines risk as the “effect of uncertainty on objectives” (positive or negative), structured around 8 Principles, a Leadership-centered Framework, and a 6-step iterative Process.",
+      "summaryZh": "风险是不确定性对目标的影响，可以有利或不利。区分管理原则、支持风险管理的框架与实际评估和处理风险的流程。",
+      "summaryEn": "Uncertainty can affect objectives positively or negatively. Distinguish risk management principles, the supporting framework and the process for assessing and treating risks.",
       "sections": [
         {
           "headingZh": "一、八项核心原则（8 Principles — 核心目的：价值创造与保护）",
@@ -1727,8 +2114,8 @@ window.__CIA_STANDARDS_REF__ = {
               "en": "[Framework] Centered on Leadership and Commitment, driving five iterative elements: Integration, Design, Implementation, Evaluation, and Improvement."
             },
             {
-              "zh": "【六步风险管理流程】① 范围、环境与准则（Scope, Context, Criteria）；② 风险评估（Risk Assessment：风险识别 Identification → 风险分析 Analysis → 风险评价 Evaluation）；③ 风险应对（Risk Treatment）；并全程贯穿 ④ 沟通与协商（Communication & Consultation）、⑤ 监测与评审（Monitoring & Review）以及 ⑥ 记录与报告（Recording & Reporting）。",
-              "en": "[Process] (1) Scope, Context & Criteria; (2) Risk Assessment (Identification, Analysis, Evaluation); (3) Risk Treatment — continuously supported by (4) Communication & Consultation, (5) Monitoring & Review, and (6) Recording & Reporting."
+              "zh": "先界定范围、环境与准则，再评估风险（识别、分析、评价）及处理风险。沟通与协商、监测与评审、记录与报告贯穿整个过程。",
+              "en": "Define scope, context and criteria, then assess risk through identification, analysis and evaluation, and treat it. Communicate and consult, monitor and review, and record and report throughout."
             }
           ]
         }
@@ -1739,24 +2126,24 @@ window.__CIA_STANDARDS_REF__ = {
       "badge": "ACFE / Fraud Guide",
       "titleZh": "ACFE 职业舞弊分类树、舞弊三角与 COSO/ACFE《舞弊风险管理指南》",
       "titleEn": "ACFE Occupational Fraud Tree, Fraud Triangle & COSO/ACFE Fraud Risk Management Guide",
-      "summaryZh": "CIA 舞弊考题核心权威参考：涵盖 ACFE 三大类职业舞弊树、Donald Cressey 舞弊三角理论以及 COSO/ACFE 五项舞弊风险管理原则。",
-      "summaryEn": "Authoritative fraud framework covering the ACFE Occupational Fraud Tree, Cressey’s Fraud Triangle, and the 5 COSO/ACFE Fraud Risk Management Principles.",
+      "summaryZh": "比较常见职业舞弊手法、舞弊发生的诱因与机会，以及机构怎样治理和管理舞弊风险。",
+      "summaryEn": "Compare occupational fraud schemes, conditions that enable fraud and organizational responses to fraud risk.",
       "sections": [
         {
           "headingZh": "一、ACFE 职业舞弊分类树（Occupational Fraud Tree）三大分支",
           "headingEn": "1. ACFE Occupational Fraud Tree (3 Primary Categories)",
           "items": [
             {
-              "zh": "① 资产侵占（Asset Misappropriation — 发生频率最高，单案中位损失最低）：涵盖现金盗窃（入账前截留 Skimming、入账后盗取 Cash Larceny）、欺诈性现金支出（空壳公司虚假账单 Billing Schemes、幽灵员工/虚报工时 Payroll、虚假报销 Expense Reimbursements、篡改支票 Check Tampering）及存货与其他资产滥用/盗窃。",
-              "en": "(1) Asset Misappropriation (Most Frequent, Lowest Median Loss): Cash theft (Skimming before recording, Cash Larceny after recording), Fraudulent Disbursements (Billing/shell companies, Payroll/ghost employees, Expense reimbursements, Check tampering), and Inventory/Other Asset misuse or theft."
+              "zh": "① 资产侵占。入账前截留收款（skimming）、盗取已入账现金（cash larceny）、用虚假供应商或幽灵员工收款、虚报费用、盗用存货。",
+              "en": "1. Asset misappropriation includes skimming before recording, cash larceny after recording, payments to fictitious vendors or ghost employees, false claims and inventory theft."
             },
             {
-              "zh": "② 腐败（Corruption — 频率与损失居中）：涵盖利益冲突（Conflicts of Interest，如采购/销售回扣）、贿赂（Bribery，含商业回扣 Kickbacks 与围标串标 Bid Rigging）、非法酬金（Illegal Gratuities）及经济勒索（Economic Extortion）。",
-              "en": "(2) Corruption (Mid Frequency & Loss): Conflicts of Interest (purchasing/sales schemes), Bribery (kickbacks, bid rigging), Illegal Gratuities, and Economic Extortion."
+              "zh": "② 腐败。包括未披露的利益冲突（采购员隐瞒自己持有供应商股份）、贿赂（回扣或串标）、非法酬金与经济勒索。",
+              "en": "2. Corruption includes undisclosed conflicts of interest, such as undisclosed ownership in a vendor, bribery, including kickbacks and bid rigging, illegal gratuities and economic extortion."
             },
             {
-              "zh": "③ 财务报表舞弊（Financial Statement Fraud — 发生频率最低，但单案中位损失最高）：涵盖资产与收入高估（时间性差异/提前确认收入、虚构收入、隐瞒负债与费用、不当资产估值、不当披露）及资产与收入低估（如偷逃税款）。",
-              "en": "(3) Financial Statement Fraud (Least Frequent, Highest Median Loss): Asset/Revenue Overstatements (timing differences, fictitious revenues, concealed liabilities/expenses, improper valuations, improper disclosures) and Asset/Revenue Understatements."
+              "zh": "③ 财务报表舞弊。故意高估或低估财务信息，例如虚构销售、提前确认收入、隐瞒负债、不当估值或故意遗漏关键披露。",
+              "en": "3. Financial statement fraud involves intentional overstatement or understatement, for instance fictitious sales, premature revenue, hidden liabilities, improper valuation or misleading omissions."
             }
           ]
         },
@@ -1765,8 +2152,8 @@ window.__CIA_STANDARDS_REF__ = {
           "headingEn": "2. Fraud Triangle & COSO/ACFE 5 Principles",
           "items": [
             {
-              "zh": "【舞弊三角（Fraud Triangle）】① 压力/动机（Pressure/Incentive，如财务困境或激进业绩指标）；② 机会（Opportunity，如职责分离缺失、内控薄弱或管理层凌驾——内部审计与内部控制最能直接遏制的要素！）；③ 合理化（Rationalization，舞弊者自我辩解的心理借口）。",
-              "en": "[Fraud Triangle] (1) Pressure/Incentive; (2) Opportunity (weak controls, lack of segregation of duties, management override — the primary element mitigated by internal controls!); (3) Rationalization."
+              "zh": "舞弊三角包括压力或动机、机会及合理化。例如奖金压力、同一人可改户及付款，加上「只是暂借」的借口。分离权限首先减少机会，仍要考虑串通或凌驾。",
+              "en": "The fraud triangle covers pressure or incentive, opportunity and rationalization. Consider a bonus target, authority to change accounts and release payments, and a belief that funds are merely borrowed. Segregation reduces opportunity, but collusion and override remain possible."
             },
             {
               "zh": "【COSO/ACFE 五项舞弊风险管理原则】原则 1：舞弊风险治理（建立书面政策与高层基调）；原则 2：舞弊风险评估（全面识别舞弊场景与管理层凌驾风险，对应 COSO 原则 8）；原则 3：舞弊控制活动（部署预防与检查性控制）；原则 4：舞弊调查与纠正措施（建立保密举报热线与规范调查问责机制）；原则 5：舞弊风险管理监控活动（持续评价与独立审计检查，含内部审计对舞弊风险管理有效性的确认）。",
@@ -1781,16 +2168,16 @@ window.__CIA_STANDARDS_REF__ = {
       "badge": "Governance Codes",
       "titleZh": "权威公司与组织治理准则（G20/OECD、King IV、ISO 37000）",
       "titleEn": "Authoritative Governance Frameworks (G20/OECD, King IV, ISO 37000)",
-      "summaryZh": "CIA 治理考纲引用的三大国际权威治理标准，分别从上市公司股东与董事会治理、原则导向综合治理及全类型组织治理角度提供评价标准。",
-      "summaryEn": "Three international governance benchmarks cited in the CIA syllabus providing authoritative evaluation criteria for boards, stakeholders, and organizational governance.",
+      "summaryZh": "治理框架研习举例。作为评价标准前，先检查所在司法管辖区、机构性质、适用版本及生效期。",
+      "summaryEn": "Examples of governance frameworks. Check jurisdiction, organization type, applicable edition and effective date when selecting evaluation criteria.",
       "sections": [
         {
           "headingZh": "一、G20/OECD《公司治理原则》（2023 修订版）六大篇章",
           "headingEn": "1. G20/OECD Principles of Corporate Governance (2023 Revision)",
           "items": [
             {
-              "zh": "① 确保有效公司治理框架的基础；② 股东权利、公平待遇与关键所有权职能；③ 机构投资者、股票市场及其他中介机构；④ 可持续发展与韧性（2023 新增重点篇章，强化气候与 ESG 披露）；⑤ 信息披露与透明度（及时准确披露财务、所有权、治理与关联交易信息）；⑥ 董事会的职责（战略指导、有效监督管理层、忠实与勤勉义务、向公司与股东负责）。",
-              "en": "(1) Effective Corporate Governance Framework; (2) Rights and Equitable Treatment of Shareholders; (3) Institutional Investors, Stock Markets & Intermediaries; (4) Sustainability and Resilience; (5) Disclosure and Transparency; (6) Responsibilities of the Board (strategic guidance, monitoring management, fiduciary accountability)."
+              "zh": "① 有效治理框架的基础。② 股东权利、公平待遇与关键所有权职能。③ 机构投资者、股票市场及其他中介。④ 披露及透明度。⑤ 董事会责任。⑥ 可持续发展与韧性。",
+              "en": "The 2023 chapters cover (1) foundations of the governance framework, (2) shareholder rights, equitable treatment and key ownership functions, (3) institutional investors, stock markets and intermediaries, (4) disclosure and transparency, (5) board responsibilities, and (6) sustainability and resilience."
             }
           ]
         },
@@ -1799,8 +2186,8 @@ window.__CIA_STANDARDS_REF__ = {
           "headingEn": "2. King IV Report & ISO 37000:2021 Governance of Organizations",
           "items": [
             {
-              "zh": "【King IV 核心亮点】强调「道德且有效的领导力（Ethical and Effective Leadership）」与利益相关者包容模式；推行「适用并解释（Apply and Explain）」机制（取代僵化的“遵守或解释”）；提出 17 项原则及四大治理成果（道德文化、良好绩效、有效控制、合法性/公信力），并大力倡导「联合确认（Combined Assurance）」。",
-              "en": "[King IV] Emphasizes ethical and effective leadership, stakeholder inclusivity, “Apply and Explain” regime (17 Principles), four governance outcomes (ethical culture, good performance, effective control, legitimacy), and Combined Assurance."
+              "zh": "King IV（2016年版）用“应用并解释”说明治理实践如何达成道德文化、良好绩效、有效控制与合法性四种成果，并重视联合确认。题目指定版本时据此作答。",
+              "en": "King IV (2016) uses “apply and explain” to link governance practices to ethical culture, good performance, effective control and legitimacy. Its approach includes combined assurance. Use the edition specified in the scenario."
             },
             {
               "zh": "【ISO 37000:2021】首个面向所有类型组织的国际治理标准，以「组织宗旨（Purpose）」为核心，提出 11 项治理原则：宗旨、价值创造、战略、监督、问责、利益相关者参与、领导力、数据与决策、风险治理、社会责任、长期生存力与绩效。",
