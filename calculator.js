@@ -98,7 +98,7 @@
     }
     show();
     box.addEventListener('toggle',()=>{
-      if(box.open) box.scrollIntoView({block:'nearest'});
+      if(box.open) box.querySelector('.pad-panel').scrollIntoView({block:'nearest'});
     });
     box.addEventListener('pointerdown',()=>{ delete box.dataset.typing; });
     box.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>{

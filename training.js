@@ -489,7 +489,7 @@ window.installTraining = function(C) {
       B:'题目与 A 卷分开，建议复盘补弱后再考。',
       C:'第三套独立卷，留给考前最后一次完整自测。'
     };
-    return `<section class="card">
+    return `<section class="card paper-select">
         <div class="row between">
           <div class="seg">${C.PARTS.map(x => `<button class="${part === x.part ? 'on' : ''}" data-mpart="${x.part}">Part ${x.part}</button>`).join('')}</div>
           <b>${esc(p.titleZh)}</b>
@@ -502,18 +502,14 @@ window.installTraining = function(C) {
             <span class="fresh">${Exam.isPractice(k)?'基础题 · ':''}未见 ${x.fresh.length} / ${x.size} 题</span>
           </button>`;
         }).join('')}</div>
-        <div class="allocation">
-          ${p.sections.map(sec => {
-            const n = mode === 'T' ? sec.topicIds.length : Exam.quotas(p,paper.size).find(x=>x.id===sec.id).n;
-            return `<span><b>${sec.id} · ${n} 题</b> ${esc(sec.titleZh)} <small>考纲 ${sec.weight}%</small></span>`;
-          }).join('')}
-        </div>
-        <p class="muted">平均每题 72 秒，可回看、改答、标记和使用练习计算器。计时不中断，刷新后本机续答，到时自动交卷。答错不倒扣，建议答完所有题。未答计错，猜对也会安排复习。</p>
+        ${ExamRoom.blueprint(C,p,mode,paper)}
+        <p class="paper-rules">开始后计时不中断，到时自动交卷。可跳题、改答和标记复核。错答不倒扣，未答计错。</p>
+        ${ExamRoom.notice()}
         ${mode==='sprint'?StudyCoach.trialPanel(C,part):''}
         ${mode==='sprint' && paper.fresh.length<25?'<p class="warning">按考纲比例已凑不齐 25 道新题。这次仍可练习，但不计入语言比较。</p>':''}
         ${paper.full && paper.fresh.length < paper.size ? '<p class="warning">这套卷已有看过的题，本次不计入首次全卷目标。</p>' : ''}
-        <div class="row between">
-          <button class="btn" id="choose-lang">题面 · ${({zh:'中文',bilingual:'中英对照',en:'English'})[C.state.settings.lang]}</button>
+        <div class="row between exam-start">
+          <button class="btn" id="choose-lang">${StudyBoard.icon('globe')} 题面 · ${ExamRoom.name(C)}</button>
           <button class="btn primary lg" id="start-mock">${C.IC.clock} 开始 Part ${part} ${Exam.modeName[mode]}</button>
         </div>
         ${StudyCoach.method()}
@@ -523,6 +519,8 @@ window.installTraining = function(C) {
   function bindPaperPicker(el) {
     el.querySelectorAll('[data-mpart]').forEach(b => b.onclick = () => {
       setup.mockPart = Number(b.dataset.mpart);
+      C.state.settings.examPart=setup.mockPart;
+      C.touchSettings();C.saveState();C.updateNavBadges();
       setup.mockVariant = preferredMode(setup.mockPart);
       renderSetup(el);
     });
@@ -530,7 +528,7 @@ window.installTraining = function(C) {
       setup.mockVariant = b.dataset.mode;
       renderSetup(el);
     });
-    $('choose-lang').onclick = C.cycleLang;
+    $('choose-lang').onclick = ()=>ExamRoom.dialog(C,null,()=>renderSetup(el));
     $('start-mock').onclick = () => startMock(setup.mockPart,setup.mockVariant);
   }
 
@@ -592,6 +590,7 @@ window.installTraining = function(C) {
       }
       if (!Array.isArray(s.picks)) delete s.picks;
       s.owner=tab;
+      ExamRoom.init(C,s);
       delete s.warned;
       activeSession = s;
       saveDraft(s);
@@ -617,6 +616,7 @@ window.installTraining = function(C) {
     }
     if ($('exam-timer')) {
       $('exam-timer').textContent = C.fmtTime(s.leftSec);
+      document.querySelectorAll('[data-running-clock]').forEach(t=>t.textContent=C.fmtTime(s.leftSec));
       $('exam-timer').classList.toggle('low', s.leftSec <= 300);
       const left = s.qids.length - Object.keys(s.answers).length;
       $('pace').textContent = left ? `余 ${left} 题 · 每题可用 ${Math.floor(s.leftSec / left)} 秒` : '已全部作答 · 可复核';
@@ -636,13 +636,18 @@ window.installTraining = function(C) {
   function startMock(part,mode) {
     if (hasActiveExam()) return;
     if (restoreExam()) { C.rerender(); return; }
+    if(C.state.settings.examPart!==part){
+      C.state.settings.examPart=part;
+      C.touchSettings();C.saveState();
+    }
     const {qids, fresh, totalSec} = Exam.paper(C,part,mode);
     const now = Date.now();
     activeSession = {
       id: 'M'+now, kind:'mock', owner:tab, part, mode, qids, fresh, totalSec, leftSec:totalSec,
       idx:0, answers:{}, flags:{}, doubts:{}, spent:{}, orders:qids.map(id => Exam.shuffled(C.Q_MAP[id], C.shuffle)),
-      startedAt:now, checkpoint:now, finished:false, language:C.state.settings.lang, picks:[],
+      startedAt:now, checkpoint:now, finished:false, language:ExamRoom.face(C).face, picks:[],
     };
+    ExamRoom.init(C,activeSession);
     saveDraft(activeSession);
     runTimer();
     C.rerender();
@@ -657,9 +662,12 @@ window.installTraining = function(C) {
     s.finished = true;
     const {qids,answers,flags,doubts,orders,spent,fresh} = s;
     const r = {
-      id:s.id, date:C.todayStr(), ...Exam.summarize(s,C.Q_MAP), language:s.language,
+      id:s.id, date:C.todayStr(), ...Exam.summarize(s,C.Q_MAP), language:s.language, script:s.script,
       detail:{qids, answers, flags, doubts, orders, spent:qids.map((_,i) => Math.round(spent[i] || 0)), fresh, picks:s.picks},
     };
+    delete s.paperText;
+    delete s.struck;
+    delete s.flow;
     s.result = r;
     s.reviewFilter = 'needs';
     if (!C.state.mockHistory.some(m => m.id === s.id)) {
@@ -685,66 +693,64 @@ window.installTraining = function(C) {
       C.state.exposed[id] = Date.now();
       C.saveState();
     }
-    const lang = C.state.settings.lang;
-    if (s.language && s.language!==lang) s.language='mixed';
     saveDraft(s);
-    const count = Object.keys(s.answers).length;
-    el.innerHTML = `<div class="quiz">
-      <div class="exam-bar">
-        <div><span class="timer" id="exam-timer">${C.fmtTime(s.leftSec)}</span><small id="pace"></small></div>
-        <div class="row">
-          <button class="btn sm" id="m-grid">${C.IC.grid} 答题卡 ${count}/${s.qids.length}</button>
-          <button class="btn sm primary" id="m-submit">交卷</button>
-        </div>
-      </div>
-      <div class="bar thin"><i style="width:${100*count/s.qids.length}%"></i></div>
-      <div class="card qcard" style="margin-top:14px">
-        <div class="row between exam-tools">
-          <b class="mono">${i+1} / ${s.qids.length}</b>
-          <div class="row">
-            <button class="chip ${s.doubts[i]?'on':''}" aria-pressed="${!!s.doubts[i]}" id="m-doubt">没把握</button>
-            <button class="chip ${s.flags[i]?'on':''}" aria-pressed="${!!s.flags[i]}" id="m-flag">${s.flags[i]?'已标记':'标记复核'}</button>
-          </div>
-        </div>
-        ${lang !== 'en' ? `<div class="qstem" data-question-text>${C.inlineMd(q.stemZh)}</div>` : ''}
-        ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
-        ${PracticeCalculator.markup()}
-        <div class="opts">${q.options.map((opt,idx) => `
-          <button class="opt ${s.answers[i] === order[idx] ? 'sel' : ''}" data-mopt="${idx}" aria-pressed="${s.answers[i] === order[idx]}">
-            <span class="L">${C.LETTERS[idx]}</span>
-            <span class="ot">${lang !== 'en' ? `<span data-question-text>${C.inlineMd(opt.zh)}</span>` : ''}
-            ${lang !== 'zh' ? `<span class="${lang === 'en' ? '' : 'en'}">${C.inlineMd(opt.en)}</span>` : ''}</span>
-          </button>`).join('')}
-        </div>
-        <div class="quiz-foot">
-          <button class="btn" id="m-prev" ${!i?'disabled':''}>上一题</button>
-          <button class="btn ghost sm" id="m-lang">中 / EN</button>
-          <button class="btn primary" id="m-next">${i === s.qids.length-1 ? '检查答题卡' : '下一题'} ${C.IC.arrowR}</button>
-        </div>
-      </div>
-      <div class="row between exam-caption"><span>Part ${s.part} · ${Exam.modeName[s.mode]} · ${s.warned?'未能暂存':'已在本机暂存'}</span>
-        <button class="btn ghost sm" id="m-quit">放弃本场</button></div>
-    </div>`;
+    el.innerHTML=ExamRoom.item(C,s,q);
     if (!checkClock()) return;
     PracticeCalculator.bind(el,s);
+    ExamRoom.scratch(s,()=>{if(checkClock())saveDraft(s);});
+    el.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{
+      if(!checkClock())return;
+      const choice=order[Number(b.dataset.cut)];
+      if(s.answers[i]===choice)return;
+      s.struck[i]=(s.struck[i]||0)^(1<<choice);
+      const strike=!!(s.struck[i]&(1<<choice));
+      b.setAttribute('aria-pressed',strike);b.closest('.candidate').classList.toggle('ruled-out',strike);
+      saveDraft(s);
+    });
     el.querySelectorAll('[data-mopt]').forEach(b => b.onclick = () => {
       if (!checkClock()) return;
       if (s.answers[i]===undefined && Array.isArray(s.picks)) s.picks.push([i,s.totalSec-s.leftSec]);
       s.answers[i] = order[Number(b.dataset.mopt)];
-      renderMockSession(el);
+      s.struck[i]=(s.struck[i]||0)&~(1<<s.answers[i]);
+      const answered=Object.keys(s.answers).length;
+      // Keep keyboard focus, scroll position and an open calculator intact.
+      el.querySelectorAll('[data-mopt]').forEach(el=>{
+        const selected=el===b;
+        el.classList.toggle('sel',selected);el.setAttribute('aria-pressed',selected);
+        const v=el.closest('.candidate');
+        v.querySelector('[data-cut]').disabled=selected;
+        if(selected){
+          v.classList.remove('ruled-out');
+          v.querySelector('[data-cut]').setAttribute('aria-pressed','false');
+        }
+      });
+      $('m-grid').querySelector('span').textContent=answered+'/'+s.qids.length;
+      el.querySelector('.exam-complete i').style.width=(100*answered/s.qids.length)+'%';
+      el.querySelector('.exam-complete').setAttribute('aria-label','已作答 '+answered+' / '+s.qids.length);
+      saveDraft(s);checkClock();
     });
     for (const [name,map] of [['flag',s.flags],['doubt',s.doubts]]) {
       $('m-'+name).onclick = () => {
         if (!checkClock()) return;
         if (map[i]) delete map[i]; else map[i]=true;
-        renderMockSession(el);
+        const b=$('m-'+name);
+        b.classList.toggle('on',!!map[i]);b.setAttribute('aria-pressed',!!map[i]);
+        if(name==='flag')b.innerHTML=C.IC.flag+(map[i]?' 已标记':' 标记复核');
+        else b.textContent=map[i]?'已选没把握':'没把握';
+        saveDraft(s);
       };
     }
-    $('m-prev').onclick = () => goTo(el,s,i-1);
-    $('m-next').onclick = () => i+1 < s.qids.length ? goTo(el,s,i+1) : openNavigator(el,s);
+    const move=delta=>{
+      const target=s.flow?s.flow[s.flow.indexOf(i)+delta]:i+delta;
+      if(target!==undefined&&s.qids[target])goTo(el,s,target);
+      else if(delta>0)openNavigator(el,s);
+    };
+    if($('m-all'))$('m-all').onclick=()=>{s.flow=null;renderMockSession(el);};
+    $('m-prev').onclick=()=>move(-1);
+    $('m-next').onclick=()=>move(1);
     $('m-grid').onclick = () => openNavigator(el,s);
     $('m-submit').onclick = () => confirmSubmitMock(s);
-    $('m-lang').onclick = C.cycleLang;
+    $('m-lang').onclick = ()=> ExamRoom.dialog(C,s,()=>renderMockSession(el),checkClock);
     $('m-quit').onclick = () => {
       C.openModal(`<h3>放弃本次计时？</h3><p>不保存本场成绩。看过的题会标记为已见，下次不再计作新题。</p>
         <div class="row"><button class="btn" id="mq-no">继续答题</button><button class="btn danger" id="mq-yes">确认放弃</button></div>`);
@@ -762,54 +768,14 @@ window.installTraining = function(C) {
     track(s); s.idx=idx;
     renderMockSession(el); jumpTop();
   }
-  function openNavigator(el, s) {
-    const unanswered = s.qids.length - Object.keys(s.answers).length;
-    const flagged = Object.keys(s.flags).length;
-    C.openModal(`
-      <div class="row between">
-        <div>
-          <h3>答题卡导航</h3>
-          <div class="faint" style="font-size:13px">已答 ${Object.keys(s.answers).length} · 未答 ${unanswered} · 橙点为标记复核 (${flagged})</div>
-        </div>
-        <button class="btn sm" id="nav-close">关闭</button>
-      </div>
-      <div class="modal-scroll">
-        <div class="navgrid">
-          ${s.qids.map((_, i) => `
-            <button data-jump="${i}" class="${s.answers[i] !== undefined ? 'ans' : ''} ${i === s.idx ? 'cur' : ''} ${s.flags[i] ? 'flag' : ''}">${i + 1}</button>
-          `).join('')}
-        </div>
-      </div>
-      <div class="row" style="margin-top:16px">
-        ${unanswered ? '<button class="btn sm" id="next-empty">下一道未答</button>' : ''}
-        ${flagged ? '<button class="btn sm" id="next-flag">下一道标记</button>' : ''}
-        <button class="btn primary" id="nav-sub">交卷</button>
-      </div>
-    `, { wide: true });
-    const next = fn => { for(let n=1;n<=s.qids.length;n++){ const i=(s.idx+n)%s.qids.length; if(fn(i)) return goTo(el,s,i); } };
-    if ($("next-empty")) $("next-empty").onclick=()=>next(i=>s.answers[i]===undefined);
-    if ($("next-flag")) $("next-flag").onclick=()=>next(i=>s.flags[i]);
-    document.getElementById('nav-close').onclick = C.closeModal;
-    document.getElementById('nav-sub').onclick = () => { C.closeModal(); confirmSubmitMock(s); };
-    document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
-      goTo(el, s, Number(b.dataset.jump));
-    });
+  function openNavigator(el,s,filter='all'){
+    if(!checkClock())return;
+    ExamRoom.navigator(C,s,i=>goTo(el,s,i),()=>confirmSubmitMock(s),filter);
   }
-
-  function confirmSubmitMock(s) {
-    const un = s.qids.length - Object.keys(s.answers).length;
-    C.openModal(`
-      <h3>确认提交模拟考？</h3>
-      <p class="muted">${un > 0 ? `你还有 <b>${un}</b> 道题未作答（未作答将计为错误）。` : '所有题目均已作答！'}交卷后可以查看模块表现和逐题解析。</p>
-      <div class="row">
-        <button class="btn" id="sub-no">再检查一下</button>
-        <button class="btn primary" id="sub-yes">确认交卷</button>
-      </div>
-    `);
-    document.getElementById('sub-no').onclick = C.closeModal;
-    document.getElementById('sub-yes').onclick = () => { C.closeModal(); finishMock(); };
+  function confirmSubmitMock(s){
+    if(!checkClock())return;
+    ExamRoom.confirm(C,s,finishMock,k=>openNavigator($('view'),s,k));
   }
-
 
   function pacing(r) {
     const rows=Exam.paceRows(r);
@@ -1098,6 +1064,8 @@ window.installTraining = function(C) {
       }
     } else if (activeSession.kind === 'mock') {
       if (k in map) document.querySelector(`[data-mopt="${map[k]}"]`)?.click();
+      else if(k==='g')$('m-grid')?.click();
+      else if(k==='f')$('m-flag')?.click();
       else if (k === 'arrowright') document.getElementById('m-next')?.click();
       else if (k === 'arrowleft') document.getElementById('m-prev')?.click();
     }
