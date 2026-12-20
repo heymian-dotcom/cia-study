@@ -36,7 +36,7 @@ async function layouts(browser,base) {
   assert.equal(await p.locator('.overview>div').count(),5);
   for(const width of [320,390,768,900,1366]){
     await p.setViewportSize({width,height:800});
-    for(const hash of ['home','learn?part=2','learn/checklist?part=1','learn/checklist?part=3&item=3B1a','learn/3D8','learn/guide?part=1','learn/guide?part=2&tab=calc','learn/guide?part=3&tab=topical',
+    for(const hash of ['home','learn?part=2','learn/checklist?part=1','learn/checklist?part=3&item=3B1a','learn/3D8','learn/guide?part=1','learn/guide?part=2&tab=calc','learn/guide?part=3&tab=topical','learn/guide?part=2&tab=terms',
         'practice?part=2','practice?mode=mock&part=1&paper=C','review','cards','plan','plan?tab=stats']){
       await go(p,hash);
       await fit(p,hash);
@@ -319,7 +319,7 @@ async function recovery(browser,base){
 }
 withSite(async(browser,site)=>{
   const base=app||site.base;
-  for(const task of [layouts,checklist,topical,practice,timed,recovery,sprint]) {
+  for(const task of [layouts,checklist,glossary,topical,practice,timed,recovery,sprint,agenda]) {
     if(!process.env.SUITE || process.env.SUITE===task.name) await task(browser,base);
     assert.deepEqual(errors,[]);
   }
@@ -508,4 +508,106 @@ async function sprint(browser,base) {
   assert.equal(await p.locator('.explain').count(),1);
   await ctx.close();
   console.log('OK timed language trials, pace checkpoints, calculator and answer shortcut isolation');
+}
+
+async function glossary(browser,base){
+  const ctx=await browser.newContext({locale:'zh-HK',serviceWorkers:'block',viewport:{width:320,height:680}});
+  const p=await pageIn(ctx,base);
+  await p.locator('.lab-links a[href*="tab=terms"]').click();
+  const search=p.locator('#term-search'),rows=p.locator('[data-term]');
+  assert.equal(await rows.count(),100);
+  for(const [term,id] of [['風險胃納','1C5b'],['風險偏好','1C5b'],['Risk appetite','1C5b'],
+    ['风险偏好','1C5b'],['規範分析','2B4e'],['稽核體系','3B1a'],['風險承受','3D6c']]){
+    await search.fill(term);
+    assert.ok(await p.locator('[data-term="'+id+'"]').count()>=1,term);
+  }
+  assert.equal(await p.evaluate(()=>StudyLanguage.query('風險承受能力')),'风险承受能力');
+  assert.equal(await p.evaluate(()=>StudyLanguage.query('任務')),'任务');
+  await search.fill('規範分析');
+  await p.locator('[data-terms-part="1"]').click();
+  assert.equal(await rows.count(),0);
+  await p.locator('[data-terms-part="2"]').click();
+  assert.equal(await rows.count(),1);
+  await p.locator('#mob-lang').click();
+  await p.locator('[data-script=cn]').click();
+  await p.locator('#lang-close').click();
+  assert.equal(await rows.locator('b').innerText(),'規範分析');
+  assert.match(await rows.innerText(),/处方性分析/);
+  await rows.locator('summary').click();
+  await fit(p,'terms');
+  await rows.locator('[data-term-practice]').click();
+  const id=await p.locator('.qmeta .mono').innerText();
+  assert.ok(await p.evaluate(id=>!CIA.Q_MAP[id].form && CIA.Q_MAP[id].objectiveId==='2B4e',id));
+  assert.equal(await p.locator('.term-note').count(),0);
+  await option(p,id);
+  await p.locator('.term-note summary').click();
+  assert.match(await p.locator('.term-note').innerText(),/規範分析/);
+  await p.locator('#q-exit').click();
+  await go(p,'learn/checklist?part=3');
+  await p.locator('#skill-search').fill('稽核體系');
+  assert.ok(await p.locator('[data-skill="3B1a"]').isVisible());
+  await go(p,'learn/1C5');
+  await p.locator('.lab-links a[href*="tab=terms"]').click();
+  assert.equal(await search.inputValue(),'1C5');
+  await p.locator('#term-clear').click();
+  assert.equal(await rows.count(),100);
+  await go(p,'cards');
+  await p.locator('#fct-gloss').click();
+  const body=p.locator('#gl-tbody tr'),more=p.locator('#gl-more');
+  assert.equal(await body.count(),60);
+  await fit(p,'glossary');
+  for(let i=0;i<7;i++) await more.click();
+  assert.equal(await body.count(),460);
+  assert.ok(!await more.isVisible());
+  await p.locator('#gl-search').fill('風險胃納');
+  assert.ok(await body.locator('b',{hasText:'Risk Appetite'}).count()>=1);
+  await p.locator('#gl-search').fill('');
+  assert.equal(await body.count(),60);
+  await ctx.close();
+  console.log('OK 100 outline terms, script retention, 460 flashcard glossary entries and targeted practice');
+}
+
+async function agenda(browser,base){
+  const ctx=await browser.newContext({locale:'zh-HK',serviceWorkers:'block',viewport:mobile});
+  const p=await pageIn(ctx,base);
+  assert.match(await p.locator('.target-date').innerText(),/預設/);
+  const qids=await p.evaluate(()=>{
+    const ids=CIA.PART_MAP[2].questionIds.slice(0,12);
+    for(const id of ids)CIA.recordAnswer(id,(CIA.Q_MAP[id].answer+1)%4);
+    CIA.state.plan={...CIA.state.plan,scope:'2',startDate:CIA.todayStr(-9),examDate:CIA.todayStr(40)};
+    CIA.touchPlan();
+    CIA.saveState();CIA.rerender();
+    return ids;
+  });
+  const button=p.locator('.hero .btn.light');
+  assert.match(await button.getAttribute('href'),/due=2&batch=10/);
+  await button.click();
+  assert.match(await p.locator('.quiz-top .mono').innerText(),/10 題/);
+  await p.locator('#rs-exit').click();
+  await p.locator('#review-ten').click();
+  for(let i=0;i<10;i++){
+    await option(p,qids[i]);
+    await p.locator('[data-rrate="2"]').click();
+  }
+  assert.deepEqual(await p.evaluate(()=>CIA.getDueWrongIds(2)),qids.slice(10));
+  await go(p,'practice?mode=daily&part=2');
+  const expected=await p.evaluate(()=>{
+    const left=CIA.state.settings.dailyGoalQ-CIA.state.activity[CIA.todayStr()].q;
+    return left>0?Math.min(left,15):10;
+  });
+  assert.equal(await p.locator('.quiz-top .mono').innerText(),'1 / '+expected);
+  await p.keyboard.press('s');
+  assert.equal(await p.locator('#q-bm').getAttribute('aria-pressed'),'true');
+  assert.equal(await p.locator('.explain').count(),0);
+  await p.locator('#q-exit').click();
+  await go(p,'plan');
+  await p.locator('.arrears summary').click();
+  const assigned=p.locator('.arrears a[href*="mode=lessonSet"]').first();
+  const tasks=new URLSearchParams((await assigned.getAttribute('href')).split('?')[1]).get('target').split(',');
+  await assigned.click();
+  const id=await p.locator('.qmeta .mono').innerText();
+  assert.ok(tasks.includes(id.slice(0,3)));
+  assert.ok(await p.evaluate(id=>!CIA.state.qStats[id]?.attempts && !CIA.Q_MAP[id].form,id));
+  await ctx.close();
+  console.log('OK 10-item review batch, daily target, shortcuts, unfinished work and lesson assignment');
 }

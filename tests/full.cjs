@@ -65,6 +65,18 @@ async function full(browser,base,part,mode) {
   for (const [id,section] of Object.entries(r.bySection)) {
     assert.equal(section.total,draft.qids.filter(q=>q.startsWith(id)).length);
   }
+  const gap=Object.values(r.bySection).reduce((v,x)=>v+Math.max(0,Math.ceil(x.total*7/10)-x.correct+x.uncertain),0);
+  const callout=await page.locator('.goal-summary').innerText();
+  assert.ok(callout.includes('答對 '+(r.correct-1)+' 題'),callout);
+  assert.ok(callout.includes('多答對 '+Math.max(2,gap)+' 題'),callout);
+  const sec=await page.locator('[data-rdrill]').first().getAttribute('data-rdrill');
+  const counts=r.bySection[sec];
+  await page.locator('[data-rsection="'+sec+'"]').click();
+  assert.equal(await page.locator('details.wq').count(),counts.total-counts.correct+counts.uncertain);
+  await page.locator('[data-rf="all"]').click();
+  assert.equal(await page.locator('details.wq').count(),counts.total);
+  assert.ok(await page.locator('details.wq').evaluateAll((list,key)=>list.every(n=>n.dataset.reportQ.startsWith(key)),sec));
+  await page.locator('[data-rsection=""]').click();
   for (const [filter,count] of Object.entries({flagged:1,unsure:1,skipped:1,wrong:n/5,all:n})) {
     await page.locator('[data-rf="'+filter+'"]').click();
     assert.equal(await page.locator('details.wq').count(),count);
@@ -75,6 +87,16 @@ async function full(browser,base,part,mode) {
   await page.locator('[data-opt="0"]').click();
   assert.equal(await page.locator('.explain').count(),1);
   assert.equal(await page.evaluate(()=>CIA.state.mockHistory.length),1);
+  await page.evaluate(()=>CIA.go('#/home'));
+  assert.equal(await page.locator('[data-focus="'+part+'"]').getAttribute('aria-pressed'),'true');
+  await page.locator('.first-sets summary').click();
+  assert.equal(await page.locator('.first-sets tbody tr').count(),Object.keys(r.bySection).length+1);
+  assert.equal(await page.locator('.first-sets td small').count(),Object.keys(r.bySection).length+1);
+  await page.locator('.overview a[href*="report="]').click();
+  await page.locator('[data-rdrill="'+sec+'"]').click();
+  const qid=await page.locator('.qmeta .mono').innerText();
+  assert.ok(qid.startsWith(sec));
+  assert.equal(await page.evaluate(id=>!!CIA.Q_MAP[id].form,qid),false);
   assert.deepEqual(errors,[]);
   console.log('OK',part,mode, n+' questions, '+r.correct+' correct, all filters and resume');
   await page.close();

@@ -32,6 +32,16 @@
       href:`#/practice?mode=drill&part=${part}${tid?'&target='+tid:''}`,
       done:!!tid && C.TOPIC_MAP[tid].questionIds.filter(id=>qStats[id]?.attempts).length>=3,
     });
+    const practice=(part,ids)=>{
+      const rows=Exam.assignments(C,part,ids);
+      const left=rows.reduce((sum,row)=>sum+row.needed,0);
+      const limit=C.state.settings?.dailyGoalQ || 15;
+      const label=ids.length===1?ids[0]:`Part ${part} · ${ids.length} 个考点`;
+      return {kind:'lessonSet',part,ids,left,
+        label:label+(left?` · 配套练习 ${Math.min(left,limit)} 题`:' · 已练完，可重练'),
+        href:`#/practice?mode=lessonSet&part=${part}&target=${ids.join(',')}`,
+        done:!left};
+    };
     const review=part=>({kind:'review',part,label:`Part ${part} 到期复习`,href:`#/review?due=${part}`});
     const rounds=Math.min(Exam.forms.length,Math.floor(n/(parts*5)));
     const intro=n>=parts*6 ? parts:0;
@@ -55,7 +65,14 @@
       const last=topics[Math.max(0,index-1)];
       if(!items.length) {
         items.push(drill(last.part,last.id),review(last.part));
-      } else if(items.length===1) items.push(drill(last.part,last.id));
+      } else {
+        const byPart=new Map();
+        for(const item of items) {
+          if(!byPart.has(item.part))byPart.set(item.part,[]);
+          byPart.get(item.part).push(item.id);
+        }
+        for(const [part,ids] of byPart) items.push(practice(part,ids));
+      }
       add(1,items);
     }
     const sections=targetParts.map(part=>C.PART_MAP[part].sections.slice().sort((a,b)=>b.weight-a.weight));
@@ -72,7 +89,10 @@
           href:exam.done?exam.href:link(part,mode)},review(part),drill(part)]);
       }
     }
-    return {days,totalDays,targetParts,studyDayCount:n,rounds,topicCount:topics.length,
+    const today=C.todayStr?.() || start;
+    const pending=days.filter(day=>day.date<today).flatMap(day=>day.items.filter(it=>
+      (it.kind==='topic' || it.kind==='lessonSet') && !it.done));
+    return {days,pending,totalDays,targetParts,studyDayCount:n,rounds,topicCount:topics.length,
       peakTopics:Math.max(0,...days.map(d=>d.items.filter(x=>x.kind==='topic').length))};
   }
   if (typeof module!=='undefined') module.exports=schedule;

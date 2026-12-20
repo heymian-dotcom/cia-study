@@ -156,6 +156,7 @@
   function links(t){
     return `<div class="row lab-links">
       <a class="btn sm" href="${path(t.part,'case',t.id)}">易混考点对照</a>
+      ${StudyTerms.has(t.id)?`<a class="btn sm" href="${path(t.part,'terms',t.id)}">本节考纲用词</a>`:''}
       ${StudyTopical.topics.some(r=>r.anchors.some(id=>id.slice(0,3)===t.id))?
         `<a class="btn sm" href="${StudyTopical.path(t.part)}">专题判断练习</a>`:''}
       ${exercises.some(x=>x[0]===t.id)?`<a class="btn sm" href="${path(t.part,'calc',t.id)}">换数练习</a>`:''}
@@ -166,6 +167,7 @@
     const part=[1,2,3].includes(+params.get('part')) ? +params.get('part') : StudyCoach.focus(C);
     const calc=params.get('tab')==='calc';
     const topical=params.get('tab')==='topical';
+    const terms=params.get('tab')==='terms';
     const tid=C.TOPICS.find(t=>t.id===params.get('topic')&&t.part===part)?.id||'';
     const esc=C.esc;
     const bi=([zh,en])=>(C.state.settings.lang!=='en'?esc(zh):'')+
@@ -174,16 +176,18 @@
     el.innerHTML=`<div class="lesson lab fade-in">
       ${C.studyReturnLink?.() || ''}
       <div class="crumb"><a href="#/learn?part=${part}">大纲精讲</a> / 专项训练</div>
-      <div class="page-head"><div><h1>${topical?'专题要求':calc?'计算练习':'易混考点对照'}</h1>
-        <p>${topical?'每个专题有三个两选一判断，看看哪些证据最能回答问题。模拟考试另用四选一题。':calc?'先列式再输入答案。每次换数字重做，保留两位小数即可。':'两种相似情境，先想清楚下一步，再展开对照。练习不占用模考题。'}</p>
+      <div class="page-head"><div><h1>${terms?'繁体考纲用词':topical?'专题要求':calc?'计算练习':'易混考点对照'}</h1>
+        <p>${terms?'粗体保留 IIA 繁体考纲原词，旁边列出常用译法和对应英文。可按考纲编号、繁简中文或英文搜索，再练相关细项。':topical?'每个专题有三个两选一判断，看看哪些证据最能回答问题。模拟考试另用四选一题。':calc?'先列式再输入答案。每次换数字重做，保留两位小数即可。':'两种相似情境，先想清楚下一步，再展开对照。练习不占用模考题。'}</p>
       </div><div class="row">
-        <a class="btn sm ${calc||topical?'':'primary'}" href="${path(part)}">情境对照</a>
+        <a class="btn sm ${calc||topical||terms?'':'primary'}" href="${path(part)}">情境对照</a>
         <a class="btn sm ${calc?'primary':''}" href="${path(part,'calc')}">计算练习</a>
         <a class="btn sm ${topical?'primary':''}" href="${StudyTopical.path(part)}">专题要求</a>
+        <a class="btn sm ${terms?'primary':''}" href="${path(part,'terms')}">考纲用词</a>
       </div></div>
       <section id="lab-content"></section>
     </div>`;
     const panel=el.querySelector('#lab-content');
+    if(terms)return StudyTerms.render(C,panel,part,tid);
     if(topical)return StudyTopical.render(C,panel,part,params,bi);
     if(!calc){
       panel.innerHTML=`<div class="row between" style="margin-bottom:16px">

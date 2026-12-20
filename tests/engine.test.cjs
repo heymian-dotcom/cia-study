@@ -500,3 +500,75 @@ test('Question calculator handles decimals, replacements, sign, percentages, bac
   assert.ok(calc([...'3/0=']).error);
   assert.equal(calc([...'3/0=','clear']).error,'');
 });
+
+test('Plan exercises cover every scheduled topic and item without using mock questions',()=>{
+  global.Exam=Exam;
+  const schedule=require('../planner.js'),C=context();
+  Object.assign(C,{TOPICS:topics,clamp:(n,a,b)=>Math.min(b,Math.max(a,n)),parseDate:d=>new Date(d+'T00:00:00'),
+    todayStr:()=>'2028-02-27',diffDays:(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000)});
+  Object.assign(C.state,{mockHistory:[],lessonsDone:{},settings:{dailyGoalQ:10},
+    plan:{scope:'all',startDate:'2028-02-11',examDate:'2028-03-02',daysPerWeek:7}});
+  let result=schedule(C);
+  assert.ok(result.pending.some(it=>it.kind==='topic'));
+  assert.ok(result.pending.some(it=>it.kind==='lessonSet'));
+  for(const day of result.days){
+    const assigned=day.items.filter(it=>it.kind==='topic').map(it=>it.id);
+    const groups=day.items.filter(it=>it.kind==='lessonSet');
+    assert.deepEqual(groups.flatMap(it=>it.ids),assigned);
+    for(const tid of assigned) C.state.lessonsDone[tid]=1;
+    for(const group of groups){
+      let n=group.left;
+      assert.ok(n>=3*group.ids.length);
+      while(n>0){
+        const ids=Exam.lessonSet(C,group.part,group.ids,10);
+        assert.equal(ids.length,Math.min(n,10));
+        for (const id of ids) {
+          assert.equal(map[id].form,undefined);
+          assert.ok(group.ids.includes(map[id].topicId));
+          assert.ok(!C.state.qStats[id]);
+          C.state.qStats[id]={attempts:1};
+        }
+        n-=ids.length;
+        assert.equal(Exam.assignments(C,group.part,group.ids).reduce((a,m)=>a+m.needed,0),n);
+      }
+      const extra=Exam.lessonSet(C,group.part,group.ids);
+      assert.ok(extra.every(id=>!map[id].form && group.ids.includes(map[id].topicId)));
+    }
+  }
+  result=schedule(C);
+  assert.deepEqual(result.pending,[]);
+  for(const p of parts) assert.equal(Objectives.overview(C,p.part).attempted,Objectives.overview(C,p.part).total);
+});
+
+test('Traditional outline vocabulary links to live skills and practice in every part',()=>{
+  const {rows,has}=require('../terms.js');
+  assert.ok(rows.length>=100);
+  assert.equal(new Set(rows.map(r=>r.official)).size,rows.length);
+  for(const r of rows){
+    assert.ok(r.id && r.en && r.official && r.alias && r.local && r.tip.length>=10, r.official);
+    assert.ok(has(r.id) && has(r.id.slice(0,3)));
+    assert.equal(objectives[r.id].part,r.part,r.official);
+    assert.ok(objectives[r.id].base.length>=3);
+  }
+});
+
+test('A confident answer can close two gaps without double counting',()=>{
+  const p=parts[1]; // 50, 40, 10
+  const result=(arr,unanswered=0)=>Exam.targets(p,{
+    mode:'A',part:2,total:100,freshTotal:100,correct:arr.reduce((v,a)=>v+a,0)+1,doubts:1,unanswered,
+    bySection:Object.fromEntries(p.sections.map((s,i)=>[s.id,{total:s.weight,correct:arr[i]+(i===0?1:0),uncertain:i===0?1:0}]))
+  });
+  let g=result([30,39,6]);
+  assert.equal(g.confident,75);
+  assert.equal(g.overallGap,5);
+  assert.equal(g.floorGap,6);
+  assert.equal(g.gap,6);
+  assert.equal(g.bySection['2A'].gap,5);
+  assert.equal(g.bySection['2C'].gap,1);
+  assert.equal(result([40,28,7]).gap,5);
+  assert.equal(result([45,39,6]).gap,1);
+  assert.equal(result([45,28,7]).met,true);
+  assert.equal(result([45,28,7],1).met,false);
+  assert.equal(result([45,28,7],1).gap,0);
+  assert.equal(Exam.targets(p,{mode:'quick'}),null);
+});

@@ -9,12 +9,13 @@ window.StudyLanguage = (() => {
   const original = new WeakMap();
   let toHK, toCN;
   const han = /[\u3400-\u9fff]/;
-  function query(value) {
+  function fold(value) {
     const raw = value.trim().toLowerCase();
     if (!han.test(raw) || !window.OpenCC) return raw;
     toCN ||= OpenCC.Converter({ from: 'hk', to: 'cn' });
-    return toCN(raw).replaceAll('稽核','审计').replaceAll('确信','确认');
+    return toCN(raw);
   }
+  const query=value=>StudyTerms.common(fold(value));
   const labels = ['placeholder','title','aria-label','alt'];
   // Text and each Attr are separate keys. Never change option values, input
   // contents, URLs or saved choices. Restore the exact original on switch.
@@ -85,5 +86,5 @@ window.StudyLanguage = (() => {
     });
     root.querySelector('#lang-close').onclick = C.closeModal;
   }
-  return {query, dialog, init};
+  return {query, fold, dialog, init};
 })();

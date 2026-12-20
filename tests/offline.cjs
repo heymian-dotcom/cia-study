@@ -33,6 +33,28 @@ async function update(p){
 }
 withSite(async (browser,site)=>{
   const base=live||site.base;
+  if(!live){
+    const trial=await browser.newContext({serviceWorkers:'block'});
+    const tab=await trial.newPage();
+    tab.setDefaultTimeout(7000);
+    const prior=JSON.stringify({version:1,bookmarks:{'1A4-Sc1':Date.now()}});
+    await tab.addInitScript(data=>{
+      if(!localStorage.cia_study_app_v1)localStorage.cia_study_app_v1=data;
+    },prior);
+    for(const failure of ['block','corrupt']){
+      site[failure]='bank/reinforcement.js';
+      await tab.goto(base);
+      await tab.waitForSelector('#boot-retry');
+      assert.equal(await tab.evaluate(()=>!!window.CIA),false);
+      assert.equal(await tab.evaluate(()=>localStorage.cia_study_app_v1),prior);
+      site[failure]='';
+    }
+    await tab.locator('#boot-retry').click();
+    await tab.waitForSelector('#coach');
+    assert.deepEqual(await tab.evaluate(()=>CIA.state.bookmarks),JSON.parse(prior).bookmarks);
+    await trial.close();
+    console.log('OK incomplete first load cannot overwrite progress, retry works after reconnection');
+  }
   const ctx=await browser.newContext({locale:'zh-HK',viewport:{width:390,height:844}});
   const p=await ctx.newPage(),errors=[];
   p.setDefaultTimeout(30000);

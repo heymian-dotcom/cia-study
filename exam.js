@@ -213,6 +213,36 @@
       Number(!!b.unseen)-Number(!!a.unseen) || b.score-a.score);
   }
 
+  // A day of reading should have matching, bounded practice. Previously seen
+  // questions count for coverage here, independently of the stricter mastery test.
+  function assignments(C,part,topicIds){
+    const rows=[];
+    for(const id of new Set(topicIds)) {
+      const t=C.TOPIC_MAP[id];
+      if(!t || t.part!==part) continue;
+      const unused=t.questionIds.filter(qid=>!C.state.qStats[qid]?.attempts);
+      const missing=t.objectiveIds.filter(key=>!C.OBJECTIVES[key].base.some(qid=>C.state.qStats[qid]?.attempts));
+      const needed=Math.max(missing.length,Math.min(foundationTarget,t.questionIds.length)-(t.questionIds.length-unused.length));
+      rows.push({id,unused,missing,needed});
+    }
+    return rows;
+  }
+  function lessonSet(C,part,topicIds,limit=15) {
+    const rows=assignments(C,part,topicIds);
+    const pool=ids=>C.shuffle(ids).sort((a,b)=>Number(!!C.state.exposed[a])-Number(!!C.state.exposed[b]));
+    const groups=rows.map(row=>{
+      const ids=C.shuffle(row.missing).map(key=>pool(C.OBJECTIVES[key].base)[0]);
+      const extra=pool(row.unused.filter(id=>!ids.includes(id)));
+      return [...ids,...extra].slice(0,row.needed);
+    });
+    const set=[];
+    while(set.length<limit && groups.some(g=>g.length)) {
+      for(const g of groups) if(g.length && set.length<limit) set.push(g.shift());
+    }
+    if(set.length || !rows.length) return C.shuffle(set);
+    return drill(C,part,rows.map(t=>t.id),Math.min(10,limit));
+  }
+
   function drill(C, part, targetIds, size=12, exclude=[]) {
     const targets = targetIds?.length ? new Set(targetIds) : null;
     const skip = new Set(exclude);
@@ -243,14 +273,32 @@
     return C.shuffle(result);
   }
 
-  function reached(p,r) {
+  // Count additional confident correct answers needed, allowing one answer
+  // to contribute to both the section and overall targets. Skips are a
+  // separate condition since filling a blank need not improve the score.
+  function targets(p,r) {
     if (!r || !forms.includes(r.mode) || r.part!==p.part || r.total!==p.questions ||
-        r.freshTotal!==r.total || r.unanswered!==0 || !(r.correct-r.doubts>=.8*r.total)) return false;
-    return p.sections.every(sec=>{
-      const a=r.bySection?.[sec.id];
-      return a?.total>0 && (a.correct-a.uncertain)/a.total>=.7;
-    });
+        !Number.isInteger(r.doubts) || r.doubts<0 || r.doubts>r.correct ||
+        !Number.isInteger(r.unanswered) || r.unanswered<0 || r.unanswered>r.total-r.correct) return null;
+    const bySection={}, confident=r.correct-r.doubts;
+    let floorGap=0, sum=0;
+    for (const {id,n} of quotas(p,p.questions)){
+      const a=r.bySection?.[id];
+      if(a?.total!==n || !Number.isInteger(a.correct) || !Number.isInteger(a.uncertain) ||
+          a.uncertain<0 || a.uncertain>a.correct || a.correct>n)return null;
+      const right=a.correct-a.uncertain;
+      const target=Math.ceil(7*n/10), gap=Math.max(0,target-right);
+      bySection[id]={right,total:n,target,gap};
+      sum+=right;
+      floorGap+=gap;
+    }
+    if(sum!==confident)return null;
+    const overall=Math.ceil(4*r.total/5);
+    const overallGap=Math.max(0,overall-confident);
+    const gap=Math.max(floorGap,overallGap);
+    return {bySection,overall,confident,overallGap,floorGap,gap,met:!gap && !r.unanswered && r.freshTotal===r.total};
   }
+  const reached=(p,r)=>!!targets(p,r)?.met;
 
   // Preserve v1 summaries and the first independent achievement for each
   // paper, even after a long run of short or repeated practice tests.
@@ -269,7 +317,7 @@
   }
 
   const api = { parseBank, quotas, forms, modeName, paperSize, isPractice, paper, shuffled, display, isOrder, remaining, summarize,
-    foundationTarget, transferTarget, priorities, drill, reached, history,
+    foundationTarget, transferTarget, priorities, assignments, lessonSet, drill, targets, reached, history,
     paceRows, languageLabel, languageTrials };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Exam = api;

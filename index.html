@@ -639,7 +639,14 @@ select, input[type="text"], input[type="search"], input[type="password"], input[
 }
 
 </style>
-<link rel="stylesheet" href="./exam.css">
+<script>
+// Do not normalize progress against an incomplete question bank after a
+// first-load network interruption. An installed version is cached as a unit.
+window.addEventListener('error',function(event){
+  if (event.target?.matches?.('script[src],link[rel="stylesheet"]')) window.ciaAssetError=true;
+},true);
+</script>
+<link rel="stylesheet" href="./exam.css?v=9c7e2aa860e9e686" integrity="sha256-nH4qqGDp5oZEZAyAKqk4VJV9trv4uSkphiIHdh3ykpY=">
 </head>
 <body>
 <div class="mob-top" id="mob-top">
@@ -689,27 +696,28 @@ select, input[type="text"], input[type="search"], input[type="password"], input[
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="modal-root"></div>
 
-<script src="./content/lessons.js"></script>
-<script src="./content/foundation.js"></script>
-<script src="./content/flashcards.js"></script>
-<script src="./content/standards.js"></script>
-<script src="./content/skills.js"></script>
-<script src="./vendor/opencc.js"></script>
-<script src="./language.js"></script>
-<script src="./exam.js"></script>
-<script src="./objectives.js"></script>
+<script src="./content/lessons.js?v=45296e0eb38f612d" integrity="sha256-RSluDrOPYS3WTV9DEyZ0HXpF2rZhjdYP3gNW/oupI+I="></script>
+<script src="./content/foundation.js?v=0059f2db552057cd" integrity="sha256-AFny21UgV836LgXm8JBVOmFJz5YEwj/yjyaJ3pL2Z8Q="></script>
+<script src="./content/flashcards.js?v=0b2a43767d98277e" integrity="sha256-CypDdn2YJ352lX699pqBemditcNbRd1sVSltf5tI130="></script>
+<script src="./content/standards.js?v=f62ab4bbe4151be9" integrity="sha256-9iq0u+QVG+mWhclmGwL3ATKredgK8GlborQpMjYanKA="></script>
+<script src="./content/skills.js?v=eba013ec87c0e8c5" integrity="sha256-66AT7IfA6MVhb1o7OaWhwDfMvR5ezpt8cyf0ThLHyPQ="></script>
+<script src="./vendor/opencc.js?v=95b04abf136d9c28" integrity="sha256-lbBKvxNtnCgmN3O7fTV+rIC3lU0QHv0jxNCcc309N54="></script>
+<script src="./language.js?v=48cf7fcaf766ef54" integrity="sha256-SM9/yvdm71RNe/qMn9zt4KcdiwY06x/4PykGtmMPhQg="></script>
+<script src="./terms.js?v=dfdc719b8aa2bf6d" integrity="sha256-39xxm4qiv23ixRoZrODMoMdR8wn81dPYV37R3coBtSA="></script>
+<script src="./exam.js?v=038cfd8a8195926c" integrity="sha256-A4z9ioGVkmzLcfKJraFbo/vRfpjllcxo/xzSPWB1wfY="></script>
+<script src="./objectives.js?v=4f26f58c8ab6fbbc" integrity="sha256-Tyb1jIq2+7y4cOGuQzlI0UB1jEIXYR6QQewliEKcdno="></script>
 <script>window.CIA_BANK = [];</script>
-<script src="./bank/diagnosis.js"></script>
-<script src="./bank/reinforcement.js"></script>
-<script src="./bank/part1.js"></script>
-<script src="./bank/part2.js"></script>
-<script src="./bank/part3.js"></script>
-<script src="./planner.js"></script>
-<script src="./topical.js"></script>
-<script src="./guide.js"></script>
-<script src="./coach.js"></script>
-<script src="./calculator.js"></script>
-<script src="./training.js"></script>
+<script src="./bank/diagnosis.js?v=b700e64edb2e589b" integrity="sha256-twDmTtsuWJsSEPy9giRjzzD+sGkW048wPOJS5i4mp6M="></script>
+<script src="./bank/reinforcement.js?v=4cff5aa6751654b8" integrity="sha256-TP9apnUWVLjp/9IgBwvtg+J0/YeKGrVCQrizDfcIFeY="></script>
+<script src="./bank/part1.js?v=1e17d7320cd6c003" integrity="sha256-HhfXMgzWwAO8ghxF1UJObAMVmfT+/hOu8b+/bxIxGKs="></script>
+<script src="./bank/part2.js?v=2ab05670ad02e0e0" integrity="sha256-KrBWcK0C4ODzd0mX/WqlBWw6RZ23XkephgsdyGL417U="></script>
+<script src="./bank/part3.js?v=41615d12c7786375" integrity="sha256-QWFdEsd4Y3V8sDS17+pUH+riZtcBNXg/x/rn7W77mjg="></script>
+<script src="./planner.js?v=23fde56b50897e82" integrity="sha256-I/3la1CJfoKpQiTbtJDxk8Blc+OODEXOPdmhvP05kKo="></script>
+<script src="./topical.js?v=8b2bf411e8b80c88" integrity="sha256-iyv0Eei4DIjIH/KEW6CJOyjls39FzHGlgpl0H9m75uk="></script>
+<script src="./guide.js?v=e6682b9015f22165" integrity="sha256-5mgrkBXyIWX767mP+ZLLxic8bGvS671CUYfYaypLdik="></script>
+<script src="./coach.js?v=361e9cc5a01c6aaf" integrity="sha256-Nh6cxaAcaq/hVnnlMgqdhOmBmXVGkdNPl3565Rno5pw="></script>
+<script src="./calculator.js?v=a7e24fddbb88c9a5" integrity="sha256-p+JP3buIyaVioFeZgKiO6TampzytV9MsXEpLyw2vDnA="></script>
+<script src="./training.js?v=32413fe00470fc65" integrity="sha256-MkE/4ARw/GVMUX+aMnj3yrY7Jq5Hu0zfV6kat8V2YWk="></script>
 <script>
 window.__CIA_BOOT__ = function () {
 /* ============================================================================
@@ -2679,7 +2687,8 @@ window.__CIA_BOOT__ = function () {
       tasks.push({
         icon:next.kind==='topic'?C.IC.book:C.IC.quiz, amber:false, done:!!next.done,
         title:`${todayPlan.date===today?'计划':'下次 · '+todayPlan.date} · ${next.label}`,
-        sub:todayPlan.items.filter(x=>x!==next).map(x=>x.label).join(' · ') || '已完成的试卷可重新打开报告',
+        sub:todayPlan.items.filter(x=>x!==next).slice(0,3).map(x=>x.label).join(' · ') ||
+          (next.kind==='mock'?'已完成的试卷可重新打开报告':'完成后按最新进度安排后续练习'),
         action:next.href, btn:next.done?'回看':'开始',
       });
     } else if (nextUnread) {
@@ -2690,13 +2699,19 @@ window.__CIA_BOOT__ = function () {
         action: `#/learn/${nextUnread.id}`, btn: '开始学习',
       });
     }
+    if(sched.pending.length && st.plan.examDate>today) {
+      const first=sched.pending.find(it=>it.part===StudyCoach.focus(C)) || sched.pending[0];
+      tasks.push({icon:C.IC.book,amber:false,done:false,title:'补回之前的进度 · '+first.label,
+        sub:'之前还有 '+sched.pending.filter(it=>it.kind==='topic').length+' 节未读、'+sched.pending.reduce((n,it)=>n+(it.left||0),0)+' 道配套题待练',
+        action:first.href,btn:'接着学'});
+    }
     const qGoal = st.settings.dailyGoalQ || 15;
     const qGoalDone = (todayAct.q || 0) >= qGoal;
     tasks.push({
       icon: C.IC.quiz, amber: false, done: qGoalDone,
       title: `每日刷题目标：${todayAct.q || 0} / ${qGoal} 题`,
       sub: qGoalDone ? '今日刷题目标已达成！' : '保持题感，熟悉 IIA 场景题措辞',
-      action: '#/practice?mode=drill&part=' + StudyCoach.focus(C), btn: qGoalDone ? '加练一组' : '去刷题',
+      action: '#/practice?mode=daily&part=' + StudyCoach.focus(C), btn: qGoalDone ? '加练一组' : '去刷题',
     });
 
     const pColors = { 1: 'var(--p1)', 2: 'var(--p2)', 3: 'var(--p3)' };
@@ -2809,8 +2824,8 @@ window.__CIA_BOOT__ = function () {
         if (!q) return true;
         const kpText = (t.lesson?.keyPoints || []).map(k => `${k.zh} ${k.en}`).join(' ');
         const tipText = (t.lesson?.examTips || []).join(' ');
-        const hay = `${t.id} ${t.titleZh} ${t.titleEn} ${(t.scope || []).join(' ')} ${t.lesson?.standardsRef || ''} ${t.lesson?.content || ''} ${kpText} ${tipText} ${t.lesson?.mnemonic || ''}`.toLowerCase();
-        return hay.includes(q);
+        const hay = `${t.id} ${t.titleZh} ${t.titleEn} ${(t.scope || []).join(' ')} ${t.lesson?.standardsRef || ''} ${t.lesson?.content || ''} ${kpText} ${tipText} ${t.lesson?.mnemonic || ''} ${StudyTerms.words(t.id)}`.toLowerCase();
+        return q.split(/\s+/).every(tok=>hay.includes(tok));
       };
       const partsToShow = q ? C.PARTS : [partObj];
       return partsToShow.map(p => p.sections.map(s => {
@@ -2865,6 +2880,7 @@ window.__CIA_BOOT__ = function () {
           <div class="row">
             <a class="btn sm" href="${Objectives.href(partObj.part)}">考纲细项检查</a>
             <a class="btn sm" href="${StudyGuide.path(partObj.part)}">易混考点对照</a>
+            <a class="btn sm" href="${StudyGuide.path(partObj.part,'terms')}">繁体考纲用词</a>
             <a class="btn sm" href="${StudyGuide.path(partObj.part,'calc')}">计算练习</a>
             <a class="btn sm" href="${StudyTopical.path(partObj.part)}">专题要求</a>
             <button class="btn sm" id="learn-gias">GIAS 准则速查</button>
@@ -3134,6 +3150,7 @@ window.installTraining(window.CIA);
             ${lang !== 'en' ? `<div class="qstem">${C.inlineMd(q.stemZh)}</div>` : ''}
             ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
 
+            ${PracticeCalculator.markup()}
             <div class="opts">
               ${q.options.map((opt, idx) => {
                 let cls = 'opt';
@@ -3180,6 +3197,7 @@ window.installTraining(window.CIA);
         </div>
       `;
 
+      PracticeCalculator.bind(el,s);
       document.getElementById('rs-exit').onclick = () => { revState.session = null; renderReview(el); };
       el.querySelectorAll('[data-ropt]').forEach(b => b.onclick = () => {
         if (s.chosen !== undefined) return;
@@ -3245,6 +3263,7 @@ window.installTraining(window.CIA);
             <p>答错、未答和标记没把握的题自动加入。先闭卷重做，答对后按掌握程度安排下一次复习。</p>
           </div>
           <div class="row">
+            ${dueIds.length>10 ? '<button class="btn" id="review-ten">先复习 10 题</button>':''}
             ${dueIds.length ? `<button class="btn primary" id="start-due">${C.IC.repeat} 立即复习 ${dueIds.length} 道到期错题</button>` : ''}
             ${revState.tab === 'bookmarks' && bmIds.length ? `<button class="btn primary" id="drill-bm">刷全部 ${bmIds.length} 道收藏题</button>` : ''}
           </div>
@@ -3315,6 +3334,8 @@ window.installTraining(window.CIA);
     el.querySelectorAll('[data-rpart]').forEach(b => b.onclick = () => { revState.part = Number(b.dataset.rpart); renderReview(el); });
     const sd = document.getElementById('start-due');
     if (sd) sd.onclick = () => startSrsReview(dueIds);
+    const ten=document.getElementById('review-ten');
+    if(ten)ten.onclick=()=>startSrsReview(dueIds.slice(0,10));
     const dbm = document.getElementById('drill-bm');
     if (dbm) dbm.onclick = () => {
       if (C.hasActiveExam && C.hasActiveExam()) {
@@ -3405,7 +3426,8 @@ window.installTraining(window.CIA);
         return `${c.frontEn} ${c.frontZh} ${c.backZh} ${c.backEn} ${c.topicId}`.toLowerCase().includes(q);
       });
     };
-    const renderGlossaryBody = rows => rows.slice(0, 120).map(c => {
+    const pageSize=60;
+    const renderGlossaryBody = rows => rows.map(c => {
       const s = C.state.cardSrs[c.id];
       const stLbl = !s ? '未背' : s.interval >= 4 ? '已掌握' : '学习中';
       const stCls = !s ? '' : s.interval >= 4 ? 'ok' : 'amber';
@@ -3479,16 +3501,19 @@ window.installTraining(window.CIA);
       bodyHtml = `
         <div class="card">
           <div class="row between" style="margin-bottom:12px">
-            <input type="text" class="search-input" id="gl-search" placeholder="搜索英文术语 / 中文定义 / 主题号..." value="${esc(fcState.search)}" />
-            <span class="faint mono" id="gl-count" style="font-size:13px">共 ${rows.length} 条</span>
+            <input type="search" class="search-input" id="gl-search" aria-label="搜索闪卡词条" placeholder="搜索英文术语 / 中文定义 / 主题号..." value="${esc(fcState.search)}" />
+            <a class="btn sm" href="${StudyGuide.path(fcState.part||StudyCoach.focus(C),'terms')}">繁体考纲用词</a>
+            <span class="faint mono" id="gl-count" style="font-size:13px" role="status"></span>
           </div>
           <div class="tbl-wrap">
             <table class="simple">
               <thead><tr><th style="width:68px">主题</th><th style="width:30%">术语 / 考点 (EN · ZH)</th><th>核心释义</th><th style="width:76px">掌握度</th></tr></thead>
-              <tbody id="gl-tbody">${renderGlossaryBody(rows)}</tbody>
+              <tbody id="gl-tbody">${renderGlossaryBody(rows.slice(0,pageSize))}</tbody>
             </table>
           </div>
-          <div class="faint" id="gl-more" style="font-size:12.5px;margin-top:10px;text-align:center">${rows.length > 120 ? '已显示前 120 条，请输入关键词精准筛选' : ''}</div>
+          <div class="row" style="margin-top:12px;justify-content:center">
+            <button class="btn sm" id="gl-more" aria-controls="gl-tbody"></button>
+          </div>
         </div>
       `;
     }
@@ -3591,15 +3616,28 @@ window.installTraining(window.CIA);
       };
     } else {
       const inp = document.getElementById('gl-search');
-      if (inp) inp.oninput = () => {
-        fcState.search = inp.value;
-        const rows = getGlossaryRows();
-        const tbody = document.getElementById('gl-tbody');
-        const cnt = document.getElementById('gl-count');
-        const more = document.getElementById('gl-more');
-        if (tbody) tbody.innerHTML = renderGlossaryBody(rows);
-        if (cnt) cnt.textContent = `共 ${rows.length} 条`;
-        if (more) more.textContent = rows.length > 120 ? '已显示前 120 条，请输入关键词精准筛选' : '';
+      const tbody=document.getElementById('gl-tbody');
+      const more=document.getElementById('gl-more');
+      const cnt=document.getElementById('gl-count');
+      let limit=pageSize, rows=getGlossaryRows();
+      function showTotal(){
+        cnt.textContent=`已显示 ${Math.min(limit,rows.length)} / ${rows.length} 条`;
+        more.style.display=limit<rows.length?'':'none';
+        more.textContent=`再显示 ${Math.max(0, Math.min(pageSize,rows.length-limit))} 条`;
+      }
+      showTotal();
+      inp.oninput=()=>{
+        fcState.search=inp.value;
+        rows=getGlossaryRows();
+        limit=pageSize;
+        tbody.innerHTML=renderGlossaryBody(rows.slice(0,limit));
+        showTotal();
+      };
+      more.onclick=()=>{
+        if(limit>=rows.length)return;
+        tbody.insertAdjacentHTML('beforeend',renderGlossaryBody(rows.slice(limit,limit+pageSize)));
+        limit+=pageSize;
+        showTotal();
       };
     }
   }
@@ -3702,9 +3740,13 @@ window.installTraining(window.CIA);
         <div class="card">
           <div class="row between">
             <h3>每日排期明细</h3>
-            <span class="faint" style="font-size:12.5px">点击任务开始 · 绿色表示已读、已练满三题或已有报告</span>
+            <span class="faint" style="font-size:12.5px">点击任务开始 · 绿色表示已读、已练或已有报告</span>
           </div>
-          <p class="muted">从起始日按每周天数分配，目标日不排任务。按考纲比重安排精讲，完整试卷后预留复盘日。已完成的卷会直接打开报告。</p>
+          <p class="muted">目标日不排任务。精讲后做配套练习，每个考点至少答 3 道不同的基础题，每个考纲细项至少练 1 道。每组最多按每日目标出题，完成后余量自动更新。练完后还要复习错题。全卷后预留复盘日，已交卷可直接打开报告。</p>
+          ${sched.pending.length && p.examDate>today?`<details class="method arrears">
+            <summary>补回之前的进度 · ${sched.pending.filter(it=>it.kind==='topic').length} 节未读 · ${sched.pending.reduce((n,it)=>n+(it.left||0),0)} 道配套题待练</summary>
+            <div class="row">${sched.pending.map(it=>`<a class="btn sm" href="${it.href}">${esc(it.label)}</a>`).join('')}</div>
+          </details>`:''}
           ${!sched.days.length || p.examDate<=today?'<p class="warning">计划已到期，请更新考试日期后从今天重新排期。</p>':
             sched.peakTopics>4 || sched.rounds<2?`<p class="warning">时间较紧，每日最多 ${sched.peakTopics} 个考点，每科已排 ${sched.rounds} 套全卷。可缩小到单科，优先解决诊断暴露的弱项。</p>`:''}
           ${[1, 2, 3].map(ph => {
@@ -4081,7 +4123,7 @@ window.installTraining(window.CIA);
         revState.tab='due'; revState.part=duePart;
         C.replaceHash('#/review');
         const ids = C.getDueWrongIds(duePart);
-        if (ids.length) return startSrsReview(ids);
+        if (ids.length) return startSrsReview(params.get('batch')==='10'?ids.slice(0,10):ids);
       }
       renderReview(view);
     }
@@ -4201,12 +4243,14 @@ window.installTraining(window.CIA);
 <script>
 (function () {
   try {
+    if (window.ciaAssetError) throw new Error('Incomplete study resources');
     window.__CIA_BOOT__();
   } catch (err) {
     const v = document.getElementById('view');
     if (v) {
-      v.innerHTML = '<div class="card" style="padding:28px"><h2 style="color:var(--bad);margin-bottom:8px">加载失败</h2><p class="muted">' +
-        '请联网刷新以载入完整版本。若仍不能使用，请重新打开本页。</p></div>';
+      v.innerHTML = '<div class="card" id="boot-error" role="alert" style="padding:28px"><h2 style="color:var(--bad);margin-bottom:8px">未能載入完整版本</h2><p class="muted">' +
+        '請連接網絡再試。毋須清除瀏覽器資料，清除資料會移除本機進度。</p><button class="btn primary" id="boot-retry">重新載入</button></div>';
+      document.getElementById('boot-retry').onclick=()=>location.reload();
     }
     console.error('[CIA Study App] Boot error:', err);
   }

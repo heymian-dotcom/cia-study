@@ -2,7 +2,7 @@
 window.StudyCoach = (() => {
   'use strict';
   const focus = C => [1,2,3].includes(C.state.settings.focusPart) ? C.state.settings.focusPart :
-    [1,2,3].includes(+C.state.plan.scope) ? +C.state.plan.scope : 1;
+    [1,2,3].includes(+C.state.plan.scope) ? +C.state.plan.scope : (C.state.mockHistory[0]?.part || 1);
   const pct = (a,b) => b ? Math.round(a*100/b)+'%' : '—';
   const primary = 'https://www.theiia.org/en/certifications/cia/';
   const publicSamples=primary+'exam-prep-resources/exam-review-courses/exam-preparation-and-practice-resources/sample-exam-questions/';
@@ -89,6 +89,25 @@ window.StudyCoach = (() => {
       <a class="btn sm" href="#/learn/${t.id}">精讲</a>
       <a class="btn sm" href="#/practice?mode=drill&part=${t.part}&target=${t.id}">${r.unseen?'换题练':'重练'}</a></div>`;
   }
+  function comparison(C,p,assessments){
+    const sets=assessments.map(r=>Exam.targets(p,r));
+    if(!sets.some(Boolean))return '';
+    return `<details class="method first-sets"><summary>各模块首次表现与差距</summary>
+      <p>只对比第一次作答且全部为新题的完整试卷。这里扣除猜对，按实际题数判断是否达到自测目标，百分比仅用于显示。</p>
+      <table class="pace-table">
+        <thead><tr><th scope="col">模块</th>${Exam.forms.map(m=>`<th scope="col">卷 ${m}</th>`).join('')}</tr></thead>
+        <tbody>${[...p.sections,{id:'all'}].map(sec=>`<tr>
+          <th scope="row">${sec.id==='all'?'全卷':sec.id+' · '+sec.weight+'%'}</th>
+          ${sets.map((g,i)=>{
+            if(!g || assessments[i].freshTotal!==p.questions)return '<td>—</td>';
+            const x=sec.id==='all'?{right:g.confident,total:p.questions,gap:g.gap}:g.bySection[sec.id];
+            return `<td>${pct(x.right,x.total)}<small class="${x.gap?'pace-late':''}">${x.gap?'差 '+x.gap+' 题':x.right+'/'+x.total}</small></td>`;
+          }).join('')}</tr>`).join('')}</tbody>
+      </table>
+      <p>全卷差距同时考虑 80% 总目标和 70% 模块目标。还须交卷前答完每题。展开各卷复盘可按模块换题练习。</p>
+      <div class="row">${p.sections.map(sec=>`<a class="btn sm" href="#/practice?mode=drill&part=${p.part}&target=${sec.topics.map(t=>t.id).join(',')}">${sec.id} · ${C.esc(sec.titleZh)}</a>`).join('')}</div>
+    </details>`;
+  }
   function home(C,el,daysLeft) {
     const st = C.state, part = focus(C), p = C.PART_MAP[part];
     const ranks=Exam.priorities(C,part);
@@ -110,7 +129,8 @@ window.StudyCoach = (() => {
     if (due) {
       title='先重做错题和没把握的题';
       sub='试着说出为什么其余三个选项不够好。答对后安排复习，再换个情境检验。';
-      label=`复习 ${due} 题`; href=`#/review?due=${part}`;
+      label=due>10?`先复习 10 题 · 共 ${due} 题`:`复习 ${due} 题`;
+      href=`#/review?due=${part}`+(due>10?'&batch=10':'');
     } else if (reports.length || done===ranks.length) {
       if (remainingItems || coverage.check) {
         title=coverage.check?'换个情境，检验刚复习过的判断':'把未练的考纲细项补齐';
@@ -139,10 +159,11 @@ window.StudyCoach = (() => {
     const remaining=C.diffDays(C.todayStr(),st.plan.examDate);
     const open=weak.filter(r=>r.open).length;
     const otherScope=+st.plan.scope && +st.plan.scope!==part;
+    const preset=!st.meta.planAt && C.diffDays(st.plan.startDate,st.plan.examDate)===84;
     el.innerHTML=`
       <div class="row between coach-heading">
         <div class="seg">${C.PARTS.map(x=>`<button class="${part===x.part?'on':''}" data-focus="${x.part}" aria-pressed="${part===x.part}">Part ${x.part}</button>`).join('')}</div>
-        <a class="target-date" href="#/plan">${remaining<0?'更新目标日期':`${otherScope?'Part '+st.plan.scope+' ':''}目标日 · ${C.esc(st.plan.examDate)}（${daysLeft} 天）`} ${C.IC.arrowR}</a>
+        <a class="target-date" href="#/plan">${remaining<0?'更新目标日期':`${otherScope?'Part '+st.plan.scope+' ':''}${preset?'预设':''}目标日 · ${C.esc(st.plan.examDate)}（${daysLeft} 天）`} ${C.IC.arrowR}</a>
       </div>
       <section class="hero guide">
         <div class="eyebrow">PART ${part} &nbsp; / &nbsp; ${C.esc(p.titleZh)} &nbsp; · &nbsp; 今日建议</div>
@@ -164,6 +185,7 @@ window.StudyCoach = (() => {
               `<a href="${setup}&paper=${Exam.forms[i]}">${p.questions} 题 · ${p.minutes} 分钟 →</a>`}
           </div>`).join('')}
         </div>
+        ${comparison(C,p,assessments)}
         ${weak.length?`<div class="weak-list"><h3>优先补强</h3>${weak.slice(0,3).map(r=>topicRow(C,r)).join('')}</div>`:''}
         ${Objectives.home(C,part)}
         <details class="method objectives"><summary>全部 ${ranks.length} 个考点 · 进度与练习</summary>
@@ -172,6 +194,7 @@ window.StudyCoach = (() => {
         <div class="row lab-links">
           <a href="${setup}&paper=sprint" class="btn sm">试用中英文 · 25 题</a>
           <a href="${StudyGuide.path(part)}" class="btn sm">易混考点对照</a>
+          <a href="${StudyGuide.path(part,'terms')}" class="btn sm">繁体考纲用词</a>
           <a href="${StudyGuide.path(part,'calc')}" class="btn sm">计算练习</a>
           <a href="${StudyTopical.path(part)}" class="btn sm">专题要求</a>
         </div>
@@ -183,5 +206,5 @@ window.StudyCoach = (() => {
       C.touchSettings(); C.saveState(); C.rerender({preserveScroll:true});
     });
   }
-  return {home, focus, method, history, trialPanel,reached:Exam.reached, pct, reasons, reasonItems, reasonPanel};
+  return {home, focus, method, history, trialPanel, pct, reasons, reasonItems, reasonPanel};
 })();

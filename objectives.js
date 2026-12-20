@@ -113,6 +113,7 @@
     if(!u)return '';
     return `<div class="skill-note"><b>${u.id} · ${C.esc(u.zh)}</b>
       <p>${C.esc(u.tip)}</p>
+      ${StudyTerms.note(u.id)}
       <a class="btn sm" href="${href(u.part,u.id)}">查看细项与练习</a></div>`;
   }
   function lesson(C,t){
@@ -190,7 +191,7 @@
       const filtered=list.filter(({u,status:key})=>{
         if(status && status!==key || section && u.section!==section) return false;
         const title=C.TOPIC_MAP[u.topic].titleZh;
-        const hay=[u.id,u.zh,u.en,u.tip,title].join(' ').toLowerCase();
+        const hay=[u.id,u.zh,u.en,u.tip,title,StudyTerms.words(u.id)].join(' ').toLowerCase();
         return tokens.every(t=>hay.includes(t));
       });
       get('count').textContent='匹配 '+filtered.length+' 项';

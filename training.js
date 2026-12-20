@@ -137,7 +137,7 @@ window.installTraining = function(C) {
             <div class="row between">
               <div>
                 <div style="font-weight:600">匹配到 <span class="mono" style="color:var(--primary)">${pool.length}</span> 道题目</div>
-                <div class="faint" style="font-size:13px">快捷键：<span class="kbd">A–D</span> / <span class="kbd">1–4</span> 选择，<span class="kbd">Enter</span> 下一题，<span class="kbd">B</span> 收藏</div>
+                <div class="faint" style="font-size:13px">快捷键：<span class="kbd">A–D</span> / <span class="kbd">1–4</span> 选择，<span class="kbd">Enter</span> 下一题，<span class="kbd">S</span> 收藏，<span class="kbd">K</span> 计算器</div>
               </div>
               <button class="btn primary lg" id="start-prac" ${pool.length ? '' : 'disabled'}>开始专项刷题 ${C.IC.arrowR}</button>
             </div>
@@ -283,7 +283,7 @@ window.installTraining = function(C) {
             <span class="mono">${q.id}</span>
             <span style="margin-left:auto" class="row">
               <a class="btn sm ghost" href="#/learn/${q.topicId}" title="查看对应知识点">查看精讲</a>
-              <button class="icon-btn ${isBm ? 'on' : ''}" id="q-bm" title="收藏题目 (B)">${C.IC.star}</button>
+              <button class="icon-btn ${isBm ? 'on' : ''}" id="q-bm" title="收藏题目 (S)" aria-label="收藏题目 (S)" aria-pressed="${!!isBm}">${C.IC.star}</button>
             </span>
           </div>
 
@@ -758,6 +758,17 @@ window.installTraining = function(C) {
       </section>`;
   }
 
+  function goalSummary(r,g) {
+    if(!g)return '';
+    const missing=Object.entries(g.bySection).filter(([,v])=>v.gap)
+      .map(([id,v])=>id+' 至少补 '+v.gap+' 题');
+    return `<div class="goal-summary">
+      <b>有把握答对 ${g.confident} 题 · 全卷目标 ${g.overall} 题</b>
+      <div>${g.gap?`兼顾全卷 80% 和各模块 70%，至少还要多答对 <b>${g.gap} 题</b>。`:'全卷及各模块的正确率都达到练习目标。'}
+        ${missing.length?missing.join('，')+'。':''}${r.unanswered?`另需答完全部题目，本次漏答 ${r.unanswered} 题。`:''}</div>
+      ${r.freshTotal!==r.total?'<small>含已见题，本场只供复习，不计入首次达标套数。</small>':''}
+    </div>`;
+  }
   function renderMockReport(el,s) {
     const r = s.result;
     const p = C.PART_MAP[r.part];
@@ -775,11 +786,14 @@ window.installTraining = function(C) {
     };
     const weak = items.filter(filters.needs[1]);
     const targets = [...new Set(weak.map(x => x.q.topicId))];
-    const ready = StudyCoach.reached(p,r);
+    const goal=Exam.targets(p,r);
+    const ready=goal?.met;
     if (!weak.length && s.reviewFilter === 'needs') s.reviewFilter='all';
-    const visible = items.filter(filters[s.reviewFilter][1]);
+    const region=items.filter(x=>!s.reviewSection || x.q.sectionId===s.reviewSection);
+    const visible = region.filter(filters[s.reviewFilter][1]);
     const lost = sec => weak.filter(it => it.q.sectionId === sec.id).length;
-    const order = p.sections.slice().sort((a,b) => lost(b)-lost(a));
+    const gap = sec => goal?.bySection[sec.id].gap || 0;
+    const order = p.sections.slice().sort((a,b) => gap(b)-gap(a) || lost(b)-lost(a));
     const fresh = Number(r.freshTotal);
     const next = Exam.forms.find(k=>!C.state.mockHistory.some(m=>m.part===p.part && m.mode===k && m.detail)) || 'quick';
     const heading = !full ? '本场只作诊断和练习' : fresh !== r.total ? '含已见题 · 仅作重练参考' :
@@ -799,6 +813,7 @@ window.installTraining = function(C) {
           <div>扣除猜对后<b>${pct(r.correct-r.doubts,r.total)}</b></div>
           <div>超过 72 秒<b>${items.filter(filters.slow[1]).length} 题</b></div>
         </div>
+        ${goalSummary(r,goal)}
         <p class="muted">${weak.length ? `${targets.length} 个考点需要巩固。建议先看解析、记录错因，再用不同的题目验证。` : '本场没有错题或猜对题。可换一套卷，检查能否迁移到新情境。'} 正确率不换算成官方分数。</p>
         <div class="row">
           ${weak.length ? `<button class="btn primary" id="mr-drill">同考点换题练</button><button class="btn" id="mr-redo">重做待巩固题</button>` : ''}
@@ -815,7 +830,11 @@ window.installTraining = function(C) {
             <div class="row between"><b>${sec.id} ${esc(sec.titleZh)} · ${sec.weight}%</b><b>${+a.correct} / ${+a.total} · ${pct(a.correct,a.total)}</b></div>
             <div class="bar thin"><i style="width:${pct(a.correct,a.total)}"></i></div>
             <div class="row"><small>扣除猜对后 ${pct(a.correct-a.uncertain,a.total)} · 猜对 ${+a.uncertain} · 用时 ${C.fmtTime(a.sec)}</small>
-              ${full && (a.correct-a.uncertain)/a.total<.7?'<span class="badge amber">低于 70% 练习目标</span>':''}
+              ${gap(sec)?`<span class="badge amber">距 70% 还差 ${gap(sec)} 题</span>`:''}
+            </div>
+            <div class="row section-actions">
+              <button data-rsection="${sec.id}" class="btn sm">${topics.length?`复盘 ${lost(sec)} 题`:'复盘本模块'}</button>
+              ${topics.length?`<button data-rdrill="${sec.id}" class="btn sm">本模块换题练</button>`:''}
               ${topics.map(t=>`<a href="#/learn/${t}" class="btn sm" title="${esc(C.TOPIC_MAP[t].titleZh)}">${t} 精讲</a>`).join('')}
             </div></div>`;
         }).join('')}
@@ -823,9 +842,12 @@ window.installTraining = function(C) {
       ${pacing(r)}
       ${r.mode==='sprint'?`<section class="card">${StudyCoach.trialPanel(C,p.part)}</section>`:''}
       <section class="card">
-        <h2>逐题复盘</h2>
+        <div class="row between" id="report-filters">
+          <h2>逐题复盘${s.reviewSection?' · '+s.reviewSection:''}</h2>
+          ${s.reviewSection?'<button class="btn sm" data-rsection="">查看全部模块</button>':''}
+        </div>
         <div class="row filters">${Object.entries(filters).map(([id,[name,test]]) =>
-          `<button class="chip ${s.reviewFilter === id ? 'on':''}" data-rf="${id}">${name} ${items.filter(test).length}</button>`).join('')}</div>
+          `<button class="chip ${s.reviewFilter === id ? 'on':''}" aria-pressed="${s.reviewFilter===id}" data-rf="${id}">${name} ${region.filter(test).length}</button>`).join('')}</div>
         ${visible.map(({q,chosen,i,correct,sec,doubt,flag},pos) => `
           <details class="wq" data-report-q="${q.id}" ${(s.returnTo ? s.returnTo===q.id : !pos)?'open':''}>
             <summary><span class="s"><small>#${i+1} · ${q.topicId} · ${sec} 秒 ${flag?' · 标记':''}</small>
@@ -870,11 +892,20 @@ window.installTraining = function(C) {
       startPractice(pool,tid+' · 同考点换题练习');
     });
     $('mr-back').onclick = () => {activeSession=null; setup.tab='mock'; C.go('#/practice');};
-    if ($('mr-drill')) $('mr-drill').onclick = () => {
-      const ids = Objectives.remedy(C,weak.map(x=>x.q),Math.min(12,weak.length*3),s.qids);
-      if (!ids.length) return C.toast('这些考点的基础题已全部用过');
-      startPractice(ids.slice(0,12),'考后换题强化');
-    };
+    function drillSection(section){
+      const targets=weak.filter(x=>!section || x.q.sectionId===section).map(x=>x.q);
+      const ids=Objectives.remedy(C,targets,Math.min(12,targets.length*3),s.qids);
+      if(!ids.length)return C.toast('这些考点的基础题已全部用过');
+      startPractice(ids,(section?section+' · ':'')+'考后换题强化');
+    }
+    if ($('mr-drill')) $('mr-drill').onclick = () => drillSection('');
+    el.querySelectorAll('[data-rdrill]').forEach(b=>b.onclick=()=>drillSection(b.dataset.rdrill));
+    el.querySelectorAll('[data-rsection]').forEach(b=>b.onclick=()=>{
+      s.reviewSection=b.dataset.rsection;
+      s.reviewFilter=weak.some(x=>!s.reviewSection || x.q.sectionId===s.reviewSection)?'needs':'all';
+      renderMockReport(el,s);
+      $('report-filters').scrollIntoView({block:'start'});
+    });
     if ($('mr-redo')) $('mr-redo').onclick = () => startPractice(C.shuffle(weak.map(x=>x.q.id)), '待巩固题重练');
     el.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{
       s.reviewFilter=b.dataset.rf;
@@ -883,7 +914,10 @@ window.installTraining = function(C) {
     });
     if ($('pace-slow')) {
       if (!items.some(filters.slow[1])) $('pace-slow').remove();
-      else $('pace-slow').onclick=()=>el.querySelector('[data-rf="slow"]').click();
+      else $('pace-slow').onclick=()=>{
+        s.reviewSection='';
+        el.querySelector('[data-rf="slow"]').click();
+      };
     }
     bindReasons(el);
   }
@@ -919,6 +953,15 @@ window.installTraining = function(C) {
           const ids=Objectives.remedy(C,items,Math.min(10,items.length*3));
           return startPractice(ids.length ? ids : C.shuffle(items.map(q=>q.id)).slice(0,10),reasons[key]+' · 针对练习');
         }
+      } else if (mode === 'daily') {
+        const remaining=C.state.settings.dailyGoalQ-(C.state.activity[C.todayStr()]?.q||0);
+        const size=remaining>0 ? Math.min(remaining,15) : 10;
+        return startPractice(Exam.drill(C,part,[],size),`Part ${part} · 每日练习`);
+      } else if (mode === 'lessonSet') {
+        const ids=(params.get('target')||'').split(',').filter(id=>C.TOPIC_MAP[id]?.part===part);
+        const items=Exam.lessonSet(C,part,ids,C.state.settings.dailyGoalQ);
+        if(items.length) return startPractice(items,`Part ${part} · ${ids.join(' / ')} 配套练习`);
+        C.toast('没有匹配的学习计划，请回到计划选择考点');
       } else if (mode === 'drill') {
         const target = params.get('target');
         const tids=(target||'').split(',').filter(t=>C.TOPIC_MAP[t]?.part===part);
@@ -942,16 +985,17 @@ window.installTraining = function(C) {
   }
   // Global keyboard handler for Practice / Mock
   document.addEventListener('keydown', e => {
-    if (!activeSession || activeSession.finished) return;
-    if (window.CIA.getRouteKey && window.CIA.getRouteKey() !== 'practice') return;
+    const route=window.CIA.getRouteKey?.();
+    if (route!=='practice' && route!=='review') return;
     if (document.getElementById('modal-bg')) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     if (PracticeCalculator.keyboard(e)) return;
+    if (route!=='practice' || !activeSession || activeSession.finished) return;
     const k = e.key.toLowerCase();
     const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
     if (activeSession.kind === 'practice') {
-      if (k === 'b' && activeSession.answers[activeSession.idx] !== undefined) {
+      if (k === 's' || (k === 'b' && activeSession.answers[activeSession.idx] !== undefined)) {
         document.getElementById('q-bm')?.click();
         return;
       }

@@ -219,3 +219,27 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
   .pace-table thead {font-size:11px;}
   .pace-table th,.pace-table td {padding:9px 3px;}
 }
+
+.arrears {margin:14px 0; padding:12px; border:1px solid var(--line); border-radius:12px;}
+.arrears .row { margin-top:12px; }
+.arrears a { max-width:100%; white-space:normal; }
+
+.terms .seg button {min-height:38px}
+.terms .skill-tip[open], .term-note[open] {line-height:1.7}
+.terms .skill-tip p, .term-note p {margin:8px 0}
+.terms .skill-row b {font-size:17px;color:var(--ink)}
+.terms #term-search {width:auto}
+.terms #term-count {font-size:13px}
+.terms #term-rows {margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:550px){
+  .terms .filters #term-search {flex:1 1 125px}
+  .terms .seg button {padding-inline:7px}
+}
+
+.goal-summary {margin:14px 0;padding:14px;color:var(--ink-2);background:var(--card-2);border-radius:10px;font-size:14px;line-height:1.75;}
+.goal-summary b {color:var(--ink);}
+.goal-summary small {display:block;margin-top:5px;}
+.breakdown .section-actions {margin-top:10px;gap:7px}
+.first-sets td small {display:block;font-size:12px;margin-top:5px;}
+.first-sets .row .btn {max-width:100%;white-space:normal;text-align:left;}
+#report-filters {scroll-margin-top:90px;}
