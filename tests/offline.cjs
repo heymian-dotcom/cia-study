@@ -86,6 +86,21 @@ withSite(async (browser,site)=>{
   console.log('OK all '+cached.length+' application files cached',version);
   await p.evaluate(()=>CIA.recordAnswer('1A4-Sc1',CIA.Q_MAP['1A4-Sc1'].answer));
   if(!live){
+    const drop=await p.evaluate(async name=>{
+      const c=await caches.open(name);
+      const key=(await c.keys()).find(req=>req.url.includes('/bank/part2.js?'));
+      return c.delete(key);
+    },app);
+    assert.ok(drop);
+    site.corrupt='bank/part2.js';
+    await p.locator('#offline-state').click();
+    await p.waitForSelector('#offline-state[data-status=incomplete]');
+    site.corrupt='';
+    await p.locator('#offline-state').click();
+    await p.waitForSelector('#offline-state[data-status=ready]');
+    assert.equal(await p.evaluate(async name=>(await (await caches.open(name)).keys()).length,app),cached.length);
+    assert.equal(await p.evaluate(()=>CIA.state.qStats['1A4-Sc1'].attempts),1);
+    console.log('OK incomplete cache detected, failed repair kept progress, only verified replacement installed');
     for(const kind of ['block','corrupt']){
       site.revision='bad-'+kind;
       site[kind]='bank/part2.js';

@@ -14,7 +14,7 @@
   if(!('serviceWorker' in navigator)||!window.isSecureContext){
     show('此环境未能安装离线版','unsupported');return;
   }
-  function check(reg){
+  function check(reg,repair=false){
     const sw=reg.active;
     if(!sw||sw.state!=='activated')return;
     const channel=new MessageChannel();
@@ -24,6 +24,7 @@
       if(sw!==reg.active)return;
       const {complete,assets,revision}=e.data;
       if(!complete){
+        try{localStorage.removeItem('cia_pwa_cached_v7');}catch{}
         show('离线资料未齐，联网后请重新检查','incomplete');return;
       }
       const current=[...document.querySelectorAll('script[src][integrity],link[href][integrity]')].every(tag=>{
@@ -34,7 +35,7 @@
       show(!current?'有更新，重新载入后生效':navigator.onLine?'离线版已就绪':'正在离线学习',current?'ready':'update',revision);
       try{localStorage.setItem('cia_pwa_cached_v7','1');}catch{}
     };
-    sw.postMessage({type:'CIA_CHECK_OFFLINE'},[channel.port2]);
+    sw.postMessage({type:'CIA_CHECK_OFFLINE',repair},[channel.port2]);
   }
   async function init(){
     try{
@@ -47,7 +48,7 @@
         });
       };
       const update=()=>{
-        check(reg);
+        check(reg,navigator.onLine);
         if(navigator.onLine)reg.update().catch(()=>{});
       };
       reg.addEventListener('updatefound',attempt);
