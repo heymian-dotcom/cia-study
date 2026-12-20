@@ -963,3 +963,32 @@ test('English option explanations remain distinct, complete and aligned with the
     }
   }
 });
+
+test('Every task and item links to its own start page across all nine IIA syllabus PDFs',()=>{
+  const perPage=[
+    {en:[17,26,20,18,21,22],hk:[11,14,14,10,13,12,11,14,13,12],cn:[25,18,20,18,21,22]},
+    {en:[13,14,18,15,17],hk:[9,7,11,11,9,10,11,9],cn:[16,11,18,15,17]},
+    {en:[18,18,18,17,17],hk:[13,10,9,12,11,9,10,11,3],cn:[18,22,20,21,7]}
+  ];
+  let n=0;
+  for(const part of [1,2,3]){
+    const ids=topics.filter(t=>t.part===part).flatMap(t=>[t.id,...t.objectiveIds]);
+    for(const [code,counts] of Object.entries(perPage[part-1])){
+      const pages=counts.flatMap((count,i)=>Array(count).fill(i+1));
+      assert.equal(ids.length,pages.length);
+      for(const [i,id] of ids.entries()){
+        const links=Objectives.syllabusPages(id);
+        assert.equal(links.length,3,id);
+        const {href,page}=links.find(link=>link.edition===code);
+        assert.equal(page,pages[i],id+' '+code);
+        const url=new URL(href),suffix={en:'',hk:'-cht',cn:'-chs'}[code];
+        assert.equal(url.origin,'https://www.theiia.org');
+        assert.ok(url.pathname.endsWith('/cia-part-'+part+'-syllabus'+suffix+'.pdf'));
+        assert.equal(url.hash,'#page='+page);
+        n++;
+      }
+    }
+  }
+  assert.equal(n,867);
+  assert.equal(Objectives.syllabusLinks('1A1"','en'),'');
+});

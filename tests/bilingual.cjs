@@ -16,7 +16,7 @@ withSite(async(browser,site)=>{
     const text=value=>{source.innerHTML=CIA.inlineMd(value);return source.textContent;};
     const before=JSON.stringify(CIA.state);
     for(const lang of ['zh','en','bilingual']){
-      const context={state:{settings:{lang}},inlineMd:CIA.inlineMd,LETTERS:CIA.LETTERS};
+      const context={...CIA,state:{...CIA.state,settings:{...CIA.state.settings,lang}}};
       for(const [i,q] of questions.entries()){
         const order=[2,0,3,1].map(k=>(k+i)%4);
         const shown=Exam.display(q,order),chosen=i%5-1;
@@ -31,6 +31,13 @@ withSite(async(browser,site)=>{
           li.querySelector('b').remove();why?.remove();
           if(li.textContent.trim()!==(lang==='en'?'':text(q.whyWrongZh[k]).trim()))throw Error('zh '+q.id);
         }
+        root.innerHTML=Objectives.feedback(context,shown);
+        const links=root.querySelectorAll('.syllabus-source a'),id=q.objectiveId||q.topicId;
+        const target=Objectives.syllabusPages(id);
+        if(links.length!==3||!root.querySelector('.syllabus-source summary').textContent.endsWith(id))throw Error('syllabus '+q.id);
+        links.forEach((a,k)=>{
+          if(a.href!==target[k].href||!a.relList.contains('noopener')||a.target!=='_blank')throw Error('source '+q.id);
+        });
       }
     }
     if(JSON.stringify(CIA.state)!==before)throw Error('render mutated progress');
@@ -41,6 +48,7 @@ withSite(async(browser,site)=>{
   await page.evaluate(()=>CIA.startPractice(['1B3-LT02','1B5-Sb2','2B2-Sc1'],'双语解析'));
   for(let i=0;i<3;i++){
     assert.equal(await page.locator('[data-why],.reason-en').count(),0);
+    assert.equal(await page.locator('.syllabus-source').count(),0);
     const info=await page.evaluate(()=>{
       const s=JSON.parse(localStorage.getItem('cia_practice_v1'));
       const q=CIA.Q_MAP[s.qids[s.idx]],order=s.orders[s.idx];
@@ -49,6 +57,9 @@ withSite(async(browser,site)=>{
     const other=(info.correct+1)%4;
     await click('[data-opt="'+other+'"]');
     await click('.explain summary');
+    await click('.syllabus-source summary');
+    assert.ok(await page.locator('.syllabus-source a').first().isVisible());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     for(const [lang,cls] of [['bilingual','.reason-en'],['zh',null],['en','.reason-main']]){
       if(lang!=='bilingual'){
         await click('#mob-lang');await click('[data-language='+lang+']');await click('#lang-close');
@@ -72,7 +83,7 @@ withSite(async(browser,site)=>{
   await click('#rs-exit');
   await page.evaluate(()=>CIA.go('#/practice?mode=mock&paper=C&part=2'));
   await click('#start-mock');
-  assert.equal(await page.locator('.reason-en,.explain,[data-why]').count(),0);
+  assert.equal(await page.locator('.reason-en,.explain,[data-why],.syllabus-source').count(),0);
   await click('#m-submit');await click('#sub-yes');
   const id='2B7-C4';
   const expected=await page.evaluate(id=>{

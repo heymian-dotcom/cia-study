@@ -214,6 +214,33 @@
       </details>
     </div>`;
   }
+  // The three official 2025 editions break pages at different item letters.
+  // IDs sort in print order (each task number in these syllabi is one digit).
+  const pageStarts={
+    1:{en:'1A1 1A5 1B1 1B5 1C3 1D1',hk:'1A1 1A4 1A6 1A8 1B3 1B4h 1C1 1C4a 1C8 1D3c',cn:'1A1 1A6 1B1 1B5 1C3 1D1'},
+    2:{en:'2A1 2A3d 2A6 2B3 2B7',hk:'2A1 2A3 2A4 2A6 2B1 2B4 2B6a 2C1',cn:'2A1 2A4 2A6 2B3 2B7'},
+    3:{en:'3A1 3A4 3B3 3C3c 3D4c',hk:'3A1 3A3 3A4e 3B2 3C1d 3C3d 3D3 3D5 3D8',cn:'3A1 3A4 3C1 3D2 3D6c'}
+  };
+  function syllabusPages(id){
+    if(!/^[123][A-D][1-9][a-z]?$/.test(id))return [];
+    const part=id[0],base='https://www.theiia.org/globalassets/site/certifications/';
+    return [['hk','繁體','zh-Hant'],['cn','简体','zh-Hans'],['en','English','en']].map(([edition,name,lang])=>{
+      const page=pageStarts[part][edition].split(' ').filter(first=>first<=id).length;
+      const url=base+(edition==='en'
+        ?'certified-internal-auditor/cia-exam-why-how-and-what-is-changing/cia-part-'+part+'-syllabus.pdf'
+        :'certifications/cia/cia-part-'+part+'-syllabus-'+(edition==='hk'?'cht':'chs')+'.pdf');
+      return {edition,page,name,lang,href:url+'#page='+page};
+    });
+  }
+  function syllabusLinks(id,mode){
+    const en=mode==='en',pages=syllabusPages(id);
+    if(!pages.length)return '';
+    return `<details class="skill-tip syllabus-source">
+      <summary>${en?'IIA exam syllabus':'IIA 考纲原文'} · ${id}</summary>
+      <div class="reading-links">${pages.map(s=>`<a class="btn sm" href="${s.href}" target="_blank" rel="noopener noreferrer" lang="${s.lang}" data-script="fixed">${s.name} · p. ${s.page} ↗</a>`).join('')}</div>
+      <span class="faint">${en?'Online PDF. If the viewer opens at the cover, use the page shown above.':'联网打开 PDF。如停在封面，可按上方页码查阅。'}</span>
+    </details>`;
+  }
   function feedback(C,q){
     const u=C.OBJECTIVES[q.objectiveId],d=C.DECISIONS[q.decisionId];
     const readings=refButtons(C,q.readings);
@@ -229,6 +256,7 @@
         ${d.more.length?`<div class="ref-item"><span>延伸阅读</span>${refButtons(C,d.more)}</div>`:''}
       </details>
       ${u?StudyTerms.note(u.id):''}
+      ${syllabusLinks(u?.id||q.topicId,mode)}
       ${StudyNotebook.note(C,q.id)}
       ${u?`<a class="btn sm" href="${href(u.part,u.id)}">查看细项与练习</a>`:''}
     </div>`;
@@ -239,6 +267,7 @@
     const english={weak:'Review',new:'New',working:'In progress',strong:'Two correct first attempts'};
     return `<div class="scope">
       <h2>${en?'Syllabus and practice':'考纲细项与练习'}</h2>
+      ${syllabusLinks(t.id,lang)}
       <ul>${t.objectiveIds.map(id=>{
         const u=C.OBJECTIVES[id],r=measure(C,u);
         return `<li><a href="${href(t.part,id)}"><b>${id} · ${C.esc(en?u.en:u.zh)}</b></a>
@@ -323,7 +352,7 @@
             <span class="badge ${unresolved?'amber':status==='strong'?'ok':''}">${statuses[status]}</span>
           </div>
           <span class="en" lang="en">${esc(u.en)}</span>
-          <details class="skill-tip"><summary>判断要点</summary>${esc(u.tip)}</details>
+          <details class="skill-tip"><summary>判断要点</summary>${esc(u.tip)}${syllabusLinks(u.id,C.state.settings.lang)}</details>
           <div class="row between">
             <span class="muted">已练 ${count} / ${u.base.length} · 未见 ${unseen} 题</span>
             <div class="row"><a class="btn sm" href="#/learn/${u.topic}">精讲</a>
@@ -337,7 +366,7 @@
     get('clear').onclick=()=>{get('status').value=get('section').value=get('search').value='';update();};
     update();
   }
-  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,why,explain,feedback,lesson,home,render};
+  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,syllabusPages,syllabusLinks,why,explain,feedback,lesson,home,render};
   if(typeof module!=='undefined')module.exports=api;
   else root.Objectives=api;
 })(globalThis);

@@ -824,3 +824,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .reading-aside{position:static}
   .reading-main :is([tabindex],[data-passage],[data-ref-id]){scroll-margin-top:0}
 }
+
+.syllabus-source .reading-links{margin:4px 0 8px}
+.syllabus-source .faint{font-size:13px;color:var(--ink-2)}
+.syllabus-source .reading-links a{min-height:36px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
