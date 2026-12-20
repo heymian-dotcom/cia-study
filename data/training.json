@@ -14929,8 +14929,8 @@
         "en": "Allow testing to continue and retroactively sign off on the work program after fieldwork ends to save engagement time."
       },
       {
-        "zh": "暂停测试，按规定完成工作方案的审阅及批准，再核实已执行的程序是否合适。",
-        "en": "Pause the tests, secure review and approval of the program and check the work already done against it."
+        "zh": "暂停未经批准的测试，完成必要的审阅和批准，再评估已执行的工作是否符合获批方案。",
+        "en": "Pause unapproved testing, secure review and approval of the work program, then assess previous testing against the approved procedures."
       },
       {
         "zh": "立即作废两名助理审计师已收集的所有测试底稿，并将该主审审计师调离本次业务团队。",
@@ -15028,8 +15028,8 @@
         "en": "Permanently delete both the review notes and the supervisor's review sign-off timestamps before issuing the final report to keep files clean."
       },
       {
-        "zh": "确认每条复核意见已在底稿中妥善解决后关闭意见，并保留清晰的督导复核签批证据与日期。",
-        "en": "Resolve each note in the workpapers, verify closure and retain dated evidence of supervisory review and sign-off."
+        "zh": "由督导人员核实每条意见已在底稿中妥善处理后逐项关闭，并保留清楚的复核签批记录及日期。",
+        "en": "Have the supervisor verify each response in the revised workpapers before closing the notes and retain the dated review sign-off."
       },
       {
         "zh": "将五条未修改的原始复核意见直接作为附件纳入最终审计报告，向董事会证明督导过程十分严格。",
@@ -15065,8 +15065,8 @@
         "en": "The senior auditor should bypass the supervisor and CAE to email the Chief Information Officer (CIO) to decide the risk rating."
       },
       {
-        "zh": "按既定分歧处理程序将证据与评级理由交首席审计执行官处理，记录最终判断依据。",
-        "en": "Use the dispute process, present both analyses to the CAE for resolution and record the final rationale."
+        "zh": "按既定分歧处理程序将双方的证据、评级依据和不同意见提交首席审计执行官处理，并记录决定理由。",
+        "en": "Use the established dispute process. Present evidence and ratings from both sides for the CAE to resolve and document the final rationale."
       },
       {
         "zh": "在最终审计报告中同时列出资深审计师的高风险意见和督导员的低风险意见，由董事会自行选择采信。",
@@ -15102,8 +15102,8 @@
         "en": "Provide feedback only to underperforming auditors about workpaper errors while skipping formal discussions with strong performers."
       },
       {
-        "zh": "及时个别讨论表现、肯定优势及指出不足，并安排具体辅导或培训。",
-        "en": "Give timely individual feedback on strengths and gaps, linked to specific coaching or development opportunities."
+        "zh": "趁业务刚结束，分别向团队成员反馈表现，具体说明优势和改进方向，安排合适的培训或辅导。",
+        "en": "Give each auditor timely feedback on strengths and areas for development shown in the engagement, then agree on suitable coaching or training."
       }
     ],
     "answer": 3,
@@ -15160,7 +15160,7 @@
         "en": "Holding a team kickoff meeting before fieldwork to clarify engagement objectives, key risks, and individual role boundaries."
       },
       {
-        "zh": "外勤全程没有中期检查，到最终报告草稿完成后才首次集中复核所有工作底稿。",
+        "zh": "在整个现场测试阶段不作任何阶段性检查，直至最终报告草稿完成后才首次复核全部工作底稿。",
         "en": "Conduct no interim checks during fieldwork and review all workpapers for the first time only after drafting the final report."
       },
       {
@@ -15197,7 +15197,7 @@
         "en": "Obtain mandatory approval from audited management for all audit conclusions before issuing the final report to eliminate disputes."
       },
       {
-        "zh": "建立建设性关系、及时核实事实与业务变更，并在整个业务过程中保持透明以减少意外。",
+        "zh": "建立建设性的工作关系、及时核实事实及业务变更，并在审计全过程保持透明以减少意外。",
         "en": "Build constructive relationships, validate facts and engagement changes promptly, and maintain transparency to avoid surprises."
       },
       {
@@ -15222,8 +15222,8 @@
     "stemEn": "During the planning phase of most assurance engagements, internal auditors send a formal advance engagement notification and hold an opening conference. In which scenario is omitting advance notification most appropriate?",
     "options": [
       {
-        "zh": "收到挪用货款的举报后，到零售门店突击盘点现金及贵重商品。",
-        "en": "An unannounced count of store cash and valuable merchandise after a confidential report of possible theft."
+        "zh": "收到涉嫌挪用货款的保密举报后，到有关零售门店进行现金及贵重商品的突击盘点。",
+        "en": "A surprise count of cash and high-value merchandise at a retail store following a confidential tip about missing sales receipts."
       },
       {
         "zh": "对集团总部的人力资源薪酬与绩效考核政策执行情况开展年度例行合规确认业务。",
@@ -15267,7 +15267,7 @@
         "en": "Verbally alert the warehouse clerk and close the matter without issuing an interim written communication or mentioning it in the final report."
       },
       {
-        "zh": "立即向有处置权的管理层及内审督导报告紧急风险，及时记录并跟进。",
+        "zh": "立即向有权处置的管理层和内审督导通报紧急安全风险，及时记录中期沟通内容并跟进。",
         "en": "Promptly alert authorized management and audit supervision to the immediate danger, document the communication and follow up."
       }
     ],
@@ -15429,8 +15429,8 @@
         "en": "The CAE should direct the cybersecurity team to force-install patches over the weekend to eliminate the critical security exposure."
       },
       {
-        "zh": "先与高级管理层讨论超出组织容忍度的风险。若问题未获解决，再向董事会升级。",
-        "en": "Discuss the excessive risk with senior management first. Escalate it to the board if the matter remains unresolved."
+        "zh": "先与高级管理层讨论业务单位接受过高风险的决定，如问题仍未解决，须向董事会报告。",
+        "en": "First discuss the unit’s acceptance of excessive risk with senior management. If the matter remains unresolved, escalate it to the board."
       },
       {
         "zh": "只要业务副总裁书面签署风险接受声明，CAE 即完成全部职责，无需再向高级管理层或董事会报告。",
@@ -15458,7 +15458,7 @@
         "en": "Send the exact same 80-page detailed testing report to all stakeholders to ensure complete symmetry and transparency."
       },
       {
-        "zh": "向门店说明具体发现、根因和行动建议，向高管与审计委员会概括整体结论和重大风险。",
+        "zh": "向门店经理说明具体发现、根因和可行建议，向高管与审计委员会概括结论和重大风险影响。",
         "en": "Give stores findings, causes and practical actions. Summarize overall conclusions and significant exposures for executives and the audit committee."
       },
       {
@@ -15520,7 +15520,7 @@
     "stemEn": "A fast-growing technology company fully outsources its internal audit execution to a professional services firm while designating an internal vice president as the internal audit liaison reporting to the audit committee. Regarding ultimate accountability under GIAS, which statement is most accurate?",
     "options": [
       {
-        "zh": "董事会仍须监督内审职能，被指定履行首席审计执行官职责者仍须按准则管理内审工作。",
+        "zh": "董事会仍须履行对内审职能的治理监督，获指定履行首席审计执行官职责的人须遵循准则管理内审工作。",
         "en": "The board retains oversight. Whoever is designated as CAE must manage the audit function in conformance with the Standards."
       },
       {
@@ -15784,7 +15784,7 @@
     "stemEn": "Near the end of a co-sourced engagement, the external firm delivers only a 5-page summary conclusion and refuses to let the CAE or QAIP assessors inspect underlying testing workpapers, citing 'proprietary firm methodology.' What is the most appropriate stance regarding prevention and current action?",
     "options": [
       {
-        "zh": "先获取足够资料复核测试依据，无法核实时考虑补测，并在以后合约列明取阅及留存权。",
+        "zh": "先取得足够资料复核服务商的测试依据，无法核实时考虑补测，并在后续合约列明取阅和留存底稿的权利。",
         "en": "Secure access to verify the work, consider retesting if evidence is unavailable and specify access and retention rights in future contracts."
       },
       {
@@ -15854,7 +15854,7 @@
         "en": "Automatically reduce prior-year actual spending by 5% and obtain final approval solely from the Chief Financial Officer (CFO)."
       },
       {
-        "zh": "按落实内审战略和计划所需的资源编制预算，纳入培训与技术开支，并寻求董事会批准。",
+        "zh": "按照落实内部审计战略和计划的资源需求编制预算，纳入培训及技术工具开支，并寻求董事会批准。",
         "en": "Budget for the resources needed to deliver the strategy and plan, including training and technology, and seek board approval."
       },
       {
@@ -15896,8 +15896,8 @@
         "en": "Ask the external auditor to include both areas, then rely on the financial audit opinion as proof of complete assurance coverage."
       },
       {
-        "zh": "评估削减对高风险覆盖的影响，及时向董事会和高管报告，并提出可行替代方案。",
-        "en": "Assess the impact on high-risk coverage, promptly inform the board and senior management, and present alternatives."
+        "zh": "评估预算削减对高风险业务覆盖和年度计划的影响，及时向董事会和高级管理层报告并提出替代方案。",
+        "en": "Assess how the reduction affects risk coverage and delivery of the plan. Promptly alert the board and senior management and present alternatives."
       }
     ],
     "answer": 3,
@@ -15958,7 +15958,7 @@
         "en": "Exempt the rotational auditor from internal audit methodology training and rely solely on prior management experience during fieldwork."
       },
       {
-        "zh": "调离后十二个月内避免为原负责活动提供确认，另安排审计方法培训及适当督导。",
+        "zh": "调离后十二个月内回避对原本负责的供应链计划活动提供确认，另安排方法培训与适当督导。",
         "en": "Avoid assurance over prior responsibilities for 12 months after transfer and arrange training in audit methods and suitable supervision."
       },
       {
@@ -15987,7 +15987,7 @@
         "en": "Meet privately with the board, develop and review audit strategy with the board and executives, and confirm independence annually."
       },
       {
-        "zh": "统筹各项业务、复核底稿与结论、辅导前线审计师及协调业务层面的沟通。",
+        "zh": "统筹多项审计业务的进度，复核工作底稿与结论，辅导前线审计师及协调业务层面的沟通。",
         "en": "Manage progress across engagements, review evidence and conclusions, coach staff and coordinate with business managers."
       },
       {
@@ -16119,7 +16119,7 @@
         "en": "Bypass corporate IT and information security by installing the tool on auditors' personal laptops and loading live customer data to move faster."
       },
       {
-        "zh": "与 IT 及信息安全部门协调接入及权限控制，培训使用者并定期评估工具是否适用。",
+        "zh": "与 IT 及信息安全职能协调系统整合、权限及保密安排，培训审计人员并定期检视技术是否合用。",
         "en": "Coordinate deployment and access with IT and information security, train users and regularly assess the tool’s suitability."
       },
       {
@@ -16160,8 +16160,8 @@
         "en": "Unilaterally suspend all high-risk e-commerce audits until senior management voluntarily approves the software budget."
       },
       {
-        "zh": "向董事会和高级管理层说明技术局限对覆盖、风险识别和审计周期的实际影响。",
-        "en": "Report to the board and senior management how the technical limits affect risk detection, coverage and cycle time."
+        "zh": "向董事会及高级管理层具体说明技术局限如何影响业务覆盖、重复付款等风险的识别及审计周期。",
+        "en": "Explain to the board and senior management how limited technology affects coverage, detection of risks such as duplicate payments, and cycle time."
       }
     ],
     "answer": 3,
@@ -16610,7 +16610,7 @@
     "stemEn": "Under GIAS Standards 8.3, 8.4, 12.1, and 12.2, which statement accurately describes the CAE's reporting responsibilities to the board regarding quality and performance?",
     "options": [
       {
-        "zh": "内部评估结果至少每年向董事会和高管汇报，外部结果完成时汇报",
+        "zh": "内部质量评估结果至少每年向董事会及高管汇报，外部评估结果在完成时汇报",
         "en": "Report internal results to the board and executives at least annually and external results when completed"
       },
       {
@@ -16684,7 +16684,7 @@
         "en": "Project results from reviewed units to the whole company and add a limitation note"
       },
       {
-        "zh": "说明现有证据不足，限定结论范围并提出弥补确认缺口的方案",
+        "zh": "说明现有证据无法支持全公司意见，限定结论范围并提出弥补确认缺口的方案",
         "en": "Explain the evidence gap, limit the conclusion and propose how to obtain wider coverage"
       },
       {
@@ -16742,7 +16742,7 @@
     "stemEn": "Which of the following is NOT typically a core governance topic for the CAE's regular board / audit committee briefings?",
     "options": [
       {
-        "zh": "各项目个别工时表的逐日核对及一般行政加班申请明细",
+        "zh": "各项目人员每天申报工时的核对记录及一般行政加班申请的逐项明细",
         "en": "Individual daily timesheet checks and routine overtime requests for each engagement"
       },
       {
@@ -16779,7 +16779,7 @@
         "en": "Wait three months until the next scheduled quarterly audit committee meeting"
       },
       {
-        "zh": "循紧急程序保密通知审计委员会主席及适当未涉事人员",
+        "zh": "循紧急升级程序尽快保密通知审计委员会主席及适当的未涉事人员",
         "en": "Promptly notify the committee chair and appropriate uninvolved parties in confidence"
       },
       {
