@@ -600,3 +600,41 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .point-controls{gap:6px}
   #custom-practice .grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Distinguish a correct guess and a first attempt from confident recall. */
+.set-result .card{padding:24px 28px}
+.set-result .card+.card{margin-top:16px}
+.score-line,.set-summary{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap}
+.score-line{margin:12px 0 16px}
+.score-line h2,.set-work h2{margin:0;font-size:20px}
+.score-line .score-big{font-size:46px;font-weight:700;color:var(--primary);letter-spacing:-.035em}
+.set-result p{margin:4px 0 0;color:var(--ink-2);font-size:14px}
+.set-summary{background:var(--card-2);border-radius:12px;padding:14px 16px;color:var(--ink-2);font-size:14px}
+.set-summary b{margin-left:5px;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.set-result .after-today{margin:14px 0 20px;line-height:1.72;font-size:15px}
+.result-links{margin-top:10px}
+.result-links .ghost{color:var(--primary);padding-inline:0;min-height:36px;margin-right:10px}
+.recap-switch{margin:14px 0}
+.set-work .s>b{display:block;margin-bottom:5px}
+.set-work .s>span{font-size:calc(14px * var(--size));color:var(--ink-2)}
+.set-work .body>p{margin-bottom:8px}
+.set-work .wq .body .o{padding:12px 14px;margin:10px 0}
+.set-work .body .o:not(.right,.picked){background:var(--card-2)}
+.set-work .body .o .en{display:block;color:var(--ink-2);font-size:14px;margin-top:3px}
+.set-work .why{margin-top:5px;font-weight:400;line-height:1.7}
+.set-work .wq summary{align-items:baseline}
+#recap-more{margin-top:15px}
+#recap-more[hidden]{display:none}
+@media(max-width:650px){
+  .set-result .card{padding:16px}
+  .score-line{column-gap:13px}
+  .score-line .score-big{font-size:36px}
+  .score-line h2,.set-work h2{font-size:18px}
+  .set-result .after-today{font-size:14px}
+  .set-result .result-top .btn{font-size:14px}
+  .set-result .result-top .result-links{gap:10px}
+  .set-result .result-top .result-links .ghost{font-size:13.5px;margin-right:2px}
+  .set-work .wq{padding:12px}
+  .set-work .wq summary{gap:7px}
+  .set-work .wq .body .o{padding:9px 10px}
+}

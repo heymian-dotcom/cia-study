@@ -157,6 +157,17 @@
     return C.shuffle(group.base.filter(k=>k!==origin&&!skip.has(k)&&unseen(C,k)))
       .sort((a,b)=>score(b)-score(a))[0];
   }
+  // An immediate follow-up may teach the distinction. Preserve a separate
+  // case for a later day even when the follow-up broadens to a whole topic.
+  function reserve(C,m,previous=[]){
+    const kept=new Map(),skip=new Set(previous);
+    for(const [key,row] of Object.entries(m.pending)){
+      if(row.date!==m.today)continue;
+      const id=variant(C,row.id,skip);
+      if(id)kept.set(key,id);
+    }
+    return kept;
+  }
   function transfer(C,m,part=0,n=SIZE,previous=[]){
     const out=[],skip=new Set(previous);
     for(const row of m.waiting){
@@ -255,7 +266,7 @@
     return out;
   }
   function practiceLink(part=0){return '#/practice?mode=seven&part='+part;}
-  const api={SIZE,analyze,split,active,session,variant,transfer,practiceLink};
+  const api={SIZE,analyze,split,active,session,variant,reserve,transfer,practiceLink};
   if(typeof module!=='undefined')module.exports=api;
   else root.StudySeven=api;
 })(globalThis);

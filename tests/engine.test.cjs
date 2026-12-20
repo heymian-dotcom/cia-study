@@ -872,3 +872,21 @@ test('Retain v1 schedule on scope changes, use timed evidence, reserve actual de
   assert.ok(a.slots.filter(v=>v.part===1).every(t=>t.mode!=='A'));
   assert.equal(Calendar.build(C,Seven.analyze(C,'2027-02-02')).now.type,'practice');
 });
+
+test('An immediate drill keeps a new case for the next day, including a single remaining variant',()=>{
+  const C=context(),[q,b,c,...other]=decisions['1A2.1'].base;
+  const day='2027-01-04';
+  observe(C,q,day,'D0-Sun',{ok:false});
+  for(const id of other)observe(C,id,day,'P-Sun');
+  const model=Seven.analyze(C,day);
+  const reserved=Seven.reserve(C,model,[b]);
+  assert.deepEqual([...reserved.values()],[c]);
+  assert.ok(!map[c].form);
+  assert.equal(Seven.reserve(C,model,[b,c]).size,0);
+  const sameDay=Objectives.remedy(C,[map[q]],7,[b,...reserved.values()]);
+  assert.ok(!sameDay.includes(c)&&!sameDay.includes(q));
+  assert.ok(sameDay.every(id=>!map[id].form));
+  const next=Seven.analyze(C,'2027-01-05');
+  assert.equal(Seven.reserve(C,next).size,0);
+  assert.deepEqual(Seven.transfer(C,next,1,7,[b]),[c]);
+});

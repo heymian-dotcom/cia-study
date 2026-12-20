@@ -136,5 +136,124 @@ window.StudyWorkbook=(()=>{
     $('point-next').onclick=()=>flip(1);
     draw();
   }
-  return {newItem,choose,beginning,catalogue,bind};
+  function remedy(C,questions,n=7,exclude=[]){
+    const skip=exclude.concat(StudyRounds.list(C).flatMap(s=>s.qids));
+    const kept=StudySeven.reserve(C,StudySeven.analyze(C),skip);
+    const later=new Set(questions.filter(q=>kept.has(q.decisionId)).map(q=>q.decisionId)).size;
+    const ids=Objectives.remedy(C,questions,n,[...skip,...kept.values()]);
+    return {ids,later};
+  }
+
+  // All callers pass options and the chosen index in the same order.
+  function compare(C,q,chosen,when='你的选择'){
+    return q.options.map((opt,i)=>{
+      const right=i===q.answer,selected=i===chosen;
+      return `<div class="o ${right?'right':selected?'picked':''}">
+        <b data-question-text>${C.LETTERS[i]}. ${C.inlineMd(opt.zh)}${right?'（最佳答案）':''}${selected?'（'+when+'）':''}</b>
+        <span lang="en" class="en">${C.inlineMd(opt.en)}</span>
+        <div class="why">${C.inlineMd(q.whyWrongZh[i])}</div></div>`;
+    }).join('');
+  }
+  function summary(C,el,s,{retry,next,back,reason,bindReasons}){
+    const items=s.qids.map((id,i)=>{
+      const q=Exam.display(C.Q_MAP[id],s.orders[i]);
+      const chosen=s.answers[i],ok=chosen===q.answer;
+      const certain=ok&&!s.doubts[i];
+      const fresh=!!(C.state.journal[id]?.find(x=>x[4]===s.id)?.[3]&StudyProgress.NEW);
+      return {q,i,ok,chosen,certain,fresh};
+    });
+    const weak=items.filter(row=>!row.certain),total=items.length,correct=items.filter(r=>r.ok).length;
+    const pct=Math.round(100*correct/total);
+    const confident=total-weak.length;
+    const sec=Math.round((s.spent||[]).reduce((n,t)=>n+(t||0),0));
+    const part=s.subject??(new Set(items.map(row=>row.q.part)).size===1?items[0].q.part:0);
+    const fresh=items.filter(r=>r.fresh);
+    const gaps=weak.map(r=>r.q);
+    const {ids,later}=gaps.length?remedy(C,gaps,Math.min(7,gaps.length*3),s.qids):{ids:[],later:0};
+    const {byPart}=StudyBoard;
+    el.innerHTML=`<div class="quiz fade-in stack set-result">
+      <section class="card result-top">
+        <span class="eyebrow">${C.esc(s.title)} · 已完成</span>
+        <div class="score-line">
+          <b class="score-big">${pct}%</b>
+          <div><h2>答对 ${correct} / ${total} 题</h2>
+            <p>${sec?'用时 '+C.fmtTime(sec)+' · ':''}答错 ${total-correct} · 猜对 ${correct-confident}</p>
+          </div>
+        </div>
+        <div class="set-summary">
+          <span>有把握答对 <b>${confident} / ${total}</b></span>
+          <span>其中首次见题 <b>${fresh.length?fresh.filter(r=>r.certain).length+' / '+fresh.length:'—'}</b></span>
+        </div>
+        ${weak.length?`<p class="after-today">${weak.length} 题已加入复习。${later?
+          '即时练习会预留 '+later+' 个判断点的新题，明天可在「隔日换题」检查是否记得。':
+          '即日再做可以订正。隔一段时间再闭卷作答，检查是否记得。'}</p>`:
+          `<p class="after-today">本组全部有把握答对。下次练习会穿插未见过的考点和到期题。</p>`}
+        <div class="row">
+          <button class="btn primary" id="next-seven">下一组 7 题 ${C.IC.arrowR}</button>
+          ${ids.length?`<button class="btn" id="transfer">换个情境练 ${ids.length} 题</button>`:''}
+          ${weak.length?`<button class="btn" id="redo-wrong">重做 ${weak.length} 题</button>`:''}
+        </div>
+        <div class="row result-links">
+          <button class="btn sm ghost" id="back-setup">自选练习</button>
+          ${part?`<a class="btn sm ghost" href="${Objectives.href(part)}">检查考纲进度</a>`:''}
+          <a class="btn sm ghost" href="#/home">回到今日</a>
+        </div>
+      </section>
+      <section class="card set-work">
+        <div class="line-title"><h2>本组复盘</h2><span class="badge">${byPart(part)}</span></div>
+        <div class="row recap-switch">
+          ${weak.length?`<button class="chip on" data-recap="weak">待巩固 ${weak.length}</button>`:''}
+          <button class="chip ${weak.length?'':'on'}" data-recap="all">全部 ${total}</button>
+        </div>
+        <div id="recap-items"></div>
+        <button class="btn sm" id="recap-more">再显示 10 题</button>
+      </section>
+    </div>`;
+    const $=id=>el.querySelector('#'+id);
+    $('next-seven').onclick=()=>next(part,s.qids);
+    if($('transfer'))$('transfer').onclick=()=>retry(ids,'同考点换题练习');
+    if($('redo-wrong'))$('redo-wrong').onclick=()=>retry(weak.map(x=>x.q.id),'本组错题与猜对题');
+    $('back-setup').onclick=back;
+    function draw(mode){
+      const shown=mode==='weak'?weak:items;
+      el.querySelectorAll('[data-recap]').forEach(b=>{
+        const on=b.dataset.recap===mode;
+        b.classList.toggle('on',on);
+        b.setAttribute('aria-pressed',String(on));
+      });
+      const list=$('recap-items');
+      list.replaceChildren();
+      let n=0;
+      function more(){
+        const rows=shown.slice(n,n+10);
+        list.insertAdjacentHTML('beforeend',rows.map(({q,i,chosen,certain,ok})=>`<details class="wq" data-question="${q.id}">
+          <summary>
+            <span class="tag p${q.part}">${i+1}</span>
+            <span class="s"><b>${C.esc(q.concept)}</b>
+              <span data-question-text>${C.inlineMd(C.state.settings.lang==='en'?q.stemEn:q.stemZh)}</span>
+            </span>
+            <span class="badge ${certain?'ok':ok?'amber':'bad'}">${certain?'答对':ok?'猜对':'答错'}</span>
+          </summary>
+          <div class="body">
+            <p data-question-text>${C.inlineMd(q.stemZh)}</p>
+            <p lang="en">${C.inlineMd(q.stemEn)}</p>
+            ${compare(C,q,chosen)}
+            ${Objectives.feedback(C,q)}
+            <div class="row practice-remedy">
+              <a class="btn sm" href="#/learn/${q.topicId}">回看 ${q.topicId} 精讲</a>
+              ${reason(q,!certain)}
+            </div>
+          </div>
+        </details>`).join(''));
+        n+=rows.length;
+        $('recap-more').hidden=n>=shown.length;
+        bindReasons(list);
+      }
+      $('recap-more').onclick=more;
+      more();
+    }
+    el.querySelectorAll('[data-recap]').forEach(b=>b.onclick=()=>draw(b.dataset.recap));
+    draw(weak.length?'weak':'all');
+  }
+  return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary};
 })();

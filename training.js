@@ -73,7 +73,12 @@ window.installTraining = function(C) {
     const make=transfer?StudySeven.transfer:StudySeven.session;
     let ids=make(C,model,part,n,without);
     if(ids.length<n&&!transfer)ids=make(C,model,part,n,previous);
-    if(!ids.length){C.toast('暂时没有到期的换题，先练一组新题。');return startSeven(part,false,previous);}
+    if(!ids.length&&transfer){
+      C.toast('暂时没有可换的新题，先练一组。');return startSeven(part,false,previous,n);
+    }
+    // A custom set can span the entire reusable pool.
+    if(ids.length<n&&previous.length)ids=make(C,model,part,n);
+    if(!ids.length){C.toast('目前未有可用的练习题。');return;}
     return startPractice(ids,(part?'Part '+part:'综合')+(transfer?' · 隔日换题':n===7?' · 每组七题':' · 计划练习'),{subject:part,transfer});
   }
   // ---------- Question pool filter ----------
@@ -236,74 +241,11 @@ window.installTraining = function(C) {
   // ---------- Render Active Practice Session ----------
   function renderPracticeSession(el) {
     const s = activeSession;
-    if (s.finished) {
-      let okCount = 0;
-      const wrongList = [];
-      for (let i = 0; i < s.qids.length; i++) {
-        const q = Exam.display(C.Q_MAP[s.qids[i]], s.orders[i]);
-        if (!q) continue;
-        const correct=s.answers[i]===q.answer;
-        if (correct) okCount++;
-        if (!correct || s.doubts[i]) wrongList.push({ q, chosen:s.answers[i], correct });
-      }
-      const pct = Math.round((okCount / Math.max(1, s.qids.length)) * 100);
-      const secSpent = Math.round((s.spent||[]).reduce((n,t)=>n+(t||0),0));
-      const confident=s.qids.length-wrongList.length;
-      const part=s.subject??(new Set(s.qids.map(id=>C.Q_MAP[id].part)).size===1?C.Q_MAP[s.qids[0]].part:0);
-      el.innerHTML = `
-        <div class="quiz fade-in stack">
-          <div class="card" style="text-align:center;padding:34px 24px">
-            <span class="eyebrow">${esc(s.title)} · 练习完成</span>
-            <div class="score-big" style="margin:12px 0;color:${pct >= 75 ? 'var(--ok)' : 'var(--amber)'}">${pct}%</div>
-            <p class="muted">答对 <b>${okCount}</b> / ${s.qids.length} 题 · 有把握答对 <b>${confident}</b> 题${secSpent?' · 作答用时 '+C.fmtTime(secSpent):''}${wrongList.length ? ` · ${wrongList.length} 道错题或猜对题已安排复习` : ' · 全部答对！'}</p>
-            <div class="row" style="justify-content:center;margin-top:20px">
-              <button id="next-seven" class="btn primary">下一组 7 题 ${C.IC.arrowR}</button>
-              ${wrongList.length ? `<button class="btn" id="transfer">同考点换题练</button>` : ''}
-              ${wrongList.length ? `<button class="btn" id="redo-wrong">重做本组 ${wrongList.length} 道待巩固题</button>` : ''}
-              <button class="btn" id="back-setup">返回题库设置</button>
-              ${new Set(s.qids.map(id=>C.Q_MAP[id].part)).size===1?`<a class="btn" href="${Objectives.href(C.Q_MAP[s.qids[0]].part)}">检查考纲进度</a>`:''}
-              <a class="btn ghost" href="#/home">回学习中心</a>
-            </div>
-          </div>
-
-          ${wrongList.length ? `
-            <div class="card">
-              <h3>本组待巩固题</h3>
-              <p class="muted">先看选错的原因。今天再答对表示已订正，隔天再试同一考点的新情境，才能检查是否记得。</p>
-              <div style="margin-top:12px">
-                ${wrongList.map(({ q, chosen, correct }) => `
-                  <details class="wq" open>
-                    <summary>
-                      <span class="tag p${q.part}">${q.topicId}</span>
-                      <span class="s"><b data-question-text>${C.inlineMd(C.state.settings.lang==='en'?q.stemEn:q.stemZh)}</b></span>
-                      <span class="badge ${correct?'amber':'bad'}">${correct?'猜对':'选 '+C.LETTERS[chosen]} / 答 ${C.LETTERS[q.answer]}</span>
-                    </summary>
-                    <div class="body">
-                      <div class="o right" data-question-text>${C.LETTERS[q.answer]}. ${C.inlineMd(q.options[q.answer].zh)}<span class="en">${C.inlineMd(q.options[q.answer].en)}</span></div>
-                      <p style="margin:8px 0 0">${C.inlineMd(q.explanationZh)}</p>
-                      ${correct?'':`<p><b>${C.LETTERS[chosen]}.</b> ${C.inlineMd(q.whyWrongZh[chosen])}</p>`}
-                      ${Objectives.feedback(C,q)}
-                      <a href="#/learn/${q.topicId}" class="btn sm">回看精讲</a>
-                    </div>
-                  </details>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
-        </div>
-      `;
-      $('next-seven').onclick=()=>startSeven(part,false,s.qids);
-      if (wrongList.length) {
-        $('transfer').onclick = () => {
-          const pool=Objectives.remedy(C,wrongList.map(w=>w.q),Math.min(10,wrongList.length*3),s.qids);
-          if (!pool.length) return C.toast('本组已包含这些考点的全部基础题，请隔日重练');
-          startPractice(pool, '同考点换题练习');
-        };
-        document.getElementById('redo-wrong').onclick = () => startPractice(wrongList.map(w => w.q.id), `${s.title} · 错题重做`);
-      }
-      document.getElementById('back-setup').onclick = () => { activeSession = null; C.go('#/practice'); };
-      return;
-    }
+    if(s.finished)return StudyWorkbook.summary(C,el,s,{
+      retry:startPractice,next:(part,previous)=>startSeven(part,false,previous),
+      back:()=>{activeSession=null;C.go('#/practice');},
+      reason:reasonPicker,bindReasons
+    });
 
     if(!stillHere(s))return;
     const original = C.Q_MAP[s.qids[s.idx]];
@@ -919,15 +861,15 @@ window.installTraining = function(C) {
     });
     el.querySelectorAll('[data-similar]').forEach(b=>b.onclick=()=>{
       const q=C.Q_MAP[b.dataset.similar],tid=q.topicId;
-      const pool=Objectives.remedy(C,[q],3,s.qids);
-      if (!pool.length) return C.toast('本场已覆盖此考点的全部基础题，请先复习精讲');
+      const {ids:pool}=StudyWorkbook.remedy(C,[q],3,s.qids);
+      if (!pool.length) return C.toast('暂时没有适合即时换练的题，请先复习精讲。');
       startPractice(pool,tid+' · 同考点换题练习');
     });
     $('mr-back').onclick = () => {activeSession=null; setup.tab='mock'; C.go('#/practice');};
     function drillSection(section){
       const targets=weak.filter(x=>!section || x.q.sectionId===section).map(x=>x.q);
-      const ids=Objectives.remedy(C,targets,Math.min(12,targets.length*3),s.qids);
-      if(!ids.length)return C.toast('这些考点的基础题已全部用过');
+      const {ids}=StudyWorkbook.remedy(C,targets,Math.min(7,targets.length*3),s.qids);
+      if(!ids.length)return C.toast('暂时没有适合即时换练的题，请先复习精讲。');
       startPractice(ids,(section?section+' · ':'')+'考后换题强化');
     }
     if ($('mr-drill')) $('mr-drill').onclick = () => drillSection('');
@@ -1006,7 +948,7 @@ window.installTraining = function(C) {
         const key=Number(params.get('reason'));
         const items=StudyCoach.reasonItems(C,part,key);
         if (items.length && reasons[key]) {
-          const ids=Objectives.remedy(C,items,Math.min(10,items.length*3));
+          const {ids}=StudyWorkbook.remedy(C,items,Math.min(7,items.length*3));
           return startPractice(ids.length ? ids : C.shuffle(items.map(q=>q.id)).slice(0,10),reasons[key]+' · 针对练习');
         }
       } else if (mode === 'daily') {
