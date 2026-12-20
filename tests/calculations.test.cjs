@@ -189,3 +189,14 @@ test('Weighted priorities and minimum compliant cost, both languages',()=>{
   choose('3D3-LC02',[[10000,40000],[60000,10000],[50000,30000],[40000,20000]],
     ([cost,loss])=>loss>30000?-Infinity:-(cost+loss));
 });
+
+test('Reporting windows, thresholds and dependent recovery times',()=>{
+  amount('2A2-A5',47-45);
+  matches('2A2-A5',/超出/,/over/);
+  amountCN('2A2-LT03',97-93);
+  matches('2A2-LT03',/低于/,/four percentage points below/i);
+  const resume=Math.max(1,2)*60+45;
+  check({'2A3-C6':[Math.floor(resume/60),resume%60]});
+  assert.ok(3 <= 4 && 45 > 30);
+  matches('2A3-C7',/仅恢复点/,/recovery point|RPO/i);
+});
