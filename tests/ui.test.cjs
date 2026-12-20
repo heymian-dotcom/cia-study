@@ -26,6 +26,7 @@ function fixture(t,opt={}){
   if(opt.store)w.localStorage.setItem(STORE,JSON.stringify(opt.store));
   if(opt.legacy)w.localStorage.setItem('cia_study_app_v1',JSON.stringify(opt.legacy));
   if(opt.draft)w.localStorage.setItem(DRAFT,JSON.stringify(opt.draft));
+  if(opt.entries)for(const [k,v] of Object.entries(opt.entries))w.localStorage.setItem(k,v);
   t.after(()=>{w.close();if(errors.length)throw errors[0];});
   const $=sel=>d.querySelector(sel),all=sel=>Array.from(d.querySelectorAll(sel));
   const run=()=>JSON.parse(w.localStorage.getItem(DRAFT));
@@ -383,5 +384,45 @@ test('direct decision practice is filterable and uses a different scenario the n
   u.nav('skills');u.click('part','1');assert.equal(u.$('#skill-section').value,'all');
   u.click('skill-mix');assert.equal(u.run().ids.length,7);
   assert.ok(u.run().ids.every(x=>x.startsWith('1')&&!u.item(x).form));
+});
+
+
+test('WhatsApp touch entry survives a reload, supports targeted edits and keeps solutions out of the exercise',t=>{
+  const u=fixture(t,{route:'whatsapp'});
+  const key='cia-study-whatsapp-v1-drafts';
+  const shared=u.$('#share-text').value;
+  u.input('#packet-input','private text that must not be stored');
+  assert.ok(!u.w.localStorage.getItem(key).includes('private'));
+  u.input('#packet-input','答案： 1) A 2. B');
+  u.click('packet-key','?');u.click('packet-key','C');u.click('packet-key','D');
+  assert.equal(u.$('#packet-input').value,'A B? C D');
+  u.click('packet-key','del');u.click('packet-lang','en');
+  const store=Object.fromEntries(Object.entries(u.w.localStorage));
+  const w=fixture(t,{route:'whatsapp',entries:store});
+  assert.equal(w.$('#packet-input').value,'A B? C');
+  assert.ok(w.w.location.hash.endsWith('&lang=en'));
+  for(const ch of 'DABC')w.click('packet-key',ch);
+  assert.equal(w.$('#packet-submit').disabled,false);
+  w.click('packet-index',1);w.click('packet-key','D');
+  assert.equal(w.$('#packet-input').value,'A D? C D A B C');
+  w.click('packet-index',1);w.click('packet-key','?');
+  assert.equal(w.$('#packet-input').value,'A D C D A B C');
+  w.click('packet-key','?');
+  assert.equal(w.$('#packet-input').value,'A D C D A B C?');
+  const clean=w.$('#share-text').value;
+  assert.ok(!clean.includes('A D C D A B C?'));
+  w.form('packet');
+  assert.equal(w.w.localStorage.getItem(key),null);
+  const [r]=Object.values(w.saved().runs);
+  assert.equal(r.guesses[6],true);assert.equal(r.guesses[1],undefined);
+  w.click('packet-report');
+  const text=w.$('#question-text').value;
+  for(const [i,id]of r.ids.entries()){
+    const q=w.item(id);
+    assert.ok(text.includes(q.stemEn));
+    assert.ok(text.includes('答案 '+'ABCD'[r.orders[i].indexOf(String(q.answer))]));
+    assert.ok(!shared.includes(q.explanationZh));assert.ok(!clean.includes(q.explanationZh));
+  }
+  assert.ok(!text.includes('token=')&&!text.includes('/whatsapp?set='));
 });
 

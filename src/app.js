@@ -173,6 +173,9 @@ function act(kind,arg,el){
       }
       break;
     case 'packet-send':sendPacket();break;
+    case 'packet-key':packetKey(arg);break;
+    case 'packet-index':packetCursor=packetCursor===+arg?-1:+arg;showPacketInput();break;
+    case 'packet-report':packetReport(arg);break;
     case 'packet-change':
       if(packetInput.trim())pop('换一组练习？','<p>这组尚未批改的答案会清除。</p><div class="actions">'+btn('close','继续作答')+btn('packet-confirm','换题','','btn primary')+'</div>');
       else changePacket();
@@ -239,7 +242,7 @@ document.addEventListener('input',e=>{
     libSearch=el.value;libLimit=45;updateLibrary();
   }
   if(el.id==='exam-pad')examPad=el.value;
-  if(el.id==='packet-input')showPacketInput();
+  if(el.id==='packet-input'){packetCursor=-1;showPacketInput();}
 });
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.altKey||e.ctrlKey||e.isComposing||e.repeat||e.target.closest('input,textarea,select,summary'))return;

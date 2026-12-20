@@ -115,7 +115,8 @@ function reportPage(id){
       ${focus.length?btn('check-report','检讨 '+focus.length+' 题',id+'_weak','btn primary'):''}
       ${cand.length?btn('new-cases','同考点新题 '+cand.length+' 题',id,'btn'):''}
       ${btn('check-report','逐题解析',id+'_all','btn')}
-      ${exam?link('plan?tab=progress','学习报告','text-btn'):btn('again','再做 7 题',id,focus.length?'btn':'btn primary')}
+      ${exam?link('plan?tab=progress','学习报告','text-btn'):r.mode==='packet'?
+        btn('packet-report','复制本组解析',r.id,'btn')+link('whatsapp','下一组 WhatsApp 7 题','btn'):btn('again','再做 7 题',id,focus.length?'btn':'btn primary')}
       </div>
     </section>
     <section class="panel block">${panelHead('分章表现')}${breakdown(r,rpt)}</section>
