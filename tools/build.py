@@ -44,6 +44,28 @@ def cases():
             if form!='T':
                 q['form']=form
             yield q
+def classify(questions):
+    # Labels group decisions within one syllabus lesson. Reserve items are never
+    # counted as alternative practice questions, even if their label matches.
+    pending={q['id']:q for q in questions}
+    groups=set()
+    for loc,parts in rows(BANK/'concepts.psv'):
+        assert len(parts)==3,loc
+        topic,label,items=parts
+        assert label and (topic,label) not in groups,loc
+        groups.add((topic,label))
+        practice=0
+        for suffix in items.split():
+            uid=topic+'-'+suffix
+            assert uid in pending, f'{loc}: unknown or repeated item {uid}'
+            q=pending.pop(uid)
+            assert q['topicId']==topic,uid
+            q['concept']=label
+            practice+=int(not q.get('form'))
+        assert practice>=3,f'{loc}: fewer than three practice questions for {label}'
+    assert not pending, f'Missing concepts: {list(pending)[:20]}'
+    return groups
+
 def data(complete):
     data=load('curriculum')
     # Terms are passive reference entries. The practice pool only contains four-option questions.
@@ -64,6 +86,7 @@ def data(complete):
         assert len(q['options'])==len(q['whyWrongZh'])==4 and all(q['whyWrongZh']),uid
         for lang in ['zh','en']:
             assert len({o[lang].strip().lower() for o in q['options']})==4,uid
+    classify(qs)
     if complete:
         assert len(data['lessons'])==62
         assert len(data['gias']['standards'])==52

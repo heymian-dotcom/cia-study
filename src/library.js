@@ -18,7 +18,7 @@ function standardDrill(n){
   const k=ids.length&&ids.every(id=>Q[id].part===Q[ids[0]].part)?Q[ids[0]].part:0;
   launch(ids,k,'topic');
 }
-const refFramework={'Three Lines':'THREE_LINES','Glossary':'GLOSSARY','Topical Requirements':'IPPF_2024',
+const refFramework={'IPPF':'IPPF_2024','Three Lines':'THREE_LINES','Glossary':'GLOSSARY','Topical Requirements':'IPPF_2024',
   'COSO ERM':'COSO_ERM','ISO 31000':'ISO_31000','COSO IC':'COSO_IC','COSO 2013':'COSO_IC','Fraud triangle':'ACFE_FRAUD'};
 function frameworkText(v){
   return `<div class="prose"><p>${esc(v.summaryZh)}</p><p class="muted" lang="en">${esc(v.summaryEn)}</p>
