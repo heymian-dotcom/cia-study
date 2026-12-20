@@ -258,8 +258,8 @@ window.CIA_DECISIONS = {
   ],
   "2A7": [
     ["资源类别与使用技术","01 06 12 A2 B4 C4 Sc1 LA04 LB03 LC01 Pc1","13.5","有足够人手但拿不到数据库读取权，增加测试员无助于取数。要解决授权、工具和安全接入安排。","A staffed team without database access still cannot extract data. Address permissions, tools and secure access."],
-    ["团队胜任能力与外聘","02 04 05 08 09 A4 B3 B5 C3 LA01 LC02","3.1 13.5","外聘网络专家能补足技能。仍须核实其客观性，明确测试范围，并复核证据能否支持内审结论。","A cyber specialist can fill a skills gap. Check objectivity, agree the work and review whether the evidence supports the audit conclusion."],
-    ["指派与客观性","03 10 A5 LC03 LT05","2.2 13.5","熟悉系统的人如八个月前负责运行该控制，对它提供确认时推定受损。可改派胜任且客观的人员。","Familiarity with a system does not remove presumed impairment when the auditor ran a control eight months ago. Assign a competent, objective alternative."],
+    ["团队胜任能力与外聘","02 04 05 08 09 A4 B3 LA01 LC02","3.1 13.5","外聘网络专家能补足技能。仍须核实其客观性，明确测试范围，并复核证据能否支持内审结论。","A cyber specialist can fill a skills gap. Check objectivity, agree the work and review whether the evidence supports the audit conclusion."],
+    ["指派与客观性","03 10 A5 B5 C3 LC03 LT05","2.2 13.5","熟悉系统的人如八个月前负责运行该控制，对它提供确认时推定受损。可改派胜任且客观的人员。","Familiarity with a system does not remove presumed impairment when the auditor ran a control eight months ago. Assign a competent, objective alternative."],
     ["处理资源缺口","07 11 A3 B2 C5 Sd1 LA03 LB02 LC05 LT02","13.5 13.3","资源不适合或不足，先与 CAE 讨论取得资源。若因此无法实现确认业务目标，另须处理范围限制。","Discuss unsuitable or insufficient resources with the CAE. If the resulting constraint prevents achieving assurance objectives, also address the scope limitation."],
     ["工时估算","T1 C1 LA02 LB01 LC04 LT01 LT03 LT06","13.5","三人各有 40 小时，每人另须培训 8 小时。可用总工时为 96 小时，不能只扣一次培训。","Three staff have 40 hours each and each needs eight hours of training. Available time is 96 hours after deducting training for all three."],
     ["预算与资金","A1 B1 C2 Sa1 Sa2 Sa3 LA05 LB04 LT04 LT07 LT08","10.1 13.5","个别项目超支先评估剩余工作和可调资源。若整体资金不足影响计划，CAE 要向董事会和高管说明影响。","For a project overrun, assess remaining work and resources. If overall funding cannot support the plan, the CAE communicates the impact to the board and senior management."]
