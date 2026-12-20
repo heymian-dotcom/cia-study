@@ -315,10 +315,12 @@ window.CIA_DECISIONS = {
     ["共同缺陷、补偿措施及剩余风险","04 05 A5 B5 LA02 LB03 LC03","14.3","一笔小额付款及时追回，仍要查相同设置是否影响全集团及复核能否及时止付。若每天都可重复绕过，单笔净损失会低估持续风险。","A small payment was recovered. Check whether the same setting spans other sites and reviews can stop a transfer in time. A single net loss can understate repeatable exposure."]
   ],
   "2B7": [
-    ["足够记录与重演","01 04 09 11 T1 A3 B1 C1 C4 Sc1 LA01 LA04 LB03 LC01","14.6","底稿只写「没有异常」，别人无法重做。补上总体、取样依据、步骤、结果及对应证据，才可核实结论。","“No exceptions” alone cannot be reperformed. Record the population, sample rationale, steps, results and linked evidence so another auditor can verify the conclusion."],
-    ["复核、修订与结案","05 08 B2 B4 LA02 LB01 LB02 LB04 LC02 LC05 LT02","14.6 12.3","收到复核意见后修改结论，还须保留修改依据和复核完成的记录。只删除批注不能证明问题已解决。","After revising a conclusion, retain the supporting rationale and evidence of completed review. Deleting a comment alone cannot show resolution."],
+    ["足够记录与重演","01 11 T1 A3 B1 C4 LA01 LC01","14.6","底稿只写「没有异常」，别人无法重做。补上总体、取样依据、步骤、结果及对应证据，才可核实结论。","“No exceptions” alone cannot be reperformed. Record the population, sample rationale, steps, results and linked evidence so another auditor can verify the conclusion."],
+    ["复核、修订与结案","05 08 B2 B4 LB01 LB02 LB04 LC02 LT02","14.6 12.3","收到复核意见后修改结论，还须保留修改依据和复核完成的记录。只删除批注不能证明问题已解决。","After revising a conclusion, retain the supporting rationale and evidence of completed review. Deleting a comment alone cannot show resolution."],
     ["档案、索引与证据链","02 03 12 A1 C2 LA05 LC03 LT01 Pa1 Pa2","14.6","总表标出七笔异常，明细有八笔。核清重复或排除项目，更新索引并留下从报告到原始记录的路径。","A summary shows seven exceptions and the detail eight. Resolve duplicates or exclusions, update references and retain a traceable path to source records."],
-    ["保密及留存规则","06 07 10 A2 A4 B3 C3 LA03 LB05 LC04","5.2 14.6","底稿含健康资料时，保存期限与访问权限要分别判断。须保留的文件也应限制查看、下载及转发。","For working papers containing health data, assess retention and access separately. A duty to retain does not authorize unrestricted viewing, downloads or forwarding."]
+    ["保密及留存规则","06 07 10 A2 A4 B3 C3 LA03 LB05 LC04","5.2 14.6","底稿含健康资料时，保存期限与访问权限要分别判断。须保留的文件也应限制查看、下载及转发。","For working papers containing health data, assess retention and access separately. A duty to retain does not authorize unrestricted viewing, downloads or forwarding."],
+    ["结论超越测试范围","04 Sc1 LA02 LC05","14.6 11.2","只查过加盟店却写成「全线门店」。若目标要涵盖直营店，应补测。若范围本来限于加盟店，应改正结论的措辞。","Only franchises were tested. If the objective covers company stores too, extend testing. If scope was limited to franchises, correct the wording of the conclusion."],
+    ["重现数据分析结果","09 C1 LA04 LB03","14.6","服务台上周有十张逾期工单，今天重跑只见四张。保留当日可重建的状态、时间及筛选规则，才能分辨是结案还是查询条件改变。","A rerun shows four overdue tickets instead of ten. Reconstruct the prior data state, timestamp and filtering rules to distinguish subsequent closures from a change in the query."]
   ],
   "2B8": [
     ["汇总发现与共同风险","01 04 09 T1 A2 A4 C1 LA01 LA04 LB02 LC01 LT02","14.5","三个分行各一宗小额错误，若都由同一系统设定引起，需考虑未测试分行的共同暴露。","Three small branch errors caused by the same system setting may signal shared exposure at untested locations."],
