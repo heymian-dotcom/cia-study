@@ -1,4 +1,4 @@
-const prefix='cia-study-pwa-'+self.location.pathname+'-',key=prefix+'0dbb474dfc5e6a';
+const prefix='cia-study-pwa-'+self.location.pathname+'-',key=prefix+'f401e858333c1a';
 const files=['./','./index.html','./zh-hk.html','./zh-cn.html','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./manifest.webmanifest'];
 const known=files.map(s=>new URL(s,self.location.href).href);
 self.addEventListener('install',event=>{
