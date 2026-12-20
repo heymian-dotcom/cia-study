@@ -233,9 +233,10 @@ window.CIA_DECISIONS = {
   ],
   "2A4": [
     ["敏捷与传统方法","01 02 10 11 T1 A4 B2 B5 C1 LA01 LA05 LB01 LB02 LC01","9.3 13.6","敏捷迭代缩短反馈周期。若新风险使工作方案改变，仍须及时复核、批准并保留记录。","Agile iterations shorten feedback cycles. New risks that change the work program still call for prompt review, approval and documentation."],
-    ["整合与远程审计","03 04 A1 A2 B1 C2 C4 LA02 LA03 LB04 LB05 LC02 LT01","14.1","视频盘点若由仓管员自行选择货位，证据会受限。由审计师选样并要求连续展示标签、数量及位置，可信度较高。","A warehouse employee choosing what to show limits video evidence. Auditor-selected items and a continuous view of tags, quantities and locations improve reliability."],
+    ["远程审计与证据可靠性","04 A2 B1 C4 LA03 LB04 LC02 LT01","14.1","视频盘点若由仓管员自行选择货位，证据会受限。由审计师选样并要求连续展示标签、数量及位置，可信度较高。","A warehouse employee choosing what to show limits video evidence. Auditor-selected items and a continuous view of tags, quantities and locations improve reliability."],
     ["关键路径、浮时与赶工","05 06 09 A3 B3 C3 LA04 LB03 LC03 LT02 LT03","","两条独立路径各需 8 天和 7 天。只把较长的一条缩短 2 天，完工时间也只缩短 1 天，因为另一条要 7 天。","Parallel paths take eight and seven days. Cutting two days from the longer path saves only one project day because the other path still takes seven."],
-    ["工作分解和进度管理","07 08 12 A5 B4 C5 LC04 LC05","","列明交付物和工作包有助界定工作。判断哪项延误会影响完工日，还要把依赖关系和工期排进网络图。","Deliverables and work packages define the work. Determining which delays affect completion also requires a schedule of dependencies and durations."]
+    ["工作分解和进度管理","07 08 12 A5 B4 C5 LC04 LC05","","列明交付物和工作包有助界定工作。判断哪项延误会影响完工日，还要把依赖关系和工期排进网络图。","Deliverables and work packages define the work. Determining which delays affect completion also requires a schedule of dependencies and durations."],
+    ["跨专业整合审计","03 A1 C2 LA02 LB05","13.6 14.1","业务组确认折扣表已经批准，技术组确认版本部署无误。共用同一批订单重算折扣并追到发票，才可判断获批规则是否真正影响收费。","Business auditors confirm the approved discount table and IT auditors check deployment. Recalculate discounts on the same orders and trace them to invoices to test what customers actually paid."]
   ],
   "2A5": [
     ["架构与分权风险","02 03 A2 A4 B2 B4 C1 C2 LA01 LB01 LC01 LT01 Pb1 Pb2","13.2","各分行自行授信时，抽样要考虑本地决策差异。若改为集中授信，就要关注共同系统故障和集中权限。","Local lending calls for sampling across branch practices. Centralization shifts attention toward shared system failures and concentrated privileges."],
