@@ -35,8 +35,9 @@ function exam(){
       <h3>${sub.questions} 题 · ${sub.minutes} 分钟</h3><p>按大纲从训练题抽卷。当前最多可配 ${unseen} 道初见题，${sub.questions-unseen} 道见过的题目。</p>
       ${btn('begin-exam','开始训练全卷',k+'_full','btn')}</article></div>
     </section>
-    ${forms.length?`<section class="block">${panelHead('独立模拟卷',pill(icon('lock',14)+' 日常练习不抽取','green'))}
-    <div class="duo">${forms.map(f=>{
+    ${forms.length?`<section class="block">${panelHead('独立模拟卷',pill(icon('lock',14)+' 开卷前独立保留','green'))}
+    <p class="muted">未开卷的题目不会加入日常练习或 WhatsApp。交卷后，错漏题会进入复习。建议把最后一份留作补强后的检验。</p>
+    <div class="${forms.length===3?'three':'duo'}">${forms.map(f=>{
       const used=state.used[k+f],prev=fullUses.filter(r=>r.form===f),first=prev.at(-1);
       const started=draft?.form===f&&draft.part===k;
       return `<article class="panel test-mode sealed">

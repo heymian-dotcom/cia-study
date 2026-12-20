@@ -92,7 +92,7 @@ def data(complete):
         assert len(data['gias']['standards'])==52
         for lang in ['Zh','En']:
             assert len(set(q['stem'+lang] for q in qs))==len(qs),lang+' duplicate stem'
-        for f in ['A','B']:
+        for f in ['A','B','C']:
             for sec,n in {'1A':44,'1B':25,'1C':37,'1D':19,'2A':50,'2B':40,'2C':10,'3A':25,'3B':15,'3C':15,'3D':45}.items():
                 count=sum(q.get('form')==f and q['topicId'].startswith(sec) for q in qs)
                 assert count==n,(f,sec,count,n)
