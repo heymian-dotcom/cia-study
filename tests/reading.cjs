@@ -42,6 +42,25 @@ withSite(async(browser,site)=>{
   });
   assert.equal(lessons.length,62);
   console.log('OK paired lesson bodies, tables, tips and jumps in three modes',lessons.length);
+  await go('learn/3C2');
+  await click('[data-jump-ref="Domain III"]');
+  const pages=selector=>page.locator(selector+' a[href*="#page="]').evaluateAll(
+    arr=>arr.map(a=>new URL(a.href).hash.slice(6)));
+  const inLesson='#lesson-ref-cards [data-ref-id="Domain III"]';
+  assert.deepEqual(await pages(inLesson),['38','38','34','39','39','35']);
+  await click('[data-open-gias="Domain III"]');
+  assert.ok(await page.locator('#gias-scroll [data-ref-id="Domain III"]').evaluate(d=>d.open));
+  await page.locator('#gias-search').fill('必要條件');
+  assert.equal(await page.locator('#gias-scroll [data-ref-id="Domain III"][open]').count(),1);
+  await click('#close-gias');
+  await go('learn/1D1');
+  await click('[data-jump-ref="ACFE_FRAUD"]');
+  assert.deepEqual(await pages('.report-charts'),['10','11','24']);
+  assert.deepEqual(await pages('[data-ref-id="GLOSSARY"]'),['10','10','9']);
+  await go('learn/1A1');
+  assert.deepEqual(await pages('[data-ref-id="Domain I"]'),['15','15','13']);
+  console.log('OK domain guidance, glossary and ACFE sources');
+  await go('learn/1B3');
   const jump=page.locator('#reading-jump');
   await jump.selectOption('reading-tips');
   const top=sel=>page.locator(sel).first().evaluate(n=>n.getBoundingClientRect().top);

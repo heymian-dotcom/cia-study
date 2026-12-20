@@ -680,6 +680,11 @@ test('Independent contrast examples and reference drills link every standard wit
   assert.deepEqual(map['2A3-10'].readings,['IPPF_2024','13.3']);
   assert.deepEqual(map['1C8-06'].readings,['COBIT']);
   assert.ok(map['3B3-B4'].readings.includes('9.5'));
+  assert.ok(map['3C2-06'].readings.includes('Domain III'));
+  assert.ok(map['3C2-C4'].readings.includes('Domain III'));
+  assert.ok(map['1D1-04'].readings.includes('ACFE_FRAUD'));
+  assert.ok(refs.byRef['Domain III'].includes('3C2-06'));
+  assert.ok(!refs.byRef['Domain III'].includes('3C2-C4'));
   const fake={id:'amount',stemZh:'库存 7.1 万元',stemEn:'Price 13.6',explanationZh:'成本 9.4'};
   Objectives.resources(lib,[fake]);
   assert.deepEqual(fake.readings,[]);

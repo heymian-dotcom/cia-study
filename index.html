@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta name="cia-build" content="fec500a76bd489f2" />
+<meta name="cia-build" content="965ab8c594b221c2" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f3f7f6" />
 <title>CIA 备考通 · 三科双语学习与模拟考试</title>
@@ -606,6 +606,9 @@ select, input[type="text"], input[type="search"], input[type="password"], input[
 .std-original { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:12px; margin-top:12px; color:var(--muted); }
 .std-original a { display:inline-flex; align-items:center; padding:5px 8px; min-height:32px; border-radius:7px; font-size:12px; color:var(--primary); background:var(--primary-soft); font-variant-numeric:tabular-nums; }
 .std-original a:hover { text-decoration: underline; }
+.domain-rule + .domain-rule { margin-top: 12px; }
+.std-original.report-charts { align-items: flex-start; flex-direction: column; }
+.std-original.report-charts a { overflow-wrap: anywhere; }
 .std-card-foot { margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 .ref-section { margin-top: 16px; }
 .ref-section-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -702,13 +705,13 @@ window.addEventListener('error',function(event){
 <div id="modal-root"></div>
 
 <script src="./content/lessons.js?v=c4ed2575f97169f9" integrity="sha256-xO0ldflxafkCpQLG2Ffkx86GUFXQnbrKbbOqeyJFlT4="></script>
-<script src="./content/foundation.js?v=5a0af224e3887279" integrity="sha256-WgryJOOIcnnBEuRa98G5M5knv/Bu701+gaJZvg53eDk="></script>
+<script src="./content/foundation.js?v=7e9d0f5cf520ba07" integrity="sha256-fp0PXPUgugf+sRPTUGGfE1i1VvU1p0rQFl225dwKmFQ="></script>
 <script src="./content/cases.js?v=a5b96e0ba5d8fa23" integrity="sha256-pbluC6XY+iMaGyEm3jgs8rIbfapV5fXsbW6D0WNvZBI="></script>
 <script src="./content/applied.js?v=c33660a9744d3f17" integrity="sha256-wzZgqXRNPxelwXzC1s1h1EPv8len21aGhaGZtcXlPJY="></script>
 <script src="./content/explanations.js?v=33c42ad358945c1c" integrity="sha256-M8Qq01iUXBz5oD+uyBxXsbc7ZhZfoAQHVB7K2/DME9M="></script>
 <script src="./content/decisions.js?v=16cd738cc4a9c6df" integrity="sha256-Fs1zjMSpxt+3Tbgq3AVqcgT2FOlyYcfVy77k9wOZGiA="></script>
 <script src="./content/flashcards.js?v=f8fe421e2426a56d" integrity="sha256-+P5CHiQmpW1nJRfnW8DIi6vAn4OEox7ZGxNbY0dmTP4="></script>
-<script src="./content/standards.js?v=09ba2ba83d9baa4d" integrity="sha256-CborqD2bqk3PxHdEJTD2ADzEw77a4JVZyPkQw+F7BNE="></script>
+<script src="./content/standards.js?v=c80e086addb7ade9" integrity="sha256-yA4Iat23renF87ZtxcLjd7z2O6NMyUo4+a5V1ZiHeOs="></script>
 <script src="./content/skills.js?v=9ef6dab99b684f2e" integrity="sha256-nvbauZtoTy5A1R276lWoNFlpuCL8+c8AkPItBr8HTgE="></script>
 <script src="./vendor/opencc.js?v=95b04abf136d9c28" integrity="sha256-lbBKvxNtnCgmN3O7fTV+rIC3lU0QHv0jxNCcc309N54="></script>
 <script src="./language.js?v=8d433adb8021767f" integrity="sha256-jUM624Ahdn9281fYbVe7qUWjcphRL4nXqmDkl+cGRzY="></script>
@@ -720,7 +723,7 @@ window.addEventListener('error',function(event){
 <script src="./adaptive.js?v=1cbd2da0f8457e5a" integrity="sha256-HL0toPhFflpMMmWaJW7eWJp2ZgDrQkaCVlITBBKf0cI="></script>
 <script src="./calendar.js?v=2105742bd24c00da" integrity="sha256-IQV0K9JMANpzXMJc41DR79xYDmEJ8/gAI3WodAv6/Wk="></script>
 <script src="./reader.js?v=6c1a4166230320dc" integrity="sha256-bBpBZiMDINzu6oo3qEXdXekXk6tpv1oOTBgRd7qLngQ="></script>
-<script src="./objectives.js?v=3b5f7862b74cd3d3" integrity="sha256-O194YrdM09NzooSNVMuSMoa0xweDtdWU0Z4DZU88nrg="></script>
+<script src="./objectives.js?v=0d14beae7dfbc4e4" integrity="sha256-DRS+rn37xOTMIHz7O1yK2xXG3PX7v0nXtL/QFePBjy8="></script>
 <script>window.CIA_BANK = [];</script>
 <script src="./bank/diagnosis.js?v=e660004d86638be7" integrity="sha256-5mAATYZji+c8gRPB+keYAD6AtzLX3JBglGI4wZoy/a0="></script>
 <script src="./bank/reinforcement.js?v=ed230438ec908617" integrity="sha256-7SMEOOyQhhfL+Xrp0iiUx3LND3hwdz0Jqj1Llv8djOA="></script>
@@ -1438,7 +1441,7 @@ window.__CIA_BOOT__ = function () {
     const FWS = db.frameworks || {};
     const allStdIds = Object.keys(STDS).sort((a, b) => stdSortKey(a) - stdSortKey(b));
     const text = String(refStr || '');
-    const result = { hasDomainI: false, standards: [], principles: [], frameworks: [] };
+    const result = { hasDomainI: false, hasDomainIII: /\bDomain\s+III\b/i.test(text), standards: [], principles: [], frameworks: [] };
     const stdSet = new Set();
     const addStd = id => {
       if (STDS[id] && !stdSet.has(id)) { stdSet.add(id); result.standards.push(id); }
@@ -1553,11 +1556,33 @@ window.__CIA_BOOT__ = function () {
               ${p.effectiveZh.map((zh, i) => `<li>${renderBiClause(zh, p.effectiveEn[i] || '', lang)}</li>`).join('')}
             </ul>
           </div>
+          ${sourceLinks(dom,lang)}
           ${referenceDrill('Domain I',lang)}
           ${showModalLink ? `<div class="std-card-foot"><button type="button" class="btn sm ghost" data-open-gias="Domain I">在 GIAS 全库中查看</button></div>` : ''}
         </div>
       </details>
     `;
+  }
+
+  function renderGovernanceCard({ open=false, lang='bilingual', showModalLink=false } = {}) {
+    const overview=getRefDb().domains.find(d=>d.id==='III')?.overview;
+    if(!overview)return '';
+    return `<details class="std-card" ${open?'open':''} data-ref-id="Domain III">
+      <summary><span class="std-code">Domain III</span>
+        <div class="std-titles">
+          ${lang==='en'?'':'<div class="std-title-zh">必要条件、分歧与外包问责</div>'}
+          ${lang==='zh'?'':'<div lang="en" class="std-title-en">Essential conditions, disagreements and outsourcing</div>'}
+        </div>${CHEV_SVG}
+      </summary>
+      <div class="std-body">
+        ${overview.map(section=>`<div class="fw-sub-hdr">${esc(lang==='en'?section.en:section.zh)}
+          ${lang==='bilingual'?`<small lang="en">${esc(section.en)}</small>`:''}
+          </div>
+          ${section.items.map(item=>`<div class="domain-rule">${renderBiClause(item.zh,item.en,lang)}</div>`).join('')}
+          ${sourceLinks(section,lang)}`).join('')}
+        ${referenceDrill('Domain III',lang)}
+        ${showModalLink?`<div class="std-card-foot"><button type="button" class="btn sm ghost" data-open-gias="Domain III">${lang==='en'?'Open GIAS library':'在 GIAS 全库中查看'}</button></div>`:''}
+      </div></details>`;
   }
 
   function sourceLinks(s, lang) {
@@ -1690,6 +1715,11 @@ window.__CIA_BOOT__ = function () {
               `).join('')}
             </ol>
           `).join('')}
+          ${sourceLinks(fw,lang)}
+          ${fw.report?`<div class="std-original report-charts">
+            <span>${esc(fw.report.label)} · PDF</span>
+            ${fw.report.charts.map(ch=>`<a href="${esc(fw.report.url)}#page=${ch.page}" target="_blank" rel="noopener noreferrer">${esc(lang==='en'?ch.en:ch.zh)} · p. ${ch.page} ↗</a>`).join('')}
+          </div>`:''}
           ${referenceDrill(fw.id,lang)}
           ${fw.url?`<a class="btn sm" href="${esc(fw.url)}" target="_blank" rel="noopener noreferrer">ISACA · COBIT ↗</a>`:''}
           ${showModalLink ? `<div class="std-card-foot"><button type="button" class="btn sm ghost" data-open-gias="${esc(fw.id)}">在准则与框架全库中查看</button></div>` : ''}
@@ -1701,11 +1731,12 @@ window.__CIA_BOOT__ = function () {
   function renderLessonReferences(refStr, lang) {
     const parsed = parseStandardsRef(refStr);
     const db = getRefDb();
-    const totalCount = (parsed.hasDomainI ? 1 : 0) + parsed.standards.length + parsed.principles.length + parsed.frameworks.length;
+    const totalCount = +parsed.hasDomainI + +parsed.hasDomainIII + parsed.standards.length + parsed.principles.length + parsed.frameworks.length;
     if (!totalCount) return { chipsHtml: '', sectionHtml: '', parsed };
 
     const chips = [];
     if (parsed.hasDomainI) chips.push({ id: 'Domain I', label: 'Domain I 目的', cls: '' });
+    if (parsed.hasDomainIII) chips.push({ id: 'Domain III', label: lang==='en'?'Domain III · Overview':'Domain III · 必要条件', cls: '' });
     parsed.standards.forEach(sid => chips.push({ id: sid, label: `Standard ${sid}`, cls: '' }));
     parsed.principles.forEach(pid => chips.push({ id: `P${pid}`, label: `Principle ${pid}`, cls: 'prin' }));
     parsed.frameworks.forEach(fid => {
@@ -1722,6 +1753,7 @@ window.__CIA_BOOT__ = function () {
 
     const summaryParts = [];
     if (parsed.hasDomainI) summaryParts.push('Domain I');
+    if (parsed.hasDomainIII) summaryParts.push('Domain III');
     if (parsed.standards.length) summaryParts.push(`${parsed.standards.length} 项具体准则`);
     if (parsed.principles.length) summaryParts.push(`${parsed.principles.length} 项原则集群`);
     if (parsed.frameworks.length) summaryParts.push(`${parsed.frameworks.length} 项权威框架`);
@@ -1729,6 +1761,7 @@ window.__CIA_BOOT__ = function () {
     const stdSet = new Set(parsed.standards);
     const cardsHtml = [
       parsed.hasDomainI ? renderDomainICard({ open: false, lang, showModalLink: true }) : '',
+      parsed.hasDomainIII ? renderGovernanceCard({ lang, showModalLink: true }) : '',
       ...parsed.standards.map(sid => renderStandardCard(sid, { open: false, lang, showContext: true, showModalLink: true })),
       ...parsed.principles.map(pid => renderPrincipleGroupCard(pid, { open: false, lang, showModalLink: true, excludeStds: stdSet })),
       ...parsed.frameworks.map(fid => renderFrameworkCard(fid, { open: false, lang, showModalLink: true }))
@@ -1775,6 +1808,7 @@ window.__CIA_BOOT__ = function () {
 
     if (targetId) {
       if (targetId === 'Domain I') activeTab = 'I';
+      else if (targetId === 'Domain III') activeTab = 'III';
       else if (db.standards && db.standards[targetId]) activeTab = db.standards[targetId].domain;
       else if (db.frameworks && db.frameworks[targetId]) activeTab = 'fw';
       else if (/^P\d+$/.test(targetId)) {
@@ -1790,12 +1824,15 @@ window.__CIA_BOOT__ = function () {
       ['III', '领域 III 治理 (9)'],
       ['IV', '领域 IV 管理 (16)'],
       ['V', '领域 V 执行 (14)'],
-      ['fw', '术语与权威框架 (8)']
+      ['fw', `术语与框架 (${Object.keys(db.frameworks || {}).length})`]
     ];
 
+    const searchIndex = new Map();
     const matchesQuery = (textParts, q) => {
       if (!q) return true;
-      const hay = textParts.filter(Boolean).join(' ').toLowerCase();
+      const key = textParts.filter(Boolean).join(' ');
+      if (!searchIndex.has(key)) searchIndex.set(key,StudyLanguage.query(key));
+      const hay = searchIndex.get(key);
       return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
     };
 
@@ -1821,6 +1858,9 @@ window.__CIA_BOOT__ = function () {
         if (activeTab !== 'all' && activeTab !== dom.id) continue;
         const domPrins = (db.principles || []).filter(p => p.domain === dom.id);
         const domHtmlParts = [];
+        if(dom.overview && matchesQuery([dom.titleEn,dom.titleZh, ...dom.overview.flatMap(g=>[g.zh,g.en,...g.items.flatMap(t=>[t.zh,t.en])])],q)){
+          domHtmlParts.push(renderGovernanceCard({open:!!q||targetId==='Domain III',lang:modalLang}));
+        }
         for (const p of domPrins) {
           const pMatch = q && matchesQuery([`P${p.id}`, `Principle ${p.id}`, p.titleZh, p.titleEn, p.statementZh, p.statementEn], q);
           const matchedStds = (p.standards || []).filter(sid => {

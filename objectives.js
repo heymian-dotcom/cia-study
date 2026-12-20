@@ -138,18 +138,25 @@
   // for a comparison case. A number in a calculation is never a citation.
   function resources(db,questions) {
     const labels={
-      'Domain I':'GIAS · 领域一',
+      'Domain I':'GIAS · 领域一', 'Domain III':'GIAS · 领域三',
       ...Object.fromEntries(Object.entries(db.standards).map(([k])=>[k,'GIAS '+k])),
       ...Object.fromEntries(Object.values(db.frameworks).map(f=>[f.id,f.badge]))
     };
     const byRef=Object.create(null);
     for(const k of Object.keys(labels))byRef[k]=[];
+    const supplements=new Map();
+    for(const [key,ids] of Object.entries(db.additionalReadings || {})){
+      for(const id of ids){
+        if(!supplements.has(id))supplements.set(id,[]);
+        supplements.get(id).push(key);
+      }
+    }
     for(const q of questions){
       const tagged=String(q.ref||'');
-      const links=new Set();
+      const links=new Set(supplements.get(q.id));
       for(const [re,id] of [
-        [/Domain I\b/,'Domain I'],[/\bIPPF\b|Topical Requirements/,'IPPF_2024'],
-        [/Glossary/,'GLOSSARY'],[/Three Lines/,'THREE_LINES'],[/Fraud triangle/,'ACFE_FRAUD'],
+        [/Domain I\b/,'Domain I'],[/Domain III\b/,'Domain III'],[/\bIPPF\b|Topical Requirements/,'IPPF_2024'],
+        [/Glossary/,'GLOSSARY'],[/Three Lines/,'THREE_LINES'],[/Fraud triangle|\bACFE\b/,'ACFE_FRAUD'],
         [/COSO(?! ERM)/,'COSO_IC'],[/COSO ERM/,'COSO_ERM'],[/ISO 31000/,'ISO_31000'],[/COBIT/,'COBIT']
       ])if(re.test(tagged))links.add(id);
       for(const m of tagged.matchAll(/\b(\d{1,2}\.\d+)\b/g))links.add(m[1]);

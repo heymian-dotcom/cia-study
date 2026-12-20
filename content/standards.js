@@ -81,6 +81,11 @@ window.__CIA_STANDARDS_REF__ = {
           "The internal audit function is independently positioned with direct accountability to the board.",
           "Internal auditors are free from undue influence and committed to making objective assessments."
         ]
+      },
+      "sourcePages": {
+        "en": 15,
+        "hk": 15,
+        "cn": 13
       }
     },
     {
@@ -97,7 +102,43 @@ window.__CIA_STANDARDS_REF__ = {
       "titleZh": "领域三：治理内部审计职能",
       "titleEn": "Domain III: Governing the Internal Audit Function",
       "summaryZh": "涵盖原则 6–8、共 9 项准则，区分 CAE 的要求与董事会、高级管理层支持内审所需的必要条件。",
-      "summaryEn": "Principles 6–8 and nine Standards distinguish CAE requirements and the essential conditions involving the board and senior management."
+      "summaryEn": "Principles 6–8 and nine Standards distinguish CAE requirements and the essential conditions involving the board and senior management.",
+      "overview": [
+        {
+          "zh": "对必要条件有分歧",
+          "en": "Disagreement on essential conditions",
+          "sourcePages": {
+            "en": 38,
+            "hk": 38,
+            "cn": 34
+          },
+          "items": [
+            {
+              "zh": "董事会或高级管理层有异议时，CAE须举例说明条件缺失对实现宗旨或遵循具体准则的影响，并宜讨论能产生相同效果的替代方案。",
+              "en": "If the board or senior management objects, the CAE must illustrate how the missing condition could affect the purpose or conformance. The CAE should discuss alternatives with equivalent results."
+            },
+            {
+              "zh": "若三方同意某条件不必要，须记录原因及补偿条件。若仍有分歧，评价能否遵循。若判断无法遵循，宜记录原因，与董事会及高管分享，并供外部质量评估者查阅。",
+              "en": "If all agree the condition is unnecessary, document the reasons and compensating arrangements. If disagreement persists, assess conformance. If unable to conform, record the reasons, share them with the board and senior management and make them available to the external assessor."
+            }
+          ]
+        },
+        {
+          "zh": "外包与问责",
+          "en": "Outsourcing and accountability",
+          "sourcePages": {
+            "en": 39,
+            "hk": 39,
+            "cn": 35
+          },
+          "items": [
+            {
+              "zh": "董事会指定一人或多人履行CAE职责，并保留支持与监督内审职能的责任。无论内部聘用或外包，CAE均负责遵循准则，通过质量保证与改进程序证明。",
+              "en": "The board designates one or more people to perform the CAE role and retains responsibility for supporting and overseeing the function. An internal or external CAE is responsible for conformance as demonstrated through the quality assurance and improvement program."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "IV",
@@ -1787,7 +1828,12 @@ window.__CIA_STANDARDS_REF__ = {
             }
           ]
         }
-      ]
+      ],
+      "sourcePages": {
+        "en": 10,
+        "hk": 10,
+        "cn": 9
+      }
     },
     "THREE_LINES": {
       "id": "THREE_LINES",
@@ -2161,7 +2207,28 @@ window.__CIA_STANDARDS_REF__ = {
             }
           ]
         }
-      ]
+      ],
+      "report": {
+        "label": "ACFE · Occupational Fraud 2024",
+        "url": "https://www.acfe.com/-/media/files/acfe/pdfs/rttn/2024/2024-report-to-the-nations.pdf",
+        "charts": [
+          {
+            "page": 10,
+            "zh": "图2 · 个案占比和损失中位数",
+            "en": "Figure 2 · Frequency and median loss"
+          },
+          {
+            "page": 11,
+            "zh": "图3 · 舞弊分类树",
+            "en": "Figure 3 · Fraud tree"
+          },
+          {
+            "page": 24,
+            "zh": "图13 · 最初发现途径",
+            "en": "Figure 13 · Initial detection"
+          }
+        ]
+      }
     },
     "COBIT": {
       "id": "COBIT",
@@ -2226,5 +2293,12 @@ window.__CIA_STANDARDS_REF__ = {
         }
       ]
     }
+  },
+  "additionalReadings": {
+    "Domain III": [
+      "3C2-06",
+      "3C2-C4",
+      "3A1-01"
+    ]
   }
 };
