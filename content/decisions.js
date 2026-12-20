@@ -308,9 +308,11 @@ window.CIA_DECISIONS = {
     ["收付款天数与周转率","T1 B6 C1 LA01 LB07 LT05","14.2","收款天数用平均应收除以每日赊销，付款天数用平均应付除以每日赊购。题目给出现金交易要先剔除，再按指定的全年日数计算。","Compare average receivables with daily credit sales and average payables with daily credit purchases. Strip out cash transactions and check the stated day count."]
   ],
   "2B6": [
-    ["根因与分析方法","01 02 06 07 10 A1 A4 B1 C1 C5 LA03 LB02 LC01 LC02 LT01","14.3","员工漏签是现象。若系统只在最后一屏显示提示，调整提示位置后漏签明显减少，可支持界面设计是成因之一。","Missing signatures are a symptom. A marked decline after moving a hidden prompt supports interface design as one contributing cause."],
-    ["重要性及潜在影响","03 04 05 08 09 12 A2 A5 B2 B4 B5 C3 LA02 LA05 LB03 LB05 LC03 LC04 LT02","14.3","一次权限异常没有造成损失。若该权限可转走全部存款，仍要按可能性和潜在影响评估重要性。","A privilege exception caused no actual loss. If it could enable transfers of the full balance, assess significance using likelihood and potential impact."],
-    ["比较标准与现状","11 T1 A3 B3 C2 C4 Sa1 Sa2 LA01 LA04 LB01 LB04 LC05 LT03 LT04 LT05 LT06","14.2 14.3","规定十天办结，实际有七宗逾期。差距已可描述，但成因和业务影响仍须进一步查证。","Seven cases exceed a ten-day deadline. The gap can be described already, while cause and business impact still require investigation."]
+    ["根因与分析方法","02 06 07 10 A1 A4 B1 C1 C5 LA03 LB02 LC01 LC02","14.3","员工漏签是现象。若系统只在最后一屏显示提示，调整提示位置后漏签明显减少，可支持界面设计是成因之一。","Missing signatures are a symptom. A marked decline after moving a hidden prompt supports interface design as one contributing cause."],
+    ["重要性及潜在影响","03 09 12 A2 B2 C3 LA05 LB05 LC04 LT02","14.3","一次权限异常没有造成损失。若该权限可转走全部存款，仍要按可能性和潜在影响评估重要性。","A privilege exception caused no actual loss. If it could enable transfers of the full balance, assess significance using likelihood and potential impact."],
+    ["比较标准与现状","11 A3 B3 C2 C4 Sa1 Sa2 LA04 LB04 LC05 LT03 LT04 LT05 LT06","14.2 14.3","规定十天办结，实际有七宗逾期。差距已可描述，但成因和业务影响仍须进一步查证。","Seven cases exceed a ten-day deadline. The gap can be described already, while cause and business impact still require investigation."],
+    ["标准、现状、原因及影响的区分","01 08 T1 B4 LA01 LB01 LT01","14.2 14.3","每月对账是标准，三月没做是现状。队列未转给代理人可能是原因，错付未被及时察觉则是潜在影响。没有证据时不能把它写成已发生的损失。","Monthly reconciliation is required. March was missed. Failure to reassign the task could explain why. Undetected overpayment is a possible consequence until verified."],
+    ["共同缺陷、补偿措施及剩余风险","04 05 A5 B5 LA02 LB03 LC03","14.3","一笔小额付款及时追回，仍要查相同设置是否影响全集团及复核能否及时止付。若每天都可重复绕过，单笔净损失会低估持续风险。","A small payment was recovered. Check whether the same setting spans other sites and reviews can stop a transfer in time. A single net loss can understate repeatable exposure."]
   ],
   "2B7": [
     ["足够记录与重演","01 04 09 11 T1 A3 B1 C1 C4 Sc1 LA01 LA04 LB03 LC01","14.6","底稿只写「没有异常」，别人无法重做。补上总体、取样依据、步骤、结果及对应证据，才可核实结论。","“No exceptions” alone cannot be reperformed. Record the population, sample rationale, steps, results and linked evidence so another auditor can verify the conclusion."],
