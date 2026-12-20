@@ -40,7 +40,7 @@
     "options": [
       {
         "zh": "GIAS包含5大领域、15项原则和52项准则，并与专题要求共同构成强制性层",
-        "en": "GIAS comprises 5 Domains, 15 Principles, and 52 Standards, and forms the mandatory layer alongside Topical Requirements"
+        "en": "GIAS has 5 domains, 15 principles and 52 standards. Both GIAS and Topical Requirements are mandatory."
       },
       {
         "zh": "GIAS包含3大领域、10项原则和40项准则，并与全球指南共同构成强制性层",
@@ -72,16 +72,16 @@
     "stemEn": "A newly appointed board member asks how the internal audit function creates value for the organization. Which statement by the chief audit executive (CAE) best aligns with GIAS Domain I regarding the overall benefits of internal auditing?",
     "options": [
       {
-        "zh": "内部审计能够消除关键经营风险，确保年度财务与战略目标百分之百达成",
-        "en": "Internal auditing eliminates key business risks and guarantees complete achievement of annual financial and strategic goals"
+        "zh": "内部审计决定组织各项重大营运风险可接受的水平，并提出策略方向",
+        "en": "Internal audit determines the acceptable level of each major operational exposure and sets the strategic direction"
       },
       {
         "zh": "内部审计通过替代业务部门审批高风险交易，直接预防舞弊与合规损失",
         "en": "Internal auditing replaces business units in approving high-risk transactions to directly prevent fraud and compliance losses"
       },
       {
-        "zh": "内部审计强化组织治理、风险管理与控制流程，并提升决策监督与利益相关者公信力",
-        "en": "Internal auditing enhances governance, risk management, and control processes while strengthening decision-making, oversight, and stakeholder credibility"
+        "zh": "内部审计加强治理、风险管理及控制，改善决策、监督及持份者信任",
+        "en": "Internal audit strengthens governance, risk management and controls, improving decisions, oversight and stakeholder confidence"
       },
       {
         "zh": "内部审计专注于核查历史财务凭证的准确性，从而减少外部审计师的法定审计费用",
@@ -91,7 +91,7 @@
     "answer": 2,
     "explanationZh": "GIAS领域一指出，内部审计增强组织成功实现目标的能力，强化治理、风险管理和控制流程（GRC），提升决策和监督质量，增强组织在利益相关者中的声誉与公信力，并提升服务公共利益的能力。选项C准确体现了这一全面定位。",
     "whyWrongZh": [
-      "A 错误：内部审计不能消除所有风险，也不能保证目标100%达成。",
+      "管理层及董事会在授权下承担策略及风险取舍，内审独立评价和提出建议。",
       "B 错误：审批交易属于第一道线管理职责，内部审计不得替代管理层执行控制。",
       "C 正确：全面且准确地概括了GIAS领域一列明的内部审计总体益处。",
       "D 错误：将内部审计狭隘地限定为历史凭证核查和节省外审费用，忽略了风险导向、洞察与前瞻价值。"
@@ -105,16 +105,16 @@
     "stemEn": "After auditing multiple plants, an internal audit team synthesizes a cross-plant trend of single-supplier dependency and warns the board about potential supply disruptions over the next three years given geopolitical shifts. Which two outputs from GIAS Domain I does this work best illustrate?",
     "options": [
       {
-        "zh": "历史鉴证与日常运营控制执行",
-        "en": "Historical attestation and daily operational control execution"
+        "zh": "确认与咨询",
+        "en": "Assurance and advice"
       },
       {
-        "zh": "政策制定与管理层风险偏好审批",
-        "en": "Policy formulation and management risk appetite approval"
+        "zh": "决策与监督",
+        "en": "Decisions and oversight"
       },
       {
-        "zh": "合规处罚与资产保管责任履行",
-        "en": "Compliance sanctioning and asset custody fulfillment"
+        "zh": "治理与控制",
+        "en": "Governance and control"
       },
       {
         "zh": "洞察与前瞻",
@@ -124,9 +124,9 @@
     "answer": 3,
     "explanationZh": "提炼跨工厂的系统性共性问题（供应链单一依赖趋势）体现了“洞察（insight）”，而结合外部变化预判未来三年的潜在中断风险体现了“前瞻（foresight）”。GIAS领域一明确将洞察与前瞻列为内部审计向董事会和管理层提供的关键产出。",
     "whyWrongZh": [
-      "A 错误：题干强调跨业务趋势提炼与未来风险预警，而非历史鉴证或执行日常控制。",
-      "B 错误：制定政策和审批风险偏好分别属于管理层与董事会的职责，而非内部审计产出。",
-      "C 错误：合规处罚和资产保管均不属于内部审计职能。",
+      "没有就特定准据表达确认程度，重点在综合趋势和展望未来。",
+      "这些是可能获得改善的治理活动，题目问的是审计提供什么。",
+      "这些是审计评价的对象，未点出研究趋势及未来情境的贡献。",
       "D 正确：系统性规律总结对应“洞察”，对未来新兴风险的预警对应“前瞻”。"
     ],
     "topicId": "1A1"
@@ -139,7 +139,7 @@
     "options": [
       {
         "zh": "胜任人员遵循GIAS执行、独立定位且直接向董事会负责、审计师免受不当影响并保持客观",
-        "en": "Competent professionals conform to GIAS, the function is independently positioned with direct board accountability, and auditors remain free from undue influence and objective"
+        "en": "Competent work under GIAS, independent positioning and direct board accountability, and unbiased professional judgment"
       },
       {
         "zh": "审计团队规模达到员工总数的5%、直接向首席财务官汇报、并全面负责企业内部控制设计",
@@ -175,16 +175,16 @@
         "en": "Publishing all internal audit workpapers directly to the general public to achieve maximum transparency"
       },
       {
-        "zh": "通过促进诚信治理、合规运营与稳健风控，保护更广泛利益相关者与社会的长期利益",
-        "en": "Promoting ethical governance, regulatory compliance, and sound risk management that safeguard broader stakeholder and societal interests"
+        "zh": "藉诚信治理和有效风险控制维护持份者与社会的长远利益",
+        "en": "Protect stakeholders and the public through ethical governance, compliance and effective risk management"
       },
       {
         "zh": "优先响应政府监管机构的非正式要求，暂停董事会批准的年度审计计划",
         "en": "Prioritizing informal requests from regulators while suspending the board-approved annual audit plan"
       },
       {
-        "zh": "要求公司放弃商业盈利目标，将全部经营资源投入公益慈善项目",
-        "en": "Requiring the company to abandon commercial profitability goals and allocate all operating resources to philanthropy"
+        "zh": "把审计范围局限在与公众有直接接触的营运流程及投诉处理活动",
+        "en": "Restrict the audit plan to customer-facing operations, community relations and complaints handling"
       }
     ],
     "answer": 1,
@@ -193,7 +193,7 @@
       "A 错误：公开工作底稿违反保密原则（原则5），内部审计必须保护机密信息。",
       "B 正确：准确阐释了企业内部审计如何通过健全GRC与诚信运营间接且实质地服务公共利益。",
       "C 错误：CAE不得擅自暂停董事会批准的审计计划，需按适当程序与董事会沟通调整。",
-      "D 错误：服务公共利益与组织正当创造价值相辅相成，并非要求放弃商业经营。"
+      "稳健内部治理、合规及风险控制即使不直接面对公众，也有公共价值。"
     ],
     "topicId": "1A1"
   },
@@ -208,23 +208,23 @@
         "en": "Internal audit is accountable only for finance processes and does not assess procurement operations"
       },
       {
-        "zh": "内部审计在获得额外预算后，可以向管理层提供防止一切舞弊的绝对保证",
-        "en": "With additional budget, internal audit can provide management with absolute assurance against all fraud"
+        "zh": "内部审计须对采购控制进行独立复核，因此应与采购经理共同承担操作责任",
+        "en": "Since audit reviews purchasing controls, it should share operational accountability with the purchasing manager"
       },
       {
         "zh": "内部审计仅在收到举报后才开展核查，因此不承担事前风险审查职责",
         "en": "Internal audit investigates only after whistleblower tips are received and has no proactive review role"
       },
       {
-        "zh": "管理层对风险管理与内部控制负主要责任，内部审计提供独立、基于风险的合理保证与建议",
-        "en": "Management retains primary responsibility for risk management and controls, while internal audit provides independent, risk-based reasonable assurance and advice"
+        "zh": "经营管理层负责管理风险及运作控制，内部审计独立提供确认和建议",
+        "en": "Management owns risks and operates controls, while internal audit independently provides assurance and advice"
       }
     ],
     "answer": 3,
     "explanationZh": "根据GIAS，管理层始终是风险管理和内部控制的第一责任人；内部审计的目的是提供独立、基于风险、客观的确认和建议以增强组织能力，其提供的是合理保证而非绝对保证，不能替代管理层的风险防控责任。",
     "whyWrongZh": [
       "A 错误：内部审计范围涵盖整个组织的治理、风险管理与控制，包括采购等运营活动。",
-      "B 错误：由于抽样、串通舞弊、管理层凌驾等固有局限，任何预算都无法实现绝对保证。",
+      "复核职责不会转移营运和防范舞弊的责任。",
       "C 错误：内部审计主动开展基于风险的审计计划，而非仅被动等待举报。",
       "D 正确：准确厘清了管理层的首要控制责任与内部审计的独立确认及建议定位。"
     ],
@@ -245,8 +245,8 @@
         "en": "The internal audit function has not embedded resident compliance officers in every business unit"
       },
       {
-        "zh": "内部审计职能未能独立定位并直接向董事会负责，面临不当影响风险",
-        "en": "The internal audit function is not independently positioned with direct accountability to the board and faces undue influence"
+        "zh": "内审定位欠独立，营运总监可影响人员考核及审计范围",
+        "en": "The COO's influence over evaluation and scope threatens audit's independent position"
       },
       {
         "zh": "组织未将内部审计报告结果直接作为COO的唯一绩效考核指标",
@@ -274,8 +274,8 @@
         "en": "Eliminating all compliance assurance engagements and reallocating all audit hours to help business units develop new products"
       },
       {
-        "zh": "在保持关键合规与控制确认的基础上，引入基于风险的战略前瞻评估与跨流程根因洞察及合规咨询",
-        "en": "Maintaining core compliance and control assurance while adding risk-based strategic foresight, cross-process root-cause insights, and appropriate advisory services"
+        "zh": "保留对关键合规风险的确认，加入跨流程根因分析、战略风险前瞻及相关咨询",
+        "en": "Retain assurance on key compliance risks and add cross-process root cause analysis, advisory work, and foresight on emerging strategic risks"
       },
       {
         "zh": "由内部审计团队直接接管企业风险管理与可持续发展部门，统一执行整改措施",
@@ -299,12 +299,12 @@
   {
     "id": "1A1-10",
     "difficulty": 3,
-    "stemZh": "某企业首席审计执行官在年度质量复核中发现，部分审计师虽未违反公司内部政策，但在开展高风险信息安全审计时未应用IIA新发布的《网络安全专题要求》（Cybersecurity Topical Requirement），理由是“该要求只是参考资料”。关于此事对GIAS遵循的影响，下列判断哪项最准确？",
-    "stemEn": "During an annual quality review, a CAE discovers that auditors performing a high-risk information security assurance engagement did not apply a newly effective IIA Cybersecurity Topical Requirement, claiming it is merely supplemental guidance. Which assessment is most accurate?",
+    "stemZh": "审计组为一项网络安全确认业务作评价。IIA 的网络安全专题要求已经生效，多项内容与所识别风险直接相关。团队没有评估适用性，只称「仅供参考」。以下哪项正确？",
+    "stemEn": "In a cybersecurity assurance engagement, several elements of an effective IIA Cybersecurity Topical Requirement relate to identified risks. The team treats it as optional without assessing applicability. Which statement is accurate?",
     "options": [
       {
-        "zh": "专题要求对涵盖范围内的确认业务具有强制性，未予应用可能影响对GIAS的整体遵循",
-        "en": "Topical Requirements are mandatory for assurance engagements in covered areas, so omitting them can impair conformance with GIAS"
+        "zh": "须评估各项要求的适用性，应用相关条款，并记录不适用条款及排除理由",
+        "en": "Evaluate each requirement for applicability, apply relevant provisions and document why any others were excluded"
       },
       {
         "zh": "专题要求仅适用于金融行业上市公司，其他行业组织可自行决定是否采用",
@@ -320,14 +320,15 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "在2024版IPPF架构中，专题要求（Topical Requirements）与GIAS共同构成强制性要素。在评估涵盖特定高风险主题（如网络安全）的确认业务时，专题要求作为最低评价基线必须适用（咨询业务则为推荐适用）。忽视专题要求会直接影响对GIAS（尤其是准则13.4评价标准）的遵循。",
+    "explanationZh": "专题要求是 IPPF 的强制要素。确认业务涉及已生效的相关主题时，须按风险评估适用性并保留证据，排除个别要求也须记录理据。咨询业务可参考使用。GIAS 13.4 的主题是评价准据。",
     "whyWrongZh": [
-      "A 正确：准确界定了专题要求在IPPF强制层中的法律/规范地位及其对确认业务的约束力。",
+      "专题要求是 IPPF 的强制要素。确认业务涉及已生效的相关主题时，须按风险评估适用性并保留证据，排除个别要求也须记录理据。咨询业务可参考使用。GIAS 13.4 的主题是评价准据。",
       "B 错误：专题要求的适用取决于业务主题与风险相关性，而非仅限于上市金融机构。",
       "C 错误：准则遵循关注审计过程的规范性与评价标准的充分性，不能以“未发现缺陷”为由跳过强制要求。",
       "D 错误：将专题要求与补充性的全球指南混为一谈，违背2024版IPPF的强制分层设计。"
     ],
-    "topicId": "1A1"
+    "topicId": "1A1",
+    "ref": "Topical Requirements"
   },
   {
     "id": "1A2-01",
@@ -373,8 +374,8 @@
         "en": "Senior management grants final approval of the mandate, while the board merely files it after the annual meeting"
       },
       {
-        "zh": "董事会在听取CAE与高级管理层的讨论和意见后，最终批准内部审计授权",
-        "en": "The board grants final approval of the mandate after discussing it with the CAE and receiving input from senior management"
+        "zh": "高管参与讨论并提供意见，董事会批准包含授权内容的内部审计章程",
+        "en": "Executives provide input in discussions. The board approves the charter containing the mandate."
       },
       {
         "zh": "首席执行官与首席审计执行官共同签字生效，无需董事会参与或审议",
@@ -402,8 +403,8 @@
     "stemEn": "A private manufacturer recently established an internal audit function, and none of the board members have an audit background to define its mandate. Under GIAS Standard 6.1, what is the newly hired CAE's most appropriate first action?",
     "options": [
       {
-        "zh": "向董事会和高级管理层提供GIAS要求、法规背景及组织风险信息，协助其建立授权",
-        "en": "Provide the board and senior management with GIAS requirements, regulatory context, and organizational risk information to help establish the mandate"
+        "zh": "向董事会和高管说明准则、法规和风险资料，以便共同厘清授权范围和职责",
+        "en": "Brief the board and senior management on the Standards, law and risks to help them define audit's mandate"
       },
       {
         "zh": "直接沿用上一任雇主的内部审计授权文本并立即发布执行，以节省董事会审议时间",
@@ -447,17 +448,17 @@
         "en": "Suspend all audit coverage of the acquired payment subsidiary until regulators issue specific audit directives"
       },
       {
-        "zh": "与董事会和高级管理层共同评估环境变化对授权的影响，并在必要时提请董事会更新授权",
-        "en": "Assess with the board and senior management whether the changed circumstances require updating the mandate and submit revisions for board approval"
+        "zh": "与董事会和高级管理层重新评估授权范围，必要时提请董事会批准章程修订",
+        "en": "Discuss the changed mandate needs with the board and executives. Seek board approval for revisions."
       }
     ],
     "answer": 3,
-    "explanationZh": "准则6.1要求CAE定期与董事会和高级管理层审视内部审计授权，判断组织内外环境变化（如重大收购、进入强监管行业）是否需要调整权限、角色或职责，并提请董事会审议更新，而不能被动等待或擅自修改。",
+    "explanationZh": "按准则 6.1，首席审计执行官定期判断环境变化是否值得讨论。重大收购改变风险及法定义务时，须与董事会及高管讨论现有权限和角色是否足够，适当修订章程并请董事会批准。",
     "whyWrongZh": [
       "A 错误：等待五年外评会导致授权长期滞后于新监管要求和风险变化。",
       "B 错误：CAE无权单方面修改授权，必须由董事会讨论并批准。",
       "C 错误：新收购的高风险支付业务恰恰应及时纳入审计覆盖与授权评估，不能无限期暂停。",
-      "D 正确：完全符合准则6.1对CAE动态评估并推动更新内部审计授权的要求。"
+      "按准则 6.1，首席审计执行官定期判断环境变化是否值得讨论。重大收购改变风险及法定义务时，须与董事会及高管讨论现有权限和角色是否足够，适当修订章程并请董事会批准。"
     ],
     "topicId": "1A2"
   },
@@ -472,8 +473,8 @@
         "en": "Pre-approving audit testing procedures before each engagement to avoid disrupting daily operations"
       },
       {
-        "zh": "在组织内部倡导对内部审计职能的认可，并促进审计师对记录、人员与资产的不受限制接触",
-        "en": "Promoting recognition of the internal audit function organization-wide and facilitating unrestricted access to records, personnel, and properties"
+        "zh": "推动各单位认可内部审计，协助取得履行授权所需的记录、人员及实物的接触权",
+        "en": "Promote recognition of internal audit and enable access to the people, records and assets needed"
       },
       {
         "zh": "对内部审计发现的问题进行最终定性，决定哪些缺陷可以写入提交董事会的报告",
@@ -505,25 +506,25 @@
         "en": "Defer to the manager's confidentiality concern, exclude the records from scope, and close the audit normally"
       },
       {
-        "zh": "通过IT部门私下获取数据库超级管理员密码，在不告知分公司的前提下自行导出数据",
-        "en": "Secretly obtain database superuser credentials from IT to extract the data without informing the division"
+        "zh": "改为只查看分公司自行挑选的合约摘要，维持原来的完整范围结论",
+        "en": "Review only summaries chosen by branch management and retain the original full-scope conclusion"
       },
       {
-        "zh": "与高级管理层沟通该接触受限问题以促成解决；若仍无法解决，则升级向董事会报告",
-        "en": "Communicate the access restriction to senior management to resolve it, and escalate to the board if it remains unresolved"
+        "zh": "与高管协调解决取证限制，若仍无法解决则按既定方法向董事会升级",
+        "en": "Seek resolution with senior management and escalate unresolved restrictions to the board"
       },
       {
-        "zh": "立即终止本年度全部内部审计工作，并向外部监管机构书面举报该公司存在舞弊",
-        "en": "Immediately halt all internal audit work for the year and file a written fraud report with external regulators"
+        "zh": "先把无法取得文件视作已证实的资料管理缺陷，再商讨如何访问",
+        "en": "Report a confirmed recordkeeping failure before discussing options for lawful access"
       }
     ],
     "answer": 2,
-    "explanationZh": "内部审计授权赋予审计师不受限制的接触权（且内部审计师本身受原则5保密义务约束）。当遇阻时，CAE应先与高级管理层沟通，促请其依据准则6.3履行支持职责、协调开放接触权；若高级管理层未能解决，CAE必须向董事会升级报告该范围受限与支持不足问题。",
+    "explanationZh": "按准则 6.3 和 13.3，先与管理层协调合法、保密的取证方法。若确认业务所需资料仍无法取得且限制未能解决，由首席审计执行官依方法向董事会升级。",
     "whyWrongZh": [
       "A 错误：无故接受范围限制且正常结项会误导报告使用者，违背准则要求。",
-      "B 错误：绕过正规授权私下获取特权账号违反合规与职业道德，也破坏组织信任。",
-      "C 正确：符合准则6.3的正常治理沟通与升级路径——先高级管理层协调，未果上报董事会。",
-      "D 错误：在尚未通过内部治理渠道解决前即中止全部工作并贸然对外举报舞弊既不专业，也违反保密与审慎原则。"
+      "选择性摘要可能不完整，不能默认所有目标都已达到。",
+      "按准则 6.3 和 13.3，先与管理层协调合法、保密的取证方法。若确认业务所需资料仍无法取得且限制未能解决，由首席审计执行官依方法向董事会升级。",
+      "限制访问与未妥善保存是两回事，应先查明原因并尝试解决。"
     ],
     "topicId": "1A2"
   },
@@ -534,8 +535,8 @@
     "stemEn": "A public-sector entity's internal audit mandate is established directly by statute, which does not explicitly address advisory services or cybersecurity assessments. Which statement best describes the CAE's and board's responsibilities in this situation?",
     "options": [
       {
-        "zh": "CAE仍应协助董事会理解法定授权边界及GIAS要求，并在法定框架内探讨补充或推动更新授权",
-        "en": "The CAE should still help the board understand statutory boundaries and GIAS requirements, exploring permissible clarifications or mandate updates"
+        "zh": "向董事会说明法定权限和专业准则的规定，在法律允许下探讨补充授权或循程序建议修法",
+        "en": "Explain statutory limits and the Standards to the board. Explore lawful additions or propose a change through proper channels."
       },
       {
         "zh": "由于授权由法律设定，CAE和董事会均无需对授权进行任何定期复核或章程讨论",
@@ -551,9 +552,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "GIAS准则6.1明确考虑到公共部门授权可能由法律或法规确立的情形：即便如此，CAE仍需协助董事会理解法定授权与GIAS的衔接，定期复核并在合法权限内通过章程细化或向立法/监管部门提出更新建议，同时严格遵守适用法律。",
+    "explanationZh": "法定授权要求必须纳入章程。内审可协助厘清是否仍有法律空间纳入其他获准服务，超出法定权限时应寻求合法修订途径。",
     "whyWrongZh": [
-      "A 正确：既尊重法律法规的约束力，又履行了准则6.1要求的专业协助与定期评估职责。",
+      "法定授权要求必须纳入章程。内审可协助厘清是否仍有法律空间纳入其他获准服务，超出法定权限时应寻求合法修订途径。",
       "B 错误：法定授权机构仍需定期评估授权是否适应环境变化并在章程中准确界定。",
       "C 错误：GIAS明确指出当准则与法律冲突时必须遵守法律，绝不能以GIAS凌驾于法律之上。",
       "D 错误：公共部门同样适用GIAS，仅在具体条款与法律冲突时按合规路径披露差异。"
@@ -571,24 +572,24 @@
         "en": "Accept the CEO's carve-out in the charter while continuing to state full conformance with GIAS in reports"
       },
       {
-        "zh": "当场拒绝与CEO沟通，并直接要求董事会立即罢免反对授权条款的CEO",
-        "en": "Refuse further dialogue with the CEO and demand that the board immediately dismiss the CEO"
+        "zh": "提议暂缓审查两类交易，等外部审计师自行决定内部审计适当的查阅权限",
+        "en": "Defer both areas until the external auditor determines the internal audit function's access rights"
       },
       {
-        "zh": "将豁免条款改为口头秘密约定不写入章程，以避免在质量评估中被外部评估师发现",
-        "en": "Keep the carve-out as an unwritten secret agreement outside the charter to avoid detection during quality assessments"
+        "zh": "建议把这两类档案的查阅权永久交由营运主管逐案决定，并沿用原确认范围",
+        "en": "Keep the assurance scope but let the operating director decide access case by case without review"
       },
       {
-        "zh": "向董事会和CEO说明该限制对履行授权、风险覆盖及GIAS遵循的影响，并妥善记录讨论结果与最终决定",
-        "en": "Discuss with the board and CEO how the restriction impacts mandate fulfillment, risk coverage, and GIAS conformance, and document the discussion and outcome"
+        "zh": "向董事会及高管解释限制对履责、风险覆盖和遵循的影响，留存讨论及决定",
+        "en": "Explain the impact on coverage and conformance to the board and executives. Record the discussion and decision."
       }
     ],
     "answer": 3,
     "explanationZh": "GIAS领域三对前提条件（Essential Conditions）规定了清晰的处理机制：当董事会或高级管理层不认同某项前提条件（如无限制接触权）时，CAE必须就其对内部审计有效性与GIAS遵循的具体影响展开坦诚讨论，并将讨论过程、理由及结果形成书面记录（若最终导致不符合准则，还需按规定披露）。",
     "whyWrongZh": [
       "A 错误：在存在实质性前提条件缺失且构成不遵循的情况下，不得声称完全遵循GIAS。",
-      "B 错误：CAE应以建设性、专业沟通方式阐明风险与准则影响，无权要求罢免CEO。",
-      "C 错误：隐瞒实质性范围限制违背诚信原则（原则1）及准则遵循要求。",
+      "外部审计师无权代替董事会确立内审查阅权限。",
+      "没有向治理层说明这种限制对风险覆盖和独立性的影响。",
       "D 正确：严格遵循GIAS领域三关于处理前提条件分歧的沟通与记录要求。"
     ],
     "topicId": "1A2"
@@ -608,8 +609,8 @@
         "en": "Include the duty in the mandate but assign only junior auditors to sign so the CAE's individual objectivity is preserved"
       },
       {
-        "zh": "向董事会说明付款前审批属于管理层第一道线控制职责，纳入授权将损害审计独立性，建议改为独立评估付款控制的有效性",
-        "en": "Explain to the board that pre-payment approval is a first-line management control that impairs independence, and recommend instead independently assessing disbursement controls"
+        "zh": "指出审批付款属管理层职责，会损害内审独立性，建议改由内审独立评价付款控制",
+        "en": "Explain that payment approval is a management duty that threatens independence. Offer to assess the controls."
       },
       {
         "zh": "拒绝讨论该提议，因为高级管理层无权就内部审计授权的内容向董事会提出任何建议",
@@ -633,29 +634,29 @@
     "stemEn": "Although a company's board formally approved a strong internal audit mandate, business units repeatedly delayed providing records over the past year, senior management never intervened, and the CAE logged complaints internally without informing the board. Which governance requirement is most directly breached?",
     "options": [
       {
-        "zh": "准则12.1关于内部审计团队每季度开展同行互评的技术规范",
-        "en": "Standard 12.1 technical specifications regarding quarterly peer reviews within the audit team"
+        "zh": "准则 12.1 对内审职能进行持续监测及周期性内部质量评估的要求",
+        "en": "Standard 12.1 on ongoing monitoring and periodic assessment of the audit function"
       },
       {
-        "zh": "准则6.3关于高级管理层提供实质支持以及CAE在支持不足时向董事会有效沟通的要求",
-        "en": "Standard 6.3 regarding active senior management support and CAE communication to the board when support is lacking"
+        "zh": "准则 6.3 要求管理层和董事会支持授权，保障内审取得必要资料",
+        "en": "Standard 6.3 on board and management support for access needed to fulfill the mandate"
       },
       {
-        "zh": "准则10.1关于内部审计部门必须采用零基预算法编制年度预算的规定",
-        "en": "Standard 10.1 requiring the internal audit function to use zero-based budgeting annually"
+        "zh": "准则 10.1 对管理内审经费及适当沟通财政资源不足的要求",
+        "en": "Standard 10.1 on budget management and communicating financial resource constraints"
       },
       {
-        "zh": "准则8.4关于每两年必须更换一次外部质量评估机构的强制要求",
-        "en": "Standard 8.4 mandating replacement of the external quality assessor every two years"
+        "zh": "准则 8.4 关于安排合资格及独立人士进行外部质量评价的要求",
+        "en": "Standard 8.4 on arranging a qualified and independent external assessment of audit quality"
       }
     ],
     "answer": 1,
-    "explanationZh": "内部审计授权不能停留在纸面。准则6.3要求高级管理层在全组织推动对内部审计职能的认可并保障接触权，董事会负责监督支持落地；同时CAE有责任在发现支持不足或接触受阻时主动与高级管理层及董事会沟通，而不是消极隐忍。",
+    "explanationZh": "准则 6.3 涉及实际支持及必要访问。首席审计执行官还须按准则 9.4 及时沟通访问限制，确认业务经管理层协调仍无法解决时，按 13.3 向董事会升级。",
     "whyWrongZh": [
-      "A 错误：准则12.1涉及持续监控与定期自评，并未规定季度同行互评，也与题干核心矛盾无关。",
-      "B 正确：精准指出高级管理层未提供实质支持且CAE未向董事会升级沟通的双重缺陷。",
-      "C 错误：准则10.1并未强制规定必须采用零基预算法。",
-      "D 错误：准则8.4规定外部质量评估至少每五年一次，且无每两年更换机构的規定。"
+      "问题直接涉及管理层支持和接触资料，题干没有说明质量评价方法。",
+      "准则 6.3 涉及实际支持及必要访问。首席审计执行官还须按准则 9.4 及时沟通访问限制，确认业务经管理层协调仍无法解决时，按 13.3 向董事会升级。",
+      "没有迹象显示财务资源不足造成阻碍。",
+      "未提供外部质量评估失当的事实。"
     ],
     "topicId": "1A2"
   },
@@ -678,8 +679,8 @@
         "en": "Auditor biographies, workpaper retention periods, software procurement list, and travel reimbursement policy"
       },
       {
-        "zh": "内部审计的目的、遵守GIAS的承诺、内部审计授权以及组织定位与报告关系",
-        "en": "Purpose of internal auditing, commitment to adhering to GIAS, the mandate, and organizational position and reporting relationships"
+        "zh": "内部审计目的、遵守专业准则的承诺、内审授权、组织定位和汇报关系",
+        "en": "The purpose of internal auditing, commitment to the Standards, audit mandate, organizational position and reporting lines"
       }
     ],
     "answer": 3,
@@ -699,8 +700,8 @@
     "stemEn": "Which statement best reflects GIAS Standard 6.2 regarding approval and maintenance of the internal audit charter?",
     "options": [
       {
-        "zh": "CAE负责制定并定期与董事会及高级管理层复核章程，由董事会负责正式批准",
-        "en": "The CAE develops and periodically reviews the charter with the board and senior management, while the board formally approves it"
+        "zh": "首席审计执行官拟定、维护并与董事会及高管讨论章程，由董事会批准",
+        "en": "The CAE drafts and maintains it, discusses it with directors and executives, and seeks board approval."
       },
       {
         "zh": "高级管理层负责起草并批准章程，CAE仅负责在年度会议上向董事会口头汇报",
@@ -716,9 +717,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "根据准则6.2，CAE负责起草和维护内部审计章程，定期与董事会和高级管理层讨论复核其适用性，而正式批准权（包括重大修订的批准权）始终归属于董事会。",
+    "explanationZh": "准则 6.2 规定首席审计执行官制定、维护章程，并与董事会和高管讨论拟议内容。董事会批准章程并与首席审计执行官检视有关变化。准则 6.1 另要求定期判断是否需讨论授权变化。",
     "whyWrongZh": [
-      "A 正确：准确界定了CAE的起草维护与定期复核责任、高级管理层的参与讨论角色以及董事会的审批权。",
+      "准则 6.2 规定首席审计执行官制定、维护章程，并与董事会和高管讨论拟议内容。董事会批准章程并与首席审计执行官检视有关变化。准则 6.1 另要求定期判断是否需讨论授权变化。",
       "B 错误：高级管理层无权审批章程，且章程必须由CAE主导制定并经董事会正式批准。",
       "C 错误：准则6.2明确要求定期复核章程，以确保随组织环境和准则变化保持更新。",
       "D 错误：外部审计师不负责修订内部审计章程，CEO也无权批准章程。"
@@ -740,8 +741,8 @@
         "en": "To substitute for formal board deliberation so the charter can take effect before board review"
       },
       {
-        "zh": "统一三方对授权、职责与边界的期望，并争取高级管理层在全组织内的实质配合与支持",
-        "en": "To align expectations on mandate, responsibilities, and boundaries and secure senior management's active support across the organization"
+        "zh": "厘清各方对内审权责和范围的期望，并促进管理层在机构内支持内审",
+        "en": "Align expectations on authority and scope and secure management support across the organization"
       },
       {
         "zh": "确保内部审计章程中的全部内容由高级管理层负责撰写并承担准则遵循责任",
@@ -798,28 +799,28 @@
     "stemEn": "A company's internal audit charter was signed and approved by the CEO three years ago and has never been submitted to the board (audit committee). Under GIAS Standard 6.2, what is the primary flaw of this arrangement?",
     "options": [
       {
-        "zh": "无法保障内部审计部门按时获得每月的行政办公用品与差旅报销",
-        "en": "It fails to ensure timely monthly office supply budgets and travel reimbursements for the audit team"
+        "zh": "确保内部审计人员在每次审计前都取得受查单位负责人的书面授权",
+        "en": "A written authorization from the reviewed unit each time an engagement is scheduled"
       },
       {
-        "zh": "无法保障内部审计师在实施数据分析时使用最新版本的统计软件",
-        "en": "It fails to ensure internal auditors use the latest version of statistical software for data analytics"
+        "zh": "使审计计划和每次执行的业务程序都能在董事会会议逐项表决",
+        "en": "Board voting on the annual plan and each individual audit test it authorizes"
       },
       {
-        "zh": "无法保障外部审计师在年度财报审计中全盘免于开展实质性测试",
-        "en": "It fails to exempt external auditors from performing substantive testing in the financial statement audit"
+        "zh": "以行政总裁的日常管理指令代替董事会持续监督内审的职责",
+        "en": "Substitution of executive operating directions for ongoing board oversight"
       },
       {
-        "zh": "无法确立独立于管理层的正式权威，难以防止管理层单方面变更或限制审计职能",
-        "en": "It fails to establish formal authority independent of management and cannot prevent unilateral management restrictions"
+        "zh": "让内审权责具备董事会的正式支持，防止管理层单方面收窄权限",
+        "en": "Formal board support for audit authority and protection from unilateral management restrictions"
       }
     ],
     "answer": 3,
     "explanationZh": "董事会批准章程的核心意义在于建立独立于管理层的最高治理授权，保护内部审计职能的组织独立性，确保管理层不能凭单方面意志削弱或改写内部审计的权限与范围。仅由CEO签批使内部审计实质附属于管理层。",
     "whyWrongZh": [
-      "A 错误：日常行政报销属于行政报告范畴，并非董事会审批章程的核心目的。",
-      "B 错误：软件版本属于技术资源管理（准则10.3），与章程批准主体无直接因果。",
-      "C 错误：外部审计师无论如何都不能全盘放弃自身法定审计程序。",
+      "审计权限来自获批授权，不能依赖每位受查经理同意。",
+      "董事会批准计划，不需要逐项表决测试程序。",
+      "替代治理层监督并不是章程审批的目的。",
       "D 正确：切中董事会审批章程在确立独立权威与防范管理层干预方面的根本价值。"
     ],
     "topicId": "1A3"
@@ -839,21 +840,21 @@
         "en": "Detailed operational control procedures for the procurement, finance, and human resources departments"
       },
       {
-        "zh": "明确职能向董事会报告、行政向高级管理层报告的组织定位及授权细项与内部审计目的",
-        "en": "Organizational position specifying functional reporting to the board and administrative reporting to senior management, along with purpose and mandate details"
+        "zh": "内部审计的目的与授权细节，以及职能的组织定位和具体汇报关系",
+        "en": "The purpose and mandate, with the function's organizational position and reporting relationships"
       },
       {
-        "zh": "规定内部审计部门每年必须为公司直接节约相当于其部门预算三倍的运营成本",
-        "en": "A mandate requiring internal audit to deliver direct cost savings equal to three times its annual budget"
+        "zh": "列明来年计划承接的咨询项目、本期聘用预算及每月审计人员排班表",
+        "en": "Next year's proposed advisory jobs, approved recruitment costs and monthly staffing rosters"
       }
     ],
     "answer": 2,
-    "explanationZh": "对照准则6.2的四项必备要素，旧章程明显缺失“组织定位与报告关系”（含职能报董事会、行政报高级管理层），并应完整载明“内部审计的目的”及具体的授权内容（权限、角色、职责、董事会职责及对管理层支持的期望）。",
+    "explanationZh": "准则 6.2 的最低内容包括内部审计的目的、遵循准则的承诺、授权以及组织定位与汇报关系。要说明实际的汇报安排，并确保适当的直接董事会关系，行政汇报人选则视组织情况而定。",
     "whyWrongZh": [
       "A 错误：个人CPD计划属于人力资源和胜任能力管理细节（准则3.2/10.2），不属章程必备项。",
       "B 错误：业务部门控制操作流程由管理层制定，不属于内部审计章程内容。",
-      "C 正确：精准补齐了准则6.2要求的组织定位、报告关系、目的与授权要素。",
-      "D 错误：硬性成本节约指标可能扭曲审计客观性与基于风险的定位，不符合GIAS精神。"
+      "准则 6.2 的最低内容包括内部审计的目的、遵循准则的承诺、授权以及组织定位与汇报关系。要说明实际的汇报安排，并确保适当的直接董事会关系，行政汇报人选则视组织情况而定。",
+      "这是计划和行政安排，不能弥补章程基本内容。"
     ],
     "topicId": "1A3"
   },
@@ -864,8 +865,8 @@
     "stemEn": "An internal audit function recently began receiving management requests for advisory services such as process mapping and pre-implementation control advice, but its current charter authorizes only assurance engagements. What is the CAE's most appropriate course of action?",
     "options": [
       {
-        "zh": "与董事会和高级管理层讨论咨询服务的性质、范围与独立性保障，修订章程并报董事会批准后再正式开展",
-        "en": "Discuss the nature, scope, and independence safeguards for advisory services with the board and senior management, update the charter, and obtain board approval"
+        "zh": "与董事会及高管讨论咨询服务范围和客观性保障，修订章程并获董事会批准后提供",
+        "en": "Discuss scope and safeguards for advisory work with the board and senior management, then get board approval for the revised charter"
       },
       {
         "zh": "直接接受管理层请求并开展咨询服务，因为咨询服务不涉及发表确认意见，不受章程约束",
@@ -901,8 +902,8 @@
         "en": "The proposal violates GIAS because charters are strictly prohibited from mentioning non-audit roles under any circumstances"
       },
       {
-        "zh": "该提议符合GIAS精神，有助于事先明确非审计职责的临时性、第三方确认安排与管理层接管计划",
-        "en": "The proposal aligns with GIAS by pre-establishing protocols for temporary duration, independent third-party assurance, and transition back to management"
+        "zh": "支持提议，并订明临时职责的独立第三方确认保障和向管理层移交的计划",
+        "en": "Support the proposal and specify independent third-party assurance and a plan for handover to management"
       },
       {
         "zh": "该提议多此一举，因为合规官与内部审计职能完全一致，兼任不会影响组织独立性",
@@ -914,10 +915,10 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "GIAS准则6.2与准则7.1相衔接：虽然原则上CAE不应承担非审计管理职责，但若在特定情况下被临时委派，事前在章程或董事会协议中明确防范措施（临时性、移交管理层计划、期间及结束后12个月内的独立第三方确认）能够有效保护独立性治理。",
+    "explanationZh": "可在章程主动写清临时安排。准则 7.1 要求任内及卸任后十二个月由独立第三方为有关领域提供确认，并制定移交管理层的计划。明确须把额外职责、工作性质及保障写入章程的条款针对持续兼任。",
     "whyWrongZh": [
       "A 错误：GIAS并不禁止在章程中约定非审计职责的防范与治理协议，相反鼓励事先明晰边界。",
-      "B 正确：准确衔接准则6.2的章程治理作用与准则7.1对临时非审计职责的防范要求。",
+      "可在章程主动写清临时安排。准则 7.1 要求任内及卸任后十二个月由独立第三方为有关领域提供确认，并制定移交管理层的计划。明确须把额外职责、工作性质及保障写入章程的条款针对持续兼任。",
       "C 错误：合规属于第二道线管理职责，CAE兼任合规官会直接损害第三道线独立性。",
       "D 错误：涉及组织独立性保障的安排必须由董事会把关和批准，而非CFO。"
     ],
@@ -926,33 +927,33 @@
   {
     "id": "1A3-09",
     "difficulty": 3,
-    "stemZh": "某上市公司的内部审计章程已经过董事会批准，内容也完全符合GIAS准则6.2。然而在开展外部质量评估（EQA）时，评估师发现该章程从未向各业务部门及高级管理层宣导，且已连续六年未经复核。外部评估师最可能得出哪项结论？",
-    "stemEn": "A listed company's board-approved charter includes all components listed in Standard 6.2. However, during an external quality assessment (EQA), assessors discover the charter was never communicated to senior management or business units and has not been reviewed for six years. What conclusion is most likely?",
+    "stemZh": "章程内容完整且曾获董事会批准。其后集团重组，内审汇报线已变，但六年来没有与董事会检视或更新章程，高管也不清楚现行授权。外部评估最可能发现什么？",
+    "stemEn": "A complete charter was approved six years ago. A restructuring changed audit reporting lines, yet the charter was never reviewed with the board or updated. Executives are unsure of the current mandate. What would an external assessment most likely identify?",
     "options": [
       {
-        "zh": "完全符合准则6.2，因为只要章程文本完整且曾获董事会批准即满足全部要求",
-        "en": "Full conformance with Standard 6.2, because having a complete text once approved by the board fulfills all requirements"
+        "zh": "章程最初已获董事会批准，因此无需处理重组引起的汇报路线变动",
+        "en": "Original approval by the board means no need to address changes in reporting lines"
       },
       {
-        "zh": "仅需由CAE在本次评估结束后补发一封全员邮件即可追溯认定过去六年完全合规",
-        "en": "Sending a single company-wide email after the assessment retroactively establishes full conformance for the past six years"
+        "zh": "六年间即使未检视章程，只要汇报路线载于每年计划即已符合要求",
+        "en": "Reporting lines in each annual plan satisfy the requirement even if the charter has not been reviewed for six years"
       },
       {
-        "zh": "必须立即解散现有内部审计部门，因为超过五年未修订章程自动导致授权作废",
-        "en": "The internal audit function must be dissolved immediately because an unreviewed charter expires automatically after five years"
+        "zh": "由高级管理层签发当前组织架构图即可取代董事会对章程修订的审批",
+        "en": "Management may replace board approval of updated terms by issuing a revised organization chart"
       },
       {
-        "zh": "存在准则6.2执行缺陷，因为CAE未定期与董事会和高级管理层复核章程，也未能确保关键干系人理解授权",
-        "en": "There is a Standard 6.2 deficiency because the CAE failed to periodically review the charter with the board and senior management and ensure stakeholder alignment"
+        "zh": "汇报关系改变后没有及时维护内部审计章程，也未与董事会检视所需修订",
+        "en": "A lapse in maintaining the charter and reviewing the changed reporting relationships with the board"
       }
     ],
     "answer": 3,
-    "explanationZh": "准则6.2不仅要求“有一份书面章程”，还强制要求CAE定期与董事会和高级管理层复核章程以确保持续准确，并确保管理层与组织知晓和认同内部审计授权。连续六年未复核且未与管理层讨论宣导，属于典型的执行与维护缺陷。",
+    "explanationZh": "汇报线变动后章程理应准确反映组织定位。准则 6.2 的制定、维护及董事会检视责任没有得到落实。没有固定五年失效条款。",
     "whyWrongZh": [
-      "A 错误：忽视了准则6.2关于定期复核和与董事会及高级管理层讨论的持续要求。",
-      "B 错误：事后补发邮件可以作为整改措施，但不能消除过去六年未定期复核的客观事实。",
-      "C 错误：章程不会自动作废或导致部门解散，应通过规范的复核和董事会重新确认加以整改。",
-      "D 正确：准确识别了“定期复核缺失”与“管理层沟通对齐缺失”两大实质缺陷。"
+      "原来获批并未取消今后维护责任。",
+      "年度计划即使载有部分资料，也不能代替维护章程和向董事会提交修订。",
+      "管理层的架构图不能代替董事会批准修订后的章程。",
+      "汇报线变动后章程理应准确反映组织定位。准则 6.2 的制定、维护及董事会检视责任没有得到落实。没有固定五年失效条款。"
     ],
     "topicId": "1A3"
   },
@@ -971,8 +972,8 @@
         "en": "Assign budget approval to the CFO and CAE bonus approval to the HR director to divide management power"
       },
       {
-        "zh": "修改为由董事会审批内部审计预算与资源计划并决定CAE薪酬，以与准则6.2、7.1及8.2保持一致",
-        "en": "Revise the clause so the board approves the audit budget, resource plan, and CAE remuneration, aligning with Standards 6.2, 7.1, and 8.2"
+        "zh": "改由董事会批准预算和资源计划，并就首席审计执行官的表现和薪酬提供意见",
+        "en": "The board approves the budget and resource plan and provides input on CAE performance and remuneration."
       },
       {
         "zh": "删除章程中所有关于报告关系和预算审批的描述，以免在管理层与董事会之间引发争议",
@@ -980,11 +981,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "内部审计章程中的组织定位与报告关系必须切实保障组织独立性。根据GIAS准则6.2、7.1与8.2，审批内部审计预算和资源计划以及决定CAE的任免与薪酬属于董事会的职能监督职责，而非高级管理层的行政审批事项。",
+    "explanationZh": "按 6.3 及 10.1，由董事会批准内审预算和资源计划。按 7.1，董事会授权任免首席审计执行官，并向高级管理层提供意见以支持其绩效评价和薪酬安排。不能从准则推论董事会一律要亲自决定奖金金额。",
     "whyWrongZh": [
       "A 错误：无论奖金数额高低，由高级管理层单方面决定CAE薪酬和审计预算均损害独立性。",
-      "B 错误：财务总监和人力资源总监均属于管理层，分散给不同高管仍未交由董事会把控。",
-      "C 正确：准确纠正了职能报告与行政报告的错配，使章程真正符合GIAS领域三要求。",
+      "将权限分给两位高管仍未让董事会履行预算审批及薪酬意见角色。",
+      "按 6.3 及 10.1，由董事会批准内审预算和资源计划。按 7.1，董事会授权任免首席审计执行官，并向高级管理层提供意见以支持其绩效评价和薪酬安排。不能从准则推论董事会一律要亲自决定奖金金额。",
       "D 错误：组织定位与报告关系是准则6.2的强制必备内容，绝不可删除。"
     ],
     "topicId": "1A3"
@@ -996,8 +997,8 @@
     "stemEn": "Under the 2024 GIAS, which statement most accurately distinguishes how the nature and scope are determined for assurance services versus advisory services?",
     "options": [
       {
-        "zh": "确认服务的范围由内部审计职能基于风险独立确定，而咨询服务的性质与范围由内部审计职能与相关利益相关者协商确定",
-        "en": "Assurance scope is determined independently by the internal audit function based on risk, whereas advisory nature and scope are agreed upon with relevant stakeholders"
+        "zh": "内审按风险独立决定确认业务的范围，咨询服务的性质和范围则与有关各方协商，均须妥善审批",
+        "en": "Internal audit sets assurance scope based on risk. Advisory scope and nature are agreed with stakeholders. Both require appropriate approval."
       },
       {
         "zh": "确认服务的范围由被审计部门管理层决定，而咨询服务的范围由董事会审计委员会逐项审批确定",
@@ -1013,9 +1014,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "在GIAS下，确认服务属于三方关系，其性质和范围由内部审计职能根据风险评估和审计计划独立确定，以保证结论的客观性；咨询服务属于两方关系，其性质和范围由内部审计职能与提出需求的利益相关者协商一致，但须符合章程授权并不承担管理职责。",
+    "explanationZh": "确认以客观评价为基础，内审负责按风险和目标界定范围。咨询的性质与范围通常同相关方商定。两者均须适当沟通、记录和审批。",
     "whyWrongZh": [
-      "A 正确：准确区分了确认服务（内审独立定界）与咨询服务（与利益相关者协商定界）的核心差异。",
+      "确认以客观评价为基础，内审负责按风险和目标界定范围。咨询的性质与范围通常同相关方商定。两者均须适当沟通、记录和审批。",
       "B 错误：完全颠倒了两类服务的范围决定权，被审计方不能决定确认审计的范围。",
       "C 错误：高级管理层不能单方面设定确认审计的范围，否则构成严重的独立性受损。",
       "D 错误：确认服务涵盖全部GRC领域而非仅限财报，且外审不能代为划定内审咨询范围。"
@@ -1037,21 +1038,21 @@
         "en": "Reasonable assurance applies exclusively to advisory engagements, whereas limited assurance applies only to annual financial and compliance audits"
       },
       {
-        "zh": "合理保证只需进行管理层访谈和分析性复核，有限保证则必须对总体执行100%全量测试",
-        "en": "Reasonable assurance relies solely on management inquiries and analytics, whereas limited assurance requires 100% population testing"
+        "zh": "合理确认主要在中期进行，有限确认则必须在会计年度结束后才能开始执行",
+        "en": "Reasonable assurance is normally an interim activity. Limited assurance may be obtained only after the close of the financial year."
       },
       {
-        "zh": "合理保证基于更广泛的测试程序提供较高保证与积极方式结论，有限保证程序较窄且通常以消极方式表达结论",
-        "en": "Reasonable assurance uses broader testing to deliver higher assurance and a positive conclusion, whereas limited assurance uses narrower procedures and typically a negative conclusion"
+        "zh": "合理确认通常以较广泛的程序提供较高程度的信心，有限确认的程序和信心程度较低",
+        "en": "Reasonable assurance generally involves more extensive procedures for a higher degree of confidence than limited assurance."
       }
     ],
     "answer": 3,
-    "explanationZh": "合理保证属于较高（但非绝对）的保证水平，要求较充分广泛的测试证据并以积极方式出具结论（如“控制运行有效”）；有限保证的保证水平较低、审计程序相对精简（如访谈、分析性复核、有限抽查），通常以消极方式表述结论（如“未发现存在重大缺陷的事项”）。",
+    "explanationZh": "两者均有证据基础，合理确认较高但非绝对。有限确认通常程序较少，结论可用「没有注意到……」表述。判断须同时考虑程序及约定的确认程度。",
     "whyWrongZh": [
       "A 错误：任何保证都无法提供绝对保证或消除一切舞弊与失效风险。",
       "B 错误：咨询服务根本不提供保证（确认结论），合理保证与有限保证均属于确认服务的层级。",
-      "C 错误：把两者的测试深度完全说反了，且抽样审计中通常无需100%全量测试。",
-      "D 正确：精准把握了两者在保证水平、测试深度及结论表述形式上的核心区别。"
+      "期间不能决定确认程度。",
+      "两者均有证据基础，合理确认较高但非绝对。有限确认通常程序较少，结论可用「没有注意到……」表述。判断须同时考虑程序及约定的确认程度。"
     ],
     "topicId": "1A4"
   },
@@ -1067,15 +1068,15 @@
       },
       {
         "zh": "经双方商定范围的咨询服务，在不承担系统设计与审批决策责任的前提下提供控制建议",
-        "en": "An advisory engagement with mutually agreed scope providing control advice without assuming system design or approval authority"
+        "en": "Advisory work on control design under agreed terms, with management retaining decisions and approval"
       },
       {
         "zh": "由内部审计师直接担任CRM项目实施经理，负责编写访问权限配置代码并签署上线批准书",
         "en": "Assigning internal auditors as CRM implementation managers to code access configurations and sign off go-live approval"
       },
       {
-        "zh": "拒绝参与任何前期沟通，因为内部审计职能只能在系统正式运行满三年后才能介入",
-        "en": "Declining any pre-launch involvement because internal audit may only review systems after three years of operation"
+        "zh": "由资讯部门先行签发设计成效意见，随后由内部审计转交董事会作为独立确认",
+        "en": "Have IT issue its own design opinion and have internal audit pass it on to the board as independent assurance"
       }
     ],
     "answer": 1,
@@ -1084,7 +1085,7 @@
       "A 错误：系统尚未上线运行，无法测试其“运行有效性”并出具合理保证评级。",
       "B 正确：在系统建设期提供清晰定界的咨询建议，既创造前瞻价值又严守不代管红线。",
       "C 错误：担任项目经理、配置权限和签署上线批准均属管理层职责，严重损害独立性。",
-      "D 错误：GIAS鼓励内部审计在前瞻阶段通过合规的咨询服务创造价值，无需机械等待三年。"
+      "部门自评不能自动作为内部审计独立确认。"
     ],
     "topicId": "1A4"
   },
@@ -1128,16 +1129,16 @@
     "stemEn": "A bank's audit committee asks internal audit to evaluate whether loan approval controls operated effectively over the past 12 months so the board can respond to regulatory concerns. Which engagement type should the CAE initiate?",
     "options": [
       {
-        "zh": "以合理保证为目标的确认业务，由内部审计独立界定范围、开展充分测试并出具积极结论",
-        "en": "An assurance engagement targeting reasonable assurance with independently defined scope, thorough testing, and a positive conclusion"
+        "zh": "由内审独立规划确认范围，通过充分测试评价年度运行成效并提出结论",
+        "en": "An assurance engagement independently scoped and tested to conclude on operating effectiveness for the year"
       },
       {
         "zh": "由信贷部经理主导划定测试样本与范围的咨询业务，仅口头向信贷部提供改进意见",
         "en": "An advisory engagement whose scope and sample are set by the credit manager with oral suggestions only"
       },
       {
-        "zh": "由内部审计师临时接管信贷审批委员会投票权，以亲自确保未来放贷零违约",
-        "en": "An operational takeover in which internal auditors assume voting rights on the credit committee to prevent defaults"
+        "zh": "由内审人员参加往后的贷款审批表决，按未来违约情况推断过往控制成效",
+        "en": "Have audit vote on future lending decisions and use new defaults to judge the prior year's controls"
       },
       {
         "zh": "不开展测试，直接转述信贷部自行提交的年度合规自我声明作为董事会回复依据",
@@ -1145,11 +1146,11 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "董事会需要就过去12个月高风险核心流程（贷款审批控制）的运行有效性获取独立、高可靠性的结论以回应监管关切，这是典型的三方关系与高风险成熟领域，必须开展以合理保证为目标的确认业务，由内部审计独立定界并充分测试。",
+    "explanationZh": "董事会需要就过去一年运行成效取得确认。具体信心水平与测试深度须配合用途及证据，不能以自评或建议代替。",
     "whyWrongZh": [
-      "A 正确：高风险、需独立评级且面向董事会与监管关切的场景，应采用合理保证确认服务。",
+      "董事会需要就过去一年运行成效取得确认。具体信心水平与测试深度须配合用途及证据，不能以自评或建议代替。",
       "B 错误：咨询服务不出具确认结论，且不能由被审查方划定测试样本与范围。",
-      "C 错误：接管审批投票权属于第一/二道线管理职责，严重破坏独立性。",
+      "将参与管理，且未来违约率不能直接反映所查期间。",
       "D 错误：未经独立核验直接转述自我声明无法提供客观确认。"
     ],
     "topicId": "1A4"
@@ -1165,23 +1166,23 @@
         "en": "Whether the project generates internal departmental revenue and allows reducing audit headcount"
       },
       {
-        "zh": "运营总监在公司高管层中的资历深浅以及过往是否曾对内部审计表示过友好态度",
-        "en": "The operations director's seniority in executive management and past friendliness toward internal audit"
+        "zh": "预期能否提前发出咨询简报，以及营运团队是否准备接受全部内审建议",
+        "en": "Whether advice can be issued ahead of schedule and operations expects to adopt every recommendation"
       },
       {
         "zh": "外部审计师是否同意承担该项目工作底稿的归档与保密管理职责",
         "en": "Whether external auditors agree to take over workpaper archiving and confidentiality for the project"
       },
       {
-        "zh": "是否符合章程授权、是否具备胜任能力与资源（不挤占关键确认计划）以及能否避免承担管理职责和损害独立客观性",
-        "en": "Alignment with charter authority, availability of competencies and resources without crowding out priority assurance, and ability to avoid management duties or independence/objectivity impairment"
+        "zh": "授权与客观性、人员胜任能力及资源对关键确认工作的影响",
+        "en": "Mandate, objectivity, team competence, available resources and effects on key assurance coverage"
       }
     ],
     "answer": 3,
     "explanationZh": "承接重大咨询服务（尤其占用35%的高比例工时）前，CAE必须对照内部审计章程确认授权范围，评估对经董事会批准的高风险确认计划的资源挤占（必要时需提请董事会调整计划），确认团队具备相应胜任能力，并确保不越界承担管理职责及做好独立性与客观性防范。",
     "whyWrongZh": [
       "A 错误：内部审计不是盈利中心，不以部门创收为承接咨询项目的评判标准。",
-      "B 错误：人情或高管资历绝不能作为承接审计/咨询业务的依据，违背独立客观原则。",
+      "意向及速度不足以解决授权、能力和资源取舍。",
       "C 错误：内部审计自身对咨询项目的工作底稿与保密负责，与外审无关。",
       "D 正确：全面覆盖了章程授权、资源与风险优先级、胜任能力及独立客观性防范等全部核心准入考量。"
     ],
@@ -1198,25 +1199,25 @@
         "en": "Ignore the evidence because kickbacks fall outside the agreed advisory scope and report only efficiency suggestions"
       },
       {
-        "zh": "及时将该重大舞弊风险暴露向CAE及适当层级的高级管理层（必要时向董事会）沟通，并遵循舞弊应对机制",
-        "en": "Promptly communicate the significant fraud exposure to the CAE and appropriate senior management (and the board if warranted) following fraud protocols"
+        "zh": "保护证据，按舞弊处理程序及时向审计主管及适当获授权层级报告",
+        "en": "Preserve the evidence and promptly notify the CAE and appropriate parties under the fraud response protocol"
       },
       {
         "zh": "直接与该采购经理私下协商，要求其退还回扣即可不写入最终咨询报告",
         "en": "Negotiate privately with the purchasing manager to return the kickbacks in exchange for omitting the issue"
       },
       {
-        "zh": "将所有原始采购凭证直接邮寄给当地媒体，以体现内部审计服务公共利益的立场",
-        "en": "Mail the raw procurement records directly to local media to demonstrate commitment to the public interest"
+        "zh": "把证据留待下一次采购确认业务，再按例行汇报次序交管理层和董事会处理",
+        "en": "Retain the evidence until the next procurement audit and then use the usual reporting schedule"
       }
     ],
     "answer": 1,
-    "explanationZh": "尽管咨询服务的范围是与需求方商定的，但内部审计师始终受GIAS诚信、职业审慎与风险沟通义务的约束。当咨询过程中发现重大舞弊或重大控制失灵迹象时，绝不能以“超出约定范围”为由视而不见，必须通过CAE向适当管理层及董事会及时升级沟通。",
+    "explanationZh": "咨询发现重大风险也须按授权及保密程序及时报告，避免提示涉事人员，并交适当团队处理。",
     "whyWrongZh": [
       "A 错误：隐瞒已发现的重大舞弊证据违背诚信（原则1）与应有的职业审慎（原则4）。",
-      "B 正确：准确体现了咨询业务中发现重大舞弊或风险暴露时的升级报告义务。",
+      "咨询发现重大风险也须按授权及保密程序及时报告，避免提示涉事人员，并交适当团队处理。",
       "C 错误：私下协商掩盖舞弊严重违背职业道德和法律规范。",
-      "D 错误：未经适当治理和法律程序向媒体泄密违反保密原则（原则5）。"
+      "等待下一轮业务会延误重大风险的调查与控制。"
     ],
     "topicId": "1A4"
   },
@@ -1235,8 +1236,8 @@
         "en": "Cancel all future assurance audits of the new payroll process to avoid contradicting earlier advice"
       },
       {
-        "zh": "指派未参与该咨询项目的其他内部审计师执行本次确认审计，并由独立复核人督导以防范自我复核偏见",
-        "en": "Assign different internal auditors who had no role in the advisory project to perform the assurance audit under independent supervision to mitigate self-review bias"
+        "zh": "确认先前提供的咨询不会损害客观性，另派合资格组员负责并安排独立复核",
+        "en": "Confirm the advice posed no impairment. Assign uninvolved personnel and arrange independent review."
       },
       {
         "zh": "要求人力资源部主管自行出具确认审计报告，内部审计部门仅负责盖章转发董事会",
@@ -1244,11 +1245,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "根据GIAS原则2（保持客观性，特别是准则2.2防范客观性受损），尽管咨询服务中未承担管理决策，但同一审计师在短期内对自身深度提供建议的流程开展确认审计会产生明显的自我复核偏见（self-review bias）。安排未参与咨询的其他审计师独立执行确认并实施独立督导是最佳防范措施。",
+    "explanationZh": "按准则 2.2，先确认原咨询性质不损害客观性，并妥善分派人员。此例另派人员及独立复核有助避免自我复核。单纯给意见不会自动触发曾负管理责任的十二个月推定。",
     "whyWrongZh": [
       "A 错误：由审计师A主审自身深度参与咨询的新流程会产生典型的自我复核偏见，损害客观性。",
       "B 错误：不能因曾提供咨询就放弃对高风险流程（如薪酬）的独立确认覆盖。",
-      "C 正确：通过人员隔离与独立督导有效化解自我复核风险，同时保障独立确认覆盖。",
+      "按准则 2.2，先确认原咨询性质不损害客观性，并妥善分派人员。此例另派人员及独立复核有助避免自我复核。单纯给意见不会自动触发曾负管理责任的十二个月推定。",
       "D 错误：由被审计方出具确认报告完全丧失独立性与客观性。"
     ],
     "topicId": "1A4"
@@ -1256,12 +1257,12 @@
   {
     "id": "1A4-09",
     "difficulty": 3,
-    "stemZh": "某金融机构同时开展了以下两项涉及网络安全的业务：业务X是面向审计委员会的年度网络安全控制评估；业务Y是应首席信息安全官（CISO）请求协助其对新并购子公司的安全差距进行非正式诊断并提供建设建议。关于IIA《网络安全专题要求》（Topical Requirement）在这两项业务中的适用性，下列判断哪项最准确？",
-    "stemEn": "A financial institution conducts two cybersecurity engagements: Engagement X is an annual cybersecurity control evaluation for the audit committee; Engagement Y is an informal gap assessment and advice requested by the CISO for a newly acquired subsidiary. Which statement accurately describes the applicability of an IIA Cybersecurity Topical Requirement?",
+    "stemZh": "网络安全专题要求已生效。业务 X 为相关控制提供独立确认，业务 Y 只协助新并购单位识别差距及讨论改善。以下哪项适用判断最准确？",
+    "stemEn": "An IIA Cybersecurity Topical Requirement is effective. Engagement X assures relevant controls. Engagement Y advises on gaps at an acquisition. Which judgment best describes applicability?",
     "options": [
       {
-        "zh": "对业务X（确认业务）具有强制适用性，对业务Y（咨询业务）属于推荐适用",
-        "en": "It is mandatory for Engagement X (assurance) and recommended for Engagement Y (advisory)"
+        "zh": "业务 X 须评估并应用适用条文，业务 Y 可把有关要求用作参考",
+        "en": "X must assess and apply relevant provisions. Their use in Y is recommended."
       },
       {
         "zh": "对业务X和业务Y均具有完全相同的强制适用性，不得有任何差异",
@@ -1277,9 +1278,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "根据GIAS准则13.4（评价标准）及2024版IPPF规定，专题要求（Topical Requirements）对涵盖领域内的**确认业务（assurance engagements）**构成强制性的最低评价基线；而对**咨询业务（advisory engagements）**则为推荐适用（recommended），并非强制。",
+    "explanationZh": "专题要求对适用的确认服务有强制性，须记录适用性及排除理据。咨询工作可参考相关要求。",
     "whyWrongZh": [
-      "A 正确：精准把握了2024版IPPF中专题要求在确认业务（强制）与咨询业务（推荐）上的区分。",
+      "专题要求对适用的确认服务有强制性，须记录适用性及排除理据。咨询工作可参考相关要求。",
       "B 错误：混淆了强制与推荐的界限，咨询业务中专题要求并非强制。",
       "C 错误：专题要求属于IPPF强制层，对适用范围内的确认业务具有强制约束力。",
       "D 错误：完全颠倒了专题要求在确认与咨询业务上的适用规则。"
@@ -1297,25 +1298,25 @@
         "en": "Position it as reasonable assurance and issue a positive opinion that all ten subsidiaries are fully compliant"
       },
       {
-        "zh": "将其定位为绝对保证业务，确保四周后彻底排除十家子公司的所有贿赂隐患",
-        "en": "Position it as absolute assurance that eliminates all bribery risks across the ten subsidiaries within four weeks"
+        "zh": "把各子公司的书面回答直接合并为集团全年结论，暂不披露管理层自评的限制",
+        "en": "Use the subsidiaries' replies as the group conclusion for the year without describing self-assessment limitations"
       },
       {
         "zh": "无需向董事会说明工作范围与保证层级差异，待全面审计完成后再视情况补充解释",
         "en": "Omit explanation of scope and assurance level differences until after the follow-up full audits conclude"
       },
       {
-        "zh": "将其明确界定为有限保证确认（或风险评估）并清晰披露范围、程序局限及消极/初步结论性质，避免董事会误读",
-        "en": "Clearly define it as limited assurance (or risk assessment) and explicitly disclose scope, procedural limits, and the negative or preliminary nature of conclusions to prevent misunderstanding"
+        "zh": "说明快速审阅实际涵盖的范围和限制，并将提供的确认程度限于所获证据能支持的水平",
+        "en": "Explain what the rapid review covered and its limits, and provide only the level of assurance supported by the evidence."
       }
     ],
     "answer": 3,
-    "explanationZh": "在时间与资源受限的情况下，通过问卷、数据分析与访谈进行的快速审阅无法支撑合理保证的积极结论。CAE应当基于职业审慎和有效沟通要求，在规划与报告中明确将其定性为有限保证确认（或前期风险评估），清晰披露测试深度局限与结论层级，避免董事会产生过度依赖。",
+    "explanationZh": "快速审阅可初步评估风险，证据充分支持时也可提供有限确认。必须解释范围、程序局限和结论性质，不能凭时间短就自动声称可提供某种确认。",
     "whyWrongZh": [
       "A 错误：缺乏深入控制测试与实质性验证的快速审阅绝不能出具合理保证积极意见。",
-      "B 错误：内部审计任何时候都不可能提供绝对保证。",
+      "管理层答复可能欠独立及覆盖不足，不能直接支持集团全年结论。",
       "C 错误：未明确披露保证层级与范围限制会误导董事会决策，违背准确、完整、清晰的沟通属性。",
-      "D 正确：既务实回应了董事会的紧迫需求，又严谨区分了有限保证边界并充分管理利益相关者预期。"
+      "快速审阅可初步评估风险，证据充分支持时也可提供有限确认。必须解释范围、程序局限和结论性质，不能凭时间短就自动声称可提供某种确认。"
     ],
     "topicId": "1A4"
   },
@@ -1334,8 +1335,8 @@
         "en": "Confirming that all business activities strictly comply with local environmental and labor laws"
       },
       {
-        "zh": "在投入与产出的对比关系中，以最少的资源消耗实现既定产出或以既定资源实现最大产出",
-        "en": "Optimizing the relationship between inputs and outputs by minimizing resources used for a given output or maximizing output from given resources"
+        "zh": "按投入与产出衡量，能否以既定资源取得最多合格产出，或反过来节省投入",
+        "en": "Achieving a given output with fewer resources, or more acceptable output from the same resources"
       },
       {
         "zh": "评估某项营销活动最终是否达成了年度品牌知名度提升20%的既定目标",
@@ -1355,33 +1356,33 @@
   {
     "id": "1A5-02",
     "difficulty": 1,
-    "stemZh": "在规划一项针对大型外部物流服务商的合同合规审计（third-party and contract compliance audit）时，内部审计师首先必须核实合同中是否包含哪项关键条款？",
-    "stemEn": "When planning a third-party and contract compliance audit of a major logistics provider, which contract provision must the internal auditor verify first?",
+    "stemZh": "审计组要直接查阅外判物流商的账簿及履约记录。若主要依据是合约，应先查阅哪项条款？",
+    "stemEn": "Auditors need direct access to a logistics vendor's records and rely primarily on the contract. Which clause should they examine first?",
     "options": [
       {
-        "zh": "赋予组织及其内部审计职能审查服务商相关账簿、记录与履约数据的审计权条款",
-        "en": "A right-to-audit clause authorizing the organization and internal audit to inspect relevant vendor records and performance data"
+        "zh": "组织或其获授权人员查阅相关记录、账簿及履约资料的审计权条款",
+        "en": "The right of the organization or its authorized reviewers to examine relevant performance records"
       },
       {
-        "zh": "允许内部审计师直接任命该物流服务商首席财务官的人事任免条款",
-        "en": "A staffing clause permitting internal audit to appoint the logistics provider's CFO"
+        "zh": "订明物流延误的处理办法、供应商赔偿金额和客户提出索赔的期间",
+        "en": "Terms setting delay remedies, damages owed by the provider and the customer's claim period"
       },
       {
-        "zh": "豁免该物流服务商遵守所有国家数据隐私与运输安全法规的免责条款",
-        "en": "A waiver exempting the logistics provider from national data privacy and transport safety laws"
+        "zh": "要求物流商定期自评服务水平并向本机构提交每月汇总报告的条款",
+        "en": "A requirement that the carrier assess its own performance and issue monthly summaries"
       },
       {
-        "zh": "规定内部审计师须按合同总金额的固定百分比向物流服务商收取咨询费的条款",
-        "en": "A fee clause requiring the logistics provider to pay internal audit a percentage of total contract value"
+        "zh": "关于客户资料须保存的最低年期、存放地点及到期销毁程序的规定",
+        "en": "Retention periods, permitted storage locations and disposal requirements for customer records"
       }
     ],
     "answer": 0,
-    "explanationZh": "第三方服务商属于独立法人实体，内部审计职能的内部章程对其没有直接强制约束力。因此，开展第三方与合同合规审计的前提是主合同中明确载有“审计权条款（right-to-audit clause）”，以确立审查计费单据、SLA履约记录及分包情况的合法依据。",
+    "explanationZh": "审计权条款可规定资料、地点、通知及第三方查阅权限。内部章程本身不必然约束独立供应商，法定或另行同意的访问依据也可能适用。",
     "whyWrongZh": [
-      "A 正确：审计权条款是内部审计依法合规进入第三方核查记录与履约情况的核心前提。",
-      "B 错误：客户方的内部审计绝无权任免外部独立供应商的高管。",
-      "C 错误：商业合同不能豁免法定安全与隐私义务，也与审计权限无关。",
-      "D 错误：向被审计供应商收费严重违反独立性与职业道德。"
+      "审计权条款可规定资料、地点、通知及第三方查阅权限。内部章程本身不必然约束独立供应商，法定或另行同意的访问依据也可能适用。",
+      "补救条款说明违约后果，不能单独确立直接查账权。",
+      "自报摘要和取得明细的独立查阅权有别。",
+      "保存记录不必然授予客户直接查阅权。"
     ],
     "topicId": "1A5"
   },
@@ -1396,8 +1397,8 @@
         "en": "Financial reporting control and physical asset inventory audit"
       },
       {
-        "zh": "IT安全与数据隐私审计",
-        "en": "IT security and privacy audit"
+        "zh": "资讯系统安全及个人资料私隐审计",
+        "en": "An audit of information security and data privacy"
       },
       {
         "zh": "组织文化与高层基调审计",
@@ -1437,8 +1438,8 @@
         "en": "Network perimeter firewall and penetration security audit"
       },
       {
-        "zh": "管理报告流程审计",
-        "en": "Audit of the management reporting process"
+        "zh": "管理报告流程及绩效资料可靠性审计",
+        "en": "An audit of management reporting and data reliability"
       }
     ],
     "answer": 3,
@@ -1458,29 +1459,29 @@
     "stemEn": "Despite a strict written code of ethics, a bank experienced repeated unauthorized cross-selling at branches. The board requests an audit of organizational culture. Which set of evidence best supports this engagement's objective?",
     "options": [
       {
-        "zh": "匿名员工文化调研、销售考核与晋升激励机制、举报热线趋势、控制例外审批率及高管行为访谈",
-        "en": "Anonymous employee culture surveys, sales incentive and promotion structures, whistleblower trends, control exception rates, and leadership interviews"
+        "zh": "员工匿名调查、奖惩与晋升记录、投诉处理及管理人员绕过控制的个案",
+        "en": "Anonymous staff surveys, incentives, promotion decisions, complaints and evidence of management override"
       },
       {
-        "zh": "银行机房不间断电源维护日志、防火墙规则配置清单与年度服务器折旧明细表",
-        "en": "Data center UPS maintenance logs, firewall rule listings, and annual server depreciation schedules"
+        "zh": "对照培训名单、守则版本、签发日期和全体人员接收政策的系统回执",
+        "en": "Staff training lists, versions of the code, publication dates and electronic delivery receipts"
       },
       {
-        "zh": "银行所有网点装修工程的招标合同、工程验收单与建材采购发票汇总表",
-        "en": "Branch renovation bidding contracts, construction acceptance forms, and building material invoices"
+        "zh": "按网点汇总捆绑产品的销售金额、客户年龄及产品到期后再次购买的比率",
+        "en": "Bundled product sales, customer age profiles and renewal rates summarized by branch"
       },
       {
-        "zh": "银行总账与明细账的月末试算平衡表以及现金库房的每日双人盘点记录",
-        "en": "Month-end general ledger trial balances and daily dual-custody cash vault counts"
+        "zh": "复核投诉中心人手预算、合约服务时段、通话费用及电话系统容量报表",
+        "en": "Contact center staffing budgets, service hours, telephone charges and system capacity reports"
       }
     ],
     "answer": 0,
     "explanationZh": "组织文化审计旨在检验“宣称价值观”与“实际行为与隐性激励”之间是否存在落差。员工匿名调研、考核晋升激励（如是否唯业绩论而无视合规）、举报渠道信任度、控制凌驾/例外频率及访谈证据共同构成衡量组织文化的有效依据。",
     "whyWrongZh": [
       "A 正确：综合行为、激励、敢言氛围与高层示范等核心文化可观测指标。",
-      "B 错误：属于IT基础设施运行与固定资产财务核算证据，与组织文化无关。",
-      "C 错误：属于基建采购与合同合规审计证据。",
-      "D 错误：属于传统财务会计与资产保管控制审计证据。"
+      "主要验证政策已分发，未直接检验实际行为与压力。",
+      "能识别销售趋势，较难解释何种组织行为促使违规。",
+      "服务资源不能直接说明员工会否安全地反映违规。"
     ],
     "topicId": "1A5"
   },
@@ -1499,8 +1500,8 @@
         "en": "Management reporting dashboard audit"
       },
       {
-        "zh": "法规合规审计",
-        "en": "Regulatory compliance audit"
+        "zh": "强制法规遵循情况审计",
+        "en": "An audit of regulatory compliance"
       },
       {
         "zh": "第三方外包计费审计",
@@ -1524,29 +1525,29 @@
     "stemEn": "During a risk and control assessment of warehouse material issuance, auditors find that policy requires supervisor review for large requisitions, but the system lacks mandatory approval routing and 18 of 50 sampled large requisitions have no approval record. What does this primarily indicate?",
     "options": [
       {
-        "zh": "控制设计与运行均完全有效，仅存在轻微的归档格式差异",
-        "en": "Both control design and operating effectiveness are fully adequate, with only minor formatting variances"
+        "zh": "制度已经要求复核，因此可认定控制设计及执行均有效",
+        "en": "A written review rule establishes both adequate design and effective performance"
       },
       {
-        "zh": "控制设计存在薄弱环节且运行失效，导致剩余风险高于可接受水平",
-        "en": "Both control design weaknesses and operating failures exist, leaving residual risk above acceptable levels"
+        "zh": "审批证据不足，须查明控制能否绕过及实际执行情况",
+        "en": "Approval evidence is missing. Check possible bypasses and how the review actually operates."
       },
       {
-        "zh": "该仓库不存在固有风险，因此无需设置任何领料复核控制",
-        "en": "The warehouse has no inherent risk and therefore needs no requisition review controls"
+        "zh": "把样本缺少审批记录的比率当成全部领料被盗的实际比率",
+        "en": "Treat missing documentation in the sample as the actual theft rate across all stock issues"
       },
       {
-        "zh": "外部审计师未能尽责履行对车间领料单的日常逐笔审批义务",
-        "en": "External auditors failed to perform their duty of approving daily shop-floor requisitions"
+        "zh": "只需把系统改为自动批准，不必查明现行手工复核有否执行",
+        "en": "Configure automatic approval without assessing whether current manual review occurred"
       }
     ],
     "answer": 1,
-    "explanationZh": "风险与控制评估既评估控制设计充分性（系统未配置强制审批流导致易被绕过，属设计薄弱），又评估控制运行有效性（50笔中18笔即36%未获审批，属严重运行失效），两者叠加使存货流失与挪用的剩余风险处于不可接受的高位。",
+    "explanationZh": "样本中 18/50 即 36% 缺少审批记录，值得进一步查明。系统不强制审批时仍可能有其他有效控制。应检验替代证据、设计及实际运作，再把剩余风险与容忍度比较。",
     "whyWrongZh": [
-      "A 错误：36%的高缺失率属于实质性控制失效，绝非轻微格式差异。",
-      "B 正确：精准区分并指出了控制设计缺口、运行失效及其对剩余风险的影响。",
-      "C 错误：大额物料领用本身具有较高的盗窃与浪费固有风险。",
-      "D 错误：日常审批属于第一道线管理职责，绝非外部审计师义务。"
+      "制度存在不能证明已实施。",
+      "样本中 18/50 即 36% 缺少审批记录，值得进一步查明。系统不强制审批时仍可能有其他有效控制。应检验替代证据、设计及实际运作，再把剩余风险与容忍度比较。",
+      "审批记录缺失不同于证实盗窃，样本也不能无条件推算全体。",
+      "自动批准没有提供独立复核，亦未查明当前控制实际如何运行。"
     ],
     "topicId": "1A5"
   },
@@ -1557,29 +1558,29 @@
     "stemEn": "An e-commerce platform outsourced its call center and data handling to a BPO vendor. During a third-party contract compliance audit, auditors discover the vendor subcontracted night shifts and customer contact data to an unvetted offshore firm without written consent. Beyond breach of contract, which two major secondary risks are most directly triggered?",
     "options": [
       {
-        "zh": "固定资产折旧年限误算与存货跌价准备计提不足风险",
-        "en": "Fixed asset depreciation miscalculation and inventory obsolescence reserve understatement"
+        "zh": "夜更服务水平下降及外判商计算通话时数出错的风险",
+        "en": "Reduced service levels on night calls and errors in billing for operator time"
       },
       {
-        "zh": "生产线设备产能过剩与原材料价格大幅上涨风险",
-        "en": "Manufacturing plant overcapacity and raw material price inflation risks"
+        "zh": "原呼叫中心办公地点的租赁风险及前线人手流失风险",
+        "en": "Office lease exposure and loss of frontline employees at the original call center"
       },
       {
-        "zh": "股权稀释风险与短期银行借款利率上行风险",
-        "en": "Equity dilution risk and short-term bank loan interest rate increase risk"
+        "zh": "内部服务成本分摊失准及账务对账延误风险",
+        "en": "Incorrect allocation of service costs and delayed account reconciliations"
       },
       {
-        "zh": "数据隐私/信息安全泄露与监管合规处罚（第四方风险）",
-        "en": "Data privacy/information security breaches and regulatory compliance penalties (fourth-party risk)"
+        "zh": "客户资料泄露风险及跨境合规违规的潜在处罚",
+        "en": "Exposure of customer data and possible cross-border regulatory sanctions"
       }
     ],
     "answer": 3,
-    "explanationZh": "第三方服务商未经许可的转包引入了典型的“第四方风险（fourth-party / subcontracting risk）”。由于涉及客户个人联系方式向未经安全评估的境外机构转移，将直接引发数据隐私违规、信息安全泄露及严重的跨境数据监管处罚与声誉损失。",
+    "explanationZh": "未经批准向另一服务商传送个人资料会引入第四方风险，应调查访问、传送依据及适用法规。发现未经授权安排并不自动证明已发生资料泄露或必受处罚。",
     "whyWrongZh": [
-      "A 错误：与会计固定资产折旧及存货减值毫无关联。",
-      "B 错误：电商呼叫中心外包转包不涉及生产线产能与原材料价格。",
-      "C 错误：与股权融资或借款利率波动无关。",
-      "D 正确：精准识别了未经授权转包（第四方风险）引发的隐私安全与监管合规连带风险。"
+      "夜更及计费也值得评估，最直接的新暴露是未经评估的境外方取得客户资料。",
+      "地点及人员影响未涉及敏感资料转移。",
+      "费用处理无法解释该跨境资料风险。",
+      "未经批准向另一服务商传送个人资料会引入第四方风险，应调查访问、传送依据及适用法规。发现未经授权安排并不自动证明已发生资料泄露或必受处罚。"
     ],
     "topicId": "1A5"
   },
@@ -1598,8 +1599,8 @@
         "en": "Because costs fell and volume rose, the hospital excelled across all 3Es and infections are uncontrollable"
       },
       {
-        "zh": "过度片面追求经济性（低价）与效率性（高周转），严重损害了医疗质量与核心效果性（患者康复结果）",
-        "en": "Overemphasizing economy (lower purchase price) and efficiency (higher throughput) severely compromised quality and core effectiveness (patient outcomes)"
+        "zh": "成本及产量指标改善，但感染返院率提示医疗质量与效果性可能恶化，须另查成因",
+        "en": "Cost and volume improved, but infection-related readmissions suggest a possible decline in quality and effectiveness."
       },
       {
         "zh": "内部审计无权评价医疗质量与返院率，应仅核实耗材采购发票的算术加总是否正确",
@@ -1607,11 +1608,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "3E之间必须保持平衡。压低采购价体现了对经济性（Economy）的追求，提高日手术量体现了对效率性（Efficiency）的追求；但若因此导致劣质耗材或消毒仓促引发感染返院率翻倍，则说明核心使命——效果性（Effectiveness）与医疗质量遭受严重损害。",
+    "explanationZh": "经济性关注合适质量的投入成本，效率须结合投入及合格产出，效果性关注目标实现。感染和投诉是警示，不能只凭同期改变认定由低价耗材引起。",
     "whyWrongZh": [
       "A 错误：把事实完全说反了——表面上看经济与效率指标提升，受损的是效果性与质量。",
       "B 错误：感染率翻倍直接关系耗材质量与手术规范，绝不能武断归为不可控外部因素。",
-      "C 正确：深刻把握了绩效与质量审计中平衡3E（防止以牺牲效果/质量换取表面低成本与高周转）的核心洞察。",
+      "经济性关注合适质量的投入成本，效率须结合投入及合格产出，效果性关注目标实现。感染和投诉是警示，不能只凭同期改变认定由低价耗材引起。",
       "D 错误：绩效与质量审计明确涵盖业务质量与效果性评价，必要时可引入医疗专家协助（准则10.2）。"
     ],
     "topicId": "1A5"
@@ -1623,16 +1624,16 @@
     "stemEn": "During an audit of the management reporting process, internal audit wants to verify the reliability of the quarterly ESG and carbon emissions report submitted to the board. Which procedure best detects broken data lineage and selective omission of high-emission plants?",
     "options": [
       {
-        "zh": "将所有运营实体的完整清单与ESG汇总表逐一核对完整性，并从源头能耗计量记录向上追踪验证汇总公式与手工调整审批",
-        "en": "Reconcile the complete register of operating entities to the ESG consolidation for completeness and trace source energy meter records forward through formulas and manual adjustment approvals"
+        "zh": "对照全体营运实体与申报清单，并从原始计量记录追查至汇总公式及人工调整",
+        "en": "Reconcile the full entity list to disclosures and trace source measurements through aggregation and adjustments"
       },
       {
         "zh": "仅访谈集团ESG报告撰写专员，请其口头确认所有提交给董事会的数字均经过认真核对",
         "en": "Interview only the ESG report writer to obtain oral confirmation that all figures submitted to the board were checked"
       },
       {
-        "zh": "只检查最终ESG报告的排版美观度、图表配色以及是否按董事会日程提前三天发出",
-        "en": "Inspect only the final ESG report's visual formatting, chart colors, and whether it was sent three days before the meeting"
+        "zh": "选择已列入报告的大型工厂，从申报金额反查能源账单及当地负责人签署记录",
+        "en": "For large sites already listed, vouch reported amounts to bills and signed submissions"
       },
       {
         "zh": "仅从ESG汇总表中已列示的工厂里抽取两家低排放工厂，核对其往年历史报告数据",
@@ -1644,7 +1645,7 @@
     "whyWrongZh": [
       "A 正确：同时覆盖完整性对账（抓漏报）与端到端数据血缘及手工调整验证（抓篡改）。",
       "B 错误：单一管理层口头声明可靠性最低，不足以验证数据完整性与准确性。",
-      "C 错误：排版美观与发送及时性无法发现数据失真或漏报。",
+      "从已列工厂反查能检验已报数字，不能找出完全遗漏的工厂。",
       "D 错误：仅从已列示名单中抽取低排放工厂属于方向错误（无法查出被剔除在名单外的高排放工厂）。"
     ],
     "topicId": "1A5"
@@ -1657,7 +1658,7 @@
     "options": [
       {
         "zh": "由内部审计师在上线前评审系统蓝图，并对内置访问控制与职责分离提出书面建议",
-        "en": "Having internal auditors review system blueprints pre-implementation and recommend built-in access controls and segregation of duties"
+        "en": "Review the pre-launch blueprint and advise on built-in access controls and segregation of duties"
       },
       {
         "zh": "由内部审计经理担任 ERP 项目的执行发起人，负责批准模块上线与预算变更",
@@ -1693,16 +1694,16 @@
         "en": "Acting as final decision-maker determining which risks the business unit should accept"
       },
       {
-        "zh": "作为引导者（Facilitator），提供方法论并协助业务团队识别风险与控制缺口",
-        "en": "Acting as a facilitator providing methodology and helping business teams identify risks and control gaps"
+        "zh": "作为引导者，协助团队识别风险和评估控制缺口",
+        "en": "Facilitate assessment and help the team identify risks and control gaps"
       },
       {
         "zh": "代替业务主管编制部门内部控制操作手册",
         "en": "Drafting the department's internal control operating manual on behalf of the business manager"
       },
       {
-        "zh": "以突击检查的方式对参会员工进行合规打分并实施绩效扣款",
-        "en": "Conducting surprise compliance grading of participants and issuing pay deductions"
+        "zh": "根据讨论结果代表业务团队签署和核准剩余风险评级",
+        "en": "Sign and approve residual risk ratings on the business team's behalf"
       }
     ],
     "answer": 1,
@@ -1711,7 +1712,7 @@
       "错误：决定风险接受水平属于管理层和董事会的治理与管理职责。",
       "正确：担任引导者既发挥审计师的专业优势，又维持了三道线的职责清晰。",
       "错误：编制部门具体操作手册属于第一道线管理职责。",
-      "错误：CSA 强调开放协作而非突击惩戒，且绩效扣款属于管理权。"
+      "核准风险评级会由引导者变为风险评估的决策人。"
     ],
     "topicId": "1A6"
   },
@@ -1730,8 +1731,8 @@
         "en": "Signing the legally binding share purchase agreement on behalf of the company"
       },
       {
-        "zh": "评估目标企业的内部控制成熟度、合规风险、IT 整合难点及文化契合度，并向高管汇报风险洞察",
-        "en": "Assessing the target's internal control maturity, compliance risks, IT integration challenges, and cultural alignment, and reporting risk insights"
+        "zh": "评价目标公司的控制、合规及整合风险并汇报",
+        "en": "Brief executives on the target's controls, compliance and integration risks"
       },
       {
         "zh": "向外部投资机构公开发布并购后的盈利预测保证报告",
@@ -1767,17 +1768,17 @@
         "en": "Assisting business units in mapping the collection, storage, and flow of personal data"
       },
       {
-        "zh": "由内部审计经理兼任公司数据保护官（DPO），负责日常审批跨境数据传输请求",
-        "en": "Having the internal audit manager serve as Data Protection Officer (DPO) approving daily cross-border data transfers"
+        "zh": "兼任资料保护官并日常审批跨境传送资料的申请",
+        "en": "Serve as data protection officer and routinely approve cross-border transfers"
       }
     ],
     "answer": 3,
-    "explanationZh": "担任 DPO 并日常审批业务数据传输属于第二道线合规与运营管理职能，会让内部审计师陷入“自己审批、自己审计”的困境，直接损害组织独立性。",
+    "explanationZh": "实际审批资料传送是管理活动，超越咨询角色。若内审主管兼任非审计职责还须按准则 7.1 讨论保障及适当确认安排。",
     "whyWrongZh": [
       "错误：差距分析与提供建议是合规且高价值的咨询活动。",
       "错误：开展隐私与控制培训属于允许的咨询服务。",
       "错误：协助绘制数据流转流程图（Process Mapping）不承担管理决策权，符合准则。",
-      "正确：兼任 DPO 并审批业务交易属于承担管理职责，损害独立性。"
+      "实际审批资料传送是管理活动，超越咨询角色。若内审主管兼任非审计职责还须按准则 7.1 讨论保障及适当确认安排。"
     ],
     "topicId": "1A6"
   },
@@ -1788,8 +1789,8 @@
     "stemEn": "A hospital's internal audit function compares its emergency intake flow and supply replenishment cycle against an express delivery company renowned for logistics efficiency to identify process improvements. This advisory technique is known as:",
     "options": [
       {
-        "zh": "通用/职能标杆对比（Generic / Functional Benchmarking）",
-        "en": "Generic or functional benchmarking"
+        "zh": "跨行业标杆比较（Generic Benchmarking）",
+        "en": "Generic benchmarking"
       },
       {
         "zh": "竞争对手标杆对比（Competitive Benchmarking）",
@@ -1805,9 +1806,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "跨行业对比具有相似职能流程（如调度、补货物流）的领先企业，属于通用或职能标杆对比（Generic/Functional Benchmarking），常能打破行业思维定势、产生突破性改进。",
+    "explanationZh": "跨行业寻找值得借鉴的流程属于通用标杆比较。若专门比较特定职能，也常被称为职能标杆比较。",
     "whyWrongZh": [
-      "正确：医院与快递公司处于不同行业，对标共同的流程职能属于职能/通用标杆对比。",
+      "跨行业寻找值得借鉴的流程属于通用标杆比较。若专门比较特定职能，也常被称为职能标杆比较。",
       "错误：竞争对手标杆是指与同行业直接竞争对手（如另一家医院）对比。",
       "错误：内部标杆是指在组织内部不同院区或部门之间进行对比。",
       "错误：实质性细节测试是确认审计中的测试程序，而非标杆对比咨询。"
@@ -1825,8 +1826,8 @@
         "en": "Cancel the procurement assurance audit because an area receiving advisory services can never be audited"
       },
       {
-        "zh": "安排未参与该采购咨询项目的其他内部审计师执行此次确认审计，以防范自我复核威胁",
-        "en": "Assign different internal auditors who were not involved in the advisory project to perform the assurance audit to mitigate self-review threat"
+        "zh": "先确认过往咨询未损害客观性，改派其他胜任的审计师执行并安排妥善督导",
+        "en": "Confirm the advice posed no impairment and assign other qualified auditors with supervision"
       },
       {
         "zh": "继续安排小李独立负责此次确认审计，因为其最熟悉流程可节约审计成本",
@@ -1838,10 +1839,10 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "根据 GIAS 原则 2（维护客观性），先前为某领域提供过咨询服务的个人审计师若随后对其开展确认审计，会面临自我复核偏差（Self-Review Threat）。通过将确认审计指派给未参与咨询的其他审计师，可以有效缓解客观性受损，而无需取消审计。",
+    "explanationZh": "按准则 2.2，曾提供咨询不代表永远不能确认。首席审计执行官须核实咨询性质不会损害客观性，并妥善分派人员。绘制流程及建议如未承担营运责任，不自动触发十二个月推定。",
     "whyWrongZh": [
       "错误：提供咨询服务并不阻止内部审计职能对该领域开展后续确认服务，只需妥善管理客观性威胁。",
-      "正确：更换执行人员是应对咨询转确认自我复核威胁最直接有效的保障措施。",
+      "按准则 2.2，曾提供咨询不代表永远不能确认。首席审计执行官须核实咨询性质不会损害客观性，并妥善分派人员。绘制流程及建议如未承担营运责任，不自动触发十二个月推定。",
       "错误：让小李审查自己刚刚建议设计的控制流程，存在明显的自我复核偏差。",
       "错误：让被审计方自行出具确认结论完全违背独立与客观原则。"
     ],
@@ -1854,29 +1855,29 @@
     "stemEn": "A business unit asks internal audit to help create a swimlane process map of its customer complaint handling workflow. What is the primary value of this process mapping advisory engagement?",
     "options": [
       {
-        "zh": "对投诉处理团队的年度奖金分配作出最终裁定",
-        "en": "Making final determinations on annual bonus allocations for the complaint team"
+        "zh": "根据图上各岗位所占步骤数量决定处理投诉的奖金分配金额",
+        "en": "Set each team's complaint service bonus from the number of steps that appear in its swimlane"
       },
       {
         "zh": "向外部监管机构提供关于客户满意度的合理保证意见",
         "en": "Providing reasonable assurance to external regulators on customer satisfaction"
       },
       {
-        "zh": "清晰呈现跨部门职责交接点、控制缺口、冗余步骤与潜在瓶颈，帮助管理层优化流程",
-        "en": "Visually clarifying cross-functional handoffs, control gaps, redundant steps, and bottlenecks so management can improve the process"
+        "zh": "展示各部门交接、控制缺口及流程瓶颈，协助改善营运",
+        "en": "Show handoffs, gaps, duplicate steps and bottlenecks for process improvement"
       },
       {
-        "zh": "免除管理层维护流程标准操作规程（SOP）的责任",
-        "en": "Relieving management of its responsibility to maintain standard operating procedures"
+        "zh": "确认所有投诉实际已经按照绘制的路径和现行政策得到处理",
+        "en": "Confirm all complaints actually followed the mapped path and current procedures"
       }
     ],
     "answer": 2,
     "explanationZh": "泳道流程图按角色/部门划分泳道，能直观揭示跨部门交接盲区、重复审批、职责不清和控制缺口，帮助业务部门提升效率并强化控制设计。",
     "whyWrongZh": [
-      "错误：奖金分配属于管理层人力资源决策，与流程绘制无关。",
+      "步骤数不等于绩效，决定奖金是管理活动。",
       "错误：流程绘制属于咨询服务，不向监管机构出具合理保证意见。",
       "正确：直观呈现交接、瓶颈与控制缺口正是流程绘制咨询的核心价值。",
-      "错误：SOP 的制定与持续维护责任始终归属于管理层。"
+      "流程图呈现流程，但实际执行需另取证据。"
     ],
     "topicId": "1A6"
   },
@@ -1895,12 +1896,12 @@
         "en": "Verbally ask the regional sales director to fix it without making any record"
       },
       {
-        "zh": "暂停所有咨询工作并直接向当地新闻媒体曝光此事",
-        "en": "Halt work and report the matter directly to local news media"
+        "zh": "留待下一次收入确认审计时，再把异常合约连同其他问题列入例行汇报",
+        "en": "Leave the suspect contracts for routine reporting at the next revenue recognition review"
       },
       {
-        "zh": "遵循职业审慎与道德准则，及时向首席审计执行官报告，评估是否需上报高级管理层和董事会并启动调查",
-        "en": "Exercise due professional care and promptly report the indicators to the CAE to evaluate escalating to senior management and the board and initiating an investigation"
+        "zh": "按程序向审计主管报告，妥善保全资料并评估后续通报及调查需要",
+        "en": "Safeguard the records and report to the CAE to assess referral and investigation needs"
       }
     ],
     "answer": 3,
@@ -1908,7 +1909,7 @@
     "whyWrongZh": [
       "错误：重大舞弊或重大控制风险绝不能因“咨询范围未约定”而被忽视。",
       "错误：直接提醒嫌疑人会导致销毁证据，且违反汇报义务。",
-      "错误：向媒体曝光违反保密原则（Principle 5）。",
+      "明确的舞弊警示应及时报告，不宜等候例行业务。",
       "正确：及时上报 CAE 并按治理渠道升级是唯一符合准则的合规处理方式。"
     ],
     "topicId": "1A6"
@@ -1920,16 +1921,16 @@
     "stemEn": "When internal audit provides risk and internal control training to middle managers across the company as an advisory service, how should its objective be framed?",
     "options": [
       {
-        "zh": "提升管理层识别风险、设计有效控制及履行第一道线职责的意识与能力",
-        "en": "Enhancing management's awareness and capability to identify risks, design effective controls, and fulfill first-line responsibilities"
+        "zh": "协助管理人员提高识别业务风险和设计相应内部控制的能力",
+        "en": "Help managers develop skills to identify operational risks and design appropriate internal controls"
       },
       {
         "zh": "将日常风险监控职责从业务部门全部转移给内部审计部门",
         "en": "Transferring daily risk monitoring responsibilities from business units to internal audit"
       },
       {
-        "zh": "用培训替代未来的所有确认审计业务",
-        "en": "Replacing all future assurance engagements with training sessions"
+        "zh": "通过一次培训取得所有部门控制均持续有效的确认结论",
+        "en": "Obtain assurance on continuing control effectiveness from attendance alone"
       },
       {
         "zh": "要求参训管理者在审计工作底稿上签字承担审计责任",
@@ -1941,7 +1942,7 @@
     "whyWrongZh": [
       "正确：赋能业务层自觉建好第一道防线是控制培训的核心增值点。",
       "错误：日常风险监控归第一道线，内部审计绝不能接管。",
-      "错误：培训属于预防性能力建设，无法替代独立的确认评估。",
+      "培训不能替代对实际控制的独立评价。",
       "错误：审计工作底稿和审计结论责任归内部审计，不归参训管理者。"
     ],
     "topicId": "1A6"
@@ -1957,8 +1958,8 @@
         "en": "Internal audit must unconditionally accept every advisory request from senior management regardless of resources or independence"
       },
       {
-        "zh": "内部审计章程须授权开展咨询服务，接受委托前应评估价值增值、胜任能力与独立性影响；专题要求对咨询服务为建议参考而非强制",
-        "en": "The charter should authorize advisory services; acceptance requires evaluating value-add, competency, and independence impacts; Topical Requirements are recommended rather than mandatory for advisory services"
+        "zh": "按授权、价值、能力和客观性评估是否受托。咨询可参考相关专题要求",
+        "en": "Consider mandate, value, competence and objectivity. Topical Requirements may guide advisory work."
       },
       {
         "zh": "咨询服务完全不受《全球内部审计准则》约束，可自由设定道德标准",
@@ -1970,10 +1971,10 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "接受咨询委托前，CAE 须确认章程授权、评估项目能否增加价值、团队是否具备胜任能力以及是否损害独立性/客观性；且在 2024 IPPF 中，专题要求（Topical Requirements）对确认业务强制适用，对咨询服务为建议参考（Recommended）。",
+    "explanationZh": "咨询受专业准则及章程约束。首席审计执行官须评估服务是否适当和资源影响，相关专题要求可用于咨询。已生效并适用的条文对有关确认业务有强制性。",
     "whyWrongZh": [
       "错误：若咨询请求超出资源、缺乏能力或损害独立性，CAE 应拒绝或提出替代方案。",
-      "正确：准确涵盖了章程授权、承接评估以及专题要求在咨询业务中的适用规则。",
+      "咨询受专业准则及章程约束。首席审计执行官须评估服务是否适当和资源影响，相关专题要求可用于咨询。已生效并适用的条文对有关确认业务有强制性。",
       "错误：GIAS 适用于全部内部审计服务（确认与咨询），道德与职业素养原则同样强制适用。",
       "错误：咨询服务不提供确认意见（合理保证或有限保证）。"
     ],
@@ -1990,7 +1991,7 @@
         "en": "Functionally to the CFO and administratively to the General Counsel"
       },
       {
-        "zh": "职能上向董事会（审计委员会）汇报，行政上向首席执行官（CEO）汇报",
+        "zh": "职能上向董事会或审计委员会汇报，行政上向行政总裁汇报",
         "en": "Functionally to the board (audit committee) and administratively to the CEO"
       },
       {
@@ -2027,8 +2028,8 @@
         "en": "Allocating office space and laptops to the internal audit team"
       },
       {
-        "zh": "批准内部审计章程、基于风险的审计计划以及首席审计执行官的任免与薪酬",
-        "en": "Approving the internal audit charter, risk-based audit plan, and the appointment, removal, and remuneration of the CAE"
+        "zh": "批准审计章程和计划，授权任免首席审计执行官",
+        "en": "Approve the audit charter and plan and authorize appointment and removal of the CAE"
       },
       {
         "zh": "协助安排内部审计部门参与公司内部行政通知分发",
@@ -2036,11 +2037,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "涉及内部审计核心独立性的事项——章程批准、年度计划、资源预算审批以及 CAE 的任命、解聘与薪酬决策——均属于董事会的职能汇报职责。",
+    "explanationZh": "按 6.3、7.1 及 9.4，董事会批准章程和计划、授权任免首席审计执行官。就绩效评价和薪酬，则向高管提供意见，不必一律由董事会最终决定金额。",
     "whyWrongZh": [
       "错误：差旅报销与休假属于日常行政事务，归行政汇报线。",
       "错误：办公场地与设备分配属于后勤行政支持。",
-      "正确：章程、计划与 CAE 任免薪酬是董事会保护组织独立性的关键职能控制点。",
+      "按 6.3、7.1 及 9.4，董事会批准章程和计划、授权任免首席审计执行官。就绩效评价和薪酬，则向高管提供意见，不必一律由董事会最终决定金额。",
       "错误：内部通知分发属于行政便利范畴。"
     ],
     "topicId": "1A7"
@@ -2048,7 +2049,7 @@
   {
     "id": "1A7-03",
     "difficulty": 2,
-    "stemZh": "首席财务官以公司整体降本增效为由，单方面削减了内部审计部门 40% 的年度预算，导致数个被评为高风险的 cybersecurity 与供应链项目无法纳入年度审计计划。首席审计执行官（CAE）最恰当的应对措施是什么？",
+    "stemZh": "财务总监单方面削减内部审计预算四成，导致多个高风险网络安全和供应链项目无法列入计划。首席审计执行官应如何应对？",
     "stemEn": "Citing company-wide cost cutting, the CFO unilaterally reduces the internal audit budget by 40%, forcing the removal of several high-risk cybersecurity and supply chain audits from the plan. What is the CAE's most appropriate response?",
     "options": [
       {
@@ -2056,23 +2057,23 @@
         "en": "Quietly accept the cut and replace high-risk audits with brief questionnaires to maintain engagement counts"
       },
       {
-        "zh": "直接向外部金融监管机构举报 CFO 妨碍审计",
-        "en": "Immediately report the CFO to external financial regulators for obstructing audit"
+        "zh": "仅在财务部门的每月预算差异报表中补录项目费用减少的原因",
+        "en": "Document the reason for reduced engagement costs only in finance's monthly variance report"
       },
       {
         "zh": "无需沟通，等待五年一次的外部质量评估时再向评估师说明情况",
         "en": "Wait until the five-year external quality assessment to mention the budget cut"
       },
       {
-        "zh": "向董事会和高级管理层清晰沟通资源限制对审计覆盖范围、高风险暴露及组织目标的具体影响",
-        "en": "Communicate clearly to the board and senior management the impact of the resource limitation on audit coverage, high-risk exposure, and organizational objectives"
+        "zh": "及时向董事会和高管说明资源不足对重点风险覆盖及目标的影响",
+        "en": "Promptly inform the board and senior management of the effect on high-risk coverage and objectives"
       }
     ],
     "answer": 3,
     "explanationZh": "依据 GIAS Standard 8.2 和 10.1，当财务资源不足以履行审计授权与计划时，CAE 必须及时向董事会与高级管理层沟通资源不足的具体后果，由董事会评估并履行其资源保障责任。",
     "whyWrongZh": [
       "错误：默默降质执行会造成虚假安全感，隐瞒组织面临的重大未覆盖风险。",
-      "错误：未经内部治理渠道沟通就向外部举报违反保密与治理程序。",
+      "内部预算记录无法让董事会了解风险覆盖缺口。",
       "错误：等到五年后评估已远远错失风险防控时机，违反及时沟通准则。",
       "正确：向董事会与高管透明说明预算受限导致的风险缺口是 CAE 的法定准则职责。"
     ],
@@ -2085,8 +2086,8 @@
     "stemEn": "Following the sudden departure of the Chief Compliance Officer, the board asks the CAE to temporarily lead the compliance department for six months until a replacement is hired. Under 2024 GIAS Standard 7.1, which safeguard is required?",
     "options": [
       {
-        "zh": "制定将合规职责交还管理层的计划，并安排独立第三方在 CAE 兼任期间及卸任后的 12 个月内对合规领域提供确认服务",
-        "en": "Establish a plan to transition compliance duties back to management and use an independent third party to provide assurance over compliance during the role and for 12 months afterward"
+        "zh": "制定将职责交还管理层的计划，由独立第三方在兼任期间及结束后十二个月提供合规确认",
+        "en": "Plan for transition back to management and obtain assurance from an independent third party during the role and for the next 12 months"
       },
       {
         "zh": "只需在年度报告脚注中说明 CAE 兼任过合规负责人，内部审计团队仍可立即审计合规部",
@@ -2097,8 +2098,8 @@
         "en": "The CAE may personally issue an assurance report on compliance the day after stepping down from the temporary role"
       },
       {
-        "zh": "永久将合规部并入内部审计部以节省高管薪酬成本",
-        "en": "Permanently merge compliance into internal audit to save executive compensation"
+        "zh": "由独立第三方在兼任六个月期间确认合规工作，移交后改由原内部审计组立即自行确认",
+        "en": "Use an independent provider throughout the six-month appointment and return assurance to audit immediately on handover"
       }
     ],
     "answer": 0,
@@ -2107,7 +2108,7 @@
       "正确：完全符合 Standard 7.1 关于过渡计划和“兼任期间 + 卸任后 12 个月第三方确认”的强制要求。",
       "错误：仅靠披露不足以消除整个内部审计团队（向 CAE 汇报）对 CAE 曾负责领域的独立性受损。",
       "错误：卸任后需经历 12 个月冷静/独立确认期，绝不能次日亲自出具确认报告。",
-      "错误：永久合并管理职责会造成持续的组织独立性受损，不符合临时例外原则。"
+      "卸任后还须由独立第三方提供十二个月的确认。"
     ],
     "topicId": "1A7"
   },
@@ -2118,29 +2119,29 @@
     "stemEn": "Under Global Internal Audit Standards Standard 7.1, how frequently must the CAE confirm the organizational independence of the internal audit function to the board?",
     "options": [
       {
-        "zh": "每五年配合外部质量评估确认一次",
-        "en": "Once every five years alongside the external quality assessment"
+        "zh": "每五年一次",
+        "en": "Every five years"
       },
       {
         "zh": "至少每年一次",
         "en": "At least annually"
       },
       {
-        "zh": "仅在更换首席执行官（CEO）时确认",
-        "en": "Only when a new CEO is appointed"
+        "zh": "至少每季一次",
+        "en": "At least quarterly"
       },
       {
-        "zh": "仅在发生重大舞弊事件后确认",
-        "en": "Only after a significant fraud occurs"
+        "zh": "每两年一次",
+        "en": "Every two years"
       }
     ],
     "answer": 1,
     "explanationZh": "GIAS Standard 7.1 强制要求：CAE 必须**至少每年一次（At least annually）**向董事会确认内部审计职能的组织独立性，且任何时候发现受损都须及时报告。",
     "whyWrongZh": [
-      "错误：五年是外部质量评估（EQA）周期，不是独立性确认频率。",
+      "五年是外部质量评估的最长一般间隔。",
       "正确：至少每年一次向董事会确认组织独立性。",
-      "错误：独立性确认是常规年度治理义务，不限于 CEO 变更。",
-      "错误：独立性确认是持续预防性治理机制，不能等舞弊发生后再确认。"
+      "可以增加频率，准则规定的最低频率是每年。",
+      "间隔超过一年不符合最低要求。"
     ],
     "topicId": "1A7"
   },
@@ -2155,33 +2156,33 @@
         "en": "Assume commission payments are compliant and issue an unqualified 'controls effective' conclusion"
       },
       {
-        "zh": "删除该审计项目的全部工作底稿并悄悄关闭项目",
-        "en": "Delete all engagement workpapers and quietly close the engagement"
+        "zh": "暂按当地经理口头保证结案，等下次例行审计再检查佣金",
+        "en": "Close on local verbal assurances and revisit commissions at the next scheduled review"
       },
       {
-        "zh": "向董事会沟通该范围限制及其潜在影响（如反贿赂合规风险），并在最终业务沟通报告中披露该范围限制",
-        "en": "Communicate the scope limitation and its potential implications (such as anti-bribery exposure) to the board, and disclose it in the final engagement communication"
+        "zh": "向董事会报告未解决的取证限制，在最终确认沟通中解释限制及其影响",
+        "en": "Escalate the unresolved scope limitation to the board and explain its impact in the final assurance communication"
       },
       {
-        "zh": "自行通过黑客手段绕过子公司权限系统下载财务明细",
-        "en": "Bypass system access controls without authorization to download the financial details"
+        "zh": "以当地营业额作为佣金支出估算，不再说明取证范围限制",
+        "en": "Use local sales to estimate commissions without disclosing the access restriction"
       }
     ],
     "answer": 2,
-    "explanationZh": "接触受限属于严重的范围限制（Scope Limitation）。当管理层无法解除限制时，CAE 必须上报董事会说明由此产生的风险隐患（如海外代理佣金常隐含 FCPA/反腐败风险），并在最终审计报告中明确披露范围限制。",
+    "explanationZh": "已与管理层讨论而未能解决的确认业务范围限制由首席审计执行官按 13.3 向董事会升级。15.1 要求在最终确认沟通解释限制，结论应限于有证据的范围。",
     "whyWrongZh": [
       "错误：在未查验关键证据的情况下出具控制有效结论严重违背职业审慎与事实依据。",
-      "错误：悄悄关闭项目等于掩盖潜在重大风险并纵容管理层阻碍审计。",
-      "正确：上报董事会并在最终报告披露范围限制是 GIAS 的标准合规路径。",
-      "错误：未经授权侵入系统违反法律与道德准则（Standard 1.3）。"
+      "经理口头保证不能弥补关键资料或通知董事会的要求。",
+      "已与管理层讨论而未能解决的确认业务范围限制由首席审计执行官按 13.3 向董事会升级。15.1 要求在最终确认沟通解释限制，结论应限于有证据的范围。",
+      "估算并不能验证佣金合法性，也未履行披露责任。"
     ],
     "topicId": "1A7"
   },
   {
     "id": "1A7-07",
     "difficulty": 2,
-    "stemZh": "依据 GIAS Standard 8.1，为有效保障董事会对内部审计的监督及组织独立性，董事会与 CAE 之间应当至少每年安排哪项关键互动？",
-    "stemEn": "Under GIAS Standard 8.1, which key interaction between the board and the CAE should occur at least annually to support oversight and independence?",
+    "stemZh": "依据 GIAS 6.3 的实施考虑，为了能坦诚讨论敏感事项，董事会与首席审计执行官宜至少每年安排哪项互动？",
+    "stemEn": "Under the implementation considerations in Standard 6.3, which interaction is recommended at least annually to support candid discussion of sensitive matters?",
     "options": [
       {
         "zh": "由 CFO 主持并全程记录的年度审计预算听证会",
@@ -2192,21 +2193,21 @@
         "en": "A written summary of internal audit findings relayed through the external auditor"
       },
       {
-        "zh": "全体员工共同参加的公开审计质询大会",
-        "en": "A company-wide open town hall to debate audit findings"
+        "zh": "由高级管理层出席并主持所有敏感议题讨论",
+        "en": "Discussions of all sensitive matters attended and chaired by executives"
       },
       {
-        "zh": "董事会与 CAE 在没有高级管理层在场的情况下进行私下会面（Private / Executive Session）",
-        "en": "Private meetings (executive sessions) between the board and the CAE without senior management present"
+        "zh": "董事会与审计主管在管理层避席时单独会面",
+        "en": "A private session between the board and the CAE without management"
       }
     ],
     "answer": 3,
-    "explanationZh": "Standard 8.1 要求董事会与 CAE 保持直接、无过滤的沟通，并至少每年举行一次**无高级管理层在场的私下会议**，使 CAE 能够坦诚反馈管理层施加的压力、范围限制或高层道德隐患。",
+    "explanationZh": "6.3 的基本条件包括定期举行高管避席的会议，实施考虑建议至少每年一次。7.1 另有明确的强制要求，首席审计执行官至少每年向董事会确认组织独立性。",
     "whyWrongZh": [
       "错误：由 CFO 主持预算听证会反而不利于独立性。",
       "错误：CAE 必须能够直接接触董事会，不应依赖外部审计师转达。",
-      "错误：公开大会不利于讨论敏感的治理、高管舞弊与独立性议题。",
-      "正确：无管理层在场的私下会议（Executive Session）是保障 CAE 畅所欲言的核心治理安排。"
+      "管理层在场可能不利于坦诚讨论其本身行为。",
+      "6.3 的基本条件包括定期举行高管避席的会议，实施考虑建议至少每年一次。7.1 另有明确的强制要求，首席审计执行官至少每年向董事会确认组织独立性。"
     ],
     "topicId": "1A7"
   },
@@ -2217,8 +2218,8 @@
     "stemEn": "Dissatisfied with an audit report exposing inflated sales figures, a CEO unilaterally terminates the CAE without the audit committee's approval. This directly violates which requirement?",
     "options": [
       {
-        "zh": "董事会批准 CAE 任免以保护内部审计组织独立性的必要条件（Domain III, Standard 7.1 / 7.2）",
-        "en": "The board's essential condition to approve CAE appointment and removal to protect organizational independence (Domain III, Standard 7.1 / 7.2)"
+        "zh": "保障组织独立性所需的董事会任免授权（准则 7.1）",
+        "en": "Board authority over CAE removal under Standard 7.1"
       },
       {
         "zh": "内部审计师个人保密义务（Principle 5）",
@@ -2234,9 +2235,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "如果管理层可以单方面解雇 CAE，内部审计在面对管理层舞弊或重大缺陷时将丧失职业安全感与独立性。Domain III 明确规定董事会必须参与批准 CAE 的任命与解聘。",
+    "explanationZh": "董事会授权任免首席审计执行官，有助防止其因客观报告重大问题而受到管理层报复。",
     "whyWrongZh": [
-      "正确：保护 CAE 免受管理层报复性解雇是董事会维护组织独立性的基石。",
+      "董事会授权任免首席审计执行官，有助防止其因客观报告重大问题而受到管理层报复。",
       "错误：题干未涉及泄密问题。",
       "错误：与工作底稿保存期限无关。",
       "错误：与五年期外部质量评估无关。"
@@ -2246,33 +2247,33 @@
   {
     "id": "1A7-09",
     "difficulty": 2,
-    "stemZh": "某内部审计师的配偶在公司外部没有任何关联，但该审计职能本身由公司运营副总裁直接审批每项审计的测试范围和最终报告措辞。此情形最准确地归类为什么？",
-    "stemEn": "An internal auditor has no personal conflicts of interest, yet the VP of Operations directly approves the testing scope and final report wording for every internal audit engagement. This situation is best classified as:",
+    "stemZh": "营运副总裁拥有最终决定权，可以改变内部审计范围和报告措辞。最准确的判断是什么？",
+    "stemEn": "The chief operating officer has final authority to change audit scope and report wording. Which description fits best?",
     "options": [
       {
-        "zh": "仅属于个人客观性受损（Individual Objectivity Impairment）",
-        "en": "Solely an individual objectivity impairment"
+        "zh": "只有个人客观性受到损害",
+        "en": "Impaired individual objectivity only"
       },
       {
-        "zh": "内部审计职能的组织独立性受损（Organizational Independence Impairment）",
-        "en": "An organizational independence impairment of the internal audit function"
+        "zh": "内审职能的组织独立性受损",
+        "en": "Impaired organizational independence"
       },
       {
-        "zh": "适当的管理层复核控制（Appropriate Management Review）",
-        "en": "Appropriate management review control"
+        "zh": "属于恰当的管理层复核控制",
+        "en": "A proper management review control"
       },
       {
-        "zh": "合理的行政汇报安排（Proper Administrative Reporting）",
-        "en": "Proper administrative reporting arrangement"
+        "zh": "正常的行政汇报和审批安排",
+        "en": "A normal administrative arrangement"
       }
     ],
     "answer": 1,
     "explanationZh": "当运营高管控制审计范围与报告措辞时，受威胁的是整个内部审计职能自主履职的架构与条件，属于**组织独立性受损（Organizational Independence Impairment）**，而非单个审计师的个人利益冲突。",
     "whyWrongZh": [
-      "错误：题干明确说明审计师个人无利益冲突，问题出在职能层面的管理干预。",
+      "管理层可限制整个职能的范围及报告，不单涉及个人判断。",
       "正确：管理层干涉测试范围和报告措辞是典型的组织独立性受损。",
-      "错误：管理层可核实事实准确性并提出行动计划，但绝无权删改审计范围或篡改审计结论措辞。",
-      "错误：范围和报告内容属于审计核心职能，不属于行政汇报。"
+      "管理层可以提供意见，但不应决定内审结论。",
+      "范围及报告决定超出行政协调。"
     ],
     "topicId": "1A7"
   },
@@ -2291,8 +2292,8 @@
         "en": "External quality assessments only evaluate independence in appearance"
       },
       {
-        "zh": "组织独立性受损既包括事实上的受损，也包括外观/感知上的受损（Perceived Impairment）；外观受损同样会削弱利益相关者对审计结论的信任，必须加以管理或向董事会披露",
-        "en": "Independence impairments include both actual and perceived impairments (in appearance); perceived impairments erode stakeholder trust and must be managed or disclosed to the board"
+        "zh": "独立性受损的观感也会影响信任，须讨论并管理",
+        "en": "Perceived impairment also threatens trust and needs safeguards and disclosure."
       },
       {
         "zh": "一人审计部无需遵守组织独立性准则",
@@ -2300,11 +2301,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "GIAS 明确涵盖**事实上的独立（In Fact）**与**外观/感知上的独立（In Appearance / Perceived Impairment）**。即使审计师内心毫无偏颇，如果汇报关系或利益安排让理性第三方产生合理怀疑，审计结论的公信力就会大打折扣，因此同样需要采取保障措施或披露。",
+    "explanationZh": "依 7.1，实际和表面上的威胁均须处理。即使只有一名审计人员，亦须与董事会及高管讨论潜在受损、采取保障及适当披露。",
     "whyWrongZh": [
       "错误：无论规模大小，GIAS 均要求同时关注事实与外观独立性。",
       "错误：外部评估综合考察事实与外观独立性。",
-      "正确：精准阐明了外观/感知独立性对公信力的同等重要性及披露要求。",
+      "依 7.1，实际和表面上的威胁均须处理。即使只有一名审计人员，亦须与董事会及高管讨论潜在受损、采取保障及适当披露。",
       "错误：小型审计部只是按比例采用适配实践（如引入外审/同行复核），不能豁免准则要求。"
     ],
     "topicId": "1A7"
@@ -2312,8 +2313,8 @@
   {
     "id": "1A8-01",
     "difficulty": 1,
-    "stemZh": "根据 IIA《三道线模型（Three Lines Model）》，企业中的合规部（Compliance）与企业风险管理部（ERM）属于哪一角色？",
-    "stemEn": "Under The IIA's Three Lines Model, which role do the Compliance and Enterprise Risk Management (ERM) functions represent?",
+    "stemZh": "合规部与企业风险管理部专责提供风险指导、监察及质询，营运决策仍由业务部门负责。按 IIA 三道线模型，两个部门在履行哪类角色？",
+    "stemEn": "Compliance and enterprise risk management provide guidance, monitoring and challenge. Business units make the operating decisions. Which Three Lines role are the two functions performing?",
     "options": [
       {
         "zh": "治理机构（Governing Body）",
@@ -2361,8 +2362,8 @@
         "en": "Providing assurance on the design and operating effectiveness of risk management processes"
       },
       {
-        "zh": "代表高级管理层确定公司的风险偏好，并决定对特定风险采取规避或接受措施",
-        "en": "Setting the organization's risk appetite and deciding whether to avoid or accept specific risks on management's behalf"
+        "zh": "替管理层设定风险偏好并决定接受哪些风险",
+        "en": "Set risk appetite and decide which risks to accept for management"
       }
     ],
     "answer": 3,
@@ -2382,16 +2383,16 @@
     "stemEn": "In a manufacturing company, who holds primary ownership and accountability for managing production safety risks and operating daily internal controls?",
     "options": [
       {
-        "zh": "第一道线业务与生产运营管理层",
-        "en": "First-line business and operations management"
+        "zh": "负责生产的营运管理层",
+        "en": "The production operations managers"
       },
       {
         "zh": "第三道线内部审计职能",
         "en": "Third-line internal audit function"
       },
       {
-        "zh": "外部财务报表审计师",
-        "en": "External financial statement auditors"
+        "zh": "负责安全认证的外部机构",
+        "en": "The external safety certifier"
       },
       {
         "zh": "行业监管检查机构",
@@ -2403,7 +2404,7 @@
     "whyWrongZh": [
       "正确：第一道线业务管理层是风险与控制的第一责任人（Risk Owners）。",
       "错误：内部审计提供独立确认和建议，不拥有业务风险或控制。",
-      "错误：外部审计师独立于组织之外，不对日常运营安全风险承担管理问责。",
+      "认证机构能检验合规性，不能替代一线管理安全风险。",
       "错误：监管机构属于外部监督者，不替代企业内部管理层负责。"
     ],
     "topicId": "1A8"
@@ -2415,62 +2416,62 @@
     "stemEn": "Under The IIA's Three Lines Model, what is the most fundamental distinction separating the third line from the first and second lines?",
     "options": [
       {
-        "zh": "第一道线和第二道线不需要与内部审计沟通",
-        "en": "First and second lines do not communicate with internal audit"
+        "zh": "第二道线直接向治理机构问责，因此独立于管理层",
+        "en": "The second line is independent of management because it reports to the governing body"
       },
       {
-        "zh": "第三道线（内部审计）独立于管理层，直接向治理机构（董事会）问责，而不承担管理职责",
-        "en": "The third line (internal audit) is independent from management and directly accountable to the governing body, without management responsibilities"
+        "zh": "第三道线独立于管理层并直接向治理机构问责",
+        "en": "The third line is independent of management and accountable to the governing body"
       },
       {
-        "zh": "只有第二道线关注价值创造，第三道线只负责纠错惩罚",
-        "en": "Only the second line focuses on value creation while the third line only punishes errors"
+        "zh": "第二道线承担第一道线发现的风险，第三道线验证处理结果",
+        "en": "The second line owns risks identified by the first and the third verifies the response"
       },
       {
-        "zh": "第一道线直接向外部监管机构汇报，而第三道线只向 CEO 汇报",
-        "en": "The first line reports directly to regulators while the third line reports solely to the CEO"
+        "zh": "第三道线向管理层问责，治理机构透过管理层监督内审",
+        "en": "The third line is accountable to management, with indirect board oversight"
       }
     ],
     "answer": 1,
     "explanationZh": "三道线模型中，第一道线和第二道线都属于管理层的一部分（有时在同一部门内还可融合），而第三道线（内部审计）的关键特征在于**独立于管理层**并直接向治理机构问责。",
     "whyWrongZh": [
-      "错误：三道线模型特别强调各线之间的协同、沟通与合作，但保持第三道线独立。",
+      "第二道线可能直接向董事会汇报个别事项，仍属于管理角色。",
       "正确：独立于管理层且直接向治理机构问责是第三道线不可替代的核心特征。",
-      "错误：三道线模型强调全部三道线共同服务于价值创造与保护。",
-      "错误：汇报关系完全说反了。"
+      "专责监控不会自动转移一线的风险责任。",
+      "透过管理层间接汇报不足以体现第三道线独立向治理机构问责。"
     ],
     "topicId": "1A8"
   },
   {
     "id": "1A8-05",
     "difficulty": 3,
-    "stemZh": "某中型金融机构因人员有限，要求首席审计执行官在未来一年内同时分管企业的全面风险管理（ERM）办公室。为尽可能降低由此造成的独立性损害，以下哪项保障组合最符合《全球内部审计准则》？",
-    "stemEn": "Due to limited staffing, a mid-sized financial institution asks the CAE to also oversee the Enterprise Risk Management (ERM) office for the coming year. Which set of safeguards best aligns with the Global Internal Audit Standards?",
+    "stemZh": "首席审计执行官暂时兼管企业风险管理办公室一年，已与董事会讨论风险和保障，并制定交还管理层的计划。按准则 7.1，该办公室的确认服务应如何安排？",
+    "stemEn": "The CAE will lead enterprise risk management for one year. Impairments and safeguards have been discussed with the board and a transition back to management is planned. Under Standard 7.1, who should provide assurance over ERM and for how long?",
     "options": [
       {
-        "zh": "在年度内部审计计划中完全跳过对 ERM 的任何审查，避免利益冲突",
-        "en": "Omit ERM from audit coverage entirely to avoid any conflict of interest"
+        "zh": "兼任期间由独立第三方负责，移交当日恢复内部审计",
+        "en": "An independent third party until the date of handover, then internal audit"
       },
       {
-        "zh": "让内部审计团队里的初级审计师审计 ERM 办公室，只要 CAE 不亲自执行测试即可",
-        "en": "Have junior internal auditors audit the ERM office as long as the CAE does not perform testing personally"
+        "zh": "由直接向首席审计执行官汇报的副主管负责两年",
+        "en": "The deputy reporting to the CAE during the assignment and for the following year"
       },
       {
-        "zh": "由董事会批准并记录该临时安排与移交管理层计划，向利益相关者披露独立性受损，并在兼任期间及卸任后 12 个月内委托独立第三方对 ERM 提供确认服务",
-        "en": "Obtain board approval documenting the temporary arrangement and transition plan back to management, disclose the impairment, and engage an independent third party to provide assurance over ERM during the role and for 12 months afterward"
+        "zh": "兼任期间及结束后十二个月均由独立第三方负责",
+        "en": "An independent third party during the assignment and for 12 months afterwards"
       },
       {
-        "zh": "只需在内部审计部门内部口头强调保持客观，无需通知董事会",
-        "en": "Verbally remind internal audit staff to stay objective without notifying the board"
+        "zh": "兼任期间由风险团队自评，移交后首年由独立第三方负责",
+        "en": "The ERM team during the assignment and an independent party for one year afterwards"
       }
     ],
     "answer": 2,
-    "explanationZh": "只要 CAE 分管第二道线 ERM 职能，整个内部审计团队在向 CAE 汇报的架构下均无法对 ERM 保持独立。必须经过董事会批准、设定移交管理层计划、公开披露，并由外部独立第三方在兼任期间及卸任后 12 个月内执行对 ERM 的确认审计。",
+    "explanationZh": "临时管理职责会造成自我审查风险。准则 7.1 要求由独立第三方负责该领域的确认，覆盖整个兼任期间及之后 12 个月。另须制定将职责移交管理层的计划。",
     "whyWrongZh": [
-      "错误：完全跳过对关键 ERM 流程的独立确认会留下重大治理盲区。",
-      "错误：初级审计师仍由 CAE 考核和督导，仍存在组织独立性受损。",
-      "正确：完整满足 Standard 7.1 对非审计职责的全部强制保障条件。",
-      "错误：未向董事会报告并缺乏实质独立第三方保障，严重违反准则。"
+      "移交后还有十二个月的保障期。",
+      "副主管仍受兼管该业务的主管督导，不是独立第三方。",
+      "临时管理职责会造成自我审查风险。准则 7.1 要求由独立第三方负责该领域的确认，覆盖整个兼任期间及之后 12 个月。另须制定将职责移交管理层的计划。",
+      "自评不能替代兼任期间所需的独立第三方确认。"
     ],
     "topicId": "1A8"
   },
@@ -2493,8 +2494,8 @@
         "en": "Acting as risk owner to purchase property and cyber insurance policies"
       },
       {
-        "zh": "独立评估组织风险管理流程的设计与运行有效性，并向董事会确认关键风险已得到恰当评估与汇报",
-        "en": "Independently evaluating the design and effectiveness of risk management processes and providing assurance to the board that key risks are properly evaluated and reported"
+        "zh": "独立评价机构风险管理流程的设计是否适当及运行是否有效",
+        "en": "Independently assess the design and operating effectiveness of risk management processes"
       }
     ],
     "answer": 3,
@@ -2514,20 +2515,20 @@
     "stemEn": "Compared with the earlier 'Three Lines of Defense', what major conceptual shift does The IIA's 2020 Three Lines Model emphasize?",
     "options": [
       {
-        "zh": "强调通过有效的治理和风险管理实现“价值创造与价值保护”并重，并肯定各道线之间在保持第三道线独立前提下的协同合作",
-        "en": "Emphasizing both value creation and value protection through governance and risk management, and active collaboration across lines while preserving third-line independence"
+        "zh": "兼顾创造与保护价值，各道线协调合作并保持内审独立",
+        "en": "Coordinate roles to create and protect value while keeping internal audit independent"
       },
       {
-        "zh": "要求彻底取消第二道线部门，将其全部并入内部审计",
-        "en": "Eliminating all second-line functions and merging them into internal audit"
+        "zh": "将所有第二道线监督工作划归独立的第三道线执行",
+        "en": "Give the independent third line all responsibility for second-line monitoring"
       },
       {
-        "zh": "取消内部审计的独立性要求，使其直接向第一道线运营主管汇报",
-        "en": "Removing internal audit independence so it reports to first-line operations managers"
+        "zh": "由第一道线统一领导风险管理及内部审计的工作",
+        "en": "Align risk management and internal audit under first-line direction"
       },
       {
-        "zh": "将董事会排除在模型框架之外，仅关注管理层内部流程",
-        "en": "Excluding the board from the model to focus exclusively on operational processes"
+        "zh": "以管理层内部的分工界定三道线，把治理机构留在模型以外",
+        "en": "Define roles within management and leave the governing body outside the model"
       }
     ],
     "answer": 0,
@@ -2547,16 +2548,16 @@
     "stemEn": "A Chief Risk Officer (CRO) proposes sharing annual risk assessment results with internal audit and mapping which business units are covered by second-line reviews versus uncovered. How should internal audit view this proposal?",
     "options": [
       {
-        "zh": "坚决拒绝，因为内部审计不能与第二道线有任何信息共享",
-        "en": "Refuse completely because internal audit cannot share any information with the second line"
+        "zh": "为维持评估的独立性，待两边完成并批准计划才交换覆盖资料",
+        "en": "Exchange coverage information only after both plans are approved to preserve independence"
       },
       {
-        "zh": "积极合作并开展确认映射（Assurance Mapping），在保持内部审计独立判断的前提下，减少重复检查并消除风险盲区",
-        "en": "Collaborate via assurance mapping to reduce duplication and close coverage gaps while preserving internal audit's independent judgment"
+        "zh": "共同绘制确认覆盖图，但保留对风险及可依赖程度的独立判断",
+        "en": "Map assurance coverage together and assess risk and reliance independently"
       },
       {
-        "zh": "全盘照搬 CRO 的评估结果，不再对第二道线已覆盖的领域执行任何独立评估或依赖评估",
-        "en": "Blindly accept the CRO's assessments without evaluating their reliability or exercising independent judgment"
+        "zh": "以风险官的覆盖报告为准，将已覆盖单位从内审风险评估中剔除",
+        "en": "Remove units already covered by the CRO from internal audit’s risk assessment"
       },
       {
         "zh": "要求将 CRO 的日常行政汇报线划归首席审计执行官管辖",
@@ -2566,9 +2567,9 @@
     "answer": 1,
     "explanationZh": "三道线模型原则 5 与 GIAS Standard 9.5 均鼓励第三道线与第二道线定期协调沟通（如确认映射 Assurance Mapping），但内部审计在决定是否依赖第二道线工作前，必须独立评估其胜任能力、客观性与方法论，保持独立判断。",
     "whyWrongZh": [
-      "错误：拒绝沟通会导致确认盲区与审计疲劳，违背三道线协同精神。",
+      "交换资料本身不影响独立判断，等到计划获批才协调会错过提前弥补缺口的机会。",
       "正确：协调共享 + 独立判断是三道线协同的标准最佳实践。",
-      "错误：未经评估盲目照搬会损害内部审计的独立性与应有的职业审慎。",
+      "覆盖不代表可以依赖，仍要评价方法、范围和证据。",
       "错误：将第二道线划归 CAE 管辖反而会让 CAE 承担管理职责，损害独立性。"
     ],
     "topicId": "1A8"
@@ -2621,12 +2622,12 @@
         "en": "Internal audit serves as the risk owner for all identified high-risk items"
       },
       {
-        "zh": "禁止外部审计师查阅该 ERM 框架文档",
-        "en": "Prohibiting external auditors from reviewing the ERM framework"
+        "zh": "由董事会批准草案，内部审计负责持续执行与更新",
+        "en": "Have the board approve the draft and internal audit operate and update it"
       },
       {
-        "zh": "明确该协助属于咨询性质，由高级管理层和董事会承担对 ERM 框架的最终审定、批准、实施及持续管理问责",
-        "en": "Clearly establishing that the assistance is advisory and that senior management and the board retain ultimate ownership, approval, implementation, and ongoing accountability for the ERM framework"
+        "zh": "约定内审提供咨询，管理层决定采用哪些方案并负责实施",
+        "en": "Limit audit to advice and keep decisions and implementation with management"
       }
     ],
     "answer": 3,
@@ -2634,7 +2635,7 @@
     "whyWrongZh": [
       "错误：批准与强制推行属于管理职责，会直接损害独立性。",
       "错误：担任风险负责人属于第一道线职责，严格禁止。",
-      "错误：禁止外审查阅无助于保护独立性，反而不利于协调。",
+      "即使董事会批准草案，运行风险管理框架仍属于管理职责。",
       "正确：明确咨询边界与管理层最终问责是 ERM 建设咨询不损害独立性的核心保障。"
     ],
     "topicId": "1A8"
@@ -2646,20 +2647,20 @@
     "stemEn": "According to the Global Internal Audit Standards, why is demonstrating integrity considered the foundation of ethics and professionalism?",
     "options": [
       {
-        "zh": "它建立信任，为利益相关者信赖内部审计师的专业判断提供基础。",
-        "en": "It establishes trust and provides the basis for reliance on internal auditors' professional judgment."
+        "zh": "诚信建立信任，使利益相关者能依赖审计师的判断。",
+        "en": "It builds the trust that lets stakeholders rely on internal auditors’ professional judgment."
       },
       {
         "zh": "它确保内部审计职能拥有足够的财务预算和信息技术资源。",
         "en": "It ensures the internal audit function receives sufficient financial budgets and IT resources."
       },
       {
-        "zh": "它免除内部审计师在业务中收集充分可靠证据的责任。",
-        "en": "It relieves internal auditors from the duty to gather sufficient and reliable engagement evidence."
+        "zh": "它为内部审计师对所有财务信息作出保证提供依据。",
+        "en": "It gives internal auditors a basis to provide assurance over all financial information."
       },
       {
-        "zh": "它替代了董事会批准内部审计章程与授权的治理职责。",
-        "en": "It replaces the board's governance duty to approve the internal audit charter and mandate."
+        "zh": "它是内部审计获得查阅组织全部记录权限的直接依据。",
+        "en": "It grants internal audit direct authority to access the organization’s records."
       }
     ],
     "answer": 0,
@@ -2667,24 +2668,24 @@
     "whyWrongZh": [
       "A 正确：GIAS明确指出，诚信是其他道德原则的基础，能够建立信任并为信赖内部审计师的判断提供依据。",
       "B 错误：资源保障属于第三领域（准则8.2）和第四领域（原则10）的范畴，而非诚信的直接作用。",
-      "C 错误：诚信并不免除取证责任，相反，诚实要求结论必须建立在充分、可靠的证据之上。",
-      "D 错误：内部审计章程与授权由董事会批准（原则6），不能被个人诚信替代。"
+      "诚信不能代替与特定范围相关的审计证据。",
+      "查阅权限来自授权和章程，诚信关系到他人能否信赖判断。"
     ],
     "topicId": "1B1"
   },
   {
     "id": "1B1-02",
     "difficulty": 2,
-    "stemZh": "在一次收入确认确认业务的结束沟通会上，首席财务官（CFO）强烈要求负责该业务的内部审计经理删除一项高风险控制缺陷，理由是该缺陷会引发董事会不必要的担忧并影响即将进行的融资。该审计经理最恰当的做法是什么？",
-    "stemEn": "During an exit conference for a revenue recognition assurance engagement, the CFO strongly demands that the internal audit manager remove a high-risk control deficiency, arguing it will alarm the board and jeopardize upcoming financing. What is the MOST appropriate action for the internal audit manager?",
+    "stemZh": "收入确认审计接近结束。财务总监要求审计经理删除一项证据充分的高风险控制缺陷，理由是可能令董事会担忧并影响即将进行的融资。经理应如何回应？",
+    "stemEn": "At the close of a revenue recognition audit, the CFO asks the audit manager to remove a substantiated high-risk control finding because it might concern the board and jeopardize financing. How should the manager respond?",
     "options": [
       {
         "zh": "同意暂时删除该发现，改为在下一年度审计计划中再行核查。",
         "en": "Agree to remove the finding temporarily and re-examine the issue in next year's audit plan."
       },
       {
-        "zh": "坚持保留有充分证据支持的发现，并向首席审计执行官（CAE）报告CFO的施压行为。",
-        "en": "Retain the well-supported finding and report the CFO's pressure to the chief audit executive (CAE)."
+        "zh": "保留证据充分的高风险发现，并向首席审计执行官报告财务总监施压的情况。",
+        "en": "Retain the substantiated high-risk finding and report the pressure from the finance chief to the CAE."
       },
       {
         "zh": "将高风险评级下调为低风险提示，以平衡融资需求与内部审计职责。",
@@ -2712,8 +2713,8 @@
     "stemEn": "Facing a tight engagement deadline, a senior internal auditor instructs a junior auditor to mark the final five untested procurement samples as 'no exceptions' because the first 25 samples were clean. If the junior auditor complies, which requirement is MOST directly violated?",
     "options": [
       {
-        "zh": "准则5.2关于在传输和存储过程中加密保护审计信息的要求。",
-        "en": "Standard 5.2 regarding encrypting audit information during transmission and storage."
+        "zh": "准则 5.2 关于防止未经授权取用审计资料的要求。",
+        "en": "Standard 5.2 on protecting information against unauthorized access during engagements."
       },
       {
         "zh": "准则3.2关于持续参加职业教育以更新专业技能的要求。",
@@ -2724,14 +2725,14 @@
         "en": "Standard 1.1 regarding performing work honestly and not making false or misleading records."
       },
       {
-        "zh": "准则2.2关于在接管新部门后12个月内回避确认业务的要求。",
-        "en": "Standard 2.2 regarding refraining from assurance over prior responsibilities for 12 months."
+        "zh": "准则 2.2 关于回避对过去十二个月内曾负责的业务提供确认的要求。",
+        "en": "Standard 2.2 on avoiding assurance over activities managed within the previous 12 months."
       }
     ],
     "answer": 2,
     "explanationZh": "对未实际执行的测试程序签字确认并记录“未发现例外”，属于故意制造虚假和误导性工作底稿，直接违反GIAS准则1.1（诚实与职业勇气）。无论时间多紧迫或前序样本结果如何，都不得虚报已完成的工作。",
     "whyWrongZh": [
-      "A 错误：题干涉及伪造测试结果而非信息加密或泄露，与准则5.2无关。",
+      "个案涉及记录失实，未见未经授权取用资料。",
       "B 错误：该行为是明显的道德诚信违规，而非持续职业发展不足。",
       "C 正确：虚假标记未测试样本属于故意作出虚假、误导性陈述，直接违反准则1.1。",
       "D 错误：题干未涉及审计师过去12个月的运营职责或自我复核冲突。"
@@ -2749,23 +2750,23 @@
         "en": "Requiring all internal auditors to obtain auditee manager written consent before issuing unfavorable conclusions."
       },
       {
-        "zh": "禁止初级内部审计师在业务过程中向管理层提出质疑或表达反对意见。",
-        "en": "Prohibiting junior internal auditors from questioning management or expressing opposing views during engagements."
+        "zh": "为减轻审计师的压力，规定所有质疑均由合规部门代为提出。",
+        "en": "To relieve pressure on auditors, require compliance to raise every challenge on their behalf."
       },
       {
         "zh": "将审计团队的绩效奖金直接与被审计部门对报告的满意度评分挂钩。",
         "en": "Tying audit team performance bonuses directly to auditee satisfaction ratings of audit reports."
       },
       {
-        "zh": "营造并维护支持性的工作环境，使内部审计师敢于表达合法且基于证据的有利或不利结果。",
-        "en": "Maintaining a supportive work environment where internal auditors feel supported when expressing legitimate, evidence-based favorable or unfavorable results."
+        "zh": "营造支持审计师如实沟通有据可查的正面及负面结果的环境。",
+        "en": "Support auditors in reporting legitimate, evidence-based results, whether positive or negative."
       }
     ],
     "answer": 3,
     "explanationZh": "GIAS准则1.1明确要求，首席审计执行官必须维护一种支持性的工作环境，让内部审计师在沟通合法、以证据为基础的业务结果（无论对管理层有利还是不利）时感到获得支持，从而勇于坚持真相。",
     "whyWrongZh": [
       "A 错误：要求被审计部门同意才能出具不利结论会严重损害独立性与诚实沟通。",
-      "B 错误：所有层级的内部审计师都应保持职业怀疑并以尊重的方式提出合理质疑。",
+      "统交另一部门代言会限制审计师提出证据和质疑，未能营造敢于表达的环境。",
       "C 错误：将奖金与被审计部门满意度直接挂钩会诱使审计师迎合管理层、削弱职业勇气与客观性。",
       "D 正确：CAE有责任建立支持性工作环境，保障审计师自由且负责任地表达基于证据的审计结果。"
     ],
@@ -2782,8 +2783,8 @@
         "en": "Exclude the matter from audit findings because it is not illegal and avoid interfering with operations."
       },
       {
-        "zh": "记录该项违背组织道德期望的行为，并依据内部审计方法论向适当层级报告。",
-        "en": "Document the conduct contrary to organizational ethical expectations and report it through appropriate channels."
+        "zh": "记录有关行为，并按内审方法向适当层级报告违反道德政策的情况。",
+        "en": "Document the breach of ethics policy and report it through the designated audit channels."
       },
       {
         "zh": "直接向当地市场监管部门匿名举报该销售团队的不当营销做法。",
@@ -2811,8 +2812,8 @@
     "stemEn": "A chief audit executive (CAE) confirms ongoing illegal pollutant discharges during an environmental compliance assurance engagement. Citing a pending IPO, the CEO instructs the CAE in writing to omit the matter from all audit reports and not inform the board. What is the MOST appropriate action for the CAE?",
     "options": [
       {
-        "zh": "拒绝隐瞒该违法事实，立即向董事会报告并与法律顾问评估法定披露义务。",
-        "en": "Refuse to conceal the violation, report it promptly to the board, and consult legal counsel on statutory disclosure duties."
+        "zh": "向董事会报告排污违规及总裁干预的情况，并咨询法律顾问以确定对外披露责任。",
+        "en": "Report the violation and interference to the board and consult legal counsel on external reporting obligations."
       },
       {
         "zh": "服从总裁的书面指示，并将该指示归档以证明责任完全归属高级管理层。",
@@ -2856,7 +2857,7 @@
         "en": "Documenting differing viewpoints with the auditee regarding a complex accounting estimate in workpapers."
       },
       {
-        "zh": "在尚未通过全部考试的情况下，于个人简历和业务提案中声称已获得CIA资格。",
+        "zh": "尚未通过全部考试，却在履历及业务提案中声称已获 CIA 资格。",
         "en": "Claiming to hold the CIA designation on a resume and engagement proposal before passing all exams."
       }
     ],
@@ -2885,8 +2886,8 @@
         "en": "This is merely an HR administrative matter and does not represent an internal audit ethics violation."
       },
       {
-        "zh": "这属于违法及损害组织与职业声誉的行为，严重违反准则1.3（合法与道德行为）。",
-        "en": "This is an illegal and discreditable act harming the organization and profession, violating Standard 1.3."
+        "zh": "故意虚报费用有损组织和职业声誉，违反准则 1.3 的道德要求。",
+        "en": "Intentionally overstating expenses discredits internal auditing and violates Standard 1.3 on ethical behavior."
       },
       {
         "zh": "只要审计师随后退还多报销的款项，即可视为已完全符合原则1的诚信要求。",
@@ -2894,11 +2895,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "GIAS准则1.3要求内部审计师在所有情境下保持合法与道德行为，不得从事任何违法、损害组织或其员工利益或有损内部审计职业声誉的活动。故意虚报差旅费属于职务侵占/舞弊行为，严重违背准则1.3与原则1。",
+    "explanationZh": "故意夸大费用骗取款项本身已违反诚信及准则 1.3。即使审计结论无误，仍属有损组织及内部审计专业的行为。具体法律责任视当地法律而定。",
     "whyWrongZh": [
       "A 错误：GIAS第二领域的道德要求适用于内部审计师的全部职业及相关行为，不以审计结论是否准确为限。",
       "B 错误：故意虚报发票属于舞弊和违法失德行为，绝不仅是行政小问题。",
-      "C 正确：虚增报销属于违法且损害组织与职业声誉的行为，直接违反准则1.3。",
+      "故意夸大费用骗取款项本身已违反诚信及准则 1.3。即使审计结论无误，仍属有损组织及内部审计专业的行为。具体法律责任视当地法律而定。",
       "D 错误：事后退款无法消除故意舞弊已经造成的严重诚信违背。"
     ],
     "topicId": "1B1"
@@ -2910,12 +2911,12 @@
     "stemEn": "While auditing vendor bidding, an internal auditor finds an undisclosed relationship between the procurement director and the winning vendor, with prices far above market. The audit manager hints that the director is close to executives and suggests softening the wording into a minor recommendation. What should the auditor do?",
     "options": [
       {
-        "zh": "以客观证据为基础坚持准确表述风险与发现，并按内部升级机制向首席审计执行官（CAE）反映。",
+        "zh": "按证据准确表述发现及风险，并循既定程序向首席审计执行官反映。",
         "en": "Insist on accurately stating the risk and finding based on objective evidence, and escalate to the CAE."
       },
       {
-        "zh": "尊重审计经理的督导权威，按要求淡化措辞以维护内部审计团队内部和谐。",
-        "en": "Defer to the audit manager's supervisory authority and soften the wording to preserve team harmony."
+        "zh": "按经理的建议列作一般改进事项，另在底稿中保留完整记录。",
+        "en": "Use the suggested advisory wording but retain the full details in the working papers."
       },
       {
         "zh": "自行向全体采购部门员工群发邮件揭露该关联交易，迫使管理层立即处理。",
@@ -2930,7 +2931,7 @@
     "explanationZh": "未披露的关联交易与明显偏高价格属于重大舞弊红旗与高风险问题。人为淡化措辞会误导报告使用者，违反准则1.1（诚实与职业勇气）与准则1.2。当直接主管施加不当压力时，审计师应坚持客观事实并向CAE升级。",
     "whyWrongZh": [
       "A 正确：坚持基于证据的准确表述并向CAE升级，既体现了职业勇气又遵循了合规的内部升级程序。",
-      "B 错误：督导权威不能用于掩盖或淡化重大风险，盲目服从会违反准则1.1的诚实要求。",
+      "底稿保留事实不能弥补对外沟通低估风险的缺陷。",
       "C 错误：向无关员工群发敏感舞弊线索会违反保密原则（原则5），并可能破坏后续调查。",
       "D 错误：撤回工作底稿属于故意隐瞒证据和重大发现，严重违反原则1。"
     ],
@@ -2939,33 +2940,33 @@
   {
     "id": "1B1-10",
     "difficulty": 2,
-    "stemZh": "在开展数据合规确认业务时，一名内部审计师证实公司在一周前发生客户个人信息泄露事件，但管理层尚未按适用数据保护法规在法定时限内向监管机构报告。内部审计师首先应采取哪项行动？",
-    "stemEn": "During a data compliance assurance engagement, an internal auditor confirms a customer data breach occurred a week ago, and management has not notified regulators within the statutory deadline. What is the internal auditor's FIRST appropriate action?",
+    "stemZh": "审计师证实公司发生客户资料外泄，管理层已错过向监管机构通报的法定期限。审计师个人并无法定直接通报责任。审计师首先应怎样处理？",
+    "stemEn": "An auditor verifies a customer data breach and finds management has missed a statutory reporting deadline. The auditor has no personal duty to notify the regulator directly. What should the auditor do FIRST?",
     "options": [
       {
         "zh": "立即以个人名义致电外部监管机构举报公司的违规行为。",
         "en": "Immediately call the external regulator personally to report the company's noncompliance."
       },
       {
-        "zh": "迅速向首席审计执行官（CAE）报告该已证实的违规事项，以便协同法律顾问、高级管理层和董事会确定处理与法定披露步骤。",
-        "en": "Promptly report the confirmed violation to the CAE so legal counsel, senior management, and the board can determine remediation and legal disclosure steps."
+        "zh": "立即按内部升级程序向首席审计执行官报告外泄及逾期申报的事实。",
+        "en": "Promptly report the breach and missed filing deadline to the CAE via the internal escalation process."
       },
       {
         "zh": "等待该业务全部现场测试完成并在两个月后随最终报告一并提交。",
         "en": "Wait until all fieldwork finishes and include the issue in the final engagement report two months later."
       },
       {
-        "zh": "要求IT部门立即删除泄露日志，以防止公司在监管检查中面临高额罚款。",
-        "en": "Instruct the IT department to delete breach logs immediately to prevent heavy regulatory fines."
+        "zh": "由审计师代表公司起草并签发逾期申报，再通知数据保护负责人。",
+        "en": "Sign and submit the late filing for the company, then advise the privacy officer."
       }
     ],
     "answer": 1,
-    "explanationZh": "根据GIAS准则1.3（合法与道德行为）以及沟通及时性要求，内部审计师发现已证实的重大法律法规违规时，第一步应及时向CAE报告，由CAE启动与法律顾问、高级管理层及董事会的升级沟通，确保依法履行报告与补救义务。",
+    "explanationZh": "已经逾期，需及时按内审既定渠道向主管报告，启动法律及治理层面的跟进。准则 1.3 要求遵守适用法律、法规和规定的报告程序，若法律要求直接申报则须遵照。",
     "whyWrongZh": [
       "A 错误：未经内部升级至CAE和法律顾问评估法定程序与授权即自行对外举报，可能违反保密与职责分工。",
-      "B 正确：及时向CAE报告并通过恰当治理与法律渠道评估法定披露义务，是合法、审慎且符合准则1.3的首选行动。",
+      "已经逾期，需及时按内审既定渠道向主管报告，启动法律及治理层面的跟进。准则 1.3 要求遵守适用法律、法规和规定的报告程序，若法律要求直接申报则须遵照。",
       "C 错误：已超过法定时限的重大合规违规具有高度紧迫性，拖延至最终报告才披露会扩大法律与声誉损害。",
-      "D 错误：指示销毁日志构成协助违法与妨碍执法，严重违反准则1.2和1.3。"
+      "代管理层向外申报并非审计师在此情境下的权限或职责。"
     ],
     "topicId": "1B1"
   },
@@ -2980,8 +2981,8 @@
         "en": "Individual objectivity applies only to assurance engagements, whereas organizational independence applies only to advisory engagements."
       },
       {
-        "zh": "个人客观性是指内部审计师不偏不倚的心态，而组织独立性是指内部审计职能免受影响其履职的组织条件限制。",
-        "en": "Individual objectivity is an auditor's unbiased mental attitude, whereas organizational independence is the function's freedom from conditions threatening unbiased performance."
+        "zh": "个人客观性是审计师不偏不倚的心态，组织独立性是内审职能免受妨碍履职的制约。",
+        "en": "Objectivity means maintaining an impartial mindset. Independence means freedom from conditions that obstruct internal audit’s responsibilities."
       },
       {
         "zh": "个人客观性由董事会通过内部审计章程授予，而组织独立性由审计师个人通过签署年度声明实现。",
@@ -3017,8 +3018,8 @@
         "en": "The auditor may independently perform the assurance engagement as long as fairness is declared in the workpapers."
       },
       {
-        "zh": "因该审计师在过去12个月内对被审计活动负有职责，存在自我复核威胁，推定其客观性受损。",
-        "en": "Objectivity is presumed impaired due to a self-review threat because the auditor had responsibility for the activity within the past 12 months."
+        "zh": "审计师过去十二个月内负责该流程，对其提供确认涉及自我复核，推定客观性受损。",
+        "en": "Objectivity is presumed impaired because the auditor was responsible for that activity in the last 12 months."
       },
       {
         "zh": "只有在证实该审计师曾犯下舞弊或重大差错时，才认定其客观性受损。",
@@ -3054,8 +3055,8 @@
         "en": "Internal auditors may perform advisory engagements over prior responsibilities only after formal board waiver approval."
       },
       {
-        "zh": "该审计师可就曾负责的运营提供咨询服务，但必须在接受业务前向提出请求的委托方披露潜在客观性受损。",
-        "en": "The auditor may provide advisory services relating to prior operations, provided potential impairments to objectivity are disclosed to the requesting party before acceptance."
+        "zh": "可就过往职责提供咨询，但须在接受业务前向请求服务的一方披露潜在的客观性损害。",
+        "en": "Advisory work is possible if the auditor discloses any potential impairment to the requesting party before acceptance."
       }
     ],
     "answer": 3,
@@ -3075,8 +3076,8 @@
     "stemEn": "During a pre-implementation advisory engagement for a new ERP system, an internal auditor reviewed proposed segregation-of-duties designs and recommended control standards without configuring the system, drafting procedures, or making go-live decisions. Six months after go-live, the CAE plans to assign this auditor to an ERP access-control assurance audit. Which assessment is MOST accurate?",
     "options": [
       {
-        "zh": "该审计师的客观性未受损，因为仅在实施前复核控制设计并提出控制标准建议不构成承担管理职责。",
-        "en": "Objectivity is not impaired because recommending control standards and reviewing designs pre-implementation does not constitute management responsibility."
+        "zh": "须确认先前咨询性质不妨碍客观性，并在分派人员时管理个别客观性风险。",
+        "en": "The CAE must assess the nature of the advice for impairment and manage objectivity when assigning staff."
       },
       {
         "zh": "该审计师的客观性推定受损，因为凡参与过系统上线前咨询业务的审计师在12个月内均不得审计该系统。",
@@ -3092,9 +3093,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "在GIAS下，内部审计师在系统实施前复核控制设计、建议控制标准，只要没有越界承担管理层职责（如亲自编写运营程序、配置系统或作出管理决策），就不会损害其后续对该系统开展确认业务时的客观性。",
+    "explanationZh": "建议控制标准没有直接承担营运责任，故不自动触发十二个月的推定。按 2.2，首席审计执行官仍须确认先前咨询的性质不会损害客观性，并在分派资源时处理个人客观性风险。",
     "whyWrongZh": [
-      "A 正确：推荐控制标准与前置复核设计属于合规的咨询角色，未代行管理职责，不引发自我复核受损。",
+      "建议控制标准没有直接承担营运责任，故不自动触发十二个月的推定。按 2.2，首席审计执行官仍须确认先前咨询的性质不会损害客观性，并在分派资源时处理个人客观性风险。",
       "B 错误：12个月推定受损适用于曾对运营活动负有管理或执行职责的情形，而非正当的咨询建议。",
       "C 错误：提出控制标准建议与管理层负责设计、实施和运行控制有本质区别。",
       "D 错误：若客观性未受损，审计师可以执行相应范围的确认业务，不存在仅限“有限确认”的准则规定。"
@@ -3145,7 +3146,7 @@
         "en": "No conflict of interest or objectivity impairment exists as long as that vendor does not win the bid."
       },
       {
-        "zh": "该亲属关系构成了至少在形式上（甚至事实上）的利益冲突，损害了个人客观性。",
+        "zh": "即使审计师自认公正，亲属关系至少会令人合理怀疑其客观性。",
         "en": "The family relationship creates a conflict of interest impairing objectivity in appearance, if not also in fact."
       },
       {
@@ -3174,16 +3175,16 @@
     "stemEn": "To improve performance alignment, senior management proposes linking 30% of each internal auditor's annual bonus directly to the revenue target achievement of the business units they audit. From an objectivity perspective, what is the core flaw in this proposal?",
     "options": [
       {
-        "zh": "它制造了经济利益冲突，可能诱使审计师回避报告会下调部门收入或影响目标达成的控制缺陷与错报。",
-        "en": "It creates a financial conflict of interest that may deter auditors from reporting control flaws or misstatements that reduce unit revenue."
+        "zh": "奖金与客户业绩挂钩，可能使审计师不愿揭示会调低营收的错报。",
+        "en": "A financial interest in the unit’s performance may deter auditors from reporting overstated revenue."
       },
       {
-        "zh": "它会导致内部审计师在业务规划阶段无法获取被审计部门的财务数据。",
-        "en": "It prevents internal auditors from accessing the auditee's financial data during engagement planning."
+        "zh": "绩效奖金会令内部审计职能失去对年度审计计划的最终批准权。",
+        "en": "A performance bonus takes away internal audit’s final authority to approve its annual audit plan."
       },
       {
-        "zh": "它会使内部审计师难以满足准则3.2关于持续职业发展（CPD）的培训要求。",
-        "en": "It makes it difficult for internal auditors to meet continuing professional development (CPD) requirements under Standard 3.2."
+        "zh": "薪酬按营收浮动会改变被审计单位对补救措施的责任归属。",
+        "en": "Variable pay linked to revenue transfers responsibility for corrective actions away from the audited unit."
       },
       {
         "zh": "只要将奖金挂钩比例控制在30%以内，该方案就不会对个人客观性产生实质影响。",
@@ -3194,8 +3195,8 @@
     "explanationZh": "当内部审计师的个人薪酬或奖金与被审计业务部门的财务或运营结果直接挂钩时，会产生严重的财务利益冲突。如果报告提前确认收入或重大控制缺陷将导致被审计部门业绩下滑进而减少审计师自身奖金，审计师的公正判断在事实和形式上均会受到损害。",
     "whyWrongZh": [
       "A 正确：奖金与被审计部门业绩绑定会产生明显的自身财务利益冲突，损害审计判断的客观性。",
-      "B 错误：该薪酬结构不会限制数据访问权限，其核心危害在于扭曲审计师的公正动机。",
-      "C 错误：该问题与持续职业发展（CPD）无直接关系。",
+      "批准内审计划的权限原本属于董事会，奖金方案直接影响的是个人动机。",
+      "薪酬安排不改变管理层对补救措施的责任。",
       "D 错误：30%的年度奖金属于重大个人经济利益，且任何与被审计单位业绩直接挂钩的激励都会制造利益冲突风险。"
     ],
     "topicId": "1B2"
@@ -3220,7 +3221,7 @@
       },
       {
         "zh": "审计师被指派审计外包物流合同的定价合规性，同时其个人私下持有该物流服务商15%的合伙股权。",
-        "en": "The auditor is assigned to audit pricing compliance for an outsourced logistics contract while privately holding a 15% partnership stake in that logistics provider."
+        "en": "The auditor reviewing pricing compliance under a logistics contract personally owns a 15% partnership interest in the service provider."
       }
     ],
     "answer": 3,
@@ -3248,12 +3249,12 @@
         "en": "Because the auditor best understands the design intent, assigning them maximizes accuracy and efficiency."
       },
       {
-        "zh": "该审计师在过去12个月内承担了起草与实施运营规程的职责，对其开展确认业务存在自我复核威胁，客观性推定受损。",
-        "en": "Because the auditor drafted and implemented the operational procedures within the past 12 months, performing assurance creates a self-review threat and objectivity is presumed impaired."
+        "zh": "过去十二个月内实际负责制定和实施该规程，故对其提供确认时推定客观性受损。",
+        "en": "Implementing the procedures in the past 12 months creates a presumption of impaired objectivity for this review."
       },
       {
-        "zh": "只有当新规程是由该审计师与外部律师共同起草时，才会引发客观性受损。",
-        "en": "Objectivity is impaired only if the auditor co-drafted the procedures with external legal counsel."
+        "zh": "借调结束后由合规总监接手该规程，审计师便可立即负责相关确认业务。",
+        "en": "When the compliance director takes over the procedures, the auditor may immediately lead the assurance work."
       }
     ],
     "answer": 2,
@@ -3262,7 +3263,7 @@
       "A 错误：临时借调承担实际规程起草与落地职责同样属于对活动负有职责，且距今未满12个月。",
       "B 错误：效率不能以牺牲客观性为代价，自我复核反而会阻碍审计师客观发现自身所写规程的设计缺陷。",
       "C 正确：准确识别了借调承担第二道线运营实施职责在12个月内引发的自我复核受损。",
-      "D 错误：是否与外部律师合作并不改变审计师本人亲自起草和实施规程这一事实。"
+      "移交结束当前责任，不消除过去十二个月内曾负责的事实。"
     ],
     "topicId": "1B2"
   },
@@ -3335,8 +3336,8 @@
   {
     "id": "1B3-02",
     "difficulty": 2,
-    "stemZh": "一名内部审计师7个月前刚从薪酬管理部门调入内部审计职能。即将启动的年度薪酬流程确认业务原计划指派该审计师参与，而内部审计团队内另有三名具备薪酬审计胜任能力且无过往薪酬部门履历的审计师。CAE最恰当的缓解措施是什么？",
-    "stemEn": "An internal auditor transferred from the payroll department seven months ago and was tentatively scheduled for the annual payroll assurance audit. Three other competent auditors on the team have no prior payroll responsibilities. What is the MOST appropriate mitigation for the CAE?",
+    "stemZh": "一名审计师七个月前仍负责公司薪酬流程。首席审计执行官原计划派他参加该流程的年度确认业务，团队中另有三名胜任且与该流程无利益冲突的审计师。最适当的应对措施是什么？",
+    "stemEn": "An auditor was responsible for payroll operations seven months ago and is scheduled for an assurance engagement on that process. Three other qualified auditors without conflicts are available. What is the MOST appropriate response?",
     "options": [
       {
         "zh": "将该薪酬确认业务重新指派给团队中其他具备胜任能力且保持客观的内部审计师。",
@@ -3376,8 +3377,8 @@
         "en": "Continue completing the remaining testing while making sure not to share audit details with the spouse."
       },
       {
-        "zh": "立即向CAE披露该新出现的利益冲突，以便重新指派其他客观审计师接手并复核其已完成工作。",
-        "en": "Promptly disclose the new conflict of interest to the CAE so an objective auditor can take over and review completed work."
+        "zh": "立即向首席审计执行官披露关系，以便考虑调整分工及复核已完成的测试。",
+        "en": "Promptly disclose the conflict to the CAE for possible reassignment and review of completed testing."
       },
       {
         "zh": "仅将配偶所在的该供应商从测试样本中剔除，继续审计其余供应商并隐去变更原因。",
@@ -3417,8 +3418,8 @@
         "en": "Have the staff auditor conduct fieldwork while the group CFO supervises the audit."
       },
       {
-        "zh": "将该确认业务的执行外包给具备胜任能力且独立的外部服务提供商，并由其向董事会报告结果。",
-        "en": "Outsource performance of the assurance engagement to a competent, independent external provider reporting results to the board."
+        "zh": "委托具备胜任能力的独立外部机构执行，并由其直接向董事会报告。",
+        "en": "Engage a competent independent provider to perform the review and report directly to the board."
       }
     ],
     "answer": 3,
@@ -3438,8 +3439,8 @@
     "stemEn": "The CAE's sister was recently appointed VP of Marketing. An assurance audit of marketing expenses is scheduled. Three experienced internal auditors with no ties to Marketing are available to perform fieldwork, and the board seeks a cost-effective safeguard. Which mitigation is MOST appropriate?",
     "options": [
       {
-        "zh": "CAE向董事会披露该利益冲突，并将该业务的督导与工作底稿复核外包给独立外部机构，最终报告直接呈报董事会。",
-        "en": "Have the CAE disclose the conflict to the board, outsource engagement supervision and workpaper review to an independent external party, and report directly to the board."
+        "zh": "向董事会披露，保留内审人员执行测试，委托独立外部人员督导并直接向董事会汇报。",
+        "en": "Disclose to the board and use an independent external supervisor reporting to it, with testing by internal staff."
       },
       {
         "zh": "允许CAE正常督导该项市场部审计业务，前提是CAE签署一份书面公正承诺书存档。",
@@ -3471,16 +3472,16 @@
     "stemEn": "Under GIAS Standard 2.3 (Disclosing Impairments to Objectivity), if a staff internal auditor identifies an impairment to their objectivity, and separately if the CAE identifies an impairment affecting the CAE, to whom should each disclose FIRST?",
     "options": [
       {
-        "zh": "普通审计师首先向被审计部门经理披露；CAE首先向外部审计师披露。",
-        "en": "The staff auditor discloses first to the auditee manager; the CAE discloses first to external auditors."
+        "zh": "审计师向被审计部门经理披露，首席审计执行官向外部审计师披露。",
+        "en": "Auditors report to the manager of the unit under review. The CAE reports to the external auditor."
       },
       {
         "zh": "普通审计师首先向董事会披露；CAE首先向首席执行官（CEO）披露。",
         "en": "The staff auditor discloses first to the board; the CAE discloses first to the CEO."
       },
       {
-        "zh": "普通审计师首先向首席审计执行官（CAE）披露；CAE首先向董事会披露。",
-        "en": "The staff auditor discloses first to the chief audit executive (CAE); the CAE discloses first to the board."
+        "zh": "审计师向首席审计执行官或指定督导披露，首席审计执行官向董事会披露。",
+        "en": "Auditors report to the CAE or a designated supervisor. The CAE reports to the board."
       },
       {
         "zh": "普通审计师首先向人力资源部披露；CAE首先向总法律顾问披露。",
@@ -3490,7 +3491,7 @@
     "answer": 2,
     "explanationZh": "根据GIAS准则2.3，内部审计师发现自身存在事实上或形式上的客观性受损时，应立即向首席审计执行官（CAE）或业务督导披露，由CAE采取重新指派等措施；而当受损涉及CAE本人时，CAE必须直接向功能汇报对象——董事会（或审计委员会）披露。",
     "whyWrongZh": [
-      "A 错误：普通审计师应向CAE汇报以便调整内部资源；CAE应向董事会而非外部审计师首选披露。",
+      "被审计部门及外部审计师都不是准则 2.3 为这两个角色规定的直接披露对象。",
       "B 错误：汇报层级颠倒，普通审计师通常先报CAE，CAE对董事会负有直接的功能问责关系。",
       "C 正确：完全符合准则2.3与内部审计治理层级规定的披露对象路径。",
       "D 错误：人力资源部和总法律顾问均非GIAS规定的客观性受损首要治理披露对象。"
@@ -3508,25 +3509,25 @@
         "en": "Discipline the audit manager internally without alarming the board or revisiting the issued report."
       },
       {
-        "zh": "在下一年度的例行质量保证自评报告中简要提及该事件，无需单独通知报告接收方。",
-        "en": "Mention the incident briefly in next year's routine QAIP self-assessment without separately notifying report recipients."
+        "zh": "记录事件，下次内部质量评估时才统一评估对报告可信性的影响。",
+        "en": "Record the matter and evaluate any effect on the report during the next internal quality assessment."
       },
       {
         "zh": "让该审计经理立刻抛售所持股份，并补签一份事后无偏见声明归入工作底稿。",
         "en": "Have the audit manager sell the shares immediately and add a retroactive impartiality statement to the workpapers."
       },
       {
-        "zh": "评估该受损对已发布业务结论可靠性的影响，向董事会、高级管理层和原报告接收方披露，并采取重审或撤回更正等补救措施。",
-        "en": "Assess the impact on the reliability of the engagement results, disclose the impairment to the board, senior management, and report recipients, and take corrective action such as re-performing or retracting the results."
+        "zh": "评估对已发布结论可信性的影响，与受影响方讨论并确定独立复核或更正等措施。",
+        "en": "Assess the impact on the credibility of the issued findings and discuss remedies with affected stakeholders."
       }
     ],
     "answer": 3,
-    "explanationZh": "根据GIAS准则2.3（披露客观性受损）以及准则11.4（错误与遗漏），如果在业务完成后发现未披露的客观性受损，且影响了业务结果的可靠性，CAE必须立即评估其影响，与高级管理层和董事会讨论，向所有原报告接收方充分披露，并决定是否撤回原报告或安排独立复审。",
+    "explanationZh": "按 2.3，只要影响实际或外界认为的可靠性，首席审计执行官就须与适当的管理层、董事会或其他受影响者讨论并决定补救。若原最终沟通确有重大错误或遗漏，才按 11.4 及时向全部原接收人发出更正。",
     "whyWrongZh": [
       "A 错误：仅内部处分而不评估和披露受污染的报告结论，会让依赖该报告的利益相关者继续依据不可靠结论决策。",
-      "B 错误：拖延至下一年度且不通知原报告接收方，违反及时披露与更正重大错误的要求。",
+      "可能已有决策依赖该报告，延至下一周期会耽误评估和处理。",
       "C 错误：事后抛售股份和补签声明无法消除审计执行期间已发生的严重利益冲突。",
-      "D 正确：评估影响、向董事会/管理层/原接收方披露并启动补救或复审，完全符合准则2.3与11.4。"
+      "按 2.3，只要影响实际或外界认为的可靠性，首席审计执行官就须与适当的管理层、董事会或其他受影响者讨论并决定补救。若原最终沟通确有重大错误或遗漏，才按 11.4 及时向全部原接收人发出更正。"
     ],
     "topicId": "1B3"
   },
@@ -3541,8 +3542,8 @@
         "en": "Accept the invitation because the company employee handbook overrides general internal audit principles."
       },
       {
-        "zh": "礼貌拒绝该邀请，因为在业务期间接受被审查供应商赞助的高额款待会损害或被推定损害客观性。",
-        "en": "Politely decline the invitation because accepting lavish vendor-sponsored hospitality during an active engagement impairs or appears to impair objectivity."
+        "zh": "拒绝邀请，受审供应商支付的高额款待足以令外界合理质疑审计师的客观性。",
+        "en": "Decline because substantial hospitality from a vendor under review could appear to impair objectivity."
       },
       {
         "zh": "先接受邀请参加活动，随后在审计最终报告的附录中披露本次度假行程。",
@@ -3599,12 +3600,12 @@
   {
     "id": "1B3-10",
     "difficulty": 3,
-    "stemZh": "某内部审计师在6个月前曾负责公司客户服务中心的流程运营。现客服总监请求该审计师开展一项专项咨询业务，协助梳理新客服系统的服务水平指标。若CAE经评估后同意由该审计师承接此咨询业务，根据准则2.3，哪项措施是强制要求？",
-    "stemEn": "An internal auditor managed customer service center operations six months ago. The customer service director now requests that this auditor perform an advisory engagement to refine KPIs for a new service system. If the CAE approves this advisory assignment, which action is REQUIRED under Standard 2.3?",
+    "stemZh": "一名审计师半年前仍负责客户服务中心的日常营运。客服总监现邀请他提供咨询，协助拟定新系统的服务水平指标。首席审计执行官认为他可以参与。按准则 2.2，还须履行哪项要求？",
+    "stemEn": "An auditor managed customer service operations six months ago. The director of customer service now asks the auditor to advise on service-level metrics for a new system. The CAE considers the assignment feasible. What else does Standard 2.2 require?",
     "options": [
       {
-        "zh": "在接受该咨询业务前，向提出请求的客服总监等恰当对象清晰披露该审计师潜在的客观性受损情况。",
-        "en": "Clearly disclose the auditor's potential objectivity impairment to the requesting party before accepting the advisory engagement."
+        "zh": "在接受咨询业务前，向提出请求的客服总监清楚披露该审计师过往职责带来的潜在客观性损害。",
+        "en": "Before accepting, disclose any potential impairment arising from the prior duties to the director who requested advice."
       },
       {
         "zh": "只要将业务定性为咨询服务而非确认服务，即免除一切与客观性受损相关的披露要求。",
@@ -3620,14 +3621,15 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "GIAS允许内部审计师针对曾负有职责的运营提供咨询服务（advisory services），但准则2.2和2.3明确要求：若存在潜在的客观性受损（无论事实上还是形式上），必须**在接受业务前**向委托方（请求咨询服务的一方）清晰披露受损详情，使其在充分知情的前提下作出决定。",
+    "explanationZh": "准则 2.2 专门规定，若为曾负责的活动提供咨询，须在接受业务前向请求服务的一方披露潜在的客观性损害。只通知内审主管不能替代对委托方的披露。",
     "whyWrongZh": [
-      "A 正确：针对过往曾负责领域的咨询服务，在接受前向委托方披露潜在客观性受损是准则2.3的强制要求。",
+      "准则 2.2 专门规定，若为曾负责的活动提供咨询，须在接受业务前向请求服务的一方披露潜在的客观性损害。只通知内审主管不能替代对委托方的披露。",
       "B 错误：咨询服务同样受原则2约束，并未豁免客观性披露义务。",
       "C 错误：咨询服务本身不提供确认结论，且受损审计师更不得对其曾负责领域出具确认性结论。",
       "D 错误：披露必须在接受业务之前进行，而非事后延迟决定。"
     ],
-    "topicId": "1B3"
+    "topicId": "1B3",
+    "ref": "2.2"
   },
   {
     "id": "1B4-01",
@@ -3648,8 +3650,8 @@
         "en": "Internal auditors need only financial audit knowledge, leaving IT and Standards knowledge entirely to external consultants."
       },
       {
-        "zh": "内部审计师只能承接其具备或能够获取必要胜任能力的服务，且内部审计职能整体须拥有或取得履职所需的全部能力。",
-        "en": "Internal auditors must engage only in services for which they have or can attain necessary competencies, and the IA function collectively must possess or obtain them."
+        "zh": "个人须具备或能取得所承接服务的能力，内审职能整体亦须具备或取得履职所需能力。",
+        "en": "An auditor must have or be able to obtain the skills for accepted work, and the function collectively must cover its mandate."
       }
     ],
     "answer": 3,
@@ -3669,29 +3671,29 @@
     "stemEn": "A manufacturer acquired a subsidiary with a complex defined-benefit pension actuarial model, and the board requested a one-time assurance audit of the valuation. No internal auditor has actuarial expertise, and no similar audits are expected in the next five years. What is the MOST cost-effective way for the CAE to obtain the required competency?",
     "options": [
       {
-        "zh": "资助一名现有初级审计师攻读为期三年的精算硕士学位，待其毕业后再启动该专项审计。",
-        "en": "Sponsor a junior auditor for a three-year actuarial master's degree and delay the engagement until graduation."
+        "zh": "安排内部财务审计师修读精算课程，再将专项估值审计推迟到培训完成后。",
+        "en": "Enroll a financial auditor in actuarial training and defer this special valuation review until training is complete."
       },
       {
-        "zh": "通过联合审计或外包采购一名具备资质且独立的外部精算专家，同时由内部审计团队实施恰当督导并评价其工作。",
-        "en": "Procure or co-source a qualified, independent external actuarial specialist while internal audit oversees and evaluates the specialist's work."
+        "zh": "为本次业务聘用独立合资格精算师，内审团队督导并评价专家的工作。",
+        "en": "Engage a qualified independent actuary for this review, with audit supervision and evaluation of the work."
       },
       {
         "zh": "新招聘一名全职高级精算师加入内部审计部门，以便随时应对未来可能出现的偶然需求。",
         "en": "Hire a full-time senior actuary into the internal audit function in case occasional needs arise in the future."
       },
       {
-        "zh": "安排现有财务审计师依靠通用互联网文章自学两天后直接复核该复杂精算模型。",
-        "en": "Have existing financial auditors read general online articles for two days and review the complex model themselves."
+        "zh": "借调该子公司负责建立和运行估值模型的精算师来主持独立复核。",
+        "en": "Second the subsidiary actuary who developed and operates the pension valuation model to lead its independent review."
       }
     ],
     "answer": 1,
     "explanationZh": "面对一次性、高度专业化且短期内无重复需求的技能缺口，聘请合格且独立的外部主题专家（联合审计/外包采购）是最符合成本效益与准则3.1/13.5要求的方案，同时内部审计职能须履行对外部专家的客观性评估与督导职责。",
     "whyWrongZh": [
-      "A 错误：等待三年严重违背审计及时性，且为一次性需求投入长期学历培养不具成本效益。",
+      "专门培训所需时间长，难以及时满足一次性的复杂估值需求。",
       "B 正确：对一次性高度专业化需求采用外部采购并做好内部督导与评价，兼顾了胜任能力、及时性与成本效益。",
       "C 错误：为五年一次的低频需求招聘高薪全职专家会造成严重的人力资源浪费。",
-      "D 错误：短期粗略自学不足以胜任复杂精算估值审核，强行执行违反准则3.1与职业审慎要求。"
+      "由模型负责人验证本人工作会带来自我复核风险。"
     ],
     "topicId": "1B4"
   },
@@ -3702,29 +3704,29 @@
     "stemEn": "When presenting complex cybersecurity assurance findings to a non-technical audit committee of the board, which approach BEST demonstrates strong written and verbal communication skills?",
     "options": [
       {
-        "zh": "将技术漏洞转化为清晰的业务风险影响、简明的执行摘要以及按优先级排序的可行整改建议。",
-        "en": "Translate technical vulnerabilities into clear business risk impacts, a concise executive summary, and prioritized actionable recommendations."
+        "zh": "用简明的执行摘要解释技术漏洞对业务的影响，并按风险优先次序提出可行的改善建议。",
+        "en": "Explain the business impact of the vulnerabilities in a concise summary and prioritize practical actions."
       },
       {
-        "zh": "在演示文稿中完整粘贴全部防火墙日志和代码级扫描报告，以展示审计证据的绝对详尽。",
-        "en": "Paste full firewall logs and code-level vulnerability scans into the slides to showcase exhaustive evidence."
+        "zh": "按受影响系统编排技术报告，附上扫描结果及修补指引，由委员自行决定先后次序。",
+        "en": "Present technical findings by system with scan results and remediation guidance so members can prioritize them."
       },
       {
-        "zh": "尽可能使用高深的信息安全专业缩写和底层协议术语，以彰显内部审计团队的技术权威性。",
-        "en": "Use dense cybersecurity acronyms and low-level protocol jargon to demonstrate the audit team's technical authority."
+        "zh": "以行业通用的漏洞严重程度评分为主，用技术术语表辅助委员理解每项风险。",
+        "en": "Lead with industry vulnerability scores and supply a glossary to help members interpret the technical risks."
       },
       {
-        "zh": "仅作两分钟的口头概述而不提供任何书面摘要材料，以避免董事在技术细节上提出追问。",
-        "en": "Deliver only a two-minute verbal overview without written summaries to prevent board members from asking detailed questions."
+        "zh": "用一页图表汇总各系统漏洞宗数，详细影响及处理次序留待技术团队另行处理。",
+        "en": "Summarize counts by system on one slide and leave impact analysis and prioritization to technical teams."
       }
     ],
     "answer": 0,
     "explanationZh": "有效的书面与口头沟通技能核心在于**以受众为导向（audience-appropriate）**。面向非技术背景的董事会成员，应避免堆砌晦涩技术行话和原始日志，而是提炼风险对组织战略与运营的实际影响，提供简明、结构化且具建设性的决策信息。",
     "whyWrongZh": [
       "A 正确：将技术语言准确转化为业务风险影响与简明要点，正是高效沟通技能的核心体现。",
-      "B 错误：堆砌海量原始技术日志会淹没重点，不利于董事会把握关键风险与治理决策。",
-      "C 错误：过度使用晦涩行话会制造沟通障碍，违背清晰沟通原则。",
-      "D 错误：回避书面汇报和董事追问有损沟通完整性与透明度。"
+      "系统层面的细节缺乏业务风险比较，不利于委员会确定优先事项。",
+      "技术分值无法单独说明特定业务面临的影响。",
+      "单看宗数会遗漏个别重大漏洞及其业务后果。"
     ],
     "topicId": "1B4"
   },
@@ -3764,8 +3766,8 @@
   {
     "id": "1B4-05",
     "difficulty": 2,
-    "stemZh": "某银行计划上线一款全新的生成式人工智能（Generative AI）客户服务聊天机器人，目前公司内部尚未制定针对生成式AI的治理政策。在开展前置审查前，负责该业务的内部审计师系统检索了最新人工智能监管法规、IIA专题要求（Topical Requirements）及权威行业安全基准，以构建评价标准。该过程主要运用了哪项技能？",
-    "stemEn": "A bank plans to launch a generative AI customer chatbot where no internal governance policy yet exists. Before the pre-implementation review, the assigned internal auditor reviews emerging AI regulations, IIA Topical Requirements, and industry security benchmarks to establish evaluation criteria. Which skill is primarily applied?",
+    "stemZh": "一家银行计划推出生成式人工智能客服，内部尚未制定相关政策。审计师检索适用法规，查证哪些 IIA 主题要求已生效且相关，并比较行业基准以提出评价标准。主要运用了哪项技能？",
+    "stemEn": "A bank plans a generative AI chatbot and lacks an internal policy. An auditor searches applicable regulations, checks which IIA Topical Requirements are effective and relevant, and compares industry benchmarks to propose evaluation criteria. Which skill is central?",
     "options": [
       {
         "zh": "说服与谈判技能（Persuasion and negotiation）。",
@@ -3805,12 +3807,12 @@
         "en": "Downgrade the finding from high to low risk and drop the timeline requirement to quickly gain cooperation."
       },
       {
-        "zh": "认真倾听运营效率顾虑，用客观证据阐明失控风险的财务与合规影响，共同探讨自动化或分级抽查等兼顾效率且能解决根因的行动计划。",
-        "en": "Listen actively to efficiency concerns, use objective evidence to demonstrate risk impact, and collaborate on a practical action plan—such as automated thresholds—that addresses the root cause."
+        "zh": "听取对发货效率的顾虑，以证据说明失控的影响，一起研究按风险分级或自动复核的可行性。",
+        "en": "Explore delivery concerns, explain the risk with evidence and discuss tiered or automated review options."
       },
       {
-        "zh": "立即中断沟通会议并告知运营副总裁，内部审计不接受任何异议且将直接向董事会告发其不配合。",
-        "en": "End the meeting immediately and warn the VP that internal audit accepts no objections and will report non-cooperation to the board."
+        "zh": "暂停对备选方案的讨论，将未能确定期限视为接受风险并直接提交董事会处理。",
+        "en": "Suspend discussions, treat the absence of a deadline as acceptance of risk, and take the matter to the board."
       },
       {
         "zh": "让运营副总裁自行重写该条审计发现的描述，只要其愿意在报告签收单上签字即可。",
@@ -3822,7 +3824,7 @@
     "whyWrongZh": [
       "A 错误：无客观依据地降级风险或放弃整改会损害客观性与诚信，不属于恰当谈判。",
       "B 正确：兼顾原则坚守与业务可行性，用证据说服并协作探索高效控制方案，是卓越说服与谈判技能的典范。",
-      "C 错误：采取对抗和威胁姿态会破坏沟通信任，应先充分沟通探讨可行方案，仅在真正无法解决不可接受风险时再按程序升级。",
+      "未订期限未必代表管理层接受超出容忍度的风险，还需沟通并寻求可行方案。",
       "D 错误：让被审计方改写审计发现会严重损害内部审计独立性与报告准确性。"
     ],
     "topicId": "1B4"
@@ -3842,8 +3844,8 @@
         "en": "Avoid asking tough questions during routine interactions to secure top scores on auditee satisfaction surveys."
       },
       {
-        "zh": "通过透明沟通、相互尊重和建设性协作赢得利益相关者信任，同时严格维护职业边界与个人客观性。",
-        "en": "Earn stakeholder trust through transparency, mutual respect, and constructive collaboration while strictly maintaining professional boundaries and objectivity."
+        "zh": "以坦诚沟通和相互尊重取得利益相关者的信任，在合作中维持专业界限及判断的客观性。",
+        "en": "Build trust through open communication and mutual respect while preserving professional boundaries and objectivity."
       },
       {
         "zh": "将审计发现提前私下透露给关系较好的部门员工，以换取对方在后续审计中的配合。",
@@ -3868,7 +3870,7 @@
     "options": [
       {
         "zh": "评估变革就绪度、沟通机制与培训控制的充分性，向管理层提供降低转型风险和促进平稳落地的建议。",
-        "en": "Evaluate change-readiness, stakeholder communication, and training controls, and advise management on mitigating transition risks for smooth adoption."
+        "en": "Assess readiness, communication and training controls, then advise management on reducing transition risks."
       },
       {
         "zh": "由内部审计师直接接管云端ERP变革项目办公室（PMO），负责审批所有员工培训计划与系统切换决策。",
@@ -3900,29 +3902,29 @@
     "stemEn": "During a payroll audit, an auditor notices unusual clusters of overtime payments just below approval thresholds. Rather than stopping at checklist sign-offs, the auditor investigates the underlying RPA script logic and learns basic data-analytics scripting to test the entire year's population. Which competency is MOST highlighted?",
     "options": [
       {
-        "zh": "外包供应商合同谈判能力（Vendor contract negotiation）。",
-        "en": "Vendor contract negotiation."
+        "zh": "处理利益相关者分歧的谈判能力（Negotiating with stakeholders）。",
+        "en": "Negotiating with stakeholders"
       },
       {
         "zh": "好奇心与持续学习能力（Curiosity and continuous learning）。",
         "en": "Curiosity and continuous learning."
       },
       {
-        "zh": "组织章程起草与审批能力（Charter drafting and approval）。",
-        "en": "Charter drafting and approval."
+        "zh": "带领团队过渡到新系统的能力（Leading organizational change）。",
+        "en": "Leading organizational change"
       },
       {
-        "zh": "危机公关与媒体应对能力（Crisis PR and media response）。",
-        "en": "Crisis PR and media response."
+        "zh": "监督与复核技术专家工作的能力（Supervising technical specialists）。",
+        "en": "Supervising technical specialists"
       }
     ],
     "answer": 1,
     "explanationZh": "好奇心与持续学习促使内部审计师不满足于流于表面的清单核对，而是敏锐捕捉反常模式、主动探索底层自动化技术（RPA）并持续习得数据分析新技能，以更深入地洞察风险和提升审计质量。",
     "whyWrongZh": [
-      "A 错误：题干场景为内部薪酬数据分析与自动化脚本探究，与供应商合同谈判无关。",
+      "这里没有协商条款或调解各方利益的过程。",
       "B 正确：超越常规清单主动追问异常机制并自学数据分析工具，正是好奇心与持续学习的生动写照。",
-      "C 错误：题干未涉及内部审计章程的起草或董事会审批流程。",
-      "D 错误：危机公关与媒体应对不属于本题展现的能力范畴。"
+      "个人主动学习和追查异常未涉及带领组织推行系统变革。",
+      "审计师主动钻研技术，未描述对专家的督导。"
     ],
     "topicId": "1B4"
   },
@@ -3937,12 +3939,12 @@
         "en": "Only junior internal auditors with fewer than three years of experience need to pursue continuing professional development (CPD)."
       },
       {
-        "zh": "一旦内部审计师考取国际注册内部审计师（CIA）资格，即终生自动满足所有胜任能力要求而无需再学习。",
-        "en": "Once an internal auditor earns the CIA designation, competency requirements are satisfied for life without further learning."
+        "zh": "已获得专业资格的审计师只需按内部培训政策完成时数，即可满足相关认证机构的持续教育要求。",
+        "en": "Certified auditors meet their professional bodies’ continuing education requirements by completing the hours in the employer’s policy."
       },
       {
-        "zh": "所有内部审计师都必须持续发展其胜任能力以提升服务质量，持证执业内部审计师还须遵守相应认证的持续职业教育（CPE）政策。",
-        "en": "All internal auditors must continually develop their competencies to improve service quality, and certified practicing auditors must fulfill applicable CPE policies."
+        "zh": "内审师须持续提升胜任能力，持专业认证的执业人员还须遵守相应的持续教育政策。",
+        "en": "All internal auditors must develop their skills. Practicing certification holders must also follow relevant continuing education policies."
       },
       {
         "zh": "持续职业发展仅指参加外部付费课堂培训，不包括在职指导、行业研讨或技术自学。",
@@ -3953,7 +3955,7 @@
     "explanationZh": "GIAS准则3.2明确规定，所有层级的内部审计师都必须通过持续的教育和培训维护并提升自身胜任能力，以适应不断演变的业务风险与技术环境；同时，已取得专业内部审计认证（如CIA）的执业审计师必须严格遵守其认证的持续职业教育（CPE）政策并完成相关要求。",
     "whyWrongZh": [
       "A 错误：无论资历深浅（包括CAE在内），所有内部审计师都必须持续更新知识与技能。",
-      "B 错误：取得CIA认证后仍必须按年度完成并申报持续职业教育（CPE）以维持活跃执业状态与胜任能力。",
+      "雇主的培训安排未必涵盖发证机构规定的内容、时数及申报要求。",
       "C 正确：全面准确地反映了准则3.2对全体审计师CPD和持证人员CPE的双重要求。",
       "D 错误：CPD形式多样，涵盖正式培训、行业会议、导师辅导、在职发展、研究和自学等多种途径。"
     ],
@@ -3970,8 +3972,8 @@
         "en": "It requires internal auditors to test 100% of transactions in the audit period"
       },
       {
-        "zh": "要求内部审计师运用理性审慎且胜任的内部审计师应有的谨慎与技能，但不意味着永不犯错或绝对保证",
-        "en": "It requires applying the care and skill expected of a reasonably prudent and competent internal auditor, without implying infallibility or absolute assurance"
+        "zh": "运用审慎且胜任的同业应有的谨慎及技能，但不保证毫无差错",
+        "en": "Apply the care and skill of a prudent, competent auditor without implying infallibility"
       },
       {
         "zh": "保证内部审计师在每项业务中都能发现所有串通舞弊行为",
@@ -3999,20 +4001,20 @@
     "stemEn": "During an accounts payable audit, an auditor finds a large unusual payment lacking a purchase order. A respected 20-year finance manager explains verbally: 'The CEO approved this urgently while the system was down—don't worry.' Accepting this explanation without verification most directly violates:",
     "options": [
       {
-        "zh": "保密原则（Standard 5.2 信息的保护）",
-        "en": "Confidentiality (Standard 5.2 Protection of Information)"
+        "zh": "准则 5.2 保护信息",
+        "en": "Standard 5.2 on protection of information"
       },
       {
-        "zh": "组织独立性（Standard 7.1）",
-        "en": "Organizational independence (Standard 7.1)"
+        "zh": "准则 7.1 组织独立性",
+        "en": "Standard 7.1 on organizational independence"
       },
       {
-        "zh": "职业怀疑态度（Standard 4.3 Professional Skepticism）",
-        "en": "Professional skepticism (Standard 4.3)"
+        "zh": "准则 4.3 职业怀疑态度",
+        "en": "Standard 4.3 on professional skepticism"
       },
       {
-        "zh": "外部质量评估要求（Standard 8.4）",
-        "en": "External quality assessment requirements (Standard 8.4)"
+        "zh": "准则 8.4 外部质量评估",
+        "en": "Standard 8.4 on external quality assessment"
       }
     ],
     "answer": 2,
@@ -4032,27 +4034,27 @@
     "stemEn": "When planning an audit of a low-risk office supplies process with annual spending of only $15,000, an auditor proposes spending 400 audit hours and hiring an external specialist to verify every requisition over three years. This proposal primarily fails to consider which aspect of due professional care?",
     "options": [
       {
-        "zh": "个人客观性（Standard 2.1）",
+        "zh": "个人客观性的维护（准则 2.1）",
         "en": "Individual objectivity (Standard 2.1)"
       },
       {
-        "zh": "信息保密性（Standard 5.1）",
-        "en": "Confidentiality of information (Standard 5.1)"
+        "zh": "审计资料的适当使用（准则 5.1）",
+        "en": "Appropriate use of information (Standard 5.1)"
       },
       {
-        "zh": "法律与道德合规（Standard 1.3）",
+        "zh": "合法及符合道德的行为（准则 1.3）",
         "en": "Legal and ethical behavior (Standard 1.3)"
       },
       {
-        "zh": "业务成本相对于潜在收益的权衡（Cost Relative to Potential Benefits）",
-        "en": "Assessment of the cost relative to potential benefits of the engagement"
+        "zh": "服务成本与潜在收益的比较（准则 4.2）",
+        "en": "Cost versus potential benefit (Standard 4.2)"
       }
     ],
     "answer": 3,
     "explanationZh": "依据 Standard 4.2，保持应有的职业审慎要求评估审计投入成本与潜在收益的平衡。耗费远超全年总支出的审计资源去逐笔检查低风险文具领用，严重违背成本效益原则。",
     "whyWrongZh": [
       "错误：该提议并非出于利益冲突或偏见，而是资源配置极度失衡。",
-      "错误：与数据保密无关。",
+      "这里没有关于擅自使用资料的事实。",
       "错误：不涉及违法违规行为。",
       "正确：投入成本远远大于最大潜在风险敞口，直接违背成本效益考量。"
     ],
@@ -4065,29 +4067,29 @@
     "stemEn": "Which statement best captures the meaning of professional skepticism?",
     "options": [
       {
-        "zh": "保持不偏不倚的质疑心态，既不预设管理层不诚实，也不预设其陈述绝对可靠，坚持以充分可靠的证据支撑判断",
-        "en": "Maintaining an unbiased, questioning mindset that neither assumes dishonesty nor unquestioned honesty, critically assessing the reliability of evidence"
+        "zh": "不预设陈述真伪，保持质疑并依据可靠证据判断信息是否可信",
+        "en": "Remain inquisitive and evaluate the reliability of information without prejudging intent"
       },
       {
-        "zh": "在每次审计开始前都默认被审计部门存在严重舞弊，并以敌对态度讯问所有员工",
-        "en": "Assuming every auditee is committing serious fraud before fieldwork begins and interrogating staff adversarially"
+        "zh": "以最严重的舞弊解释作为默认结论，要求管理层提供足够的反证",
+        "en": "Presume the most serious fraud explanation until management presents convincing evidence to refute it"
       },
       {
         "zh": "只信任由被审计部门主管亲自签字盖章的内部汇总报表",
         "en": "Trusting only internal summary reports signed by the auditee's manager"
       },
       {
-        "zh": "将所有异常差异直接归因于诚实的无心之失，以维持良好人际关系",
-        "en": "Attributing all anomalies to honest clerical mistakes to preserve harmonious relationships"
+        "zh": "管理层解释与往年经验一致时，按以往结果认定本期异常属于一般差错",
+        "en": "Classify an anomaly as routine error if management’s explanation matches prior experience"
       }
     ],
     "answer": 0,
     "explanationZh": "职业怀疑是中立而理性的批判性思维（Critical Assessment），避免走向“盲目信任”和“无端敌对”两个极端，强调让客观、独立的证据说话。",
     "whyWrongZh": [
       "正确：精准契合 Standard 4.3 对职业怀疑态度的官方定义。",
-      "错误：默认对方必然舞弊并采取敌对态度违背不偏不倚的中立立场，也会破坏有效沟通。",
+      "职业怀疑要求不偏不倚评证，不能预定结论后再要求反证。",
       "错误：仅信任内部签字报表而忽视独立佐证恰恰是缺乏职业怀疑的表现。",
-      "错误：轻易将异常归因为无心之失容易放过真实舞弊与系统性缺陷。"
+      "过去经验有助形成假设，不能替代核实本期证据。"
     ],
     "topicId": "1B5"
   },
@@ -4135,16 +4137,16 @@
         "en": "Any undetected fraud automatically proves the auditor was negligent and violated due professional care"
       },
       {
-        "zh": "只要审计师针对风险实施了合理恰当的程序并保持了职业怀疑，未能发现精心策划的内外串通伪造并不当然意味着缺乏应有的职业审慎",
-        "en": "If the auditor performed reasonable, risk-appropriate procedures with professional skepticism, failing to detect sophisticated external collusion does not automatically mean a lack of due professional care"
+        "zh": "有合理的风险应对程序并保持质疑时，漏查串通本身不足以证明失职",
+        "en": "Missing collusion alone does not prove a lack of care if procedures and skepticism were appropriate"
       },
       {
-        "zh": "内部审计师应对公司遭受的全部财务损失承担民事赔偿责任",
-        "en": "The internal auditor is personally liable for all financial losses suffered by the company"
+        "zh": "有公证文件支持即可确认已尽职业审慎，无须考虑其他风险信号",
+        "en": "Notarization establishes that due care was exercised, regardless of other warning signs"
       },
       {
-        "zh": "内部审计部门应当从此停止一切抽样测试，改为人工逐笔核查所有外部交易",
-        "en": "Internal audit must abolish sampling forever and manually inspect every external transaction"
+        "zh": "银行收款以外的所有客户询证，今后必须由两名审计师分别重复执行",
+        "en": "Every future customer confirmation should be performed twice by two different auditors"
       }
     ],
     "answer": 1,
@@ -4152,8 +4154,8 @@
     "whyWrongZh": [
       "错误：将“未查出舞弊”等同于“失职”违背了“职业审慎不等于永不犯错”的核心原则。",
       "正确：准确区分了合理保证的固有局限与审慎履职标准。",
-      "错误：遵循准则履职的内部审计师不承担管理舞弊造成的损失赔偿责任。",
-      "错误：全面取消抽样违背成本效益原则且不现实。"
+      "公证并非可靠性的绝对保证，仍须考虑矛盾迹象和程序是否适当。",
+      "重复相同的程序也可能遇到串通，是否补充和更换证据要看风险。"
     ],
     "topicId": "1B5"
   },
@@ -4164,16 +4166,16 @@
     "stemEn": "When auditing an expense process with 500,000 reimbursement transactions, an auditor manually selects only 10 paper receipts without considering available data analytics tools. This most likely raises concerns regarding:",
     "options": [
       {
-        "zh": "违反信息保密准则",
-        "en": "Violation of confidentiality standards"
+        "zh": "未遵守敏感资料保密规定",
+        "en": "A breach of rules for safeguarding confidential records"
       },
       {
-        "zh": "损害组织独立性",
-        "en": "Impairment of organizational independence"
+        "zh": "组织汇报关系影响独立性",
+        "en": "Impairment of independence through reporting lines"
       },
       {
-        "zh": "未能充分运用适当技术手段与样本规模，可能未尽到应有的职业审慎",
-        "en": "Failure to consider appropriate technology and sufficient testing scope under due professional care"
+        "zh": "未适当考虑测试范围和可用技术",
+        "en": "Insufficient consideration of test scope and available tools"
       },
       {
         "zh": "超越内部审计章程授权范围",
@@ -4230,29 +4232,29 @@
     "stemEn": "Under GIAS Standard 4.1 (Conformance with the Global Internal Audit Standards), if laws or regulations prohibit an internal auditor from conforming with a specific part of the Standards, what must be done?",
     "options": [
       {
-        "zh": "遵守该法律法规，同时继续遵循准则的所有其他部分，并对无法遵循的部分作出恰当披露",
-        "en": "Comply with the law or regulation, conform with all other parts of the Standards, and make appropriate disclosures"
+        "zh": "遵守适用法律、继续遵循其余准则要求，并适当披露限制",
+        "en": "Follow the law, conform with the remaining requirements and disclose the restriction"
       },
       {
-        "zh": "优先遵循 IIA 准则而违反当地强制法律",
-        "en": "Follow the IIA Standards over mandatory local laws"
+        "zh": "获董事会书面认可后，按照专业准则执行冲突的程序",
+        "en": "Obtain written board support to perform the procedure under the professional standards"
       },
       {
-        "zh": "既然有一条冲突，即可宣布放弃遵守全部 52 项准则",
-        "en": "Abandon conformance with all 52 Standards because of the single conflict"
+        "zh": "暂停执行受影响领域的整套准则，直至法律限制消失",
+        "en": "Suspend the whole affected domain of the Standards until the legal restriction ends"
       },
       {
-        "zh": "隐瞒冲突并在所有报告中无保留宣称完全遵循准则",
-        "en": "Conceal the conflict and claim full conformance without qualification in all reports"
+        "zh": "把法律意见存入工作底稿，继续对外声称已完全遵循",
+        "en": "File counsel’s opinion internally and continue to assert full conformance externally"
       }
     ],
     "answer": 0,
     "explanationZh": "Standard 4.1 明确指出：当法律法规与准则某项具体要求冲突时，必须遵守法律法规，同时**遵循准则的其余全部要求**，并就该项冲突及未遵循情况作出恰当披露。",
     "whyWrongZh": [
       "正确：精准符合 Standard 4.1 对法律与准则冲突时的法定处理原则。",
-      "错误：Standard 1.3 要求合法合规行为，任何专业准则不能凌驾于强制法律之上。",
-      "错误：局部法律冲突不能成为放弃其他准则要求的借口。",
-      "错误：隐瞒未遵循并虚假宣称完全遵循严重违反诚信与披露准则。"
+      "董事会不能授权违反适用的强制法律。",
+      "适用范围要精确到被禁止的要求，其余规定仍须遵循。",
+      "仅在底稿记录不能替代适当披露，全面遵循的声明也可能误导。"
     ],
     "topicId": "1B5"
   },
@@ -4267,16 +4269,16 @@
         "en": "Skip investigating the variance to stay on schedule and issue the report as requested"
       },
       {
-        "zh": "高度警惕该矛盾与催促红旗，独立获取盘点记录、出入库明细与调节表以查明 120 万美元差异的根本原因，必要时向上升级汇报",
-        "en": "Treat the contradiction and pressure as red flags, independently obtain count sheets, movement logs, and reconciliations to investigate the root cause of the $1.2M variance, and escalate if needed"
+        "zh": "独立核对盘点、出入库记录和调节表，追查差异并按需要升级",
+        "en": "Verify count sheets, movements and reconciliations to explain the gap and escalate as needed"
       },
       {
-        "zh": "直接接受总账金额，删除仓库系统数据底稿",
-        "en": "Accept the general ledger figure and discard the warehouse system workpapers"
+        "zh": "以已结账的总账金额为准，把仓库差额记录为系统同步时点差异",
+        "en": "Use the closed general ledger balance and attribute the warehouse difference to timing"
       },
       {
-        "zh": "要求仓库主管签署免责声明后即刻结案",
-        "en": "Have the supervisor sign a disclaimer and immediately close the audit"
+        "zh": "请主管书面确认仓库报表准确，并以此结束本次余额核对",
+        "en": "Obtain written confirmation of warehouse accuracy from the manager and close the reconciliation"
       }
     ],
     "answer": 1,
@@ -4284,8 +4286,8 @@
     "whyWrongZh": [
       "错误：屈服于催促并忽视 120 万美元重大差异严重违背职业怀疑与职业勇气。",
       "正确：敏锐捕捉红旗并用独立客观证据彻查根因，充分体现 Standard 4.3 要求。",
-      "错误：销毁或丢弃不利底稿违反诚信、文档标准与职业审慎。",
-      "错误：免责声明无法替代充分审计证据，也不能免除审计师履职责任。"
+      "时点差异是可能的解释，未获核实前不能作为结论。",
+      "同一资料提供方的确认不能独立解释两个系统的矛盾。"
     ],
     "topicId": "1B5"
   },
@@ -4296,8 +4298,8 @@
     "stemEn": "During a due diligence engagement, an internal auditor learns the company plans to acquire a small public firm at a high premium. The auditor does not trade personally but tips off a relative, who buys shares and profits. Which standard did the auditor violate?",
     "options": [
       {
-        "zh": "Standard 5.1 信息的使用（以及 Standard 1.3 合法与道德行为）",
-        "en": "Standard 5.1 Use of Information (and Standard 1.3 Legal and Ethical Behavior)"
+        "zh": "Standard 5.1 信息的使用",
+        "en": "Standard 5.1 Use of Information"
       },
       {
         "zh": "Standard 3.2 持续职业发展",
@@ -4313,9 +4315,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "向他人泄露非公开重大信息（Tipping）导致内幕交易，即便审计师本人未直接获利，仍严重违反 Standard 5.1（禁止滥用信息谋利或违法披露）以及 Standard 1.3（违法行为）。",
+    "explanationZh": "因职务而知悉的非公开交易资料只能依适用法律及政策使用。私下透露给亲属交易属于不当使用，即使本人没有获利。也要考虑准则 5.2、1.3 和当地证券法。",
     "whyWrongZh": [
-      "正确：泄露未公开并购信息供亲友交易属于典型的滥用机密信息及违法内幕交易行为。",
+      "因职务而知悉的非公开交易资料只能依适用法律及政策使用。私下透露给亲属交易属于不当使用，即使本人没有获利。也要考虑准则 5.2、1.3 和当地证券法。",
       "错误：与持续职业发展学时无关。",
       "错误：与外部质量评估无关。",
       "错误：与部门绩效衡量无关。"
@@ -4333,7 +4335,7 @@
         "en": "Standard 2.1 Individual Objectivity"
       },
       {
-        "zh": "Standard 5.2 信息的保护（Protection of Information）",
+        "zh": "Standard 5.2 信息的保护",
         "en": "Standard 5.2 Protection of Information"
       },
       {
@@ -4366,25 +4368,25 @@
         "en": "Immediately send all original workpapers directly to the regulator to show cooperation"
       },
       {
-        "zh": "以内部审计底稿绝对保密为由，直接销毁相关底稿并拒绝提供",
-        "en": "Destroy the workpapers and refuse access citing absolute audit confidentiality"
+        "zh": "先要求监管机构提交法院搜查令，取得前拒绝一切提供资料的请求",
+        "en": "Decline access pending a separate court order in addition to the binding demand"
       },
       {
-        "zh": "立即报告首席审计执行官（CAE），由 CAE 协同高级管理层和法律顾问审核法律义务、披露范围与特权保护后再按程序提供",
-        "en": "Promptly notify the CAE so the CAE can coordinate with senior management and legal counsel to verify legal obligations, scope, and privilege before releasing records"
+        "zh": "向首席审计执行官报告，核实法定范围后依程序提供",
+        "en": "Alert the CAE and verify legal scope before providing records through approved channels"
       },
       {
-        "zh": "先在公司内网论坛公开底稿内容，再回复监管机构",
-        "en": "Post the workpapers on the company intranet first before replying to the regulator"
+        "zh": "请业务负责人自行选择可供查阅的底稿，再由其直接交给监管机构",
+        "en": "Let the process owner select which working papers to release directly to the regulator"
       }
     ],
     "answer": 2,
     "explanationZh": "对外披露工作底稿涉及保密义务、法律合规与律师-客户特权保护，必须由 CAE 审批并征询法律顾问与适当高管的意见后依合法程序提供。",
     "whyWrongZh": [
       "错误：未经 CAE 和法务审核擅自对外发送底稿可能泄露超范围机密或丧失法律特权。",
-      "错误：销毁被依法调取的文件构成妨碍司法/监管违法行为，严重违反 Standard 1.3。",
+      "已具法律效力的要求函可能已足以要求交付，不能一概另设条件。",
       "正确：上报 CAE 并联合法务与管理层依规处置是标准合规路径。",
-      "错误：在内网公开机密底稿会造成严重二次泄密。"
+      "选择范围须符合法律要求和授权程序，不由被审计单位自行决定。"
     ],
     "topicId": "1B6"
   },
@@ -4407,17 +4409,17 @@
         "en": "Redacting customer names permits taking proprietary audit reports upon resignation"
       },
       {
-        "zh": "该行为严重违反信息所有权与保密准则，因为工作底稿及审计成果归原组织所有，且保密义务在离职后持续有效",
-        "en": "This seriously violates ownership and confidentiality standards because workpapers and audit outputs belong to the employer and confidentiality continues after departure"
+        "zh": "未获授权不得带走专有资料，离职后仍须履行保密义务",
+        "en": "Taking proprietary records without permission breaches confidentiality, which survives departure"
       }
     ],
     "answer": 3,
-    "explanationZh": "职务期间形成的工作底稿、审计报告和专有模型均属于组织财产（Ownership of Information）。审计师既不能在离职时带走，离职后也必须持续保守原组织的商业机密。",
+    "explanationZh": "底稿中的公司敏感资料不能因个人曾参与撰写便擅自携走。需遵守信息所有权、授权和保密规定，离职不自动终止相关义务。",
     "whyWrongZh": [
       "错误：即便由本人编写，职务作品及所含组织数据均归组织所有，未经授权不得私自拷贝带走。",
       "错误：职业保密义务不因离职而终止。",
       "错误：隐去客户姓名仍包含原组织控制缺陷、商业流程与专有信息，同样侵权违纪。",
-      "正确：明确了信息所有权归属以及离职后的持续保密责任。"
+      "底稿中的公司敏感资料不能因个人曾参与撰写便擅自携走。需遵守信息所有权、授权和保密规定，离职不自动终止相关义务。"
     ],
     "topicId": "1B6"
   },
@@ -4428,29 +4430,29 @@
     "stemEn": "When configuring user access permissions for an electronic audit workpaper system, which core information security principle should internal audit apply?",
     "options": [
       {
-        "zh": "最小权限与知情需求原则（Least Privilege and Need-to-Know）",
-        "en": "Least privilege and need-to-know"
+        "zh": "按业务需要分配完成职责所需的最低权限",
+        "en": "Apply least privilege and restrict access to those with a need to know"
       },
       {
-        "zh": "全员共享透明原则，向公司所有员工开放只读权限",
-        "en": "Company-wide transparency granting read-only access to all employees"
+        "zh": "向所有内审成员开放全组已结案底稿的只读权限",
+        "en": "Give all audit staff read-only access to closed engagement files"
       },
       {
-        "zh": "共享管理员账号原则，方便所有审计师共用同一密码登录",
-        "en": "Shared administrator credentials so all auditors can log in with one password"
+        "zh": "按职级发放整个部门的标准访问权限",
+        "en": "Set standard access across all engagements based on seniority"
       },
       {
-        "zh": "永久免密登录原则，提高外勤工作效率",
-        "en": "Permanent password-free login to speed up fieldwork"
+        "zh": "全组保留跨项目权限到年度审计周期结束",
+        "en": "Keep cross-project access in place until the annual audit cycle ends"
       }
     ],
     "answer": 0,
     "explanationZh": "最小权限（Least Privilege）与知情需求（Need-to-Know）确保只有被指派到特定业务、且确有必要查阅的审计人员和复核人才能访问相应敏感底稿（例如薪酬审计、高管舞弊调查底稿）。",
     "whyWrongZh": [
       "正确：最小权限与知情需求是信息保护的核心访问控制原则。",
-      "错误：向全体员工开放底稿会严重破坏保密性和隐私保护。",
-      "错误：共享账号会消灭个人操作审计追踪，是严重安全缺陷。",
-      "错误：免密登录会使设备丢失时数据完全暴露。"
+      "只读也能泄露薪酬、举报或病历等资料，应按实际需要分配。",
+      "职级不代表对每项业务资料都有知情需要。",
+      "原有业务需要结束后，继续授权会增加不必要的暴露。"
     ],
     "topicId": "1B6"
   },
@@ -4461,29 +4463,29 @@
     "stemEn": "On a crowded train, two internal auditors work without privacy screens on a draft titled 'Confidential: Subsidiary Tax Violation' while loudly discussing the subsidiary GM's name and amounts. This primarily reflects a failure in:",
     "options": [
       {
-        "zh": "内部审计计划的风险排序",
-        "en": "Risk prioritization of the audit plan"
+        "zh": "审计文件的分类标示",
+        "en": "Classification of working papers"
       },
       {
-        "zh": "公共场所的物理与口头信息保密控制（Standard 5.2）",
-        "en": "Physical and verbal confidentiality safeguards in public spaces (Standard 5.2)"
+        "zh": "公共场所的视觉和口头保密",
+        "en": "Visual and verbal privacy in public"
       },
       {
-        "zh": "审计抽样方法选择",
-        "en": "Audit sampling methodology selection"
+        "zh": "资料传输中的加密保障",
+        "en": "Encryption of data in transit"
       },
       {
-        "zh": "董事会授权章程的审批程序",
-        "en": "Board charter approval procedures"
+        "zh": "电子底稿的保存期限",
+        "en": "Retention of electronic working papers"
       }
     ],
     "answer": 1,
     "explanationZh": "Standard 5.2 不仅涵盖电子加密，同样要求审计师在日常行为和物理环境中防范肩窥（Shoulder Surfing）与公共场所窃听泄露机密信息。",
     "whyWrongZh": [
-      "错误：与审计计划排序无关。",
+      "文件已经标为绝密，问题是显示和讨论方式。",
       "正确：公共场合未遮挡屏幕并大声谈论机密发现属于典型的物理/行为保密失守。",
-      "错误：与抽样技术无关。",
-      "错误：与章程审批无关。"
+      "加密无法防止邻座看到屏幕或听见交谈。",
+      "情景未涉及保存时间或销毁程序。"
     ],
     "topicId": "1B6"
   },
@@ -4502,12 +4504,12 @@
         "en": "Share only an approximate salary range rather than the exact number"
       },
       {
-        "zh": "礼貌而坚定地拒绝，说明依据保密政策与隐私规定不得披露无关人员的敏感薪酬信息",
-        "en": "Politely and firmly decline, explaining that confidentiality policies and privacy rules prohibit disclosing sensitive compensation data to unauthorized individuals"
+        "zh": "拒绝披露薪酬，并说明对方没有业务上的知情需要",
+        "en": "Decline and explain that the colleague lacks a business need to know"
       },
       {
-        "zh": "让对方直接找 HR 系统管理员索取密码自行查询",
-        "en": "Suggest the colleague ask the HR system administrator for login credentials"
+        "zh": "请对方书面承诺保密，然后通过加密邮件提供资料",
+        "en": "Obtain a confidentiality pledge before sharing the figure by encrypted mail"
       }
     ],
     "answer": 2,
@@ -4516,7 +4518,7 @@
       "错误：内部非授权人员同样无权知晓他人薪酬隐私。",
       "错误：透露大致区间依然构成对机密隐私信息的违规披露。",
       "正确：礼貌坚定地拒绝并重申保密规定，符合 Principle 5。",
-      "错误：引导他人绕过权限访问同样违背职业道德。"
+      "承诺和加密不能使未经授权的索取变得正当。"
     ],
     "topicId": "1B6"
   },
@@ -4527,28 +4529,28 @@
     "stemEn": "After completing a health insurance claims audit, the team realizes raw data extracts containing patient medical records and bank account numbers remain in a local temporary folder. Which action best conforms with Standard 5.2?",
     "options": [
       {
-        "zh": "永久保留在审计师个人电脑桌面文件夹中，以备日后随时翻阅",
-        "en": "Keep the files indefinitely on the auditor's personal laptop desktop for convenience"
+        "zh": "将原始导出表全部加密存于个人电脑，保留至下次审计后再作决定",
+        "en": "Encrypt all extracts on the auditor’s laptop and revisit retention at the next audit"
       },
       {
-        "zh": "将其发送至个人云盘作为额外备份",
-        "en": "Upload them to a personal cloud drive as an extra backup"
+        "zh": "把原始数据完整复制到部门共享盘，方便其他项目组参考",
+        "en": "Place raw data on the departmental drive for use by other engagement teams"
       },
       {
-        "zh": "直接按键盘 Delete 键移入回收站即可，无需关心合规留存规则",
-        "en": "Press Delete to send them to the recycle bin without checking retention policies"
+        "zh": "确认最终报告已发出后，立即清除全部原始数据和支持结论的底稿",
+        "en": "Once the final report is issued, erase all raw data and supporting workpapers"
       },
       {
-        "zh": "仅将支持审计结论所需的必要（尽量脱敏后的）证据归入受控加密的正式底稿库并按留存政策管理，对多余的本地敏感原始文件予以安全彻底销毁",
-        "en": "Retain only necessary (and anonymized/minimized where feasible) supporting evidence in the secured workpaper repository per retention policy, and securely purge redundant local sensitive files"
+        "zh": "按规定受控保存必要证据，安全清除准许销毁的临时副本",
+        "en": "Retain required evidence securely and dispose of eligible temporary copies safely"
       }
     ],
     "answer": 3,
     "explanationZh": "数据最小化（Data Minimization）、受控归档（遵循留存期限与加密访问控制）以及对临时多余敏感副本的安全销毁，是兼顾工作底稿完整性（Standard 14.6）与隐私信息保护（Standard 5.2）的最佳实践。",
     "whyWrongZh": [
-      "错误：在个人本地长期留存大量未受控 PII/PHI 数据大幅增加数据泄露风险。",
-      "错误：上传个人云盘属于严重违规外泄。",
-      "错误：简单移入回收站并未安全擦除，且忽略了法定底稿留存与证据支持要求。",
+      "加密有助保护机密，但没有处理不必要副本及留存期限问题。",
+      "部门共享不代表其他项目有知情需要。",
+      "报告发出不等于留存期结束，仍须保留规定的支持证据。",
       "正确：实现“正式库受控最小化留存 + 本地冗余副本安全销毁”的双重合规。"
     ],
     "topicId": "1B6"
@@ -4560,16 +4562,16 @@
     "stemEn": "A company receives a litigation legal hold just as a batch of five-year-old internal audit workpapers related to the disputed area reaches its normal scheduled destruction date. What should the CAE do?",
     "options": [
       {
-        "zh": "立即暂停对相关工作底稿的常规销毁程序，与法律顾问确认保全范围并妥善封存底稿",
-        "en": "Immediately suspend routine destruction for the relevant workpapers, confirm the hold scope with legal counsel, and preserve the records securely"
+        "zh": "暂停销毁相关底稿，妥善封存并与法律顾问确认保全范围",
+        "en": "Suspend disposal, preserve the papers and confirm the scope with legal counsel"
       },
       {
-        "zh": "按原定常规制度准时销毁，以免在诉讼中对公司不利",
-        "en": "Proceed with scheduled destruction on time to avoid harming the company's legal position"
+        "zh": "按时执行原有销毁政策，因该政策早于法院命令生效",
+        "en": "Apply the established disposal policy because it predates the court order"
       },
       {
-        "zh": "仅保留电子版摘要，将可能不利的原始测试记录全部删除",
-        "en": "Keep only electronic summaries and delete potentially unfavorable raw testing records"
+        "zh": "保存已签发的报告与摘要，底稿仍按原定日期处理",
+        "en": "Keep the issued reports and summaries and dispose of workpapers as scheduled"
       },
       {
         "zh": "将这批工作底稿移交给被审计业务部门自行决定是否销毁",
@@ -4580,8 +4582,8 @@
     "explanationZh": "一旦启动法律证据保全令（Legal Hold），法律义务优先于常规留存销毁时间表。销毁涉案记录构成“毁灭证据（Spoliation of Evidence）”，不仅违法且会导致严厉司法制裁。",
     "whyWrongZh": [
       "正确：立即暂停销毁并与法务确认保全范围，符合法律与 Standard 5.1/5.2/14.6 要求。",
-      "错误：在收到保全令后仍销毁相关文件属于严重违法行为。",
-      "错误：选择性删除不利记录违背诚信和法律规定。",
+      "保全令会暂停相关材料的常规销毁，先后日期并不使原政策优先。",
+      "保全范围可能包括原始证据和底稿，不能自行缩减为摘要。",
       "错误：工作底稿的保管控制责任归属于 CAE，不能移交被审计部门处置。"
     ],
     "topicId": "1B6"
@@ -4597,8 +4599,8 @@
         "en": "Display the vendor's real contract pricing and breach screenshots to make the talk compelling"
       },
       {
-        "zh": "对所有涉及雇主和供应商的敏感信息进行彻底匿名化与泛化处理，仅分享通用审计方法论，并在发表前按公司政策取得适当审批",
-        "en": "Thoroughly anonymize and generalize any sensitive details so only generic audit methodologies are shared, and obtain required organizational approval beforehand"
+        "zh": "将案例改写为无法识别当事方的方法示例，发表前按政策取得批准",
+        "en": "Use an anonymized example to explain the method and secure required clearance before presenting"
       },
       {
         "zh": "只要不在 PPT 首页写自己公司的名字，就可以直接贴出真实财务数据",
