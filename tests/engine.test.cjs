@@ -59,7 +59,7 @@ test('Coverage, stable IDs, translations and distinct items',()=>{
   assert.equal(all.length,3307);
   assert.equal(all.filter(q=>!q.form).length,2270);
   assert.ok([...data.applied,...data.cases].every(q=>!q.form && q.whyWrongZh[q.answer]===q.explanationZh));
-  assert.equal(Object.keys(decisions).length,247);
+  assert.equal(Object.keys(decisions).length,251);
   for(const d of Object.values(decisions)){
     assert.ok(d.base.length>=3,d.id);
     assert.ok(d.base.every(id=>map[id].decisionId===d.id&&!map[id].form),d.id);
@@ -667,10 +667,10 @@ test('The optional outline display preserves all four choices and distinct stems
   }
 });
 
-test('247 independent contrast examples and reference drills link every standard without consuming a timed form',()=>{
+test('Independent contrast examples and reference drills link every standard without consuming a timed form',()=>{
   const C=context(),lib=window.__CIA_STANDARDS_REF__;
   const refs=C.REF_INDEX=Objectives.resources(lib,all);
-  for(const name of ['zh','en'])assert.equal(new Set(Object.values(decisions).map(d=>d[name])).size,247);
+  for(const name of ['zh','en'])assert.equal(new Set(Object.values(decisions).map(d=>d[name])).size,Object.keys(decisions).length);
   for(const d of Object.values(decisions)){
     assert.ok(d.zh.length>20 && d.en.length>45,d.id);
     assert.doesNotMatch(d.en,/\p{Script=Han}/u);
@@ -783,7 +783,7 @@ test('A 16-week run with errors can reach every topic, sub-item and decision wit
   const end=Seven.analyze(C,'2027-04-24');
   assert.equal(end.parts[0].topics,62);
   assert.equal(end.parts[0].objectives,227);
-  assert.equal(end.parts[0].decisions,247);
+  assert.equal(end.parts[0].decisions,Object.keys(decisions).length);
   assert.ok(end.parts[0].delayed>80);
   assert.ok(end.checks.length>15);
   for(const p of parts)for(const mode of ['A','B','C','T'])assert.equal(Exam.paper(C,p.part,mode).fresh.length,Exam.paperSize(p,mode));

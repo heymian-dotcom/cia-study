@@ -14,7 +14,9 @@ withSite(async (browser,site)=>{
   p.setDefaultTimeout(7000);
   await p.goto((process.env.CIA_URL||site.base)+'#/practice?mode=setup&part=0');
   await p.waitForSelector('#point-count');
-  assert.match(await $('#point-count').innerText(),/247/);
+  const count = await p.evaluate(()=>Object.values(window.CIA_DECISIONS).flat().length);
+  assert.ok(count>=251);
+  assert.match(await $('#point-count').innerText(),new RegExp(String(count)));
   await click('#show-decisions');
   await click('#point-next');
   assert.match(await $('#point-n').innerText(),/2 \/ /);
@@ -79,6 +81,6 @@ withSite(async (browser,site)=>{
     await fit('workbook '+width);
   }
   assert.deepEqual(errors,[]);
-  console.log('OK 247 decision groups, multilingual search, pagination, personal notes, unexposed cases and six widths');
+  console.log('OK',count,'decision groups, multilingual search, pagination, personal notes, unexposed cases and six widths');
   await p.close();
 });
