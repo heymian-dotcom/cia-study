@@ -115,9 +115,11 @@ window.CIA_DECISIONS = {
     ["代理冲突与独立质询","06 A2 B3 C2 LA02 LB01 LT01 LT04","GOV_CODES","董事退出收购表决，若仍能选估值顾问和决定披露哪些情境，利益关系仍可左右决策。要保护表决前的资料和讨论过程。","A director abstains from an acquisition vote but can still choose the valuer and select scenarios for the board. Protect independence during preparation and discussion as well as voting."]
   ],
   "1C2": [
-    ["管理基调与激励","01 02 03 A1 B2 C2 Sb1 LA01 LA03 LB01 LC01 LC04 LT01","COSO_IC 9.1","公司要求如实报告退货，却按未扣退货的销售额发奖金。查临近期末的退货延记，可检验实际诱因。","A company demands accurate return reporting but rewards gross sales. Look for delayed recording of returns near period end to test the incentive in practice."],
-    ["文化证据与举报","04 08 T1 A2 A3 B1 B4 C4 LA02 LB02 LB04 LC02 LT02","COSO_IC 14.1","举报量减少或源于改善，也可能是员工害怕报复。结合匿名调查、离职访谈和处理记录辨别。","Fewer reports may mean improvement or fear of retaliation. Compare anonymous surveys, exit interviews and case records to distinguish the causes."],
-    ["决策、问责与监督","05 06 07 09 10 A4 B3 C1 C3 Sc1 LA04 LB03 LC03 Pc1 Pc2","9.1 GOV_CODES","会议记录只列一致通过，无法判断有没有充分质询。查看提出过的替代方案、异议和决策理由。","A unanimous vote alone says little about the quality of challenge. Examine alternatives, objections and reasons recorded for the decision."]
+    ["管理基调与控制环境","01 02 09 10 A1 LB01 LC04","COSO_IC 9.1","高层要求及时报告失误，中层却公开惩罚自行报告的员工。要评价实际环境，应检查日常奖惩及主管给团队的指示。","Leaders ask staff to report mistakes quickly, but supervisors publicly punish those who come forward. Look at actual incentives and instructions to understand the control environment."],
+    ["文化证据与举报","04 08 T1 A2 A3 B1 B4 C4 LA02 LB04 LC02 LT02","COSO_IC 14.1","举报量减少或源于改善，也可能是员工害怕报复。结合匿名调查、离职访谈和处理记录辨别。","Fewer reports may mean improvement or fear of retaliation. Compare anonymous surveys, exit interviews and case records to distinguish the causes."],
+    ["授权界限与实际问责","05 07 B3 C1 C3 LB03 Pc1","9.1 GOV_CODES","分行可批小额退款，主管却要求员工逐项请示。核查实际处理记录和考核安排，判断书面授权有没有落实。","A branch may approve small refunds, yet a supervisor requires permission each time. Check actual handling and appraisal practices to determine whether delegation works."],
+    ["奖惩制度诱发的风险","03 B2 C2 Sb1 LA01 LA03 LB02 LC01 LT01","COSO_IC 9.1","按投诉结案速度发奖金，可能诱发过早结案。比对结案时间和客户回访记录，可查出问题未解决便结案的情况。","Bonuses for closing complaints quickly may encourage premature closure. Compare closing times with customer follow-up records to identify problems still unresolved at closure."],
+    ["质询、盲从与备选方案","06 A4 Sc1 LA04 LC03 Pc2","9.1 GOV_CODES","主席先表明偏好，会议随后一致通过。保留每人会前独立意见并讨论分歧，能让决策者看见原先被忽略的风险。","A chair states a preference and the committee votes unanimously. Collect independent views before the meeting and discuss differences to surface overlooked risks."]
   ],
   "1C3": [
     ["合规义务与政策实践","01 06 07 08 09 T1 A2 A3 A4 B1 B4 C1 C3 C4 LA02 LA03 LA04 LB04 LC01 LT01 LT02","1.2 1.3","礼品符合当地法律，但超出公司政策。仍有内部合规问题，报告时要说清违反的是哪项要求。","A gift may be lawful locally yet exceed company policy. Identify the internal compliance breach and its specific criterion."],
