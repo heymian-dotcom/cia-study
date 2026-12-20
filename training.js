@@ -13,7 +13,7 @@ window.installTraining = function(C) {
     part: 0,
     section: '',
     topic: '',
-    status: 'all',   // 'all' | 'unseen' | 'wrong' | 'bookmarked'
+    status: 'first', // Prefer unseen items from distinct decisions.
     diff: 0,         // 0 | 1 | 2 | 3
     count: 7,
     mockPart: StudyCoach.focus(C),
@@ -79,7 +79,7 @@ window.installTraining = function(C) {
   // ---------- Question pool filter ----------
   function filterQuestions(cfg) {
     return C.QUESTIONS.filter(q => {
-      if (q.form && !(cfg.status === 'wrong' || cfg.status === 'bookmarked')) return false;
+      if (q.form && (!['wrong','bookmarked','notes'].includes(cfg.status)||StudyWorkbook.newItem(C,q.id))) return false;
       if (cfg.part && q.part !== cfg.part) return false;
       if (cfg.section && q.sectionId !== cfg.section) return false;
       if (cfg.topic && q.topicId !== cfg.topic) return false;
@@ -91,6 +91,8 @@ window.installTraining = function(C) {
         if (!C.state.wrongSrs[q.id]) return false;
       } else if (cfg.status === 'bookmarked') {
         if (!C.state.bookmarks[q.id]) return false;
+      } else if(cfg.status==='notes') {
+        if(!C.state.notes?.[q.id]?.value)return false;
       }
       return true;
     });
@@ -124,36 +126,29 @@ window.installTraining = function(C) {
     const tops = setup.section
       ? C.SECTION_MAP[setup.section].topics
       : (setup.part ? C.TOPICS.filter(t => t.part === setup.part) : C.TOPICS);
-
+    const practice=setup.tab==='practice';
+    const model=practice?StudySeven.analyze(C):null;
+    const W=StudyWorkbook;
+    const fresh=pool.filter(q=>W.newItem(C,q.id)).length;
+    const max=Math.min(setup.count,pool.length);
+    const lang=C.state.settings.lang;
+    const langName=lang==='en'?'English':lang==='zh'?'中文':'中英对照';
     el.innerHTML = `
-      <div class="fade-in stack">
-        <div class="page-head">
-          <div>
-            <span class="eyebrow">双语场景题库 · 2025 考纲</span>
-            <h1>练习与模拟考试</h1>
-            <p>基础题随答随看解析。诊断和模拟卷另有独立题库，交卷后统一复盘。</p>
-          </div>
-          <div class="seg">
-            <button class="${setup.tab === 'practice' ? 'on' : ''}" id="tab-prac">专项刷题</button>
-            <button class="${setup.tab === 'mock' ? 'on' : ''}" id="tab-mock">限时模考</button>
-          </div>
+      <div class="fade-in stack training-page">
+        <div class="board-title">
+          <div><span class="eyebrow">${practice?'每组 7 题 · 作答后看解析':'交卷后查看解析 · 每科三套独立卷'}</span>
+            <h1>${practice?'刷题':'限时模考'}</h1></div>
+          ${practice?StudyBoard.selector(setup.part):`<div class="part-switch exam-switch" role="group" aria-label="模考科目">
+            ${C.PARTS.map(p=>`<button type="button" data-mpart="${p.part}" aria-pressed="${p.part===setup.mockPart}">Part ${p.part}</button>`).join('')}</div>`}
         </div>
-
-        ${setup.tab === 'practice' ? `
+        ${practice ? `
           ${StudyRounds.links(C)}
-          <div class="card seven-panel">
-            <div><h2>每组 7 题</h2><p>交替练新考点和到期题，作答后立即看解析。</p></div>
-            <div class="row"><button class="btn primary" id="daily-seven">${setup.part?'Part '+setup.part:'三科综合'} · 开始 7 题 ${C.IC.arrowR}</button></div>
-          </div>
-          <div class="card stack">
-            <h2>自选练习</h2>
-            <div class="grid g3">
-              <label class="field">科目 (Part)
-                <select id="f-part">
-                  <option value="0" ${setup.part === 0 ? 'selected' : ''}>全部三科</option>
-                  ${C.PARTS.map(p => `<option value="${p.part}" ${setup.part === p.part ? 'selected' : ''}>Part ${p.part} ${esc(p.titleZh)} (${p.questionIds.length}题)</option>`).join('')}
-                </select>
-              </label>
+          ${W.beginning(C,setup.part,model)}
+          <section id="custom-practice" class="card stack">
+            <div class="line-title"><h2>自选练习</h2>
+              <button class="btn sm" id="f-lang">${StudyBoard.icon('globe',17)} ${langName}</button>
+            </div>
+            <div class="workbook-filters">
               <label class="field">模块 (Section)
                 <select id="f-sec">
                   <option value="">全部模块</option>
@@ -171,10 +166,7 @@ window.installTraining = function(C) {
             <div class="grid g3">
               <label class="field">题目状态
                 <select id="f-status">
-                  <option value="all" ${setup.status === 'all' ? 'selected' : ''}>全部基础题</option>
-                  <option value="unseen" ${setup.status === 'unseen' ? 'selected' : ''}>仅未见过的基础题</option>
-                  <option value="wrong" ${setup.status === 'wrong' ? 'selected' : ''}>错题及没把握的题</option>
-                  <option value="bookmarked" ${setup.status === 'bookmarked' ? 'selected' : ''}>仅收藏题</option>
+                  ${Object.entries({first:'优先新题',unseen:'只做未见题',all:'随机抽题',wrong:'错题和没把握的题',bookmarked:'已收藏',notes:'有笔记'}).map(([key,name])=>`<option value="${key}" ${setup.status===key?'selected':''}>${name}</option>`).join('')}
                 </select>
               </label>
               <label class="field">难度筛选
@@ -192,29 +184,27 @@ window.installTraining = function(C) {
               </label>
             </div>
 
-            <hr class="sep" />
-            <div class="row between">
-              <div>
-                <div style="font-weight:600">匹配到 <span class="mono" style="color:var(--primary)">${pool.length}</span> 道题目</div>
-                <div class="faint" style="font-size:13px">快捷键：<span class="kbd">A–D</span> / <span class="kbd">1–4</span> 选择，<span class="kbd">Enter</span> 下一题，<span class="kbd">S</span> 收藏，<span class="kbd">K</span> 计算器</div>
-              </div>
-              <button class="btn primary lg" id="start-prac" ${pool.length ? '' : 'disabled'}>开始专项刷题 ${C.IC.arrowR}</button>
+            <div class="row between picker-foot">
+              <div><b>符合 ${pool.length} 题 · 本组 ${max} 题</b>
+                <p>${pool.length?`其中 ${fresh} 题从未看过。`:'请放宽筛选条件。'}${['first','unseen','all'].includes(setup.status)?'不抽诊断题或独立模拟卷。':''}</p></div>
+              <button class="btn primary" id="start-prac" ${pool.length?'':'disabled'}>开始自选练习 ${C.IC.arrowR}</button>
             </div>
-          </div>
-        ` : `
-
-          ${renderPaperPicker()}
-        `}
+            <details class="paper-help"><summary>快捷键与抽题方式</summary>
+              <p>A–D 或 1–4 作答，Enter 下一题，S 收藏，K 计算器，Esc 收起。</p>
+              <p>「优先新题」先找未看过的题，尽量在同组内兼顾不同判断点。新题用完后，加入待巩固题和较早做过的题。</p>
+              <p>难度按本题主要任务估计。选择错题、收藏或笔记时，可能包含已看过的模考题。</p>
+            </details>
+          </section>
+          ${W.catalogue(C,setup.part,model)}
+        ` : renderPaperPicker()}
       </div>
     `;
-    document.getElementById('tab-prac').onclick = () => { setup.tab = 'practice'; if (C.replaceHash) C.replaceHash('#/practice'); renderSetup(el); };
-    document.getElementById('tab-mock').onclick = () => { setup.tab = 'mock'; if (setup.part) setup.mockPart = setup.part; setup.mockVariant=preferredMode(setup.mockPart); if (C.replaceHash) C.replaceHash('#/practice'); renderSetup(el); };
-
-    if (setup.tab === 'practice') {
-      $('daily-seven').onclick=()=>startSeven(setup.part);
-      document.getElementById('f-part').onchange = e => {
-        setup.part = Number(e.target.value); setup.section = ''; setup.topic = ''; if (C.replaceHash) C.replaceHash('#/practice'); renderSetup(el);
-      };
+    if (practice) {
+      StudyBoard.bindSelector(C,el,k=>{
+        setup.part=k;setup.section='';setup.topic='';
+        renderSetup(el);
+      });
+      W.bind(C,el,setup.part,model,startSeven);
       document.getElementById('f-sec').onchange = e => {
         setup.section = e.target.value; setup.topic = ''; renderSetup(el);
       };
@@ -225,12 +215,13 @@ window.installTraining = function(C) {
       document.getElementById('f-diff').onchange = e => { setup.diff = Number(e.target.value); renderSetup(el); };
       document.getElementById('f-count').onchange = e => { setup.count = Number(e.target.value); renderSetup(el); };
       document.getElementById('start-prac').onclick = () => {
-        const picked = C.shuffle(pool).slice(0, setup.count).map(q => q.id);
+        const picked = setup.status==='first'?W.choose(C,pool.map(q=>q.id),setup.count):
+          C.shuffle(pool).slice(0, setup.count).map(q => q.id);
         const lbl = setup.topic
           ? `${setup.topic} ${C.TOPIC_MAP[setup.topic].titleZh}`
           : setup.section
             ? `${setup.section} ${C.SECTION_MAP[setup.section].titleZh}`
-            : setup.part ? `Part ${setup.part} 专项刷题` : '全科随机刷题';
+            : setup.part ? `Part ${setup.part} 专项刷题` : '三科自选练习';
         startPractice(picked, lbl);
       };
     } else {
@@ -490,28 +481,28 @@ window.installTraining = function(C) {
       C:'第三套独立卷，留给考前最后一次完整自测。'
     };
     return `<section class="card paper-select">
-        <div class="row between">
-          <div class="seg">${C.PARTS.map(x => `<button class="${part === x.part ? 'on' : ''}" data-mpart="${x.part}">Part ${x.part}</button>`).join('')}</div>
-          <b>${esc(p.titleZh)}</b>
+        <div class="line-title">
+          <h2>Part ${part} · ${esc(p.titleZh)}</h2>
+          <span class="mode-tag">整卷 ${p.questions} 题 · ${p.minutes} 分钟</span>
         </div>
         <div class="paper-options">${['T','sprint','quick',...Exam.forms].map(k => {
           const x = k === mode ? paper : Exam.paper(C,part,k);
           return `<button type="button" data-mode="${k}" aria-pressed="${mode === k}">
             <span class="row between"><b>${Exam.modeName[k]}</b><span>${x.size} 题 · ${Math.floor(x.totalSec / 60)} 分${x.totalSec%60 ? (x.totalSec%60)+" 秒" : ""}</span></span>
             <small>${info[k]}</small>
-            <span class="fresh">${Exam.isPractice(k)?'基础题 · ':''}未见 ${x.fresh.length} / ${x.size} 题</span>
+            <span class="fresh">未见 ${x.fresh.length} / ${x.size} 题</span>
           </button>`;
         }).join('')}</div>
-        ${ExamRoom.blueprint(C,p,mode,paper)}
-        <p class="paper-rules">开始后计时不中断，到时自动交卷。可跳题、改答和标记复核。错答不倒扣，未答计错。</p>
-        ${ExamRoom.notice()}
-        ${mode==='sprint'?StudyCoach.trialPanel(C,part):''}
+        <p class="paper-rules">开始后计时不中断，到时自动交卷。答错不倒扣，未答计错。</p>
         ${mode==='sprint' && paper.fresh.length<25?'<p class="warning">按考纲比例已凑不齐 25 道新题。这次仍可练习，但不计入语言比较。</p>':''}
         ${paper.full && paper.fresh.length < paper.size ? '<p class="warning">这套卷已有看过的题，本次不计入首次全卷目标。</p>' : ''}
         <div class="row between exam-start">
-          <button class="btn" id="choose-lang">${StudyBoard.icon('globe')} 题面 · ${ExamRoom.name(C)}</button>
+          <button class="btn" id="choose-lang" aria-label="选择模考语言，当前${ExamRoom.name(C)}">${StudyBoard.icon('globe')} <span>${ExamRoom.name(C)}</span></button>
           <button class="btn primary lg" id="start-mock">${C.IC.clock} 开始 Part ${part} ${Exam.modeName[mode]}</button>
         </div>
+        ${ExamRoom.blueprint(C,p,mode,paper,info[mode])}
+        ${ExamRoom.notice()}
+        ${mode==='sprint'?StudyCoach.trialPanel(C,part):''}
         ${StudyCoach.method()}
       </section>
       <section class="card"><h3>最近自测</h3>${StudyCoach.history(C,6,part)}</section>`;
@@ -991,6 +982,15 @@ window.installTraining = function(C) {
       } else if (mode === 'mock') {
         setup.tab='mock'; setup.mockPart=part;
         setup.mockVariant=params.get('paper')!=='archive'&&Object.hasOwn(Exam.modeName,params.get('paper')) ? params.get('paper') : preferredMode(part);
+      } else if (mode==='point') {
+        const key=params.get('key');
+        const group=Object.hasOwn(C.DECISIONS,key)&&C.DECISIONS[key];
+        if(group){
+          const ids=StudyWorkbook.choose(C,group.base,7);
+          setup.tab='practice';
+          return startPractice(ids,group.topic+' · 判断练习');
+        }
+        C.toast('找不到对应的判断点。');
       } else if (mode==='reference') {
         const key=params.get('key');
         const ids=Objectives.related(C,key);

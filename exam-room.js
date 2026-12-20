@@ -48,13 +48,14 @@ window.ExamRoom=(()=>{
     if($('exam-follow'))$('exam-follow').onclick=()=>apply(C.state.settings.lang,StudyLanguage.script,true);
     $('lang-close').onclick=C.closeModal;
   }
-  function blueprint(C,p,mode,paper){
+  function blueprint(C,p,mode,paper,description){
     const allotment=Exam.quotas(p,paper.size);
     const rows=p.sections.map((sec,i)=>({
       sec,i,n:mode==='T'?sec.topicIds.length:allotment.find(v=>v.id===sec.id).n
     }));
     return `<div class="blueprint">
-      <div class="line-title"><h2>Part ${p.part} · ${C.esc(p.titleZh)}</h2><span class="mode-tag">${Exam.modeName[mode]}</span></div>
+      <div class="line-title"><h2>${Exam.modeName[mode]}</h2><span class="mode-tag">${Exam.isPractice(mode)?'练习题库':mode==='T'?'独立诊断题':'独立模拟题'}</span></div>
+      <p class="paper-note">${description}</p>
       <div class="blueprint-split">
         <div class="blueprint-facts">
           <div><b>${paper.size}</b> 单选题</div>
