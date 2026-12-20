@@ -180,6 +180,7 @@ function illustration(){
     el.innerHTML=`<div id="coach" class="today-view fade-in">
       <div class="board-title"><div><small>${date.getMonth()+1} 月 ${date.getDate()} 日　星期${dates[date.getDay()]}</small>
         <h1>今日练习</h1></div>${selector(k)}</div>
+      ${StudyReview.link(C)}
       ${StudyRounds.links(C,true)}
       <div class="start-grid">${start(C,m,a,k)}${status(C,a)}</div>
       <div class="shortcuts">

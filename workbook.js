@@ -255,5 +255,28 @@ window.StudyWorkbook=(()=>{
     el.querySelectorAll('[data-recap]').forEach(b=>b.onclick=()=>draw(b.dataset.recap));
     draw(weak.length?'weak':'all');
   }
-  return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary};
+  function stem(C,q,lang){
+    return `${lang==='en'?'':`<div class="qstem" data-question-text>${C.inlineMd(q.stemZh)}</div>`}
+      ${lang==='zh'?'':`<div class="${lang==='en'?'qstem':'qstem-alt'}" lang="en">${C.inlineMd(q.stemEn)}</div>`}`;
+  }
+  function options(C,q,chosen,lang,action='opt'){
+    const answered=Number.isInteger(chosen);
+    return `<div class="opts" role="group" aria-label="选择一个最佳答案">
+      ${q.options.map((opt,i)=>{
+        const cls=answered?'locked '+(i===q.answer?'right':i===chosen?'wrong':'dim'):'';
+        return `<button class="opt ${cls}" data-${action}="${i}" ${answered?'disabled':''} aria-pressed="${i===chosen}">
+          <span class="L">${C.LETTERS[i]}</span>
+          <span class="ot">
+            ${lang==='en'?'':`<span data-question-text>${C.inlineMd(opt.zh)}</span>`}
+            ${lang==='zh'?'':`<span lang="en" class="${lang==='en'?'':'en'}">${C.inlineMd(opt.en)}</span>`}
+          </span></button>`;
+      }).join('')}</div>`;
+  }
+  function showFeedback(el){
+    const panel=el.querySelector('.explain');
+    if(panel&&panel.getBoundingClientRect().bottom>innerHeight-100){
+      window.scrollBy({top:Math.max(0,panel.getBoundingClientRect().top-Math.min(155,innerHeight*.22)),behavior:'instant'});
+    }
+  }
+  return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary,stem,options,showFeedback};
 })();

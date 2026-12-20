@@ -655,7 +655,7 @@ window.addEventListener('error',function(event){
 },true);
 </script>
 <link rel="stylesheet" href="./exam.css?v=308b7f89ffad27e3" integrity="sha256-MIt/if+tJ+MfvVKILJX5kgnT7J9lTj88Ht9CUHsE6UM=">
-<link rel="stylesheet" href="./study.css?v=49df50265e98076c" integrity="sha256-Sd9QJl6YB2yGE9ybycLXECXDEmMRE6XOyOCfy/V/akE=">
+<link rel="stylesheet" href="./study.css?v=53b4057c2b58b837" integrity="sha256-U7QFfCtYuDcH7o0VYLjnNYuEHuAV1281CUNMLFj9xYo=">
 <link rel="stylesheet" href="./exam-room.css?v=026bc7a75b3ff9fc" integrity="sha256-AmvHp1s/+fwkZgBg0yAl3TcjRNFW8MImWSRZS98SbGM=">
 </head>
 <body>
@@ -728,12 +728,13 @@ window.addEventListener('error',function(event){
 <script src="./topical.js?v=ff3bf0f3e272e347" integrity="sha256-/zvw8+Jy40ehAltRjSYqCCxfGaD08eHvy6piSxsRgJg="></script>
 <script src="./guide.js?v=e6682b9015f22165" integrity="sha256-5mgrkBXyIWX767mP+ZLLxic8bGvS671CUYfYaypLdik="></script>
 <script src="./coach.js?v=e4d1866b6f25b3ad" integrity="sha256-5NGGa28ls63ZL/GvfFr9sh/N4C2CNzen9tEjXAJyEqI="></script>
-<script src="./board.js?v=6fb05086fef64055" integrity="sha256-b7BQhv72QFURLLhhK+WtIXBS1VKj4T/pz6OuKa+zErU="></script>
+<script src="./board.js?v=91699ec00ece9928" integrity="sha256-kWmewA7OmSi0DWeiuSyrWWo7lY162C+cHJQ5DiQiXT0="></script>
 <script src="./plan-view.js?v=e15b2d218757ad63" integrity="sha256-4VstIYdXrWOSeyvntZJDv2QVPyJ3fAy/O1Rh3fADF9M="></script>
 <script src="./calculator.js?v=b7ebe1d8984767a4" integrity="sha256-t+vh2JhHZ6S2TAltL9wI6gwVrirpQKqJj/dV+eK1Y10="></script>
 <script src="./exam-room.js?v=632c89f0d51c151f" integrity="sha256-YyyJ8NUcFR+2hubpMRuCPI1rJdolQd2D4eNuaxkvUWE="></script>
-<script src="./workbook.js?v=0af88d826eb2404d" integrity="sha256-CviNgm6yQE04nICFka0XJJJo+50RM/WojN16RC1aOdY="></script>
-<script src="./training.js?v=0dd0af0369c4f4db" integrity="sha256-DdCvA2nE9NvZwTJhvHtnTTPXhUpVTpk/In7FXd/ccT8="></script>
+<script src="./review.js?v=767bd6c8da97d1c2" integrity="sha256-dnvWyNqX0cK/umI5OYgNwHLca6NBT72rLPfayk9Wi38="></script>
+<script src="./workbook.js?v=c5b2952be918f2af" integrity="sha256-xbKVK+kY8q+10l1Lg6Zphy5JX8JZQfFhyfDz8HDaonE="></script>
+<script src="./training.js?v=ac162c8d0117d083" integrity="sha256-rBYsjQEX0IMrW6IIi2KwAwbSsy3lGQyLeQzwA32mYHg="></script>
 <script>
 window.__CIA_BOOT__ = function () {
 /* ============================================================================
@@ -1184,6 +1185,7 @@ window.__CIA_BOOT__ = function () {
 
     if (!ok || uncertain) {
       STATE.wrongSrs[qid] = {
+        ...STATE.wrongSrs[qid],
         ef: Math.max(1.3, (STATE.wrongSrs[qid]?.ef ?? 2.5) - 0.15),
         interval: 0,
         reps: 0,
@@ -3066,262 +3068,10 @@ window.installTraining(window.CIA);
   // =========================================================================
   // 1. WRONG QUESTION NOTEBOOK & SM-2 SPACED REPETITION (#/review)
   // =========================================================================
-  let revState = { tab: 'due', part: 0, session: null };
-
-  function startSrsReview(qids) {
-    if (!qids.length) { C.toast('当前没有待复习的错题'); return; }
-    revState.session = {
-      queue: qids.slice(), orders: [],
-      idx: 0,
-      chosen: undefined,
-      doneCount: 0,
-      totalInitial: qids.length,
-    };
-    window.CIA.rerender();
-  }
-
-  function renderReview(el) {
-    const s = revState.session;
-    if (s) {
-      if (s.idx >= s.queue.length) {
-        revState.session = null;
-        C.toast(`已完成 ${s.doneCount} 道错题的间隔重复复习！`);
-        renderReview(el);
-        return;
-      }
-      const qid = s.queue[s.idx];
-      const original = C.Q_MAP[qid];
-      const order = original && (s.orders[s.idx] ||= Exam.shuffled(original, C.shuffle));
-      const q = original && Exam.display(original, order);
-      if (!q) {
-        s.idx++;
-        s.chosen = undefined;
-        renderReview(el);
-        return;
-      }
-      const rec = C.state.wrongSrs[qid] || { ef: 2.5, interval: 0, reps: 0 };
-      const answered = s.chosen !== undefined;
-      const ok = answered && s.chosen === q.answer;
-      const lang = C.state.settings.lang;
-      const pct = Math.round((s.doneCount / Math.max(1, s.totalInitial)) * 100);
-
-      el.innerHTML = `
-        <div class="quiz fade-in">
-          <div class="quiz-top">
-            <button class="btn sm ghost" id="rs-exit">${C.IC.arrowL} 退出复习</button>
-            <span class="faint" style="font-size:13px">SM-2 间隔重复复习</span>
-            <div class="bar"><i style="width:${pct}%"></i></div>
-            <span class="mono" style="font-size:13px">剩余 ${s.queue.length - s.idx} 题</span>
-          </div>
-
-          <div class="card qcard">
-            <div class="qmeta">
-              <span class="tag p${q.part}">Part ${q.part} · ${q.topicId}</span>
-              <span class="badge amber">已复习 ${rec.reps || 0} 次 · 间隔 ${rec.interval || 0} 天</span>
-              <a class="btn sm ghost" style="margin-left:auto" href="#/learn/${q.topicId}">回顾精讲</a>
-            </div>
-
-            ${lang !== 'en' ? `<div class="qstem" data-question-text>${C.inlineMd(q.stemZh)}</div>` : ''}
-            ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
-
-            ${PracticeCalculator.markup()}
-            <div class="opts">
-              ${q.options.map((opt, idx) => {
-                let cls = 'opt';
-                if (answered) {
-                  cls += ' locked';
-                  if (idx === q.answer) cls += ' right';
-                  else if (idx === s.chosen) cls += ' wrong';
-                  else cls += ' dim';
-                }
-                return `
-                  <button class="${cls}" data-ropt="${idx}" ${answered ? 'disabled' : ''}>
-                    <span class="L">${C.LETTERS[idx]}</span>
-                    <span class="ot">
-                      ${lang !== 'en' ? `<span data-question-text>${C.inlineMd(opt.zh)}</span>` : ''}
-                      ${lang !== 'zh' ? `<span class="${lang === 'en' ? '' : 'en'}">${C.inlineMd(opt.en)}</span>` : ''}
-                    </span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-
-            ${answered ? `
-              ${Objectives.explain(C,q,s.chosen,{review:true})}
-              ${Objectives.feedback(C,q)}
-              <div class="rate" style="max-width:100%">
-                ${[0, 1, 2, 3].map(r => {
-                  const p = C.sm2Preview(rec, r);
-                  const labels = ['重来', '模糊', '掌握', '轻松'];
-                  const cls = r === 0 ? 'again' : r === 3 ? 'easy' : '';
-                  return `<button class="btn ${cls}" ${!ok && r > 0 ? 'disabled' : ''} data-rrate="${r}"><b>${labels[r]}</b><small>${p.label}</small></button>`;
-                }).join('')}
-              </div>
-              <div class="row between" style="margin-top:10px">
-                <span class="faint" style="font-size:12.5px">${ok?'如果是猜对，请选「重来」或「模糊」。':'本题会在本轮末尾再出现，请先选「重来」。'}</span>
-                ${ok?'<button class="btn sm ghost" id="rs-remove">移出错题本</button>':''}
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `;
-
-      PracticeCalculator.bind(el,s);
-      document.getElementById('rs-exit').onclick = () => { revState.session = null; renderReview(el); };
-      el.querySelectorAll('[data-ropt]').forEach(b => b.onclick = () => {
-        if (s.chosen !== undefined) return;
-        s.chosen = Number(b.dataset.ropt);
-        C.recordAnswer(qid, order[s.chosen], { fromReview: true });
-        renderReview(el);
-      });
-      let rated = false;
-      el.querySelectorAll('[data-rrate]').forEach(b => b.onclick = () => {
-        if (rated) return;
-        rated = true;
-        const rating = Number(b.dataset.rrate);
-        if (!ok && rating > 0) return;
-        const uncertain = ok && rating < 2;
-        const stat = C.state.qStats[qid];
-        if (stat && ok) {
-          stat.uncertain=uncertain;
-          StudyProgress.markUncertain(C.state,qid,uncertain);
-          if (uncertain) stat.gapAt=Date.now();
-        }
-        C.sm2Apply(C.state.wrongSrs, qid, rating, {uncertain});
-        if (rating === 0) s.queue.push(qid);
-        else s.doneCount++;
-        s.idx++;
-        s.chosen = undefined;
-        window.CIA.updateNavBadges();
-        renderReview(el);
-        try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
-      });
-      const rem = document.getElementById('rs-remove');
-      if (rem) rem.onclick = () => {
-        if (rated) return;
-        rated = true;
-        delete C.state.wrongSrs[qid];
-        C.markRemoved('wrongSrs', qid);
-        C.saveState();
-        s.doneCount++;
-        s.idx++;
-        s.chosen = undefined;
-        window.CIA.updateNavBadges();
-        C.toast('已移出错题本');
-        renderReview(el);
-        try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
-      };
-      return;
-    }
-
-    const dueIds = C.getDueWrongIds(revState.part);
-    const allWrongIds = Object.keys(C.state.wrongSrs)
-      .filter(id => C.Q_MAP[id] && (!revState.part || C.Q_MAP[id].part === revState.part))
-      .sort((a, b) => (C.state.wrongSrs[a].due || '').localeCompare(C.state.wrongSrs[b].due || ''));
-    const bmIds = Object.keys(C.state.bookmarks)
-      .filter(id => C.Q_MAP[id] && (!revState.part || C.Q_MAP[id].part === revState.part))
-      .sort((a, b) => (C.state.bookmarks[b] || 0) - (C.state.bookmarks[a] || 0));
-
-    const listIds = revState.tab === 'due' ? dueIds : revState.tab === 'all' ? allWrongIds : bmIds;
-
-    el.innerHTML = `
-      <div class="fade-in stack">
-        <div class="page-head">
-          <div>
-            <span class="eyebrow">SM-2 间隔重复算法 · 精准攻克错题</span>
-            <h1>错题本与智能复习</h1>
-            <p>答错、未答和标记没把握的题自动加入。先闭卷重做，答对后按掌握程度安排下一次复习。</p>
-          </div>
-          <div class="row">
-            ${dueIds.length>10 ? '<button class="btn" id="review-ten">先复习 10 题</button>':''}
-            ${dueIds.length ? `<button class="btn primary" id="start-due">${C.IC.repeat} 立即复习 ${dueIds.length} 道到期错题</button>` : ''}
-            ${revState.tab === 'bookmarks' && bmIds.length ? `<button class="btn primary" id="drill-bm">刷全部 ${bmIds.length} 道收藏题</button>` : ''}
-          </div>
-        </div>
-
-        <div class="row between">
-          <div class="seg">
-            <button class="${revState.tab === 'due' ? 'on' : ''}" data-rtab="due">今日待复习 <span class="badge amber" style="margin-left:4px">${dueIds.length}</span></button>
-            <button class="${revState.tab === 'all' ? 'on' : ''}" data-rtab="all">全部错题本 <span class="badge" style="margin-left:4px">${allWrongIds.length}</span></button>
-            <button class="${revState.tab === 'bookmarks' ? 'on' : ''}" data-rtab="bookmarks">我的收藏 <span class="badge" style="margin-left:4px">${bmIds.length}</span></button>
-          </div>
-          <div class="row" style="gap:6px">
-            ${[0, 1, 2, 3].map(p => `<button class="chip ${revState.part === p ? 'on' : ''}" data-rpart="${p}">${p === 0 ? '全部科目' : `Part ${p}`}</button>`).join('')}
-          </div>
-        </div>
-
-        <div>
-          ${listIds.length ? listIds.map(qid => {
-            const q = C.Q_MAP[qid];
-            const w = C.state.wrongSrs[qid];
-            const last = C.state.qStats[qid];
-            const isDue = w && (w.due || C.todayStr(0)) <= C.todayStr(0);
-            return `
-              <details class="wq">
-                <summary>
-                  <span class="tag p${q.part}">${q.topicId}</span>
-                  <span class="s">
-                    <b data-question-text>${C.inlineMd(q.stemZh)}</b>
-                    <div class="en" style="margin-top:2px">${C.inlineMd(q.stemEn)}</div>
-                  </span>
-                  <span class="row" style="flex:none">
-                    ${w ? `<span class="badge ${isDue ? 'amber' : 'ok'}">${isDue ? '待复习' : `下次 ${esc(w.due)}`}</span>` : ''}
-                  </span>
-                </summary>
-                <div class="body">
-                  <p class="muted">${last?.lastAns === -1 ? '上次未答' : last?.lastCorrect && last.uncertain ? '上次答对但没把握' : last?.lastAns>=0 ? (last.lastCorrect?'上次答对':'上次答错') : '收藏题'} · 下方字母按本页顺序显示</p>
-                  ${q.options.map((o, idx) => `
-                    <div class="o ${idx===q.answer?'right':last?.lastAns===idx?'picked':''}">
-                      <b data-question-text>${C.LETTERS[idx]}. ${C.inlineMd(o.zh)} ${idx===q.answer?'（正解）':''}${last?.lastAns===idx?'（上次选择）':''}</b>
-                      <span class="en">${C.inlineMd(o.en)}</span>
-                      <div class="why">${C.inlineMd(q.whyWrongZh[idx])}</div>
-                    </div>
-                  `).join('')}
-                  ${Objectives.feedback(C,q)}
-                  <div class="row between" style="margin-top:10px">
-                    <a class="btn sm ghost" href="#/learn/${q.topicId}">复习 ${q.topicId} 精讲</a>
-                    <div class="row" style="gap:6px">
-                      <button class="btn sm" data-redo-one="${qid}">单题重练</button>
-                      ${w && revState.tab!=='bookmarks' ? `<button class="btn sm ghost" data-rm-wrong="${qid}">移出错题本</button>` : `<button class="btn sm ghost" data-rm-bm="${qid}">取消收藏</button>`}
-                    </div>
-                  </div>
-                </div>
-              </details>
-            `;
-          }).join('') : `
-            <div class="empty card">
-              <b>${revState.tab === 'due' ? '太棒了！今日待复习错题已全部清零' : revState.tab === 'all' ? '错题本目前是空的' : '还没有收藏任何题目'}</b>
-              <div>${revState.tab === 'all' ? '去题库刷题或做一次模拟考，做错的题目会自动归入这里。' : '去题库继续巩固吧！'}</div>
-              <div style="margin-top:14px"><a class="btn primary" href="#/practice">前往题库刷题</a></div>
-            </div>
-          `}
-        </div>
-      </div>
-    `;
-
-    el.querySelectorAll('[data-rtab]').forEach(b => b.onclick = () => { revState.tab = b.dataset.rtab; renderReview(el); });
-    el.querySelectorAll('[data-rpart]').forEach(b => b.onclick = () => { revState.part = Number(b.dataset.rpart); renderReview(el); });
-    const sd = document.getElementById('start-due');
-    if (sd) sd.onclick = () => startSrsReview(dueIds);
-    const ten=document.getElementById('review-ten');
-    if(ten)ten.onclick=()=>startSrsReview(dueIds.slice(0,10));
-    const dbm = document.getElementById('drill-bm');
-    if (dbm) dbm.onclick = () => {
-      if (C.hasActiveExam && C.hasActiveExam()) {
-        C.toast('请先完成或放弃进行中的模拟考，再开始收藏题训练');
-        return;
-      }
-      C.startPractice(C.shuffle(bmIds), '收藏题专项训练', { skipRerender: true });
-      C.go('#/practice');
-    };
-    el.querySelectorAll('[data-redo-one]').forEach(b => b.onclick = () => startSrsReview([b.dataset.redoOne]));
-    el.querySelectorAll('[data-rm-wrong]').forEach(b => b.onclick = () => {
-      delete C.state.wrongSrs[b.dataset.rmWrong]; C.markRemoved('wrongSrs', b.dataset.rmWrong); C.saveState(); window.CIA.updateNavBadges(); C.toast('已移出错题本'); renderReview(el);
-    });
-    el.querySelectorAll('[data-rm-bm]').forEach(b => b.onclick = () => {
-      delete C.state.bookmarks[b.dataset.rmBm]; C.markRemoved('bookmarks', b.dataset.rmBm); C.saveState(); C.toast('已取消收藏'); renderReview(el);
-    });
-  }
+  const review=StudyReview.create(C);
+  const revState=review.state;
+  const startSrsReview=review.start;
+  const renderReview=review.render;
 
   // =========================================================================
   // 2. BILINGUAL FLASHCARDS (SM-2) + GLOSSARY (#/cards)
@@ -3899,6 +3649,7 @@ window.installTraining(window.CIA);
 
     document.body.classList.toggle('in-exam', !!C.hasActiveExam());
     if(currentRouteKey==='practice'&&key!=='practice')C.shelvePractice();
+    if(currentRouteKey==='review'&&key!=='review')review.pause();
     currentRouteKey = ROUTES.includes(key) ? key : 'home';
     renderNav(currentRouteKey);
     if (!preserveScroll) {
@@ -3915,14 +3666,21 @@ window.installTraining(window.CIA);
     else if (currentRouteKey === 'practice') { C.renderPractice(view, params);renderNav(currentRouteKey); }
     else if (currentRouteKey === 'review') {
       const duePart = Number(params.get('due'));
+      const resume=params.has('resume');
+      if(!params.size||resume)review.restore(resume);
+      if(resume)C.replaceHash('#/review');
+      if(revState.session){
+        C.replaceHash('#/review');
+        return renderReview(view);
+      }
       if(params.has('part')&&[0,1,2,3].includes(+params.get('part'))){
-        revState.part=+params.get('part');revState.tab='due';C.replaceHash('#/review');
+        Object.assign(revState,{part:+params.get('part'),tab:'due',query:'',status:'',reason:''});C.replaceHash('#/review');
       }
       if ([1,2,3].includes(duePart)) {
-        revState.tab='due'; revState.part=duePart;
+        Object.assign(revState,{part:duePart,tab:'due',query:'',status:'',reason:''});
         C.replaceHash('#/review');
         const ids = C.getDueWrongIds(duePart);
-        if (ids.length) return startSrsReview(params.get('batch')==='10'?ids.slice(0,10):ids);
+        if(ids.length)return startSrsReview(ids.slice(0,params.get('batch')==='10'?10:7));
       }
       renderReview(view);
     }
@@ -3954,7 +3712,7 @@ window.installTraining(window.CIA);
   window.CIA.clearStudySessions = () => {
     if (C.clearPracticeSession) C.clearPracticeSession();
     else if (C.clearExamTimer) C.clearExamTimer();
-    revState.session = null;
+    review.clear();
     fcState.queue = [];
     fcState.idx = 0;
     fcState.flipped = false;

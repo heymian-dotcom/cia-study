@@ -289,32 +289,12 @@ window.installTraining = function(C) {
             </span>
           </div>
 
-          ${lang !== 'en' ? `<div class="qstem" data-question-text>${C.inlineMd(q.stemZh)}</div>` : ''}
-          ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
-
-          ${PracticeCalculator.markup()}
-          ${!answered ? `<button class="chip ${s.doubts[s.idx] ? 'on' : ''}" id="q-doubt" aria-pressed="${!!s.doubts[s.idx]}">${s.doubts[s.idx] ? '已标为没把握' : '没把握？先标记再作答'}</button>` : ''}
-          <div class="opts">
-            ${q.options.map((opt, idx) => {
-              let cls = 'opt';
-              if (answered) {
-                cls += ' locked';
-                if (idx === q.answer) cls += ' right';
-                else if (idx === chosen) cls += ' wrong';
-                else cls += ' dim';
-              }
-              return `
-                <button class="${cls}" data-opt="${idx}" ${answered ? 'disabled' : ''}>
-                  <span class="L">${C.LETTERS[idx]}</span>
-                  <span class="ot">
-                    ${lang !== 'en' ? `<span data-question-text>${C.inlineMd(opt.zh)}</span>` : ''}
-                    ${lang !== 'zh' ? `<span class="${lang === 'en' ? '' : 'en'}">${C.inlineMd(opt.en)}</span>` : ''}
-                  </span>
-                </button>
-              `;
-            }).join('')}
+          ${StudyWorkbook.stem(C,q,lang)}
+          <div class="question-tools">
+            ${PracticeCalculator.markup()}
+            ${!answered?`<button class="chip ${s.doubts[s.idx]?'on':''}" id="q-doubt" aria-pressed="${!!s.doubts[s.idx]}">${s.doubts[s.idx]?'已标没把握':'没把握'}</button>`:''}
           </div>
-
+          ${StudyWorkbook.options(C,q,chosen,lang)}
           ${answered ? Objectives.explain(C,q,chosen,{doubt:s.doubts[s.idx]}) : ''}
           ${answered ? Objectives.feedback(C,q) : ''}
           ${answered ? `<div class="row practice-remedy">
@@ -359,10 +339,7 @@ window.installTraining = function(C) {
       C.recordAnswer(q.id, order[idx], {uncertain: !!s.doubts[s.idx], fresh:s.fresh[s.idx], session:s.id, spent:s.spent[s.idx]});
       window.CIA.updateNavBadges();
       renderPracticeSession(el);
-      const feedback=el.querySelector('.explain');
-      if(feedback&&feedback.getBoundingClientRect().bottom>innerHeight-90){
-        window.scrollBy({top:Math.max(0,feedback.getBoundingClientRect().top-Math.min(180,innerHeight*.24)),behavior:'instant'});
-      }
+      StudyWorkbook.showFeedback(el);
     });
     document.getElementById('q-prev').onclick = () => { if (s.idx > 0&&stillHere(s)) { trackQuestion(s);s.idx--; renderPracticeSession(el); scrollTopFast(); } };
     document.getElementById('q-next').onclick = () => {
@@ -989,9 +966,14 @@ window.installTraining = function(C) {
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     if (PracticeCalculator.keyboard(e)) return;
-    if (route!=='practice' || !activeSession || activeSession.finished) return;
     const k = e.key.toLowerCase();
     const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+    if(route==='review'){
+      if(Object.hasOwn(map,k))document.querySelector(`[data-ropt="${map[k]}"]`)?.click();
+      return;
+    }
+    if (!activeSession || activeSession.finished) return;
+    if(k==='enter'&&e.target?.closest?.('summary,button,a[href]'))return;
     if (activeSession.kind === 'practice') {
       if (k === 's' || (k === 'b' && activeSession.answers[activeSession.idx] !== undefined)) {
         document.getElementById('q-bm')?.click();
