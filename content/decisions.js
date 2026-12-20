@@ -427,9 +427,10 @@ window.CIA_DECISIONS = {
     ["评估方的组织关系与自我复核","02 C2 C5 LB02 LC01 LC05","8.4","同集团人员另有预算，仍未具外评独立性。顾问若刚建立受评的内审方法，也要留意评价自身工作的风险。","Separate budgets do not make another group company independent. A consultant recently responsible for the methodology being assessed also faces a self-review threat."]
   ],
   "3C2": [
-    ["整体不符合及补救跟进","01 05 06 08 10 T1 A1 B1 B2 C2 C4 C5 LA02 LB01 LB04 LC01 LC04","12.1 8.3","个别底稿缺签应处理。若复核长期失效并影响整个内审职能的运作，还须向董事会和高管披露情况及影响。","Address one missing sign-off. If systemic review failure affects the function's operations, disclose the nonconformance and its impact to the board and senior management."],
-    ["业务层面的披露与结论","02 03 07 09 A2 A5 B5 C3 LA03 LB02 LC02 LT01","15.1","单项业务未遵循适用准则，最终沟通要说明涉及的准则、原因以及对发现和结论的影响。只写日后会改善并不足够。","For engagement nonconformance, the final communication identifies the Standards affected, reasons and effect on findings and conclusions. A promise to improve is insufficient."],
-    ["法定限制与替代行动","04 A3 A4 B3 B4 C1 LA01 LA04 LB03 LC03 LT02 LT03","4.1","法律禁止某项做法时，仍要遵循其他适用要求。CAE 还须记录及沟通具体情况、替代行动、影响和理由。","A legal prohibition affecting one practice leaves the other applicable requirements in force. The CAE documents and communicates circumstances, alternatives, impact and rationale."]
+    ["职能整体受影响时的披露","01 06 07 T1 A1 B1 C2 C4 C5 LA02 LB01 LC01 LC04","12.1 8.3","核心系统的访问已恢复，之前半年却无法覆盖重要地区。若不符合已影响整体范围，仍须向董事会和高管交代情况、影响及已采取的行动。","Access has returned, but material areas went unexamined for six months. If the departure affected overall scope, explain it and its impact to directors and executives and describe actions taken."],
+    ["业务层面的披露与结论","02 03 09 A2 A5 B5 C3 LA03 LB02 LC02 LT01","15.1","单项业务未遵循适用准则，最终沟通要说明涉及的准则、原因以及对发现和结论的影响。只写日后会改善并不足够。","For engagement nonconformance, the final communication identifies the Standards affected, reasons and effect on findings and conclusions. A promise to improve is insufficient."],
+    ["法定限制与替代行动","04 A3 A4 B3 B4 C1 LA01 LA04 LB03 LC03 LT02 LT03","4.1","法律禁止某项做法时，仍要遵循其他适用要求。CAE 还须记录及沟通具体情况、替代行动、影响和理由。","A legal prohibition affecting one practice leaves the other applicable requirements in force. The CAE documents and communicates circumstances, alternatives, impact and rationale."],
+    ["纠正计划与持续复核","05 08 10 B2 LB04","12.1","自评发现三个团队都在开始测试后才审批工作方案。报告结果与附有时限的行动计划，随后抽查不同月份的审批记录，看是否已改在测试前审批。","Three teams approved work programs after starting tests. Report the results and a corrective plan with dates. Then sample several months of records to see whether approvals now precede testing."]
   ],
   "3C3": [
     ["指标诱因及偏差","01 08 A2 B4 LC01 LT06","12.2","只奖励每人完成的项目数，可能鼓励选择短小项目。加入重大风险覆盖和复核质量，能发现这种偏差。","Rewarding engagement counts alone may favor short assignments. Add significant-risk coverage and review quality to expose that bias."],
