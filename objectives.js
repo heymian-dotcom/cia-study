@@ -33,7 +33,7 @@
   function classify(topics,questions,definitions){
     const groups={};
     for (const t of topics) {
-      t.decisionIds=definitions[t.id].map(([label,list],i)=>{
+      t.decisionIds=definitions[t.id].map(([label,list,related,zh,en],i)=>{
         const id=t.id+'.'+(i+1);
         const base=[];
         for(const suffix of list.split(' ').filter(Boolean)){
@@ -43,7 +43,8 @@
           q.concept=label;
           if(!q.form)base.push(q.id);
         }
-        groups[id]={id,label,topic:t.id,base};
+        const more=related.split(' ').filter(Boolean).map(k=>k==='I'?'Domain I':k);
+        groups[id]={id,label,topic:t.id,base,more,zh,en};
         return id;
       });
     }
@@ -130,14 +131,92 @@
   }
   const href=(part,id='')=>'#/learn/checklist?part='+part+(id?'&item='+id:'');
   const practice=(part,id='')=>'#/practice?mode=coverage&part='+part+(id?'&item='+id:'');
-  function feedback(C,q){
-    const u=C.OBJECTIVES[q.objectiveId];
-    if(!u)return '';
-    return `<div class="skill-note"><b>${u.id} · ${C.esc(u.zh)}</b>
-      <p>${C.esc(u.tip)}</p>
-      ${StudyTerms.note(u.id)}
-      <a class="btn sm" href="${href(u.part,u.id)}">查看细项与练习</a></div>`;
+  // References attached to a question differ from optional background reading
+  // for a comparison case. A number in a calculation is never a citation.
+  function resources(db,questions) {
+    const labels={
+      'Domain I':'GIAS · 领域一',
+      ...Object.fromEntries(Object.entries(db.standards).map(([k])=>[k,'GIAS '+k])),
+      ...Object.fromEntries(Object.values(db.frameworks).map(f=>[f.id,f.badge]))
+    };
+    const byRef=Object.create(null);
+    for(const k of Object.keys(labels))byRef[k]=[];
+    for(const q of questions){
+      const tagged=String(q.ref||'');
+      const links=new Set();
+      for(const [re,id] of [
+        [/Domain I\b/,'Domain I'],[/\bIPPF\b|Topical Requirements/,'IPPF_2024'],
+        [/Glossary/,'GLOSSARY'],[/Three Lines/,'THREE_LINES'],[/Fraud triangle/,'ACFE_FRAUD'],
+        [/COSO(?! ERM)/,'COSO_IC'],[/COSO ERM/,'COSO_ERM'],[/ISO 31000/,'ISO_31000'],[/COBIT/,'COBIT']
+      ])if(re.test(tagged))links.add(id);
+      for(const m of tagged.matchAll(/\b(\d{1,2}\.\d+)\b/g))links.add(m[1]);
+      if(!tagged) {
+        const text=[q.stemZh,q.stemEn,q.explanationZh].join(' ');
+        for(const m of text.matchAll(/(?:准则|\bGIAS|\bStandards?)\s*(\d{1,2}\.\d+)\b/gi)){
+          if(Object.hasOwn(db.standards,m[1]))links.add(m[1]);
+        }
+      }
+      q.readings=[...links];
+      if(tagged&&!links.size)throw Error('未找到参考资料 '+q.id);
+      for(const key of links){
+        if(!Object.hasOwn(labels,key))throw Error('参考资料编号无效 '+q.id);
+        if(!q.form)byRef[key].push(q.id);
+      }
+    }
+    return {labels,byRef};
   }
+  function related(C,ref,n=7) {
+    const list=C.REF_INDEX.byRef[ref];
+    if(!list)return [];
+    const rank=id=>{
+      const last=C.state.qStats[id];
+      return !last?.attempts&&!C.state.exposed[id]?0:last&&(!last.lastCorrect||last.uncertain)?1:2;
+    };
+    return C.shuffle(list).sort((a,b)=>rank(a)-rank(b)||
+      (C.state.qStats[a]?.lastAt||0)-(C.state.qStats[b]?.lastAt||0)).slice(0,n);
+  }
+  function refButtons(C,keys) {
+    return keys?.length?`<div class="reading-links">${keys.map(key=>
+      `<button type="button" class="ref-jump-chip" data-quick-ref="${C.esc(key)}">${C.esc(C.REF_INDEX.labels[key])}</button>`).join('')}</div>`:'';
+  }
+  function explain(C,q,chosen,{doubt=false,review=false}={}) {
+    const correct=chosen===q.answer;
+    const title=correct?(review?'答对了，选下次复习时间':doubt?'答对但没把握，已加入复习':'答对了'):
+      chosen<0?'未作答':review?'本次答错，稍后再练':'答错了，已加入复习';
+    const line=i=>{
+      const right=i===q.answer,selected=i===chosen;
+      return `<li data-why="${i}" class="${right?'is-ans':selected?'picked':''}">
+        <b>${C.LETTERS[i]}${right?' · 最佳答案':selected?' · 你的选择':''}</b>
+        ${C.inlineMd(q.whyWrongZh[i])}</li>`;
+    };
+    const others=[0,1,2,3].filter(i=>i!==chosen&&i!==q.answer);
+    return `<div class="explain">
+      <div role="status" class="verdict ${correct?'ok':'bad'}">${title} · ${C.LETTERS[q.answer]}</div>
+      <ul class="why-list">${!correct&&chosen>=0?line(chosen):''}${line(q.answer)}</ul>
+      <details class="skill-tip"><summary>其他 ${others.length} 项为什么不合适？</summary>
+        <ul class="why-list">${others.map(line).join('')}</ul>
+      </details>
+    </div>`;
+  }
+  function feedback(C,q){
+    const u=C.OBJECTIVES[q.objectiveId],d=C.DECISIONS[q.decisionId];
+    const readings=refButtons(C,q.readings);
+    const mode=C.state.settings.lang;
+    return `<div class="skill-note">
+      <b>${C.esc(u?.id||q.topicId)} · ${C.esc(u?.zh||d.label)}</b>
+      ${u?`<p>${C.esc(u.tip)}</p>`:''}
+      ${readings?`<div class="ref-item"><span>本题参考</span>${readings}</div>`:''}
+      <details class="skill-tip contrast-case">
+        <summary>换个情境 · ${C.esc(d.label)}</summary>
+        ${mode!=='en'?`<p>${C.esc(d.zh)}</p>`:''}
+        ${mode!=='zh'?`<p lang="en">${C.esc(d.en)}</p>`:''}
+        ${d.more.length?`<div class="ref-item"><span>延伸阅读</span>${refButtons(C,d.more)}</div>`:''}
+      </details>
+      ${u?StudyTerms.note(u.id):''}
+      ${u?`<a class="btn sm" href="${href(u.part,u.id)}">查看细项与练习</a>`:''}
+    </div>`;
+  }
+
   function lesson(C,t){
     return `<div class="scope">
       <div class="eyebrow">考纲细项 · 逐项练习</div>
@@ -238,7 +317,7 @@
     get('clear').onclick=()=>{get('status').value=get('section').value=get('search').value='';update();};
     update();
   }
-  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,feedback,lesson,home,render};
+  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,explain,feedback,lesson,home,render};
   if(typeof module!=='undefined')module.exports=api;
   else root.Objectives=api;
 })(globalThis);

@@ -313,20 +313,7 @@ window.installTraining = function(C) {
             }).join('')}
           </div>
 
-          ${answered ? `
-            <div class="explain">
-              <div class="verdict ${chosen === q.answer ? 'ok' : 'bad'}">
-                ${chosen === q.answer ? (s.doubts[s.idx] ? '猜对了，已加入复习' : '回答正确！') : `回答错误 — 正确答案是 ${C.LETTERS[q.answer]}（已自动加入错题间隔复习）`}
-              </div>
-              ${q.form || q.supplement ? '' : `<p style="margin:0;font-size:14.5px;line-height:1.75">${C.inlineMd(q.explanationZh)}</p>`}
-              ${q.whyWrongZh && q.whyWrongZh.length === 4 ? `
-                <ul class="why-list">
-                  ${q.whyWrongZh.map((w, i) => `<li class="${i === q.answer ? 'is-ans' : ''}"><b>${C.LETTERS[i]}.</b> ${C.inlineMd(w)}</li>`).join('')}
-                </ul>
-              ` : ''}
-            </div>
-          ` : ''}
-
+          ${answered ? Objectives.explain(C,q,chosen,{doubt:s.doubts[s.idx]}) : ''}
           ${answered ? Objectives.feedback(C,q) : ''}
           ${answered ? `<div class="row practice-remedy">
             <a class="btn sm" href="#/learn/${q.topicId}">回看 ${q.topicId} 精讲</a>
@@ -861,7 +848,6 @@ window.installTraining = function(C) {
                 <span class="en">${C.inlineMd(o.en)}</span>
                 <div class="why">${C.inlineMd(q.whyWrongZh[j])}</div>
               </div>`).join('')}
-              ${!q.form && !q.supplement ? `<p>${C.inlineMd(q.explanationZh)}</p>` : ''}
               ${Objectives.feedback(C,q)}
               <div class="row"><a class="btn sm" href="#/learn/${q.topicId}">${q.topicId} · 回看精讲</a>
                 <button class="btn sm" data-similar="${q.id}">换题练</button>
@@ -940,6 +926,11 @@ window.installTraining = function(C) {
       } else if (mode === 'mock') {
         setup.tab='mock'; setup.mockPart=part;
         setup.mockVariant=Object.hasOwn(Exam.modeName,params.get('paper')) ? params.get('paper') : preferredMode(part);
+      } else if (mode==='reference') {
+        const key=params.get('key');
+        const ids=Objectives.related(C,key);
+        if(ids.length)return startPractice(ids,C.REF_INDEX.labels[key]+' · 相关练习');
+        C.toast('没有这项参考资料的练习');
       } else if (mode==='coverage') {
         const id=params.get('item');
         const unit=Object.hasOwn(C.OBJECTIVES,id) && C.OBJECTIVES[id].part===part ? C.OBJECTIVES[id] : null;

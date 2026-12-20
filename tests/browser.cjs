@@ -320,7 +320,7 @@ async function recovery(browser,base){
 }
 withSite(async(browser,site)=>{
   const base=app||site.base;
-  for(const task of [layouts,wording,checklist,glossary,topical,practice,timed,recovery,sprint,agenda]) {
+  for(const task of [layouts,wording,references,checklist,glossary,topical,practice,timed,recovery,sprint,agenda]) {
     if(!process.env.SUITE || process.env.SUITE===task.name) await task(browser,base);
     assert.deepEqual(errors,[]);
   }
@@ -649,4 +649,34 @@ async function wording(browser,base) {
   assert.equal((await state(p)).qStats[id].attempts,1);
   await ctx.close();
   console.log('OK switching HK, syllabus Traditional and Simplified, option order, progress and persistence');
+}
+
+async function references(browser,base){
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width:320,height:680},locale:'zh-HK'});
+  const p=await pageIn(ctx,base,'learn?part=1');
+  await p.locator('#mob-gias').click();
+  const item=p.locator('#gias-scroll [data-ref-id="7.1"]');
+  await item.locator('summary').click();
+  assert.equal(await item.locator('[href*="#page="]').count(),3);
+  await item.locator('[data-reading-drill]').click();
+  const id=await p.locator('.qmeta .mono').innerText();
+  assert.ok(await p.evaluate(id=>!CIA.Q_MAP[id].form&&CIA.Q_MAP[id].readings.includes('7.1'),id));
+  assert.equal(await p.locator('[data-quick-ref],.contrast-case,.why-list').count(),0);
+  await option(p,id,false);
+  assert.equal(await p.locator('.explain li').count(),4);
+  const picked=await p.locator('.opt.wrong').getAttribute('data-opt');
+  assert.equal(await p.locator('.explain li').first().getAttribute('data-why'),picked);
+  const right=await p.locator('.opt.right').getAttribute('data-opt');
+  assert.equal(await p.locator('.explain li.is-ans').getAttribute('data-why'),right);
+  await p.locator('.contrast-case summary').click();
+  assert.ok((await p.locator('.contrast-case p[lang="en"]').innerText()).length>45);
+  await fit(p,'question comparison');
+  await p.locator('[data-quick-ref="7.1"]').first().click();
+  assert.ok(await item.evaluate(e=>e.open));
+  assert.equal(await item.locator('[data-reading-drill]').count(),0);
+  await p.locator('#close-gias').click();
+  assert.equal((await state(p)).qStats[id].attempts,1);
+  assert.equal(await p.locator('.qmeta .mono').innerText(),id);
+  await ctx.close();
+  console.log('OK reference links, relevant practice, contrast cases and selected-vs-best rationale');
 }

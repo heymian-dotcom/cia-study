@@ -31,7 +31,8 @@ test('All 52 bilingual study notes point to the correct start of each official P
 });
 test('Framework notes retain cyber application, glossary and review distinctions',()=>{
   const f=db.frameworks;
-  assert.equal(Object.keys(f).length,8);
+  assert.equal(Object.keys(f).length,9);
+  assert.equal(f.COBIT.url,'https://www.isaca.org/resources/cobit');
   for(const fw of Object.values(f)){
     for(const group of fw.sections){
       assert.ok(group.headingZh && group.headingEn);

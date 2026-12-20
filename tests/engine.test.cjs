@@ -662,3 +662,32 @@ test('The optional outline display preserves all four choices and distinct stems
     }
   }
 });
+
+test('247 independent contrast examples and reference drills link every standard without consuming a timed form',()=>{
+  const C=context(),lib=window.__CIA_STANDARDS_REF__;
+  const refs=C.REF_INDEX=Objectives.resources(lib,all);
+  for(const name of ['zh','en'])assert.equal(new Set(Object.values(decisions).map(d=>d[name])).size,247);
+  for(const d of Object.values(decisions)){
+    assert.ok(d.zh.length>20 && d.en.length>45,d.id);
+    assert.doesNotMatch(d.en,/\p{Script=Han}/u);
+    for(const k of d.more)assert.ok(refs.labels[k],d.id);
+  }
+  assert.deepEqual(map['1A1-02'].readings,['IPPF_2024']);
+  assert.deepEqual(map['2A3-10'].readings,['IPPF_2024','13.3']);
+  assert.deepEqual(map['1C8-06'].readings,['COBIT']);
+  assert.ok(map['3B3-B4'].readings.includes('9.5'));
+  const fake={id:'amount',stemZh:'库存 7.1 万元',stemEn:'Price 13.6',explanationZh:'成本 9.4'};
+  Objectives.resources(lib,[fake]);
+  assert.deepEqual(fake.readings,[]);
+  for(const key of Object.keys(lib.standards)) {
+    assert.ok(refs.byRef[key].length>=5,key);
+    assert.ok(refs.byRef[key].every(id=>!map[id].form&&map[id].readings.includes(key)));
+    const pool=Objectives.related(C,key);
+    assert.equal(pool.length,Math.min(7,refs.byRef[key].length));
+    assert.equal(new Set(pool).size,pool.length);
+    C.state.exposed[pool[0]]=1;
+    assert.notEqual(Objectives.related(C,key)[0],pool[0]);
+    C.state.exposed={};
+  }
+  assert.deepEqual(Objectives.related(C,'__proto__'),[]);
+});

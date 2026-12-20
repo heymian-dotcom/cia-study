@@ -2163,6 +2163,35 @@ window.__CIA_STANDARDS_REF__ = {
         }
       ]
     },
+    "COBIT": {
+      "id": "COBIT",
+      "badge": "COBIT",
+      "titleZh": "企业信息与技术治理及管理",
+      "titleEn": "Governance and management of enterprise information and technology",
+      "summaryZh": "ISACA 的 COBIT 框架把组织目标与信息及技术治理联系起来。内审可用它选择评价标准，判断决策权、资源、风险和绩效管理是否支持业务目标。",
+      "summaryEn": "ISACA’s COBIT framework connects enterprise objectives with governance of information and technology. Auditors can use it to assess decision rights, resources, risk and performance in relation to business objectives.",
+      "sections": [
+        {
+          "headingZh": "分清职责和证据",
+          "headingEn": "Distinguish responsibilities and evidence",
+          "items": [
+            {
+              "zh": "治理层评价需要、确定方向并监督结果。管理层据此规划、建设和运行相关流程，持续监测执行。",
+              "en": "Those charged with governance evaluate needs, set direction and monitor results. Management translates that direction into plans, delivery, operation and monitoring."
+            },
+            {
+              "zh": "例如评估云端服务时，先确认业务目标及风险容忍度，再核对供应商选择、访问、变更、服务水平和应变的实际证据。",
+              "en": "For cloud services, identify objectives and tolerance, then test evidence of vendor selection, access, change control, service performance and response."
+            },
+            {
+              "zh": "按组织需要决定评价重点。COSO 内控框架可用于整体内控评价，COBIT 可进一步细化信息和技术方面的准据。采用框架本身不能证明控制有效。",
+              "en": "Tailor criteria to the enterprise. COSO supports overall internal control evaluation, while COBIT can inform more detailed technology criteria. Adoption alone does not establish effectiveness."
+            }
+          ]
+        }
+      ],
+      "url": "https://www.isaca.org/resources/cobit"
+    },
     "GOV_CODES": {
       "id": "GOV_CODES",
       "badge": "Governance Codes",
