@@ -401,9 +401,11 @@ window.CIA_DECISIONS = {
   ],
   "3B2": [
     ["计划依据与定期评估","01 02 A1 B1 B2 LA02 LB02 LB03 LC03 LT03","9.4","年度书面评估已完成后发生重大收购。至少每年一次是最低频率，仍须及时更新受影响的计划。","A major acquisition follows the documented annual assessment. Annual assessment is a minimum frequency. Update the affected plan promptly."],
-    ["风险比较与优先级","03 08 A3 A5 B3 C2 C3 LA03 LA04 LA06 LB01 LB05 LC01 LC05 LT04","9.4","两个项目风险评分相同，若一个有可靠的近期确认，另一个长期缺乏覆盖，可据此进一步排序并记录理由。","For equal risk scores, recent reliable assurance over one area and a long gap in the other may inform priorities. Document the rationale."],
+    ["风险比较及确认时机","08 A5 B3 C2 LA06 LB05 LT04","9.4","两个项目风险评分相同，甲有可靠的近期确认，乙即将进行不可逆的系统切换。先查乙可以在关键决定前提供意见，补足确认缺口。","Two systems have similar risk scores. A has reliable recent assurance. B faces an irreversible cutover. Reviewing B first can close the assurance gap before the decision window closes."],
     ["资源与计划余额","04 09 A4 B4 C4 C5 LA05 LC02 LT05","9.4 8.2","计划总工时够用，但法定项目与网络审计都要同一位专家。须按时间及技能检查实际可行性。","Total hours may suffice while statutory and cyber engagements need the same specialist at once. Check feasibility by timing and skill."],
-    ["重大变化与批准程序","05 06 07 10 T1 A2 B5 C1 LA01 LB04 LB06 LC04 LC06 LT01 LT02","9.4","同一项目内微调人选未必是重大变更。取消关键风险领域的确认工作，要说明影响，按重大调整程序处理。","Reassigning staff within one engagement may be minor. Dropping assurance over a critical risk area calls for explaining the impact and assessing significant change procedures."]
+    ["动态计划与重大变化","05 06 07 T1 A2 B5 C1 LA01 LB04 LB06 LC06","9.4","合规团队缩编会影响原本可依赖的测试。先核实改变后的工作质量和范围，再修订计划。重估不能等到下一次例行评估。","A reduced compliance team may affect testing on which audit planned to rely. Reassess quality and scope before revising the plan, without waiting for the next scheduled assessment."],
+    ["量化评分与非财务后果","03 A3 C3 LA03 LB01 LC01 LC05 LT01","9.4","甲的固有风险100分，有效控制降低70%，剩30分。乙的固有风险50分，控制降低20%，仍有40分。若评分遗漏人身伤害，先修正后果尺度再排序。","An exposure of 100 reduced by 70% leaves 30. A score of 50 reduced by 20% leaves 40. Check that the scale reflects harm to people before relying on those rankings."],
+    ["服务冲突、干预与变更审批","10 LA04 LC04 LT02","7.1 9.4","总裁要求加急咨询，会令一项高风险确认延迟。把冲突及对覆盖的影响及时告诉高管和董事会，重大变更要由董事会批准。","An urgent advisory request from the CEO will delay high-risk assurance. Communicate competing demands and coverage implications to management and directors promptly. Significant changes require board approval."]
   ],
   "3B3": [
     ["覆盖图及协调障碍","01 02 07 08 09 A1 A4 B3 C2 C5 LA03 LB01 LB04 LC02 LT01","9.5","两家提供者都检查海外分行，期间却完全不同。对照目标、范围和时间后才可判断重复与缺口。协调不足先向高管反映。","Two providers cover overseas branches in different periods. Compare objectives, scope and timing before judging overlap. Raise inadequate coordination with senior management."],
