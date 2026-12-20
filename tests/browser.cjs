@@ -129,7 +129,7 @@ async function practice(browser,base) {
   await p.locator('#f-count').selectOption('5');
   await p.locator('#start-prac').click();
   const id=await p.locator('.qmeta .mono').innerText();
-  assert.match(id,/^1A1-(?:\d{2}|S[a-z]\d+)$/);
+  assert.ok(await p.evaluate(id=>CIA.Q_MAP[id]?.topicId==='1A1' && !CIA.Q_MAP[id].form && CIA.TOPIC_MAP['1A1'].questionIds.includes(id),id),id);
   await p.locator('#q-bm').click();
   await p.locator('#q-exit').click();
   await p.locator('#start-prac').click();
@@ -166,7 +166,7 @@ async function practice(browser,base) {
   assert.equal(await p.locator('details.wq').count(),2);
   await p.locator('#transfer').click();
   const transfer=await p.locator('.qmeta .mono').innerText();
-  assert.match(transfer,/^1A1-(?:\d{2}|S[a-z]\d+)$/);
+  assert.ok(await p.evaluate(id=>CIA.Q_MAP[id]?.topicId==='1A1' && !CIA.Q_MAP[id].form && CIA.TOPIC_MAP['1A1'].questionIds.includes(id),transfer),transfer);
   assert.ok(!(await state(p)).qStats[transfer]);
   await go(p,'home');
   assert.equal(await p.locator('.reason-summary .history-entry').count(),2);
@@ -259,7 +259,8 @@ async function timed(browser,base){
   await two.locator('[data-rf=all]').click();
   const id=orig.qids[2];
   const entry=two.locator('[data-report-q="'+id+'"]');
-  await entry.locator('summary').click();
+  if (!await entry.evaluate(d=>d.open)) await entry.locator(':scope > summary').click();
+  assert.ok(await entry.evaluate(d=>d.open));
   await entry.locator('[data-save-q]').click();
   assert.ok((await state(two)).bookmarks[id]);
   await entry.locator('[data-reason]').selectOption('6');
@@ -353,7 +354,10 @@ async function checklist(browser,base) {
   const ids=new Set();
   for(let i=0;i<3;i++){
     const id=await p.locator('.qmeta .mono').innerText();
-    assert.match(id,/^1A4-Sc[123]$/);
+    assert.ok(await p.evaluate(id=>{
+      const q=CIA.Q_MAP[id];
+      return q?.objectiveId==='1A4c' && !q.form && CIA.OBJECTIVES['1A4c'].base.includes(id);
+    },id),id);
     assert.ok(!ids.has(id));
     ids.add(id);
     assert.equal(await p.locator('.skill-note').count(),0);
@@ -377,6 +381,7 @@ async function checklist(browser,base) {
   const next=await p.locator('.qmeta .mono').innerText();
   assert.ok(!ids.has(next));
   assert.equal(next.slice(0,3),'1A4');
+  assert.ok(await p.evaluate(id=>!CIA.Q_MAP[id].form && CIA.Q_MAP[id].objectiveId==='1A4c',next));
   await go(p,'home');
   assert.equal(await p.locator('.hero .btn.light').getAttribute('href'),'#/review?due=1');
   await p.locator('.coverage-overview a[href*="mode=coverage"]').click();

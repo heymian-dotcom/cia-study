@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const Exam = require('../exam.js');
 const Objectives = require('../objectives.js');
 global.window={CIA_BANK:[]};
-for (const file of ['content/lessons','content/foundation','content/flashcards','content/standards','content/skills','bank/reinforcement',
+for (const file of ['content/lessons','content/foundation','content/cases','content/applied','content/decisions','content/flashcards','content/standards','content/skills','bank/reinforcement',
   'bank/diagnosis','bank/part1','bank/part2','bank/part3']) require('../'+file+'.js');
 const data=window.__CIA_DATA__;
 const sources=window.CIA_BANK;
@@ -15,7 +15,7 @@ const supplemental=parsed.filter(q=>q.supplement);
 const parts=data.syllabus.parts;
 const sections=parts.flatMap(p=>p.sections);
 const topics=sections.flatMap(s=>s.topics);
-const all=data.questions.concat(parsed);
+const all=data.questions.concat(data.cases,data.applied,parsed);
 const keyed=rows=>Object.fromEntries(rows.map(q=>[q.id,q]));
 const map=keyed(all);
 for(const p of parts){
@@ -38,9 +38,10 @@ for(const p of parts){
   }
 }
 const objectives=Objectives.index(topics,map,window.CIA_OBJECTIVES);
+const decisions=Objectives.classify(topics,map,window.CIA_DECISIONS);
 function context(){
   return {
-    OBJECTIVES:objectives,
+    OBJECTIVES:objectives,DECISIONS:decisions,
     PART_MAP:Object.fromEntries(parts.map(p=>[p.part,p])),
     SECTION_MAP:keyed(sections),TOPIC_MAP:keyed(topics),Q_MAP:map,QUESTIONS:all,
     shuffle:a=>a.slice().reverse(),state:{qStats:{},exposed:{}}
@@ -51,6 +52,16 @@ const displayOrders=a=>a.length ? a.flatMap(i=>displayOrders(a.filter(j=>j!==i))
 const orders=displayOrders([0,1,2,3]);
 test('Coverage, stable IDs, translations and distinct items',()=>{
   assert.equal(data.questions.length,666);
+  assert.equal(data.cases.length,1251);
+  assert.equal(data.applied.length,159);
+  assert.equal(all.length,3307);
+  assert.equal(all.filter(q=>!q.form).length,2270);
+  assert.ok([...data.applied,...data.cases].every(q=>!q.form && q.whyWrongZh[q.answer]===q.explanationZh));
+  assert.equal(Object.keys(decisions).length,247);
+  for(const d of Object.values(decisions)){
+    assert.ok(d.base.length>=3,d.id);
+    assert.ok(d.base.every(id=>map[id].decisionId===d.id&&!map[id].form),d.id);
+  }
   assert.equal(bank.length,62+325*Exam.forms.length);
   assert.equal(new Set(all.map(q=>q.id)).size,all.length);
   assert.equal(topics.length,62);
@@ -104,7 +115,7 @@ test('Every permutation preserves bilingual choices, correct key and option feed
   assert.equal(Exam.isOrder([0,1,1,2]),false);
 });
 test('Correct option length does not dominate either language',()=>{
-  for (const group of [data.questions,bank,supplemental,...Exam.forms.flatMap(mode=>parts.map(p=>bank.filter(q=>q.part===p.part&&q.form===mode)))]) {
+  for (const group of [data.questions,data.cases,data.applied,bank,supplemental,...Exam.forms.flatMap(mode=>parts.map(p=>bank.filter(q=>q.part===p.part&&q.form===mode)))]) {
     for(const lang of ['zh','en']) {
       for(const extreme of [Math.max,Math.min]) {
         const hits=group.reduce((value,q)=>{
@@ -220,7 +231,7 @@ test('Numerical keys recomputed independently from assumptions in the cases',()=
     '2B6-Sa2':Number((86/(100-10)*100).toFixed(1)),
     '2A7-Sa1':80*60+3200+400, '2A7-Sa2':Math.floor((18000-7200-90*80-600)/750),
     '2A7-Sa3':(100-65-10)*90-1400,
-    '2A7-T1':320-2*140, '2B5-T1':(45-30)/360*360,
+    '2A7-Pc1':Math.ceil((40+18*3)/(1-.20)), '2A7-T1':320-2*140, '2B5-T1':(45-30)/360*360,
     '2A3-A5':(480000+20000-50000)/5, '2A3-A6':Math.min(60,64-6-3), '2A4-A3':3+Math.max(5,2)+2,
     '2A7-A1':24*150+60*80+600, '2B5-A1':35-(800-560)*100/800, '2B5-A2':(90-15)/(60-15),
     '2B5-A4':22000-2000*10,'2B5-A6':480/((100+140)/2),
@@ -341,10 +352,10 @@ test('Every syllabus item is linked to independent practice and has a bilingual 
     assert.match(u.zh,/\p{Script=Han}/u,u.id);
     assert.match(u.en,/[a-z]/i,u.id);
     assert.ok(u.tip.length>=12,u.id);
-    assert.ok(u.base.length>=3,u.id+' has only '+u.base.length+' practice cases');
+    assert.ok(u.base.length>=7,u.id+' has only '+u.base.length+' practice cases');
     assert.ok(u.timed.some(id=>Exam.forms.includes(map[id].form)),u.id+' not in any full paper');
-    const work=Objectives.drill(C,u.part,[u.id],3);
-    assert.equal(new Set(work).size,3,u.id);
+    const work=Objectives.drill(C,u.part,[u.id],7);
+    assert.equal(new Set(work).size,7,u.id);
     for(const id of work) {
       assert.ok(!map[id].form,id);
       assert.ok(u.base.includes(id),id);

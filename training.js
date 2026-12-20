@@ -943,7 +943,7 @@ window.installTraining = function(C) {
       } else if (mode==='coverage') {
         const id=params.get('item');
         const unit=Object.hasOwn(C.OBJECTIVES,id) && C.OBJECTIVES[id].part===part ? C.OBJECTIVES[id] : null;
-        const items=Objectives.drill(C,part,unit?[id]:[],unit?3:10);
+        const items=Objectives.drill(C,part,unit?[id]:[],unit?(params.get('n')==='7'?7:3):10);
         if(items.length) return startPractice(items,unit?`${id} · 细项练习`:`Part ${part} · 补弱与查漏`);
         C.toast('这个细项暂无练习题');
       } else if (mode==='cause') {

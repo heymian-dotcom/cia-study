@@ -22,11 +22,11 @@ from sklearn.preprocessing import StandardScaler
 def bank():
     code = """
     global.window={CIA_BANK:[]};
-    for(const f of ['content/lessons','content/foundation','content/skills',
+    for(const f of ['content/lessons','content/foundation','content/cases','content/applied','content/skills',
         'bank/diagnosis','bank/part1','bank/part2','bank/part3','bank/reinforcement'])require('./'+f+'.js');
     const db=window.__CIA_DATA__;
     const topics=db.syllabus.parts.flatMap(p=>p.sections.flatMap(s=>s.topics));
-    const rows=db.questions.concat(require('./exam.js').parseBank(window.CIA_BANK));
+    const rows=db.questions.concat(db.cases,db.applied,require('./exam.js').parseBank(window.CIA_BANK));
     const index=Object.fromEntries(rows.map(q=>[q.id,q]));
     require('./objectives.js').index(topics,index,window.CIA_OBJECTIVES);
     console.log(JSON.stringify(rows.map(({id,options,answer,topicId,objectiveId,form,supplement})=>
@@ -75,6 +75,9 @@ def screen(rows):
         form = row.get('form')
         file = ('bank/diagnosis.js' if form == 'T' else 'bank/part' + row['id'][0] + '.js'
                 if form else 'bank/reinforcement.js' if row.get('supplement') else 'content/foundation.js')
+        if row['id'][4] in ('L', 'P'):
+            form = row['id'][4]
+            file = 'content/cases.js' if form == 'L' else 'content/applied.js'
         yield margin, row['id'], form or ('S' if row.get('supplement') else 'F'), row.get('objectiveId', ''), file
 
 

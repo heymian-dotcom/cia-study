@@ -28,6 +28,28 @@
     }
     return units;
   }
+  // A decision can span related syllabus items. Only practice IDs may be drawn
+  // for a new case, even when the error came from a diagnostic or full paper.
+  function classify(topics,questions,definitions){
+    const groups={};
+    for (const t of topics) {
+      t.decisionIds=definitions[t.id].map(([label,list],i)=>{
+        const id=t.id+'.'+(i+1);
+        const base=[];
+        for(const suffix of list.split(' ').filter(Boolean)){
+          const q=questions[t.id+'-'+suffix];
+          if(!q || q.topicId!==t.id || q.decisionId) throw Error('判断练习归类错误 '+id+' '+suffix);
+          q.decisionId=id;
+          q.concept=label;
+          if(!q.form)base.push(q.id);
+        }
+        groups[id]={id,label,topic:t.id,base};
+        return id;
+      });
+    }
+    for (const q of Object.values(questions)) if(!q.decisionId) throw Error('未归类 '+q.id);
+    return groups;
+  }
   function measure(C,u){
     const st=C.state;
     const base=u.base.map(id=>st.qStats[id]).filter(r=>r?.attempts);
@@ -149,7 +171,7 @@
         <div>
           <span class="eyebrow">CIA · ${esc(p.titleZh)}</span>
           <h1>考纲细项检查</h1>
-          <p>先独立做题，再展开判断要点。题号按 2025 考纲的模块、考点及细项编排。一次最多练 3 道同类基础题。</p>
+          <p>先独立做题，再展开判断要点。题号按 2025 考纲的模块、考点及细项编排。建议先练 3 题，余下的留作隔日检验。也可以直接做一组 7 题。</p>
         </div>
         <a class="btn primary" href="${practice(part)}">补弱与查漏 · 10 题</a>
       </div>
@@ -206,7 +228,8 @@
           <div class="row between">
             <span class="muted">已练 ${count} / ${u.base.length} · 未见 ${unseen} 题</span>
             <div class="row"><a class="btn sm" href="#/learn/${u.topic}">精讲</a>
-              <a class="btn sm" data-practise-skill href="${practice(part,u.id)}">${unseen?'练此项':'重练'} · ${Math.min(u.base.length,3)} 题</a></div>
+              <a class="btn sm" data-practise-skill href="${practice(part,u.id)}">${unseen?'练此项':'重练'} · ${Math.min(u.base.length,3)} 题</a>
+              <a class="btn sm" data-seven-skill href="${practice(part,u.id)}&amp;n=7">练 ${Math.min(u.base.length,7)} 题</a></div>
           </div>
         </article>`).join('')||'<p class="muted">没有匹配项，请更换科目或清除筛选。</p>';
     }
@@ -215,7 +238,7 @@
     get('clear').onclick=()=>{get('status').value=get('section').value=get('search').value='';update();};
     update();
   }
-  const api={index,measure,overview,rows,drill,remedy,href,practice,feedback,lesson,home,render};
+  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,feedback,lesson,home,render};
   if(typeof module!=='undefined')module.exports=api;
   else root.Objectives=api;
 })(globalThis);
