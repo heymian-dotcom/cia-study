@@ -17,7 +17,8 @@
   function config(C,k=scope(C),today=C.todayStr()){
     const old=C.state.plan||{},custom=old.routes?.[k];
     const from=old.startDate||today;
-    const common=old.routes?.[0];
+    const common=old.routes?.[0]||(k&&scope(C)===0&&!old.routes&&
+      (C.state.meta?.planAt||old.examDate&&span(from,old.examDate)!==84)?config(C,0,today):null);
     const v1=scope(C)===k&&!custom&&(C.state.meta?.planAt||old.examDate&&span(from,old.examDate)!==84);
     const inherited=k&&common?{...common,exam:'',done:false,updated:0}:{};
     const legacy=v1?{exam:old.examDate||'',goal:C.state.settings?.dailyGoalQ||0,days:weekdays(old.daysPerWeek||5),

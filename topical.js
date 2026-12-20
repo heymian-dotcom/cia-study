@@ -98,14 +98,17 @@
   const inScope=date=>topics.filter(t=>eligible(t,date));
   const path=(part,slug='')=>'#/learn/guide?part='+part+'&tab=topical'+(slug?'&subject='+slug:'');
   const refLink=`<a href="${references}" target="_blank" rel="noopener noreferrer">IIA 考试参考书目 ↗</a>`;
-  function plan(C){
-    const {examDate,scope}=C.state.plan;
+  function plan(C,a){
+    const {scope}=C.state.plan;
     const part=Number(scope)||StudyCoach.focus(C);
+    const examDate=a?.all?.find(x=>x.part===part)?.end||C.state.plan.examDate;
     const names=inScope(examDate).map(t=>t.label[0]).join('、');
     return `<section class="card tr-plan">
       <div class="row between"><h3>按考期核对专题要求</h3>
         <a class="btn sm" href="${path(part)}">专题判断练习</a></div>
       <p>按目标月份 ${C.esc(examDate.slice(0,7))} 和 IIA 参考书目，建议复习<b>${names}</b>。新专题列出的开考月份与生效日期不同。一般风险概念仍按本科考纲复习。</p>
+      ${a&&!a.k&&a.exams.length?`<div class="part-dates">${a.exams.map(x=>
+        `<a href="${path(x.part)}">Part ${x.part} · ${x.end.slice(0,7)} · ${inScope(x.end).map(t=>t.label[0]).join('、')} ↗</a>`).join('')}</div>`:''}
       <details class="method"><summary>生效日期与开考月份</summary>
         ${topics.map(t=>`<p><b>${t.label[0]} · ${t.label[1]}</b><br>生效 ${t.effective} · ${t.start?'开始纳入考试 '+t.start:'已列入考试参考书目'} <a href="${base+t.slug}/" target="_blank" rel="noopener noreferrer">IIA ↗</a></p>`).join('')}
         <p>依据 ${refLink}（V5.5.2026.10.15）。月份不代表具体出题日或必考。报考前请核对最新公告。</p>
@@ -115,7 +118,7 @@
   const memory=new Map();
   const levels=[['治理','Governance'],['风险管理','Risk management'],['控制','Controls']];
   function render(C,panel,part,params,bi){
-    const date=C.state.plan.examDate;
+    const date=(typeof StudyCalendar!=='undefined'&&StudyCalendar.config(C,+part).end)||C.state.plan.examDate;
     const active=topics.find(t=>t.slug===params.get('subject'))||inScope(date).at(-1);
     if(!memory.has(active.slug)){
       memory.set(active.slug,active.cases.map(()=>({order:C.shuffle([1,2]),choice:0})));

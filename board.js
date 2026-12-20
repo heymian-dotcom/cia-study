@@ -232,6 +232,7 @@ function illustration(){
         <a href="#/learn?part=${StudyCoach.focus(C)}">${icon('book')} 教材与考纲 ${arrow()}</a>
         <a href="#/cards?tab=glossary">${icon('search')} 中英术语表 ${arrow()}</a>
       </div>
+      <p><b data-copy-offline>${C.esc(document.getElementById('offline-state')?.textContent||'')}</b></p>
       <p class="faint">学习记录储存在本机。清除浏览器资料或换设备前，请先导出备份。</p>
       ${StudyCoach.method()}</div>`);
     root.querySelector('#prefs-close').onclick=C.closeModal;

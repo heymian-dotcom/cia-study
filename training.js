@@ -66,15 +66,15 @@ window.installTraining = function(C) {
   addEventListener('storage',e=>{
     if(e.key===StudyRounds.key&&live()&&activeSession.stored)stillHere(activeSession);
   });
-  function startSeven(part=0,transfer=false,previous=[]){
-    const model=StudySeven.analyze(C),n=StudySeven.SIZE;
+  function startSeven(part=0,transfer=false,previous=[],n=StudySeven.SIZE){
+    const model=StudySeven.analyze(C);
     const reserved=StudyRounds.list(C).flatMap(s=>s.qids);
     const without=previous.concat(reserved);
     const make=transfer?StudySeven.transfer:StudySeven.session;
     let ids=make(C,model,part,n,without);
     if(ids.length<n&&!transfer)ids=make(C,model,part,n,previous);
     if(!ids.length){C.toast('暂时没有到期的换题，先练一组新题。');return startSeven(part,false,previous);}
-    return startPractice(ids,(part?'Part '+part:'综合')+(transfer?' · 隔日换题':' · 每组七题'),{subject:part,transfer});
+    return startPractice(ids,(part?'Part '+part:'综合')+(transfer?' · 隔日换题':n===7?' · 每组七题':' · 计划练习'),{subject:part,transfer});
   }
   // ---------- Question pool filter ----------
   function filterQuestions(cfg) {
@@ -1013,7 +1013,8 @@ window.installTraining = function(C) {
         if(!activeSession)C.toast('这组已完成或未能读取。');
       }else if(mode==='seven'||mode==='transfer'){
         setup.part=scope;setup.section='';setup.topic='';
-        return startSeven(scope,mode==='transfer');
+        const count=+params.get('n');
+        return startSeven(scope,mode==='transfer',[],Number.isInteger(count)&&count>=1&&count<=7?count:7);
       }else if (reportId) {
         const r = C.state.mockHistory.find(m=>m.id===reportId);
         if (r && Object.hasOwn(Exam.modeName,r.mode) && validDetail(r.detail,r.part,r.mode) &&

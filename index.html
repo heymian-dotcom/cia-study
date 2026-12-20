@@ -652,7 +652,7 @@ window.addEventListener('error',function(event){
 },true);
 </script>
 <link rel="stylesheet" href="./exam.css?v=308b7f89ffad27e3" integrity="sha256-MIt/if+tJ+MfvVKILJX5kgnT7J9lTj88Ht9CUHsE6UM=">
-<link rel="stylesheet" href="./study.css?v=d7afe22c8c6cf6f6" integrity="sha256-16/iLIxs9vaec5VsnD/cWPpqmK1ADXJbAFJBYce6ZCs=">
+<link rel="stylesheet" href="./study.css?v=e4d3af47a1726660" integrity="sha256-5NOvR6FyZmCWYKkH6rXS7On3IN59mOEziY6GpbMlPx4=">
 </head>
 <body>
 <a class="skip-nav" href="#view">跳到主要内容</a>
@@ -685,6 +685,10 @@ window.addEventListener('error',function(event){
         <p class="faint" style="margin:16px auto 0;max-width:460px;font-size:12.5px;line-height:1.6">若画面一直停在此处，说明当前预览器（如 iPhone/iPad「档案」快速查看）禁用了脚本。请部署为网页后用 Safari 打开并「添加到主屏幕」，或使用电脑浏览器打开。</p>
       </div>
     </div>
+    <footer class="app-info">
+      <span>CIA 备考通 · 2025 考纲</span>
+      <button id="offline-state" type="button" data-status="checking" role="status">正在检查离线版</button>
+    </footer>
   </main>
 </div>
 
@@ -708,7 +712,7 @@ window.addEventListener('error',function(event){
 <script src="./notebook.js?v=f3911282bccf20f3" integrity="sha256-85ESgrzPIPN9TGTWxdnddSLSHSo2nPOe2Hm5TPa1Nno="></script>
 <script src="./rounds.js?v=c371ac72ab6cfefa" integrity="sha256-w3Gscqts/vrqrW7Qhkv+8q4rtGDBD+FXVDchQASQaa0="></script>
 <script src="./adaptive.js?v=052c9a725a528b8d" integrity="sha256-BSyaclpSi43CIquf00oRZ95AcpBzHnVoSU4oAoosg3s="></script>
-<script src="./calendar.js?v=f0f4de56634af936" integrity="sha256-8PTeVmNK+TZFOFdIB+rAwloO3VhHASANd7ecTxbVKFw="></script>
+<script src="./calendar.js?v=2105742bd24c00da" integrity="sha256-IQV0K9JMANpzXMJc41DR79xYDmEJ8/gAI3WodAv6/Wk="></script>
 <script src="./objectives.js?v=99070553e0943534" integrity="sha256-mQcFU+CUNTRS1ceJ3EDfcQrWKpHjfsmoMJ010nPrSi8="></script>
 <script>window.CIA_BANK = [];</script>
 <script src="./bank/diagnosis.js?v=371ea55b77926cc5" integrity="sha256-Nx6lW3eSbMUz8spVe6k0e/j8Tv76HJqDys1UX+hBs9U="></script>
@@ -717,12 +721,13 @@ window.addEventListener('error',function(event){
 <script src="./bank/part2.js?v=40f916bed09580b7" integrity="sha256-QPkWvtCVgLcapXFrWlOPsGCglPyu8Nw7VPxUlcbcxZk="></script>
 <script src="./bank/part3.js?v=90506c5910c7315c" integrity="sha256-kFBsWRDHMVwr6lh08r1WPCeE/WixX/W5In9/ZqAMVZQ="></script>
 <script src="./planner.js?v=23fde56b50897e82" integrity="sha256-I/3la1CJfoKpQiTbtJDxk8Blc+OODEXOPdmhvP05kKo="></script>
-<script src="./topical.js?v=8b2bf411e8b80c88" integrity="sha256-iyv0Eei4DIjIH/KEW6CJOyjls39FzHGlgpl0H9m75uk="></script>
+<script src="./topical.js?v=ff3bf0f3e272e347" integrity="sha256-/zvw8+Jy40ehAltRjSYqCCxfGaD08eHvy6piSxsRgJg="></script>
 <script src="./guide.js?v=e6682b9015f22165" integrity="sha256-5mgrkBXyIWX767mP+ZLLxic8bGvS671CUYfYaypLdik="></script>
 <script src="./coach.js?v=e4d1866b6f25b3ad" integrity="sha256-5NGGa28ls63ZL/GvfFr9sh/N4C2CNzen9tEjXAJyEqI="></script>
-<script src="./board.js?v=51137df0efe75ff8" integrity="sha256-URN98O/nX/jK8Qz7rInEIGn4GcHPxpFGvm/xaqAHycw="></script>
+<script src="./board.js?v=6fb05086fef64055" integrity="sha256-b7BQhv72QFURLLhhK+WtIXBS1VKj4T/pz6OuKa+zErU="></script>
+<script src="./plan-view.js?v=e15b2d218757ad63" integrity="sha256-4VstIYdXrWOSeyvntZJDv2QVPyJ3fAy/O1Rh3fADF9M="></script>
 <script src="./calculator.js?v=a7e24fddbb88c9a5" integrity="sha256-p+JP3buIyaVioFeZgKiO6TampzytV9MsXEpLyw2vDnA="></script>
-<script src="./training.js?v=d90902bb50b48cdc" integrity="sha256-2QkCu1C0jNzsb+kudE4uT+JhbeDHLHEe7RvUdH4NZxc="></script>
+<script src="./training.js?v=1b21a002663f4e72" integrity="sha256-GyGgAmY/TnJ/dUwc/oc4T7gmTBERJpaQPL4Gh5TS6XI="></script>
 <script>
 window.__CIA_BOOT__ = function () {
 /* ============================================================================
@@ -2771,7 +2776,7 @@ window.__CIA_BOOT__ = function () {
                 const accCls = ts.acc === null ? '' : ts.acc >= 0.75 ? 'ok' : 'bad';
                 return `
                   <a class="topic-item" href="#/learn/${t.id}">
-                    <span class="check ${ts.done ? 'on' : ''}" title="${ts.done ? '已掌握' : '未完成'}">${C.IC.check}</span>
+                    <span class="check ${ts.done ? 'on' : ''}" title="${ts.done ? '已读' : '未读'}">${C.IC.check}</span>
                     <span class="id">${t.id}</span>
                     <span class="t">
                       <b>${esc(t.titleZh)}</b>
@@ -2780,7 +2785,7 @@ window.__CIA_BOOT__ = function () {
                     <span class="tmeta">
                       ${ts.acc !== null ? `<span class="badge ${accCls} acc">${Math.round(ts.acc * 100)}%</span>` : ''}
                       <span class="badge">${t.questionIds.length}题</span>
-                      <span class="badge">${t.cardIds.length}卡</span>
+                      <span class="badge">${t.objectiveIds.length} 个细项</span>
                     </span>
                   </a>
                 `;
@@ -2824,7 +2829,7 @@ window.__CIA_BOOT__ = function () {
             ${[
               ['all', '全部主题'],
               ['todo', '未完成'],
-              ['done', '已掌握'],
+              ['done', '已读'],
               ['weak', '正确率 < 75% (薄弱)'],
             ].map(([k, lbl]) => `<button class="chip ${learnState.filter === k ? 'on' : ''}" data-filter="${k}">${lbl}</button>`).join('')}
             <span class="faint" id="learn-search-hint" style="font-size:13px;margin-left:6px">${qInit ? `正在跨全三科搜索 “${esc(qInit)}”` : ''}</span>
@@ -2944,10 +2949,10 @@ window.__CIA_BOOT__ = function () {
         <div class="lesson-actions row between">
           <div class="row" style="gap:8px">
             <button class="btn ${done ? '' : 'primary'}" id="toggle-done">
-              ${C.IC.check} ${done ? '已掌握（点击取消）' : '标记本节已掌握'}
+              ${C.IC.check} ${done ? '本节已读（点击取消）' : '标记为已读'}
             </button>
             <a class="btn" href="#/practice?topic=${t.id}">${C.IC.quiz} 练本节题 (${t.questionIds.length})</a>
-            <a class="btn" href="#/cards?topic=${t.id}">${C.IC.cards} 背本节闪卡 (${t.cardIds.length})</a>
+            <a class="btn" href="#/practice?mode=lessonSet&part=${t.part}&target=${t.id}">${C.IC.grid} 配套练习</a>
           </div>
           <div class="row" style="gap:6px">
             ${prevT ? `<a class="btn sm ghost" href="#/learn/${prevT.id}" title="${esc(prevT.titleZh)}">${C.IC.arrowL} ${prevT.id}</a>` : ''}
@@ -2994,7 +2999,7 @@ window.__CIA_BOOT__ = function () {
       } else {
         C.state.lessonsDone[t.id] = Date.now();
         C.logActivity('lessons', 1);
-        C.toast(`已掌握 ${t.id}！继续刷本节题巩固效果最好`);
+        C.toast(`已读 ${t.id}。试做配套题，检查能否应用。`);
       }
       renderLesson(el, topicId);
     };
@@ -3593,13 +3598,13 @@ window.installTraining(window.CIA);
       <div class="fade-in stack">
         <div class="page-head">
           <div>
-            <span class="eyebrow">科学规划 · 数据复盘 · 本地存档</span>
-            <h1>学习计划与备考统计</h1>
-            <p>所有进度保存在当前浏览器本地，随时可导出 JSON 备份或跨设备导入。</p>
+            <span class="eyebrow">三科备考 · 个人安排</span>
+            <h1>学习计划</h1>
+            <p>按可用时间、考期和作答记录调整练习。可以在学习报告导出和合并备份。</p>
           </div>
           <div class="seg">
-            <button class="${planTab === 'plan' ? 'on' : ''}" id="pt-plan">备考计划表</button>
-            <button class="${planTab === 'stats' ? 'on' : ''}" id="pt-stats">统计与数据备份</button>
+            <button class="${planTab === 'plan' ? 'on' : ''}" id="pt-plan">每日安排</button>
+            <button class="${planTab === 'stats' ? 'on' : ''}" id="pt-stats">学习报告与备份</button>
           </div>
         </div>
         <div id="plan-body"></div>
@@ -3613,128 +3618,7 @@ window.installTraining(window.CIA);
     else renderStatsBody(body);
   }
 
-  function renderPlanBody(el) {
-    const p = C.state.plan;
-    const sched = C.buildSchedule();
-    const today = C.todayStr(0);
-    const phaseTitles = {
-      1: '第一阶段 · 找盲点、读精讲、换题练习',
-      2: '第二阶段 · 高权重模块与到期复习',
-      3: '第三阶段 · 全卷计时与考后复盘',
-    };
-
-    // Group days by phase
-    const byPhase = { 1: [], 2: [], 3: [] };
-    for (const d of sched.days) byPhase[d.phase].push(d);
-
-    el.innerHTML = `
-      <div class="stack">
-        <div class="card">
-          <h3 style="margin-bottom:14px">自定义备考目标</h3>
-          <div class="grid g4">
-            <label class="field">备考范围
-              <select id="pl-scope">
-                <option value="all" ${p.scope === 'all' ? 'selected' : ''}>三科全考 (62主题)</option>
-                <option value="1" ${p.scope === '1' ? 'selected' : ''}>仅冲刺 Part 1 (27主题)</option>
-                <option value="2" ${p.scope === '2' ? 'selected' : ''}>仅冲刺 Part 2 (17主题)</option>
-                <option value="3" ${p.scope === '3' ? 'selected' : ''}>仅冲刺 Part 3 (18主题)</option>
-              </select>
-            </label>
-            <label class="field">目标考试日期
-              <input type="date" id="pl-date" value="${esc(p.examDate)}" min="${C.todayStr(1)}" max="${C.todayStr(730)}" />
-            </label>
-            <label class="field">每周学习天数
-              <select id="pl-days">
-                ${[3, 4, 5, 6, 7].map(n => `<option value="${n}" ${Number(p.daysPerWeek) === n ? 'selected' : ''}>每周 ${n} 天</option>`).join('')}
-              </select>
-            </label>
-            <label class="field">每日刷题目标
-              <select id="pl-goal">
-                ${[10, 15, 20, 30, 50].map(n => `<option value="${n}" ${(C.state.settings.dailyGoalQ || 15) === n ? 'selected' : ''}>每天 ${n} 题</option>`).join('')}
-              </select>
-            </label>
-          </div>
-          <div class="row between" style="margin-top:14px">
-            <span class="faint" style="font-size:13px">共安排 <b>${sched.studyDayCount}</b> 个有效学习日（起止 ${esc(p.startDate)} → ${esc(p.examDate)}）</span>
-            <button class="btn sm" id="pl-reset-start">以今天为起点重新排期</button>
-          </div>
-        </div>
-        ${StudyTopical.plan(C)}
-
-        <div class="card">
-          <div class="row between">
-            <h3>每日排期明细</h3>
-            <span class="faint" style="font-size:12.5px">点击任务开始 · 绿色表示已读、已练或已有报告</span>
-          </div>
-          <p class="muted">目标日不排任务。精讲后做配套练习，每个考点至少答 3 道不同的基础题，每个考纲细项至少练 1 道。每组最多按每日目标出题，完成后余量自动更新。练完后还要复习错题。全卷后预留复盘日，已交卷可直接打开报告。</p>
-          ${sched.pending.length && p.examDate>today?`<details class="method arrears">
-            <summary>补回之前的进度 · ${sched.pending.filter(it=>it.kind==='topic').length} 节未读 · ${sched.pending.reduce((n,it)=>n+(it.left||0),0)} 道配套题待练</summary>
-            <div class="row">${sched.pending.map(it=>`<a class="btn sm" href="${it.href}">${esc(it.label)}</a>`).join('')}</div>
-          </details>`:''}
-          ${!sched.days.length || p.examDate<=today?'<p class="warning">计划已到期，请更新考试日期后从今天重新排期。</p>':
-            sched.peakTopics>4 || sched.rounds<2?`<p class="warning">时间较紧，每日最多 ${sched.peakTopics} 个考点，每科已排 ${sched.rounds} 套全卷。可缩小到单科，优先解决诊断暴露的弱项。</p>`:''}
-          ${[1, 2, 3].map(ph => {
-            const list = byPhase[ph];
-            if (!list.length) return '';
-            return `
-              <div class="phase-label">${phaseTitles[ph]}</div>
-              <div>
-                ${list.map(day => {
-                  const isToday = day.date === today;
-                  const isPast = day.date < today;
-                  const dt = C.parseDate(day.date);
-                  const wdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-                  return `
-                    <div class="plan-day ${isToday ? 'today' : ''} ${isPast ? 'past' : ''}">
-                      <div class="d">
-                        <b>${day.date.slice(5)}</b>
-                        <span>${isToday ? '今天' : wdays[dt.getDay()]}</span>
-                      </div>
-                      <div class="plan-tasks">
-                        ${day.items.map(it => {
-                          const cls=it.done?'done':it.kind==='mock'?'mock':it.kind==='topic'?'':'rev';
-                          return `<a class="ptask ${cls}" href="${it.href}">${it.done?'✓ ':''}${esc(it.label)}</a>`;
-                        }).join('')}
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
-
-    const upd = e => {
-      const input=document.getElementById('pl-date');
-      if (e.target===input && (!input.value || !input.checkValidity())) {
-        input.value=C.state.plan.examDate;
-        C.toast('请选明天起两年内的考试日期');
-        return;
-      }
-      C.state.plan.scope = document.getElementById('pl-scope').value;
-      C.state.plan.examDate = input.value || C.todayStr(84);
-      if (e.target.id==='pl-scope' && C.state.plan.scope!=='all') C.state.settings.focusPart=Number(C.state.plan.scope);
-      if (C.diffDays(C.state.plan.startDate,C.state.plan.examDate)>730 ||
-          C.state.plan.startDate>=C.state.plan.examDate) C.state.plan.startDate=C.todayStr(0);
-      C.state.plan.daysPerWeek = Number(document.getElementById('pl-days').value);
-      C.state.settings.dailyGoalQ = Number(document.getElementById('pl-goal').value);
-      C.touchPlan();
-      C.touchSettings();
-      C.saveState();
-      C.toast('备考计划已更新');
-      renderPlanBody(el);
-    };
-    ['pl-scope', 'pl-date', 'pl-days', 'pl-goal'].forEach(id => document.getElementById(id).onchange = upd);
-    document.getElementById('pl-reset-start').onclick = () => {
-      C.state.plan.startDate = C.todayStr(0);
-      C.touchPlan();
-      C.saveState();
-      C.toast('已从今天重新排期');
-      renderPlanBody(el);
-    };
-  }
+  function renderPlanBody(el) { StudyPlanView.draw(C,el); }
 
   function renderStatsBody(el) {
     const st = C.state;
@@ -3742,7 +3626,7 @@ window.installTraining(window.CIA);
     const totalQ = Object.values(st.qStats).reduce((a, b) => a + (b.attempts || 0), 0);
     const totalUniqueQ = Object.keys(st.qStats).filter(k => C.Q_MAP[k] && st.qStats[k].attempts > 0).length;
     const totalRightLast = Object.keys(st.qStats).filter(k => C.Q_MAP[k] && st.qStats[k].lastCorrect).length;
-    const totalCardsMastered = Object.keys(st.cardSrs).filter(k => C.CARD_MAP[k] && st.cardSrs[k].interval >= 4).length;
+    const model=StudySeven.analyze(C);
 
     // 12-week heatmap (84 days ending today)
     const cells = [];
@@ -3759,9 +3643,10 @@ window.installTraining(window.CIA);
         <div class="grid g4">
           <div class="card flat stat"><div class="k">累计作答次数</div><div class="v">${totalQ}</div></div>
           <div class="card flat stat"><div class="k">已练题数 / 末次正确率</div><div class="v">${totalUniqueQ}<small>${totalUniqueQ ? ` · ${Math.round(totalRightLast / totalUniqueQ * 100)}%` : ''}</small></div></div>
-          <div class="card flat stat"><div class="k">已掌握精讲</div><div class="v">${totalLessons}<small>/ ${C.TOPICS.length}</small></div></div>
-          <div class="card flat stat"><div class="k">已掌握闪卡</div><div class="v">${totalCardsMastered}<small>/ ${C.CARDS.length}</small></div></div>
+          <div class="card flat stat"><div class="k">已读精讲</div><div class="v">${totalLessons}<small>/ ${C.TOPICS.length}</small></div></div>
+          <div class="card flat stat"><div class="k">已练考纲细项</div><div class="v">${model.parts[0].objectives}<small>/ ${Object.keys(C.OBJECTIVES).length}</small></div></div>
         </div>
+        ${StudyPlanView.measurements(C,model)}
 
         <div class="card">
           <div class="row between" style="margin-bottom:12px">
@@ -3773,7 +3658,7 @@ window.installTraining(window.CIA);
 
         <div class="card">
           <div class="row between" style="margin-bottom:10px">
-            <h3>全考纲 11 大模块掌握度</h3>
+            <h3>全考纲 11 个模块的末次答题表现</h3>
             <span class="faint" style="font-size:12.5px">基础题末次正确率 ≥ 75% 标绿，仅作复习参考</span>
           </div>
           <div>
@@ -4135,38 +4020,6 @@ window.installTraining(window.CIA);
   }
 })();
 </script>
-<script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache:'none' }).then(reg => {
-      if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && navigator.onLine && reg && typeof reg.update === 'function') {
-          reg.update().catch(() => {});
-        }
-      });
-      const notifyReady = async () => {
-        const keys = await caches.keys().catch(() => []);
-        if (!keys.some(key => key.startsWith('cia-study-pwa-v7-'))) return;
-        if (window.CIA && typeof window.CIA.toast === 'function') {
-          try {
-            if (!localStorage.getItem('cia_pwa_cached_v7')) {
-              localStorage.setItem('cia_pwa_cached_v7', '1');
-              window.CIA.toast('离线缓存已就绪，断网也能直接刷题');
-            }
-          } catch {}
-        }
-      };
-      navigator.serviceWorker.ready.then(notifyReady).catch(() => {});
-      reg.addEventListener('updatefound', () => {
-        const sw = reg.installing;
-        if (sw) sw.addEventListener('statechange', () => {
-          if (sw.state === 'activated') notifyReady().catch(() => {});
-        });
-      });
-    }).catch(() => {});
-  });
-}
-</script>
+<script src="./offline.js?v=4c87e238470f7acd" integrity="sha256-TIfiOEcPes0/GYJoPi+mz/bykecX9miFumTuhYRoX2M="></script>
 </body>
 </html>

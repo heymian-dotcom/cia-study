@@ -62,6 +62,19 @@ withSite(async (browser,site)=>{
   await p.goto(base+'#/home');
   await p.waitForFunction(()=>window.CIA?.OBJECTIVES && !!navigator.serviceWorker.controller);
   await p.waitForFunction(()=>localStorage.cia_pwa_cached_v7==='1');
+  await p.waitForSelector('#offline-state[data-status="ready"]');
+  assert.equal(await p.locator('#offline-state').getAttribute('data-revision'),version);
+  assert.equal(await p.locator('#toast.show').count(),0);
+  for(const width of [320,390,768,1366]){
+    await p.setViewportSize({width,height:844});
+    assert.equal(await p.locator('#begin-today').evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    }),true);
+    await p.evaluate(()=>CIA.toast('已记录本题'));
+    assert.ok(await p.locator('#toast').evaluate(el=>el.offsetHeight<65),'Toast must not cover the screen');
+  }
+  await p.setViewportSize({width:390,height:844});
   const app=prefix+version;
   assert.ok((await cacheNames(p)).includes(app),JSON.stringify(await cacheNames(p)));
   const cached=await p.evaluate(async name=>{
@@ -105,9 +118,11 @@ withSite(async (browser,site)=>{
   assert.equal(await p.locator('[data-mopt="1"].sel').count(),1);
   console.log('OK offline reload, progress, checklist, feedback and test recovery');
   if(!live){
-    await ctx.setOffline(false);
     site.revision='good-update';
-    assert.equal(await update(p),'activated');
+    // The app now checks for updates as soon as connectivity returns.
+    await ctx.setOffline(false);
+    await p.waitForFunction(version=>document.querySelector('#offline-state').dataset.revision===version,site.revision);
+    assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).active.state),'activated');
     assert.deepEqual(await cacheNames(p),[prefix+site.revision]);
     await p.reload();
     await p.waitForSelector('#m-prev');
