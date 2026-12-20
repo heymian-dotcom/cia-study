@@ -382,3 +382,27 @@ test('Transfers cannot make up a net resource deficit across concurrent audits',
     assert.ok(z-choice(3)[0]<c);
   }
 });
+
+test('Pay expectations use the effective months, and delegated limits apply by project',()=>{
+  const q=items['2B5-LC06'], numbers=t=>t.replaceAll(',','').match(/\d+(?:\.\d+)?/g).map(Number);
+  assert.deepEqual(numbers(q.stemZh),[100,7,1,10,1308]);
+  assert.deepEqual(numbers(q.stemEn),[1,10,1,13.08]);
+  assert.match(q.stemEn,/July 1/);
+  const oldRate=1e6,newRate=oldRate*110/100,book=1308e4;
+  const differences=[book-6*(oldRate+newRate),book-12*newRate,book-12*oldRate,0];
+  const direction=t=>/多出|higher/.test(t)?1:/少了|lower/.test(t)?-1:/没有差额|matches/.test(t)?0:NaN;
+  for(const lang of ['zh','en']){
+    const actual=differences.map((_,i)=>{
+      const choice=q.options[(q.answer+i)%4][lang];
+      return direction(choice)*(numbersSafe(choice))*(lang==='zh'?1e4:1);
+    });
+    assert.deepEqual(actual,differences);
+    function numbersSafe(t){return /\d/.test(t)?numbers(t)[0]:0}
+  }
+  const r=items['1C1-LA04'];
+  assert.deepEqual(numbers(r.stemZh),[500,300]);
+  assert.deepEqual(numbers(r.stemEn),[5,3]);
+  assert.match(r.stemZh,/两份/);
+  assert.match(r.stemEn,/two/);
+  amount(r.id,2*3e6);
+});
