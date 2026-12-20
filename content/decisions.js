@@ -130,8 +130,10 @@ window.CIA_DECISIONS = {
   "1C4": [
     ["固有与剩余暴露","01 04 09 T1 A2 C2 LA01 LA04 LB05 LC01 LT02 LT03","GLOSSARY","假设现行控制完全不存在，估计的是固有风险。扣除实际有效措施后的暴露才是剩余风险，拟议措施要另列。","Estimate inherent risk without existing controls. Assess residual exposure after measures actually in effect, keeping proposed measures separate."],
     ["财务和营运风险","02 03 A3 B1 B4 C4 LA02 LB02 LB03 LC02 LC03 LT01","COSO_ERM","付款系统停摆可先造成营运中断，再引致逾期利息。分类时先看问题问的是起因还是经济后果。","A payment outage disrupts operations and may later trigger interest charges. Distinguish the initiating event from its financial consequences."],
-    ["战略、声誉及可持续风险","05 06 08 A1 A4 B2 B3 C1 C3 C5 LA03 LA05 LA06 LB01 LB04 LB06 LC04 LC05","COSO_ERM","原料禁令若只影响一批订单，可先处理供应中断。若令主力产品长期无法销售，就要重审业务战略。","A material ban affecting one shipment may call for a supply response. If it makes a core product unmarketable long term, revisit the strategy."],
-    ["风险性质与时效","07 10 LC06 LT04","ISO_31000","两个风险预期损失相同，但一个只需几分钟就造成损害。还要比较预警时间及应变所需时间。","Two risks have the same expected loss, yet one can cause harm within minutes. Compare warning time with the time needed to respond."]
+    ["品牌信任与次生影响","06 A4 LA05 LB06","COSO_ERM","试验显示产品安全，召回传闻已令顾客转用其他品牌。评价声誉风险要看信任与行为如何改变，即使最终未发现安全缺陷。","Tests show the product is safe, yet rumors of a recall drive customers away. Assess changes in trust and purchasing behavior even if no safety defect is found."],
+    ["预警时间与影响持续性","07 LC06 LT04","ISO_31000","两个风险预期损失相同，但一个只需几分钟就造成损害。还要比较预警时间及应变所需时间。","Two risks have the same expected loss, yet one can cause harm within minutes. Compare warning time with the time needed to respond."],
+    ["战略选择与市场假设","05 10 A1 B2 C1 LA03 LB01 LC05","COSO_ERM","连锁店扩充分店，客人却转向送货。即使每家店成本受控，投资依赖的客流假设已变，管理层仍须重估渠道。","A chain opens more stores as customers move to delivery. Even if every shop controls its costs, the investment depends on a footfall assumption that management must revisit."],
+    ["气候、资源与社区影响","08 B3 C3 C5 LA06 LB04 LC04","COSO_ERM","洪水冲毁厂房是物理损害。政府为转向低碳经济提高排放收费，则经由政策影响成本。还要查迁厂会怎样影响当地居民。","Flooding damages a factory directly. Higher emissions charges alter its costs through transition policy. Assess community effects separately if the factory relocates."]
   ],
   "1C5": [
     ["容忍度、偏好与承受力","01 05 T1 A4 B3 C1 Sb1 LA01 LA04 LB03 LB05 LC01 LC05 LT02 LT03","COSO_ERM","董事会愿为增长承担信贷风险，是总体偏好。逾期率目标及可接受偏离范围让业务人员判断何时需要行动。","Willingness to take credit risk for growth expresses appetite. A delinquency target and acceptable variation tell staff when to act."],
