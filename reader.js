@@ -7,7 +7,7 @@ window.StudyReader = (() => {
   const plain = s => s.replace(/[*`]/g,'').trim();
   function pair(C,lang,zh,en) {
     const show = en && lang!=='zh';
-    const cn = !show || lang!=='en';
+    const cn = !show || (lang!=='en' && zh!==en);
     return (cn ? C.inlineMd(zh) : '') + (show ?
       `<span lang="en"${cn?' class="reading-en"':''}>${C.inlineMd(en)}</span>` : '');
   }

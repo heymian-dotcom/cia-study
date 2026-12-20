@@ -77,3 +77,60 @@ test('Each topic has an applied bilingual example, coherent tables and bilingual
     for (const k of ['frontEn','backEn','frontZh','backZh'])assert.ok(row[k]?.trim(),row.id);
   }
 });
+
+require('../reader.js');
+test('All 62 lessons keep paragraph marks, table cells, tips and examples paired across editions',()=>{
+  const {lessons,syllabus}=window.__CIA_DATA__;
+  const {marker}=window.StudyReader;
+  const ids=syllabus.parts.flatMap(p=>p.sections.flatMap(s=>s.topics.map(t=>t.id)));
+  assert.equal(ids.length,62);
+  assert.deepEqual(Object.keys(lessons).sort(),ids.sort());
+  const separator=/^\|(?:---\|)+$/;
+  for(const [id,t] of Object.entries(lessons)){
+    const zh=t.content.split('\n'), en=t.contentEn.split('\n');
+    assert.equal(zh.length,en.length,id);
+    assert.match(zh[0],/^### [^#]/,id);
+    assert.ok(zh.filter(l=>l.startsWith('### ')).length>=2,id);
+    assert.ok(t.examTips.length>=3,id);
+    assert.equal(t.examTips.length,t.examTipsEn.length,id);
+    for(const v of [t.mnemonicEn,...en,...t.examTipsEn,...t.keyPoints.map(k=>k.en)]){
+      assert.doesNotMatch(v,/\p{Script=Han}|undefined|�|\*\*\*/u,id+' '+v);
+    }
+    for(const v of [...t.examTipsEn,...t.keyPoints.map(k=>k.en)]){
+      assert.match(v,/[a-zA-Z]{3}/,id);
+    }
+    for(const v of [...t.examTips,...t.keyPoints.map(k=>k.zh)]){
+      assert.match(v,/\p{Script=Han}/u,id);
+    }
+    let n=0;
+    for(let i=0;i<zh.length;i++){
+      const where=id+' line '+(i+1);
+      assert.equal(marker(zh[i]),marker(en[i]),where);
+      assert.equal(!zh[i].trim(),!en[i].trim(),where);
+      assert.equal(zh[i].startsWith('|'),en[i].startsWith('|'),where);
+      if(zh[i].startsWith('|')){
+        if(!n){
+          assert.match(zh[i+1],separator,where);
+          assert.ok(zh[i+2]?.startsWith('|'),where);
+          n=zh[i].split('|').length-2;
+          assert.ok(n>=2,where);
+        }
+        if(separator.test(zh[i]))assert.equal(zh[i],en[i],where);
+      }else n=0;
+      for(const s of [zh[i],en[i]]){
+        if(!s)continue;
+        const cells=n?s.slice(1,-1).split('|'):[s.slice(marker(s).length)];
+        assert.equal(cells.length,n||1,where);
+        for (const c of cells) {
+          assert.ok(c.trim(),where);
+          assert.equal((c.match(/\*\*/g)||[]).length%2,0,where);
+        }
+      }
+    }
+    const rendered=window.StudyReader.article({inlineMd:s=>s},t,'bilingual');
+    assert.doesNotMatch(rendered.body,/undefined/,id);
+    assert.equal(rendered.links.length,zh.filter(s=>s.startsWith('### ')).length,id);
+  }
+  const {body}=window.StudyReader.article({inlineMd:s=>s},lessons['1D1'],'bilingual');
+  assert.equal(body.split('89%').length,2,'Identical numeric cells read just once.');
+});

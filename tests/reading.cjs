@@ -40,7 +40,7 @@ withSite(async(browser,site)=>{
     if(before!==JSON.stringify(CIA.state))throw Error('reading altered progress');
     return topics.map(t=>t.id);
   });
-  assert.ok(lessons.length>=14);
+  assert.equal(lessons.length,62);
   console.log('OK paired lesson bodies, tables, tips and jumps in three modes',lessons.length);
   const jump=page.locator('#reading-jump');
   await jump.selectOption('reading-tips');
