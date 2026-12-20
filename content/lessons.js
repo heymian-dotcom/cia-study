@@ -3190,8 +3190,8 @@ window.__CIA_DATA__ = {
       ]
     },
     "3B1": {
-      "standardsRef": "GIAS Domain IV Principle 9 / Standard 9.1 (Understanding Governance, Risk Management, and Control Processes), Standard 9.4 (Internal Audit Plan); IPPF Topical Requirements",
-      "content": "### 审计总体（Audit Universe）的定义与核心构成\n\n**审计总体（audit universe）**是指组织内所有潜在可审计对象（auditable entities）的完整清单，是首席审计执行官（CAE）依据《全球内部审计准则》（GIAS）准则 9.4 编制基于风险的内部审计计划的起点。现代审计总体不应仅机械照搬组织架构图，而应与组织战略目标及风险全景相挂钩，常见构成维度包括：\n\n- **业务流程与价值链**：如采购到付款（P2P）、订单到收款（O2C）、财务关账、人力资源与供应链管理。\n- **组织单元与实体**：子公司、分支机构、事业部及海外运营实体。\n- **信息技术与数据资产**：ERP 系统、云基础设施、网络与信息安全、数据治理及核心应用。\n- **专项计划与第三方**：重大资本项目、并购整合、外包服务商及关键供应商（外包转移执行，但不转移风险责任）。\n- **跨职能治理与风险主题**：公司治理、企业风险管理（ERM）、舞弊风险、合规与道德项目及组织文化。\n\n> 提示：GIAS 准则 9.4 明确要求内部审计计划必须考虑覆盖**信息技术治理（IT governance）**、**舞弊风险（fraud risk）**以及**合规与道德项目的有效性（compliance and ethics programs）**。\n\n### 潜在业务的六大核心来源\n\n| 来源类别 | 核心内容 | 对审计总体与计划的影响 |\n|---|---|---|\n| **专题要求（Topical Requirements）** | IPPF 的强制要素，例如网络安全 | 按风险决定计划。确认时评估已生效要求的适用性并记录判断 |\n| **董事会与管理层请求** | 董事会关注重点及高级管理层的确认或咨询需求 | 准则 9.4 要求获取其输入；若请求与高风险计划冲突，需向董事会沟通权衡 |\n| **法律法规强制要求** | 反洗钱（AML）独立测试、数据隐私、SOX/内控审计等法定周期审查 | 属于不可遗漏的合规底线，须登记入审计总体并确保按期覆盖 |\n| **市场趋势与组织变革** | 行业监管趋严、供应链重构、并购重组、核心系统切换、业务外包 | 触发审计总体动态增删与风险重评，消除治理与控制盲区 |\n| **新兴技术（Emerging Technologies）** | 物联网（IoT）、人工智能（AI）、区块链、数字资产、机器人流程自动化（RPA） | 带来算法偏见、数据泄露、密钥托管、自动脚本失控等新型风险，须纳入审计总体 |\n| **审计周期要求（Audit Cycles）** | 基于风险的分级轮审周期（如高风险每年、中风险 2–3 年）或监管规定周期 | 周期仅为辅助基线，不能取代年度风险评估；避免纯机械固定周期造成资源错配 |\n\n### 专题要求（Topical Requirements）的适用规则\n\n适用且已生效的专题要求与准则均属IPPF的强制性部分，适用性须结合业务范围及风险判断。\n\n1. **规划阶段（准则 9.4）**：CAE 在梳理审计总体和开展风险评估时，应考虑组织在已发布专题领域（如网络安全）的风险敞口，但是否安排审计仍坚持**风险导向原则**，专题要求本身并不强制规定必须每年开展该专题审计。\n2. **确认服务（Assurance Services）**：一旦某项确认业务范围涵盖已生效的专题要求领域，内部审计师**必须（mandatory）**遵循该专题要求评估治理、风险管理与控制的设计及执行；若个别条款不适用，须记录合理依据。\n3. **咨询服务（Advisory Services）**：专题要求在咨询业务中为**推荐使用（recommended）**，而非强制适用。\n\n### 平衡利益相关者请求与独立性\n\n董事会和高级管理层提出专项审计或咨询请求时，CAE 应将其纳入整体风险评估，综合考虑内部审计授权（mandate）、资源约束及高风险确认覆盖需求。若管理层提出以低风险咨询替代高风险确认业务，CAE 应评估冲突需求的影响并及时与高级管理层及董事会沟通（准则 9.4），确保重大计划变更获得董事会批准。",
+      "standardsRef": "GIAS 9.1, 9.4 · IPPF Topical Requirements",
+      "content": "### 建立审计总体\n\n**审计总体**是组织潜在可审计对象的清单。首席审计执行官（CAE）可用它检查风险评估及计划是否遗漏关键活动。准则9.4要求计划以有记录的风险评估为依据，没有指定清单格式。\n\n从组织目标出发，核对架构图、流程图、系统与合同清单、监管责任及风险登记册。为对象指定边界和联系人，标出依赖与重叠，向责任人核实遗漏。\n\n- **流程及价值链**。采购到付款、订单到收款、财务关账、人力资源和供应链。\n- **组织单元**。子公司、分支、事业部和海外单位。\n- **技术与数据**。企业资源计划系统、云平台、网络安全、数据治理和核心应用。\n- **项目与第三方**。资本项目、并购整合、外包服务商和关键供应商。\n- **跨职能主题**。治理、企业风险管理、舞弊、合规、道德和文化。\n\n> 计划须考虑IT治理、舞弊风险、合规及道德项目的有效性和其他高风险领域。须说明为何不把某高风险活动的确认业务纳入计划。\n\n### 六类业务来源\n\n| 来源 | 线索 | 如何处理 |\n|---|---|---|\n| **专题要求** | 与网络安全等主题相关的风险 | 按风险及生效日期判断相关确认业务应采用的要求。 |\n| **董事会和管理层请求** | 董事会的关注点和高管提出的咨询需求 | 结合风险评估，说明新请求会影响哪些原有工作。 |\n| **法律法规** | 某地区要求持牌机构定期接受特定独立测试 | 向法务或合规核对适用实体、职责、范围、期限和合资格执行人。 |\n| **市场和组织变化** | 行业趋势、供应链调整、并购、系统转换或外包 | 更新对象与依赖关系，重评原有和新增风险。 |\n| **新技术** | 物联网、人工智能、区块链、数字资产和机器人流程自动化 | 查设备清单、模型偏差、链外输入、资产托管或机器人权限与异常处理。 |\n| **周期要求** | 监管规定期限或保证定期覆盖的内部周期 | 先识别硬性期限，再按当前风险提前或调整可变时间。 |\n\n### 专题要求的适用性\n\n适用且已生效的专题要求与准则均属IPPF的强制性部分，适用性须结合业务范围及风险判断。\n\n1. **计划**。评估相关风险，决定是否及何时安排工作。发布专题要求本身没有设定每年审计该主题的义务。\n2. **确认**。规划时、执行中或收到新增请求时，如相关风险达到适用条件，须评估已生效专题要求各条款的适用性并留存依据。遵循适用条款，记录排除理由，评价治理、风险管理和控制的设计与实施。\n3. **咨询**。建议使用专题要求，按约定目标和风险决定如何运用。\n\n### 权衡请求和覆盖\n\n董事会和高级管理层提出专项审计或咨询请求时，CAE 应将其纳入整体风险评估，综合考虑内部审计授权（mandate）、资源约束及高风险确认覆盖需求。若管理层提出以低风险咨询替代高风险确认业务，CAE 应评估冲突需求的影响并及时与高级管理层及董事会沟通（准则 9.4），确保重大计划变更获得董事会批准。",
       "keyPoints": [
         {
           "zh": "审计总体应涵盖业务流程、组织单元、IT 系统、重大项目、第三方及跨职能治理主题，并与组织战略目标对齐。",
@@ -3206,12 +3206,12 @@ window.__CIA_DATA__ = {
           "en": "Use risk to select engagements. Assess effective Topical Requirements for applicable assurance work and document exclusions. They are recommended for advisory work."
         },
         {
-          "zh": "新兴技术（IoT、AI、区块链、数字资产、RPA）、并购重组及外包等组织变革应及时触发审计总体的更新与风险重评。",
-          "en": "Emerging technologies (IoT, AI, blockchain, digital assets, RPA), M&A, restructuring, and outsourcing must promptly trigger audit universe updates and risk reassessments."
+          "zh": "技术、并购和外包变化可能改变对象和依赖，应及时评价对风险和计划的影响。",
+          "en": "Technology, acquisitions and outsourcing can change entities and dependencies. Reassess their impact on risk and the plan promptly."
         },
         {
-          "zh": "法律法规强制审计要求必须纳入审计总体并确保按期覆盖，同时仍需通过风险评估统筹其余审计资源。",
-          "en": "Legally and regulatorily mandated audits must be captured in the audit universe for timely coverage while remaining resources are allocated via risk assessment."
+          "zh": "确认适用的法定审查、承办人及期限，按风险统筹其他资源。",
+          "en": "Verify applicable mandated reviews, responsible providers and deadlines. Allocate other resources using assessed risk."
         },
         {
           "zh": "面对董事会与管理层的冲突业务请求，CAE 须基于风险评估影响并与高级管理层和董事会及时沟通，重大变更需经董事会批准。",
@@ -3220,32 +3220,39 @@ window.__CIA_DATA__ = {
       ],
       "examTips": [
         "先判断是否为确认服务及专题要求是否已生效，再看风险和适用性。不能由已发布推断须每年安排该项审计。",
-        "外包陷阱：核心业务外包给第三方后，不能将其从审计总体中删除；外包只转移业务执行，组织仍承担最终风险与合规责任，应转为第三方/供应商风险审计对象。",
-        "周期陷阱：机械的“固定三年全覆盖轮审周期（fixed audit cycle）”不符合 GIAS 风险导向精神，容易在低风险领域浪费资源并忽视高风险与新兴风险。",
+        "核心流程外包后，重估组织保留的风险及合规责任，把合同、监督、交接和退出纳入考虑。",
+        "固定轮审可以辅助排期。遇到重大新风险时，应重评优先次序，不能单凭上次审计日期延后处理。",
         "同一专题可以跨业务覆盖，保留记录说明哪些适用要求已在何时得到评价，哪些仍待安排。不要把已发布、生效和开始考试混为一谈。"
       ],
       "mnemonic": "把客户服务外包后，检查重点转到合约、绩效和资料保护。服务从公司移出，风险仍可能存在。",
-      "mnemonicEn": "After outsourcing customer support, review contracts, service levels and data protection. Risk can remain with the organization."
+      "mnemonicEn": "After outsourcing customer support, review contracts, service levels and data protection. Risk can remain with the organization.",
+      "contentEn": "### Defining the audit universe\n\nAn **audit universe** is an inventory of potentially auditable entities. The CAE can use it to check for gaps in risk assessment and planning. Standard 9.4 requires a documented assessment as the basis for the plan without prescribing an inventory format.\n\nStart with organizational objectives. Reconcile charts, process maps, systems, contracts, regulatory duties and risk registers. Set boundaries and contacts for each entity, identify dependencies and overlaps and check for omissions with owners.\n\n- **Processes and value chains.** Purchase to pay, order to cash, financial close, human resources and supply chains.\n- **Organizational units.** Subsidiaries, branches, divisions and foreign operations.\n- **Technology and data.** ERP, cloud infrastructure, cybersecurity, data governance and key applications.\n- **Projects and third parties.** Capital projects, acquisition integration, outsourced services and key suppliers.\n- **Cross-functional themes.** Governance, enterprise risk management, fraud, compliance, ethics and culture.\n\n> Consider coverage of IT governance, fraud, compliance and ethics program effectiveness and other high-risk areas. Explain the rationale for omitting assurance over a high-risk activity.\n\n### Six sources of potential engagements\n\n| Source | Signal | Planning response |\n|---|---|---|\n| **Topical Requirements** | Exposure such as cybersecurity | Use risk and effective dates to determine requirements for relevant assurance work. |\n| **Board and management requests** | Board priorities and management requests for advice | Weigh against assessed risks and explain what existing work a request may displace. |\n| **Laws and regulations** | A jurisdiction requires periodic independent testing of licensees | Verify applicability, roles, scope, deadlines and eligible providers with legal or compliance. |\n| **Market and organizational change** | Industry trends, supply shifts, acquisitions, migration or outsourcing | Update entities and dependencies. Reassess existing and new risks. |\n| **Emerging technology** | IoT, AI, blockchain, digital assets and robotic process automation | Check device inventories, model bias, off-chain inputs, custody or bot permissions and exceptions. |\n| **Audit cycles** | Legal deadlines or cycles set to maintain coverage | Identify binding dates, then bring forward or adjust flexible timing based on current risk. |\n\n### Applying Topical Requirements\n\nTopical Requirements and the Standards are mandatory components of the IPPF. Assess applicability in light of scope, risks and effective dates.\n\n1. **Planning.** Assess the risk and decide whether and when work is warranted. Issuance of a Topical Requirement creates no annual audit schedule.\n2. **Assurance.** If a relevant risk warrants coverage at planning, during fieldwork or through an additional request, assess and document applicability of each provision of the effective requirement. Apply relevant provisions, retain reasons for exclusions and evaluate design and implementation of governance, risk management and controls.\n3. **Advisory services.** Use is recommended. Adapt it to the agreed objectives and risks.\n\n### Balancing requests and coverage\n\nWeigh requests within the risk assessment, mandate, resources and high-risk assurance needs. If management asks to replace high-risk assurance with low-risk advice, assess the impact and promptly communicate conflicting demands to senior management and the board. Significant plan changes require board approval under 9.4.",
+      "examTipsEn": [
+        "Check service type, effective date, risk and applicability. Publication alone does not require an annual engagement.",
+        "After outsourcing, reassess retained risks and compliance duties. Consider contracts, oversight, handoffs and exit arrangements.",
+        "A cycle can help scheduling. Reassess major new exposures before deferring work based solely on the previous audit date.",
+        "A topic may be covered across engagements. Record which applicable requirements were evaluated, when and what remains. Distinguish issuance, effective date and exam coverage."
+      ]
     },
     "3B2": {
-      "standardsRef": "GIAS Domain IV Principle 9 / Standard 9.2 (Internal Audit Strategy), Standard 9.4 (Internal Audit Plan); Domain III Principle 8 / Standard 8.1 (Board Interaction), Standard 8.2 (Resources)",
-      "content": "### 基于风险的内部审计计划框架（GIAS 准则 9.4）\n\n根据 GIAS 准则 9.4，首席审计执行官（CAE）必须制定支持组织目标实现的**内部审计计划（internal audit plan）**。计划必须建立在对组织战略、目标与风险的**书面评估（documented assessment）**基础之上，且该风险评估**至少每年执行一次（at least annually）**，并充分吸纳**董事会与高级管理层的输入**，结合 CAE 对组织治理、风险管理与控制流程的理解（准则 9.1）。\n\n### 风险评估方法与优先级排序\n\n在评估审计总体中各潜在对象的风险并排序时，CAE 应采用一致、透明且有据可查的方法：\n\n1. **确定风险评估维度**：通常综合衡量**影响程度（impact）**、**发生可能性（likelihood）**、**风险传导速度（velocity）**以及**控制成熟度与有效性**，同时结合财务重要性、流程复杂度、监管压力、人员变动及距上次审计时间等因素。\n2. **区分固有风险与剩余风险**：若某流程**固有风险（inherent risk）极高**，即便管理层声称控制有效、**剩余风险（residual risk）较低**，仍往往应优先纳入审计计划——因为该领域对关键控制高度依赖，必须独立验证控制是否真实有效。\n3. **审慎借鉴企业风险管理（ERM）成果**：若组织 ERM 成熟可靠，CAE 可将其风险登记册作为重要参考；但若 ERM 不成熟或缺乏独立性，CAE **不能盲目照搬**管理层评分，须开展独立风险评估。\n4. **风险加权排序与资源匹配**：将高风险项目优先排序，同步测算完成计划所需的**财务、人力与技术资源**（准则 8.2 与准则 9.4）。\n\n> 提示：若存在资源限制或决定**不将某个高风险领域纳入确认计划**，准则 9.4 明确要求 CAE 向董事会和高级管理层及时沟通**资源限制对覆盖面的影响**以及**不纳入高风险领域的理由（rationale）**。\n\n### 保持计划与组织战略及利益相关者期望一致\n\n内部审计计划必须与**内部审计战略（准则 9.2）**和组织战略保持动态同频：\n\n- **战略对齐**：当企业推进数字化转型、海外扩张、ESG 披露或供应链重构时，审计计划应将工时向支撑战略成败的关键风险倾斜，而非停留在惯性的历史常规项目。\n- **服务组合平衡**：在内部审计授权（mandate）范围内合理配置确认服务与咨询服务，避免低风险咨询过度挤占高风险确认资源。\n- **沟通与审批机制**：CAE 必须就内部审计计划（包括重大中期变更）与高级管理层及董事会进行讨论，**最终计划及重大中期变更须由董事会批准**。\n\n### 动态审计计划（Dynamic Audit Plan）与及时更新的触发因素\n\n准则 9.4 要求内部审计计划保持**动态性并及时更新**，以应对组织内外部变化。成熟实践常采用**季度滚动计划（rolling plan）**并预留一定比例的**弹性工时缓冲（如 10%–20%）**。\n\n| 计划模式 | 静态年度计划（传统） | 动态/滚动审计计划（GIAS 倡导） |\n|---|---|---|\n| **风险响应速度** | 仅每年更新一次，年中难以响应突发风险 | 持续监测风险信号，按季或按事件及时调整 |\n| **资源弹性** | 工时 100% 排满，遇突发事件被动挤压高风险项目 | 预留弹性缓冲或设置滚动优先级，灵活承接变化 |\n| **变更治理** | 容易僵化执行或私下随意删减 | 重大中期变更均与管理层和董事会沟通并获董事会批准 |\n\n#### 触发及时更新审计计划的常见情形\n\n- **重大组织与战略变动**：并购重组、资产剥离、新业务上线、关键高管更替或组织架构重塑。\n- **重大系统与流程变革**：ERP 核心系统切换、云迁移、关键业务外包或大规模引入 AI/自动化技术。\n- **内外部突发事件**：网络安全事件/数据泄露、重大舞弊案件曝光、核心供应商中断或宏观地缘/市场冲击。\n- **监管与文化变化**：新法律法规出台、监管处罚警示、风险偏好调整或组织文化出现恶化迹象。",
+      "standardsRef": "GIAS 8.1, 8.2, 9.1–9.4",
+      "content": "### 计划的基础\n\n根据 GIAS 准则 9.4，首席审计执行官（CAE）必须制定支持组织目标实现的**内部审计计划（internal audit plan）**。计划必须建立在对组织战略、目标与风险的**书面评估（documented assessment）**基础之上，且该风险评估**至少每年执行一次（at least annually）**，并充分吸纳**董事会与高级管理层的输入**，结合 CAE 对组织治理、风险管理与控制流程的理解（准则 9.1）。\n\n### 风险评估与排序\n\n选择一致、透明、可解释的方法。保留原始依据、假设和专业判断如何影响排序的记录。\n\n1. **确定因素**。考虑影响、可能性、风险速度、控制成效、复杂性、监管压力、近期变动及距上次有效确认的时间。避免重复计入同一风险。\n2. **比较固有与剩余风险**。固有风险高时，检验管理层所称的低剩余风险依赖哪些控制，查有无适时、可靠的成效证据。\n3. **评价企业风险管理（ERM）资料**。了解评估方法、覆盖、假设和更新日期，核对事件和指标。风险管理过程有效时可利用其风险资料，仍要独立判断。\n4. **排序并配置资源**。对照风险、时限及其他确认覆盖，选择服务并估算财务、人力和技术资源。\n\n> 据9.4，CAE须及时向董事会和高级管理层说明资源限制对覆盖的影响、不安排某高风险领域确认业务的理由、冲突的服务需求、范围限制或资料访问障碍。\n\n### 保持战略一致\n\n检查计划能否支持组织及内审战略，回应关键相关方期望。\n\n- **战略风险**。若重点转为海外扩张，查许可证、跨境资金与客户核实等关键环节的风险和既有覆盖。\n- **服务组合**。在授权内考虑所有约定的服务，比较确认和咨询请求的价值及占用资源。\n- **审批**。与董事会和高级管理层讨论计划及重大中期变更。由董事会批准计划及重大变更。\n\n### 及时更新计划\n\n准则9.4要求计划保持动态，及时回应风险和业务变化。定期滚动复核或预留工时都是可选方法，准则未指定固定季度或缓冲比例。\n\n| 步骤 | 海外扩张情境 | 判断依据 |\n|---|---|---|\n| **识别变化** | 新市场获准提前半年营业。 | 原计划开业前的合规确认将迟于上线。 |\n| **测算取舍** | 提前工作需200小时，尚余80小时机动时间。 | 比较调配、购买120小时专家支持或推迟其他工作带来的影响。 |\n| **治理变更** | 一个方案会撤掉高风险业务。 | 说明风险、覆盖和资源影响，与董事会及高管讨论，重大变更交董事会批准。 |\n\n#### 常见复核信号\n\n- **组织和战略**。并购、剥离、新业务、领导或架构改变。\n- **系统和流程**。系统转换、云迁移、外包、人工智能或自动化应用。\n- **重大事件**。资料泄露、舞弊、供应商中断或市场冲击。\n- **监管与文化**。法规、处罚、风险偏好或文化指标变化。",
       "keyPoints": [
         {
           "zh": "GIAS 准则 9.4 要求内部审计计划基于至少每年一次的书面风险评估，并综合董事会与高级管理层的输入。",
           "en": "GIAS Standard 9.4 requires the internal audit plan to be based on a documented risk assessment performed at least annually, informed by board and senior management input."
         },
         {
-          "zh": "固有风险极高但管理层报告剩余风险较低的领域，往往因高度依赖关键控制而需要内部审计优先独立验证。",
-          "en": "Areas with very high inherent risk but low management-reported residual risk often warrant high audit priority to independently verify heavy reliance on key controls."
+          "zh": "固有风险高且报告的剩余风险低时，查明关键控制及其成效证据，再与其他风险和确认缺口比较。",
+          "en": "For high inherent and low reported residual risk, check the key controls and evidence before comparing other risks and assurance gaps."
         },
         {
           "zh": "可参考管理层风险评估，先了解方法、覆盖、假设及资料可靠性，再独立判断遗漏与优先级。CAE 仍负责计划依据。",
           "en": "Assess the methods, coverage, assumptions and reliability of management’s risk assessment. Apply independent judgment to gaps and priorities. The CAE remains responsible for the basis of the plan."
         },
         {
-          "zh": "CAE 必须向董事会和高级管理层及时沟通资源限制的影响、不将高风险领域纳入计划的理由、冲突服务需求以及范围限制。",
-          "en": "The CAE must timely communicate to the board and senior management the impact of resource limitations, rationale for excluding high-risk areas, conflicting demands, and scope limitations."
+          "zh": "CAE须及时向董事会和高管说明资源限制对覆盖的影响、高风险领域未安排确认的理由、冲突需求及范围或资料访问限制。",
+          "en": "Promptly communicate to the board and senior management any resource impact on coverage, reasons for omitted high-risk assurance, conflicting demands and scope or access restrictions."
         },
         {
           "zh": "内部审计计划及其重大中期变更必须与高级管理层和董事会讨论，并由董事会批准。",
@@ -3260,14 +3267,21 @@ window.__CIA_DATA__ = {
         "留意讨论对象包括董事会和高级管理层，批准计划及重大变更的职责归董事会。",
         "未把高风险领域纳入确认计划，须及时向董事会及高级管理层说明理由。资源限制对覆盖的影响也要说明。",
         "固有风险很高而管理层自评剩余风险很低，先查控制成效有何可靠依据。未经验证的自评会增加不确定性，比较其他风险和确认缺口后再排序。",
-        "ERM 依赖陷阱：如果组织 ERM 刚起步或不成熟，CAE 不应直接采信管理层风险排序，而应实施独立风险评估。"
+        "若ERM刚起步，核实其评估资料并独立判断风险排序，必要时补充取证。"
       ],
       "mnemonic": "董事会要求临时加审。先说明会推迟什么、哪些风险失去覆盖，再将重大计划变更交董事会批准。",
-      "mnemonicEn": "An extra board request can displace planned work. Explain lost coverage and obtain board approval for significant plan changes."
+      "mnemonicEn": "An extra board request can displace planned work. Explain lost coverage and obtain board approval for significant plan changes.",
+      "contentEn": "### Basis for the plan\n\nUnder Standard 9.4, the CAE must develop an **internal audit plan** supporting organizational objectives. Base it on a **documented assessment** of organizational strategies, objectives and risks performed **at least annually**. Draw on board and senior management input and the CAE’s understanding of governance, risk management and control processes under 9.1.\n\n### Assessing and prioritizing risk\n\nUse a consistent, transparent and explainable method. Retain sources, assumptions and the basis for judgment in ranking work.\n\n1. **Set factors.** Consider impact, likelihood, velocity, control effectiveness, complexity, regulatory pressure, recent change and time since credible assurance. Avoid double counting.\n2. **Compare inherent and residual risk.** For high inherent exposure, identify controls behind a low reported residual risk and check for timely, reliable evidence of effectiveness.\n3. **Evaluate enterprise risk management (ERM) information.** Check the methods, coverage, assumptions and dates against events and indicators. Draw on risk information when the process is effective and apply independent judgment.\n4. **Prioritize and allocate.** Compare exposure, deadlines and other assurance coverage. Select services and estimate financial, human and technology needs.\n\n> Under 9.4, promptly tell the board and senior management the effects of resource limits on coverage, reasons for omitting high-risk assurance, conflicting demands and limits on scope or information access.\n\n### Maintaining alignment\n\nCheck how the plan supports organizational and internal audit strategies and addresses key stakeholders’ expectations.\n\n- **Strategic risk.** For overseas expansion, review exposure and coverage in licensing, cross-border funds and customer verification.\n- **Service mix.** Consider all agreed services within the mandate and weigh the value and resource demands of assurance and advisory requests.\n- **Approval.** Discuss the plan and significant interim changes with the board and senior management. The board approves the plan and significant changes.\n\n### Updating a dynamic plan\n\nStandard 9.4 requires a dynamic plan updated promptly for changing risks and operations. Rolling reviews and contingency hours are options. The Standards set no fixed quarterly interval or reserve percentage.\n\n| Step | Overseas expansion case | Basis for judgment |\n|---|---|---|\n| **Detect change** | A new market may open six months early. | Pre-launch compliance assurance would now occur after launch. |\n| **Assess options** | Bringing coverage forward needs 200 hours. Only 80 are in reserve. | Compare reassignment, purchasing 120 specialist hours and the impact of deferring other work. |\n| **Govern the change** | One option would remove a high-risk engagement. | Explain risk, coverage and resource effects. Discuss with both groups and seek board approval of significant changes. |\n\n#### Common signals for reassessment\n\n- **Organization and strategy.** Acquisitions, disposals, launches, leadership or structural changes.\n- **Systems and processes.** Cutovers, cloud moves, outsourcing, AI or automation.\n- **Significant events.** Data loss, fraud, supplier failure or market disruption.\n- **Regulation and culture.** Changes in rules, enforcement, appetite or culture indicators.",
+      "examTipsEn": [
+        "Include both the board and senior management in discussions. The board approves the plan and significant changes.",
+        "Promptly explain omitted high-risk assurance to the board and senior management. Also communicate the effect of resource constraints on coverage.",
+        "If high inherent risk is paired with a low residual self-rating, first check evidence of control performance. Unsupported self-assessment adds uncertainty. Compare other risks and assurance gaps before prioritizing.",
+        "If ERM is new, validate its inputs and independently determine priorities. Gather additional evidence as needed."
+      ]
     },
     "3B3": {
-      "standardsRef": "GIAS Domain IV Principle 9 / Standard 9.5 (Coordination and Reliance); Domain III Principle 8 / Standard 8.1; IIA Three Lines Model (2020)",
-      "content": "### 协调与利用其他确认服务提供者的核心要求（GIAS 准则 9.5）\n\n根据 GIAS 准则 9.5，首席审计执行官（CAE）必须与**内部和外部确认服务提供者（internal and external providers of assurance services）**进行协调，并审慎考虑**利用/依赖其工作（relying upon their work）**。有效协调的三大核心目标是：\n\n1. **减少重复劳动（minimize duplication）**：避免多个审查团队反复测试同一控制，缓解被审部门的“审计疲劳（audit fatigue）”并降低外部审计成本。\n2. **揭示覆盖缺口（highlight coverage gaps）**：识别缺乏充分确认覆盖的关键高风险领域。\n3. **共享结果与洞察（share results）**：促进各防线统一风险语言，向董事会和高级管理层呈现整合的风险与控制全景。\n\n### 内部与外部确认服务提供者的分类\n\n依据 IIA **三道线模型（Three Lines Model）**，各类提供者的组织定位与独立性水平存在显著差异：\n\n| 提供者类别 | 典型代表 | 汇报关系与独立性特征 | 可依赖程度参考 |\n|---|---|---|---|\n| **内部提供者 — 第一道线** | 业务部门管理层日常监控、控制自我评估（CSA） | 向业务管理层汇报，直接负责运营执行；独立性最低 | 仅可作为风险信息参考，高风险领域不可单独依赖 |\n| **内部提供者 — 第二道线** | 合规、企业风险管理（ERM）、质量保证、信息安全（CISO）、健康安全环保（HSE） | 向高级管理层汇报，协助设计与监督控制；具备一定专业性，但可能存在自我评价风险 | 经评估胜任能力、客观性与工作质量并适度复核/重执行后，可部分或有限依赖 |\n| **内部提供者 — 第三道线** | 内部审计职能 | 职能向董事会汇报，独立于管理层 | 提供独立、客观的综合确认 |\n| **外部确认服务提供者** | 外部财务报表审计师、监管检查机构、第三方鉴证师（SOC 1/2 报告）、ISO 认证机构、专项外部评估机构 | 独立于组织管理层，但各有特定法定或合同范围（如外部审计聚焦财务报表重大错报） | 独立性较强，仍须核实其胜任能力、范围契合度、方法论及证据质量 |\n\n### 协调覆盖面：确认映射与联合确认\n\n- **确认映射（Assurance Mapping）**：将组织的关键战略与运营风险作为行、各类内部和外部确认提供者作为列编制矩阵，标注各自的覆盖范围、频率及确认深度。确认地图能直观暴露两类问题：**覆盖缺口（gaps，高风险无人覆盖）**与**过度重叠（overlaps，低/中风险重复审查）**。\n- **联合确认（Combined Assurance）**：在董事会监督下，统筹第一道线、第二道线、内部审计与外部确认提供者的计划与报告，实现风险分类一致、工作互补并形成整合的综合确认视图。\n\n### 依赖其他提供者工作的评估标准（准则 9.5）\n\n应使用一致的方法评价能否依赖其他提供者的工作。以下是常用考虑因素。决定依赖时，须记录依据。\n\n1. **胜任能力（Competency）**：提供者的专业资质、执业认证、行业经验与技术专长是否胜任该领域。\n2. **客观性与独立性（Objectivity & Independence）**：汇报条线、利益冲突情况及是否存在**自我评价威胁**（例如第二道线既设计并配置了控制，又对该控制出具确认结论）。\n3. **方法论、范围与工作质量（Methodology, Scope & Quality）**：评估其目标范围是否匹配、抽样与测试程序是否严谨、工作底稿和证据是否充分可靠、是否经过恰当督导复核。\n4. **验证与重执行（Verification & Reperformance）**：根据风险高低与依赖程度，审阅其工作底稿并酌情**重执行（reperform）**部分关键测试，以验证结论可靠性。\n\n> 决定依赖时，必须记录依据，CAE 保留内审结论的责任。若无法恰当协调，须向高管提出疑虑，必要时再报告董事会。单独决定不依赖某项工作，未必代表协调失败。",
+      "standardsRef": "GIAS 5.2, 9.5 · IIA Three Lines Model",
+      "content": "### 协调与依赖的区别\n\n准则9.5要求首席审计执行官（CAE）与内外部确认服务提供者协调，并考虑利用其工作。互通计划可以协调。使用对方测试结果支持内审结论则涉及依赖。\n\n1. **减少重复**。协调范围、时间和资料请求，减少多组人员重复检查同一交易。\n2. **识别缺口**。检查重要风险是否得到适当覆盖。\n3. **提升价值**。统一重要术语，在保密和授权范围内交流结果和风险资料。\n\n### 确认来源和角色\n\n通过访谈、组织汇报关系和董事会记录识别提供者。三道线模型强调实际职责，同一名称的部门在不同机构可能扮演不同角色。\n\n| 角色 | 例子 | 评价重点 |\n|---|---|---|\n| **第一道线** | 业务管理层监控日常控制并自评 | 接近日常活动，也可能评价自己的工作。核对数据、偏差及独立佐证。 |\n| **第二道线** | 合规、风险或质量团队监督和质询 | 属于管理职责。检查是否参与控制设计和运行，评价报告渠道、方法与证据。 |\n| **第三道线** | 内部审计向董事会提供独立、客观的确认和建议 | 保持独立于管理层，协调其他工作，负责自己的结论。 |\n| **外部提供者** | 财务报表审计师、服务机构鉴证师或外部评估者 | 核对独立性、报告目的、范围、期间、使用限制和证据。财务报表审计可能没有覆盖营运目标。 |\n\n### 确认地图与联合确认\n\n- **确认地图**。将重要风险与各方的目标、范围、期间、频率和确认程度对应，以发现缺口和重叠。例如合规和外审都检查付款，但前者查受制裁收款人，后者查入账期间，可能都未查虚假供应商。\n- **联合确认**。CAE与其他提供者协调计划与报告，合理分配工作，减少重复并保留各自职责。\n\n### 能否依赖其他人的工作\n\n应使用一致的方法评价能否依赖其他提供者的工作。以下是常用考虑因素。决定依赖时，须记录依据。\n\n1. **胜任能力**。核实技术特长、相关工作经验和证书的有效性。\n2. **客观性和独立性**。检查实际责任、汇报关系、冲突披露和自我评价威胁。\n3. **方法和质量**。核对目标、范围、期间和结论，检查抽样、督导、记录、复核及支持证据是否适当。\n4. **验证**。按风险和拟依赖程度查阅可用资料，必要时重做关键测试。无法获得足够依据时，补充取证或独立执行。\n\n> 决定依赖时，必须记录依据，CAE 保留内审结论的责任。若无法恰当协调，须向高管提出疑虑，必要时再报告董事会。单独决定不依赖某项工作，未必代表协调失败。",
       "keyPoints": [
         {
           "zh": "GIAS 准则 9.5 要求 CAE 与内外部确认提供者协调，以减少重复工作、识别关键风险覆盖缺口并共享结果。",
@@ -3278,16 +3292,16 @@ window.__CIA_DATA__ = {
           "en": "Assurance mapping aligns key organizational risks against all internal and external providers to reveal both coverage gaps and redundant overlaps."
         },
         {
-          "zh": "依赖他人工作前，CAE 须依据一致的方法论评估其胜任能力、客观性/独立性以及方法论、范围和证据质量。",
-          "en": "Before relying on another provider's work, the CAE must apply a consistent methodology to evaluate competency, objectivity/independence, and adequacy of methodology, scope, and evidence quality."
+          "zh": "用一致方法评价能力、客观性、独立性和工作的适用性及质量。依赖时记录依据。",
+          "en": "Use a consistent method to assess competence, objectivity, independence, relevance and quality. Document the basis when relying."
         },
         {
-          "zh": "第二道线（如合规、风控、IT 安全）向管理层汇报，若其同时参与控制设计与运行，则存在自我评价风险，独立性低于内部审计。",
-          "en": "Second-line functions report to management and face self-review threats if they also design or operate controls, resulting in lower objectivity than internal audit."
+          "zh": "第二道线属于管理职责。设计或运行控制后又检查成效，可能产生自我评价威胁。",
+          "en": "Second-line roles are part of management. Reviewing controls they designed or operated may create a self-review threat."
         },
         {
-          "zh": "即使依赖了其他确认提供者的工作，CAE 对内部审计出具的结论和意见始终承担最终责任，必要时应审阅底稿并重执行测试。",
-          "en": "Even when relying on another assurance provider's work, the CAE retains ultimate responsibility for internal audit conclusions and must validate the work (e.g., review workpapers or reperform tests) as needed."
+          "zh": "依赖其他提供者时CAE仍负责内审结论。按风险需要查阅底稿或重做程序。",
+          "en": "When relying on another provider, the CAE retains responsibility for internal audit conclusions. Inspect workpapers or repeat tests as warranted."
         },
         {
           "zh": "无法适当协调，CAE 须向高管提出疑虑，必要时提交董事会。不能证明其他工作可靠时，应另取证据。",
@@ -3295,13 +3309,20 @@ window.__CIA_DATA__ = {
         }
       ],
       "examTips": [
-        "分清共享资讯、协调范围及实际依赖。只有实际依赖时才用其他提供者的工作支持自己的结论，须记录依赖依据。 复核胜任能力、客观性、范围、方法及证据。依赖他人工作时，CAE 仍须对内审结论负责。",
-        "自我评价陷阱：若第二道线（如信息安全或合规部）既负责制定/配置某项控制，又开展自我合规检查，其客观性已受损，内部审计不可直接依赖该结果作为高风险确认依据。",
-        "黑箱报告不可依赖：若第三方只给一份“无异常”结论摘要却拒绝开放方法论或工作底稿供核验，内部审计无法确认证据质量，不得盲目依赖。",
+        "区分协调安排和实际依赖。复核能力、客观性、范围、方法及证据，依赖时记录依据，CAE保留结论责任。",
+        "第二道线既配置控制又自行检查，须评估自我评价威胁。考虑独立复核和补充测试是否足以支持拟作的判断。",
+        "只收到没有例外的一页摘要，无法核实范围、方法和证据时，先索取支持资料或安排独立测试。",
         "确认地图将风险与各方的覆盖范围、期间和深度相联系。既可发现缺口，也可识别重复。两组都测试同一系统，未必测试同一风险。"
       ],
       "mnemonic": "互通测试日期可避免重复。若据对方结果缩减自己的测试，须评价并记录依赖依据。",
-      "mnemonicEn": "Sharing test dates helps coordination. Reducing testing based on another provider’s results requires an assessed and documented basis for reliance."
+      "mnemonicEn": "Sharing test dates helps coordination. Reducing testing based on another provider’s results requires an assessed and documented basis for reliance.",
+      "contentEn": "### Coordination and reliance\n\nUnder Standard 9.5 the CAE must coordinate with internal and external assurance providers and consider relying on their work. Sharing plans can help coordination. Using their test results to support internal audit conclusions involves reliance.\n\n1. **Reduce duplication.** Coordinate scope, timing and information requests to reduce repeated testing of the same transactions.\n2. **Identify gaps.** Check whether significant risks have adequate coverage.\n3. **Increase value.** Align key terms and share results and risk information within confidentiality and authorization limits.\n\n### Assurance sources and roles\n\nIdentify providers through interviews, reporting lines and board records. The Three Lines Model focuses on actual responsibilities. The same department name can represent different roles across organizations.\n\n| Role | Example | What to assess |\n|---|---|---|\n| **First line** | Operations managers monitor controls and self-assess. | Close to operations, with possible self-review. Check data, exceptions and independent corroboration. |\n| **Second line** | Compliance, risk or quality teams monitor and challenge. | Part of management. Check design or operating involvement, reporting lines, methods and evidence. |\n| **Third line** | Internal audit provides independent, objective assurance and advice to the board. | Maintain independence from management, coordinate and remain responsible for internal audit conclusions. |\n| **External providers** | Financial statement auditors, service organization examiners or external assessors. | Check independence, purpose, scope, period, use restrictions and evidence. Financial audits may leave operational objectives uncovered. |\n\n### Assurance mapping and combined assurance\n\n- **Assurance map.** Link key risks to objectives, scope, period, frequency and assurance level by provider. Look for gaps and overlaps. Compliance screens payees for sanctions and external audit checks payment cutoff. Both review payments, yet neither may check fictitious vendors.\n- **Combined assurance.** The CAE coordinates plans and reporting with other providers to distribute work and reduce duplication while preserving accountability.\n\n### Evaluating reliance\n\nUse a consistent method to evaluate reliance. Consider the following factors and document the basis when relying.\n\n1. **Competence.** Verify relevant experience, technical specialties and validity of credentials.\n2. **Objectivity and independence.** Review duties, reporting lines, conflicts and disclosures and possible self-review.\n3. **Method and quality.** Match objectives, scope, period and conclusions. Assess sampling, supervision, documentation, review and supporting evidence.\n4. **Validation.** Assess available records in proportion to risk and intended reliance. Repeat key tests as needed. If support is inadequate, gather additional evidence or perform independent work.\n\n> When relying, the CAE must document the basis and remains responsible for internal audit conclusions. If appropriate coordination cannot be achieved, raise concerns with senior management and, if needed, the board. Declining reliance on one test alone does not establish a coordination failure.",
+      "examTipsEn": [
+        "Distinguish coordination from reliance. Check competence, objectivity, scope, methods and evidence, and document the basis for reliance. The CAE remains responsible for conclusions.",
+        "A second-line team configuring and checking the same control faces self-review. Assess whether independent review and added testing sufficiently support the intended judgment.",
+        "If a one-page clean summary leaves scope, method and evidence unclear, request support or plan independent testing.",
+        "An assurance map links risks to scope, periods and depth of testing to expose gaps or overlap. Two teams testing one system may address different risks."
+      ]
     },
     "3C1": {
       "standardsRef": "GIAS 8.3, 8.4, 12.1–12.3, 15.1",
