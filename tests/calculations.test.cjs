@@ -354,3 +354,31 @@ test('Refund schedules must preserve source-specific meanings of blank payment d
     assert.deepEqual(rates,[open/(n-cancelled),open/n,0,(open+cancelled)/n].map(x=>round(100*x)));
   }
 });
+
+test('The review note gives the amount, direction and applicable per-payment limit',()=>{
+  const q=items['2C1-LC04'];
+  const num=text=>text.replaceAll(',','').match(/\d+/g).map(Number);
+  for(const lang of ['zh','en']){
+    const [limit,paid,due]=num(lang==='zh'?q.stemZh:q.stemEn);
+    assert.ok(paid>due && paid-due<limit);
+    const choice=i=>q.options[(q.answer+i)%4][lang];
+    assert.deepEqual(num(choice(0)),[paid-due,limit]);
+    assert.match(choice(0),/多付|overpayment/i);
+    assert.match(choice(1),/少付|underpayment/i);
+    assert.deepEqual(num(choice(2)),[paid-due,limit-(paid-due)]);
+    assert.ok(!num(choice(3)).includes(limit));
+  }
+});
+
+test('Transfers cannot make up a net resource deficit across concurrent audits',()=>{
+  const q=items['3A1-LA04'],numbers=s=>s.match(/\d+/g).map(Number);
+  for(const lang of ['zh','en']){
+    const [a,x,b,y,c,z]=numbers(lang==='zh'?q.stemZh:q.stemEn);
+    const choice=i=>numbers(q.options[(i+q.answer)%4][lang]);
+    assert.ok(x<a && y>b && c===z);
+    assert.deepEqual(choice(0),[y-b,(a+b+c)-(x+y+z)]);
+    assert.deepEqual(choice(1),[a-x]);
+    assert.ok(y-choice(2)[0]<b);
+    assert.ok(z-choice(3)[0]<c);
+  }
+});
