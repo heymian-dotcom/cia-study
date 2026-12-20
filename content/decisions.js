@@ -162,9 +162,11 @@ window.CIA_DECISIONS = {
   ],
   "1C8": [
     ["设计与运行有效性","01 05 09 T1 A2 A4 A5 B1 B2 B5 C1 C2 LA01 LB01 LC01","14.1 COSO_IC","即使签名齐全，若表格没有列出应核对的关键差异，先考虑设计缺口。若规定齐全但抽样发现漏查，再评估运行。","Signatures may conceal a design gap if the form omits key exceptions. If requirements are clear but reviewers miss checks, examine operation."],
-    ["要素、原则与整体成效","02 03 04 08 B3 C4 LA02 LA04 LB02 LB03 LC02 LT01","COSO_IC","每项控制单看都运行，若监测发现没有传到负责改进的人，仍要评估各要素能否协同发挥作用。","Individual controls may operate while monitoring results never reach those responsible for improvements. Assess whether components operate together."],
+    ["识别内控要素和原则","03 04 08 LA02 LB02 LC02","COSO_IC","分析员工可能怎样虚构业绩，属于风险评估。设定系统审批限制属于控制活动。另行检查这些控制能否持续发挥作用，才是监督活动。","Analyzing how employees might invent sales falls under risk assessment. Configuring approval rules is a control activity. Evaluating whether those controls keep working is monitoring."],
     ["评价框架的用途","06 07 10 A3 LC03","COSO_IC 13.4","整体内控评价可参考 COSO。若范围收窄到信息技术治理，还可用 COBIT 补充具体判断标准。","COSO can support an overall control assessment. For a narrower review of enterprise IT governance, COBIT can supply more specific criteria."],
-    ["效率和效果","A1 B4 C3 C5 LA03 LB04 LC04 LT02 LT03 LT04","13.4","两套复核都能发现同样金额的差错。若风险覆盖相当，用时和成本较低的一套较有效率。","Two reviews detect the same amount of error. With comparable risk coverage, the one using less time and money is more efficient."]
+    ["效率和效果","A1 B4 C3 LA03 LB04 LT02","13.4","两套复核都能发现同样金额的差错。若风险覆盖相当，用时和成本较低的一套较有效率。","Two reviews detect the same amount of error. With comparable risk coverage, the one using less time and money is more efficient."],
+    ["控制要素能否配合运作","02 B3 C4 LA04 LB03 LT01","COSO_IC","分部查出重大退货，但财务团队迟迟收不到通知。既要评价核对工作，也要看信息能否传到有权调整销售收入的人。","A branch identifies major returns, but accounting hears about them after closing. Check the reconciliation and how information reaches those who can adjust revenue."],
+    ["量度控制表现与检出率","C5 LC04 LT03 LT04","13.4","在 50 项已知差错中，检查找出 40 项，另有 60 项误报。检出率是 40 除以 50，即 80%。若问警报中多少属实，分母改为 100 项警报，得 40%。","Of 50 real errors, a review detects 40 and raises 60 false alarms. It detects 80% of errors. The share of alerts that are genuine uses all 100 alerts as the denominator, giving 40%."]
   ],
   "1D1": [
     ["故意行为与舞弊分类","01 04 08 A4 B4 C4 Sb2 LB04 LC01","GLOSSARY ACFE_FRAUD","重复录入可源于失误。若有人故意伪造收款资料图利，就多了蓄意欺骗的证据，须按程序处理。","A duplicate entry can be accidental. Deliberately falsifying payee details for gain adds evidence of intentional deception and warrants the prescribed response."],
