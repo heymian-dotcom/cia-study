@@ -130,6 +130,7 @@ test('Work plans, time windows, professional capacity and budget constraints',()
     '3A2-LT08':Math.floor((600000*.90-260000-150000)/650),
     '3A2-LT09':6100-6*1600*(1-.20)*.75,
     '3A2-LT10':4000-(3*1500*.80+250),
+    '3B2-C4':[160,240-160],
     '3B2-LT05':8400*(1-.15)-2100-4700,
   });
   for (const id of ['2A7-LA05','2A7-LT07','3A2-LB01']) matches(id,/超支/,/over/i);
