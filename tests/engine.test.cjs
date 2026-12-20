@@ -183,7 +183,8 @@ test('Original first full result survives repeated short sessions',()=>{
   const legacy={...first,mode:'full',id:'M1',detail:undefined};
   const history=Exam.history([...recent,first,recent[4],legacy]);
   assert.equal(history[0].id,'M185');
-  assert.equal(history.filter(m=>m.mode==='quick').length,60);
+  assert.equal(history.filter(m=>m.mode==='quick').length,85);
+  assert.equal(Exam.history(history,60).filter(m=>m.mode==='quick').length,60);
   assert.equal(history.at(-2),first);
   assert.equal(history.at(-1),legacy);
   assert.deepEqual(Exam.history(history),history);

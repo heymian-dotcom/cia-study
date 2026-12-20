@@ -54,7 +54,7 @@ window.installTraining = function(C) {
     if (!qids.length) { C.toast('当前筛选条件下没有题目'); return; }
     clearExamTimer();
     activeSession = {
-      kind: 'practice',
+      id:StudyProgress.key('P'), kind: 'practice',
       title,
       qids,
       idx: 0, orders: {}, doubts: {}, fresh: {},
@@ -342,7 +342,7 @@ window.installTraining = function(C) {
       if (s.answers[s.idx] !== undefined) return;
       const idx = Number(b.dataset.opt);
       s.answers[s.idx] = idx;
-      C.recordAnswer(q.id, order[idx], {uncertain: !!s.doubts[s.idx], fresh:s.fresh[s.idx]});
+      C.recordAnswer(q.id, order[idx], {uncertain: !!s.doubts[s.idx], fresh:s.fresh[s.idx], session:s.id});
       window.CIA.updateNavBadges();
       renderPracticeSession(el);
     });
@@ -481,12 +481,12 @@ window.installTraining = function(C) {
     if (!p || !Object.hasOwn(Exam.modeName,mode) || !Array.isArray(d?.qids) ||
         !Array.isArray(d.fresh) || !Array.isArray(d.orders) ||
         ![d.answers,d.flags,d.doubts,d.spent].every(x=>x && typeof x==='object')) return false;
-    const size=Exam.paperSize(p,mode);
+    const size=mode==='archive' && [p.questions,p.questions/5].includes(d.qids.length)?d.qids.length:Exam.paperSize(p,mode);
     const ids=new Set(d.qids);
     if (d.qids.length!==size || ids.size!==size || !d.fresh.every(id=>ids.has(id)) ||
         new Set(d.fresh).size!==d.fresh.length) return false;
     return d.qids.every((id,i) => typeof id === 'string' && C.Q_MAP[id]?.part===part &&
-      (Exam.isPractice(mode) ? !C.Q_MAP[id].form : C.Q_MAP[id].form===mode) &&
+      ((Exam.isPractice(mode)||mode==='archive') ? !C.Q_MAP[id].form : C.Q_MAP[id].form===mode) &&
       Exam.isOrder(d.orders[i]) && (d.spent[i] == null || (Number.isFinite(d.spent[i]) && d.spent[i]>=0)) &&
       (d.answers[i] == null || [0,1,2,3].includes(d.answers[i])));
   }
@@ -506,7 +506,7 @@ window.installTraining = function(C) {
       delete s.warned;
       activeSession = s;
       saveDraft(s);
-      setup.tab = 'mock'; setup.mockPart = s.part; setup.mockVariant = s.mode;
+      setup.tab = 'mock'; setup.mockPart = s.part; setup.mockVariant = s.mode==='archive'?preferredMode(s.part):s.mode;
       runTimer();
       return true;
     } catch { removeDraft(); return false; }
@@ -577,7 +577,7 @@ window.installTraining = function(C) {
       const answeredAt=Date.now(), unseen=new Set(fresh);
       qids.forEach((id,i) => {
         C.state.exposed[id] ||= answeredAt;
-        C.recordAnswer(id, answers[i] ?? -1, {skipSave:true, uncertain:!!doubts[i], fresh:unseen.has(id), answeredAt});
+        C.recordAnswer(id, answers[i] ?? -1, {skipSave:true, uncertain:!!doubts[i], fresh:unseen.has(id), answeredAt, session:s.id,timed:true,spent:spent[i]});
       });
       C.state.mockHistory=Exam.history([r,...C.state.mockHistory]);
       C.saveState();
@@ -787,7 +787,7 @@ window.installTraining = function(C) {
       ready ? '达到本卷自测目标' : '尚未达到本卷自测目标';
     el.innerHTML = `<div class="stack report">
       <section class="card">
-        <div class="row between"><div class="eyebrow">PART ${p.part} · ${Exam.modeName[r.mode]} · ${esc(r.date)}</div>
+        <div class="row between"><div class="eyebrow">PART ${p.part} · ${Exam.modeName[r.mode]}${r.mode==='archive'&&r.archiveForm?' '+esc(r.archiveForm):''} · ${esc(r.date)}</div>
           <button class="btn sm" id="mr-back">返回题库</button>
         </div>
         <div class="result-main">
@@ -925,7 +925,7 @@ window.installTraining = function(C) {
         } else C.toast('此记录没有可复盘的答题明细');
       } else if (mode === 'mock') {
         setup.tab='mock'; setup.mockPart=part;
-        setup.mockVariant=Object.hasOwn(Exam.modeName,params.get('paper')) ? params.get('paper') : preferredMode(part);
+        setup.mockVariant=params.get('paper')!=='archive'&&Object.hasOwn(Exam.modeName,params.get('paper')) ? params.get('paper') : preferredMode(part);
       } else if (mode==='reference') {
         const key=params.get('key');
         const ids=Objectives.related(C,key);

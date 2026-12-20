@@ -46,7 +46,7 @@
   }
 
   const forms = ['A','B','C'];
-  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '限时短练', sprint:'30 分钟练习' };
+  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '限时短练', sprint:'30 分钟练习', archive:'旧版计时记录' };
   const isPractice = mode => mode === 'quick' || mode === 'sprint';
   function paperSize(part,mode) {
     if (mode === 'T') return part.topicIds.length;
@@ -56,7 +56,7 @@
   }
   function paper(C, part, mode) {
     const p = C.PART_MAP[part];
-    if (!p || !Object.hasOwn(modeName,mode)) throw new Error('无此试卷');
+    if (!p || mode==='archive' || !Object.hasOwn(modeName,mode)) throw new Error('无此试卷');
     const full = forms.includes(mode);
     const size = paperSize(p,mode);
     const ids = [];
@@ -302,7 +302,7 @@
 
   // Preserve v1 summaries and the first independent achievement for each
   // paper, even after a long run of short or repeated practice tests.
-  function history(records, limit=60) {
+  function history(records, limit=Infinity) {
     const keep = new Map(), first = new Map();
     for(const r of Array.isArray(records) ? records : []) {
       if(!r || typeof r.id!=='string' || !r.id || ![1,2,3].includes(r.part) ||

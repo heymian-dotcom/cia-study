@@ -63,6 +63,11 @@ withSite(async (browser, site)=>{
   assert.equal(await page.evaluate(()=>CIA.state.qStats['1A3-10'].attempts),2);
   await page.evaluate(()=>CIA.go('#/plan?tab=stats'));
   await page.locator('#imp-json').setInputFiles({name:'old.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(before.st))});
+  await page.locator('#import-combine').click();
+  assert.equal(await page.evaluate(()=>CIA.state.qStats['1A3-10'].attempts),2);
+  await page.locator('#imp-json').setInputFiles({name:'old.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(before.st))});
+  await page.locator('.modal .skill-tip summary').click();
+  await page.locator('#import-replace').click();
   await page.waitForFunction(()=>CIA.state.qStats['1A3-10'].attempts===1);
   assert.deepEqual(await page.evaluate(()=>CIA.state.bookmarks),before.st.bookmarks);
   console.log('OK v6 → current, stable questions and cards, old metrics not fabricated, review, backup/import');

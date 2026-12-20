@@ -31,7 +31,7 @@ window.StudyCoach = (() => {
     if (!rows.length) return '<p class="muted">完成诊断或模拟卷后，可以在这里重新打开报告。</p>';
     return `<div class="history">${rows.slice(0,limit).map(r => {
       const valid = r.detail && Object.hasOwn(Exam.modeName, r.mode);
-      const mode = valid ? Exam.modeName[r.mode] : r.mode === 'full' ? '旧版全卷' : '旧版短练';
+      const mode = valid ? Exam.modeName[r.mode]+(r.mode==='archive'&&r.archiveForm?' '+C.esc(r.archiveForm):'') : r.mode === 'full' ? '旧版全卷' : '旧版短练';
       return `<div class="history-entry">
           <div><b>Part ${r.part} · ${mode}</b><small>${C.esc(r.date)}${Exam.languageLabel(r.language)?' · '+Exam.languageLabel(r.language):''} · ${C.fmtTime(+r.secSpent || 0)}${valid ? ` · 新题 ${+r.freshTotal || 0} 道` : ''}</small></div>
           <div><b>${pct(r.correct,r.total)}</b><small>${r.correct} / ${r.total}</small></div>

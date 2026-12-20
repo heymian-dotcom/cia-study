@@ -651,7 +651,7 @@ window.addEventListener('error',function(event){
   if (event.target?.matches?.('script[src],link[rel="stylesheet"]')) window.ciaAssetError=true;
 },true);
 </script>
-<link rel="stylesheet" href="./exam.css?v=2caa1d13a2c52cf7" integrity="sha256-LKodE6LFLPe0UYKN9XhrfGwQHclCivbmApt8RUzRCBU=">
+<link rel="stylesheet" href="./exam.css?v=308b7f89ffad27e3" integrity="sha256-MIt/if+tJ+MfvVKILJX5kgnT7J9lTj88Ht9CUHsE6UM=">
 </head>
 <body>
 <div class="mob-top" id="mob-top">
@@ -686,6 +686,7 @@ window.addEventListener('error',function(event){
   </aside>
 
   <main class="main">
+    <div id="storage-status" role="alert" hidden></div>
     <div class="wrap" id="view">
       <div class="card" style="text-align:center;padding:42px 24px;margin-top:24px">
         <div class="brand-mark" style="margin:0 auto 14px">CIA</div>
@@ -712,7 +713,9 @@ window.addEventListener('error',function(event){
 <script src="./vendor/opencc.js?v=95b04abf136d9c28" integrity="sha256-lbBKvxNtnCgmN3O7fTV+rIC3lU0QHv0jxNCcc309N54="></script>
 <script src="./language.js?v=8d433adb8021767f" integrity="sha256-jUM624Ahdn9281fYbVe7qUWjcphRL4nXqmDkl+cGRzY="></script>
 <script src="./terms.js?v=305e6375cc95d6f5" integrity="sha256-MF5jdcyV1vVS2FwQtSG+aJJnelY3irM5osMKZoa3c/k="></script>
-<script src="./exam.js?v=038cfd8a8195926c" integrity="sha256-A4z9ioGVkmzLcfKJraFbo/vRfpjllcxo/xzSPWB1wfY="></script>
+<script src="./exam.js?v=86d4fa3477403243" integrity="sha256-htT6NHdAMkPgWk3DexYwG9d4kEFwNABUFwGjmVrxmI8="></script>
+<script src="./progress.js?v=ebcffdfbc3a9afff" integrity="sha256-68/9+8Opr//aUKqGbn20LwDjre1H/3WmmpLDP5bQISI="></script>
+<script src="./notebook.js?v=8e24d591395fe2b8" integrity="sha256-jiTVkTlf4riA8oEoUan99X7TiL2kdJN399tohF6nrVg="></script>
 <script src="./objectives.js?v=7be6e5d55c224879" integrity="sha256-e+bl1VwiSHkf+YQfmSq6bOdxIRcxJqo5TSkOKXGKLsg="></script>
 <script>window.CIA_BANK = [];</script>
 <script src="./bank/diagnosis.js?v=371ea55b77926cc5" integrity="sha256-Nx6lW3eSbMUz8spVe6k0e/j8Tv76HJqDys1UX+hBs9U="></script>
@@ -723,9 +726,9 @@ window.addEventListener('error',function(event){
 <script src="./planner.js?v=23fde56b50897e82" integrity="sha256-I/3la1CJfoKpQiTbtJDxk8Blc+OODEXOPdmhvP05kKo="></script>
 <script src="./topical.js?v=8b2bf411e8b80c88" integrity="sha256-iyv0Eei4DIjIH/KEW6CJOyjls39FzHGlgpl0H9m75uk="></script>
 <script src="./guide.js?v=e6682b9015f22165" integrity="sha256-5mgrkBXyIWX767mP+ZLLxic8bGvS671CUYfYaypLdik="></script>
-<script src="./coach.js?v=361e9cc5a01c6aaf" integrity="sha256-Nh6cxaAcaq/hVnnlMgqdhOmBmXVGkdNPl3565Rno5pw="></script>
+<script src="./coach.js?v=bf6664ecd4e57893" integrity="sha256-v2Zk7NTleJPHHxWvdyS3qeolhW6S2viiPJ7kjY+V6ZU="></script>
 <script src="./calculator.js?v=a7e24fddbb88c9a5" integrity="sha256-p+JP3buIyaVioFeZgKiO6TampzytV9MsXEpLyw2vDnA="></script>
-<script src="./training.js?v=c51fc343f7af975c" integrity="sha256-xR/DQ/evl1xGKPAseFE6MS72Or19l/uv41fk/G/ikgU="></script>
+<script src="./training.js?v=ffbbd1faf5db2664" integrity="sha256-/7vR+vXbJmRM6lp4+ac9IzaomhEyP0E9gQJ3KoqG3yw="></script>
 <script>
 window.__CIA_BOOT__ = function () {
 /* ============================================================================
@@ -936,6 +939,7 @@ window.__CIA_BOOT__ = function () {
     const validTheme = ['auto', 'light', 'dark'].includes(s.settings?.theme) ? s.settings.theme : base.settings.theme;
     return {
       ...base,
+      ...StudyProgress.clean(s,Q_MAP),
       version: 1,
       meta: Object.fromEntries(Object.keys(base.meta).map(k=>[k,whole(s.meta?.[k])])),
       tombstones: {
@@ -947,6 +951,9 @@ window.__CIA_BOOT__ = function () {
         lang:validLang, theme:validTheme,
         focusPart:[1,2,3].includes(Number(s.settings?.focusPart)) ? Number(s.settings.focusPart) : 0,
         dailyGoalQ:whole(s.settings?.dailyGoalQ) || base.settings.dailyGoalQ,
+        ...(['normal','large','xl'].includes(s.settings?.scale)?{scale:s.settings.scale}:{}),
+        ...(['zh','en','bilingual','outline','follow'].includes(s.settings?.examLang)?{examLang:s.settings.examLang}:{}),
+        ...([1,2,3].includes(s.settings?.examPart)?{examPart:s.settings.examPart}:{}),
       },
       plan: {
         scope: ['1','2','3'].includes(String(s.plan?.scope)) ? String(s.plan.scope) : 'all',
@@ -954,6 +961,7 @@ window.__CIA_BOOT__ = function () {
         daysPerWeek: clamp(whole(s.plan?.daysPerWeek) || base.plan.daysPerWeek,1,7),
         hoursPerDay: Number.isFinite(s.plan?.hoursPerDay) ? s.plan.hoursPerDay : base.plan.hoursPerDay,
         startDate: validDay(s.plan?.startDate) ? s.plan.startDate : base.plan.startDate,
+        ...(s.plan?.routes?{routes:StudyProgress.plans(s.plan.routes)}:{}),
       },
       lessonsDone: cleanNumMap(s.lessonsDone,TOPIC_MAP),
       qStats: cleanObjMap(s.qStats,Q_MAP,'questions'),
@@ -966,15 +974,41 @@ window.__CIA_BOOT__ = function () {
     };
   }
 
-  let memFallback = null;
-  function loadState() {
+  let memFallback=null, stored=null, blocked='', unsaved=false;
+  function loadState(){
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      return normalizeState(JSON.parse(raw));
+      stored=localStorage.getItem(STORAGE_KEY);
+      if(stored===null)return defaultState();
+      const data=JSON.parse(stored);
+      if(!data || Array.isArray(data) || typeof data!=='object' ||
+        (data.version!=null && data.version!==1) ||
+        ![data.settings,data.qStats,data.bookmarks,data.lessonsDone,data.cardSrs,data.plan].some(x=>x&&typeof x==='object'))throw Error();
+      return normalizeState(data);
     } catch {
-      return memFallback ? normalizeState(memFallback) : defaultState();
+      if(stored!==null)blocked=stored||' ';
+      else unsaved=true;
+      return defaultState();
     }
+  }
+  function warnIfUnsaved(){
+    if(blocked)StudyNotebook.warn(window.CIA,'未能识别本机原档，已暂停写入和同步。请先下载原档，再导入备份。',blocked);
+    else if(unsaved)StudyNotebook.warn(window.CIA,'未能储存本机进度。请在关闭前导出备份，检查浏览器储存空间。');
+    else StudyNotebook.warn(window.CIA,'');
+  }
+  function acceptBackup(next){
+    const old=STATE;
+    if(blocked)StudyNotebook.download('cia-unread-'+todayStr(),blocked);
+    const previous=blocked;
+    blocked='';
+    STATE=normalizeState(next);
+    if(saveState({replace:true})){
+      warnIfUnsaved();
+      return true;
+    }
+    STATE=memFallback=old;
+    blocked=previous;
+    warnIfUnsaved();
+    return false;
   }
 
   let STATE = loadState();
@@ -995,20 +1029,33 @@ window.__CIA_BOOT__ = function () {
   let syncDebounceTimer = null;
   let syncDirty = false;
   let localStateSeq = 0;
-  function saveState({ silent = false } = {}) {
+  function saveState({ silent = false, replace = false } = {}) {
     if (!silent) {
       if (!STATE.meta) STATE.meta = { updatedAt: 0, settingsAt: 0, planAt: 0, resetAt: 0 };
       STATE.meta.updatedAt = Date.now();
       localStateSeq++;
       syncDirty = true;
     }
-    memFallback = STATE;
+    memFallback=STATE;
+    if(blocked){warnIfUnsaved();return false;}
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
-    } catch {
-      toast("本机存储不足，进度暂未保存。请先导出备份。");
+      const latest=localStorage.getItem(STORAGE_KEY);
+      if(!replace && latest && latest!==stored){
+        const incoming=JSON.parse(latest);
+        if(!incoming || (incoming.version!=null && incoming.version!==1))throw Error();
+        STATE=memFallback=mergeStates(STATE,incoming);
+      }
+      const next=JSON.stringify(STATE);
+      localStorage.setItem(STORAGE_KEY,next);
+      stored=next;
+      if(unsaved){unsaved=false;warnIfUnsaved();}
+    }catch{
+      unsaved=true;
+      warnIfUnsaved();
+      return false;
     }
     if (!silent && !window.CIA?.hasActiveExam?.()) scheduleCloudSync();
+    return true;
   }
 
   // A resumed paper may finish in a different tab. Adopt its latest stored
@@ -1021,7 +1068,8 @@ window.__CIA_BOOT__ = function () {
       incoming = normalizeState(JSON.parse(e.newValue));
     } catch { return; }
     const reset = incoming.meta.resetAt > STATE.meta.resetAt;
-    STATE = memFallback = incoming;
+    stored=e.newValue;
+    STATE = memFallback = unsaved&&!reset?mergeStates(STATE,incoming):incoming;
     localStateSeq++;
     const C = window.CIA;
     if (!C?.getRouteKey) return;
@@ -1054,8 +1102,8 @@ window.__CIA_BOOT__ = function () {
     if (syncCfg.enabled) syncNow({ manual: false, forcePush: true });
   }
 
-  function logActivity(kind, delta = 1, { skipSave = false } = {}) {
-    const d = todayStr(0);
+  function logActivity(kind, delta = 1, { skipSave = false, day = todayStr(0) } = {}) {
+    const d = day;
     if (!STATE.activity[d]) STATE.activity[d] = { q: 0, cards: 0, lessons: 0 };
     STATE.activity[d][kind] = (STATE.activity[d][kind] || 0) + delta;
     if (!skipSave) saveState();
@@ -1104,17 +1152,19 @@ window.__CIA_BOOT__ = function () {
     return map[id];
   }
 
-  function recordAnswer(qid, chosenIdx, { fromReview = false, skipSave = false, uncertain = false, fresh, answeredAt } = {}) {
+  function recordAnswer(qid, chosenIdx, { fromReview = false, skipSave = false, uncertain = false, fresh, answeredAt, session, timed, shared, spent } = {}) {
     const q = Q_MAP[qid];
-    if (!q) return false;
+    if (!Object.hasOwn(Q_MAP,qid) || (chosenIdx!==-1 && !StudyProgress.picked(chosenIdx))) return false;
     const ok = chosenIdx === q.answer;
     const now = answeredAt || Date.now();
     const st = STATE.qStats[qid] || { attempts: 0, correct: 0 };
+    const newItem=!st.attempts&&!st.lastAt&&!shared&&!fromReview&&(fresh??!STATE.exposed[qid]);
+    if(!StudyProgress.record(STATE,q,chosenIdx,{at:now,session,uncertain,fresh:newItem,review:fromReview,timed,shared,spent}))return ok;
     if (chosenIdx >= 0 && !st.attempts) {
       st.firstAt = now;
       st.firstCorrect = ok;
       st.firstUnsure = uncertain;
-      st.firstSeen = fresh === false || (fresh === undefined && (!!STATE.exposed[qid] || fromReview));
+      st.firstSeen = !newItem;
     }
     if (!ok || uncertain) st.gapAt = now;
     else if (!st.gapAt && st.lastCorrect === false) st.gapAt = st.lastAt || now;
@@ -1140,7 +1190,7 @@ window.__CIA_BOOT__ = function () {
       // Answered right in regular practice -> bump SRS gently
       sm2Apply(STATE.wrongSrs, qid, 2, {uncertain:false}, { skipSave: true });
     }
-    if (chosenIdx >= 0) logActivity('q', 1, { skipSave: true });
+    if (chosenIdx >= 0) logActivity('q', 1, { skipSave: true, day:StudyProgress.day(now) });
     if (!skipSave) saveState();
     return ok;
   }
@@ -2121,6 +2171,10 @@ window.__CIA_BOOT__ = function () {
       )
     );
     out.plan = { ...(rPlanNewer ? R.plan : L.plan) };
+    if(L.plan.routes||R.plan.routes){
+      const routes=out.plan.routes={...L.plan.routes};
+      for(const [k,v] of Object.entries(R.plan.routes||{}))if(!routes[k]||routes[k].updated<v.updated)routes[k]=v;
+    }
     const lSetAt = Number(L.meta.settingsAt || 0);
     const rSetAt = Number(R.meta.settingsAt || 0);
     const rSetNewer = rSetAt > lSetAt || (rSetAt === lSetAt && lUpd === 0 && rUpd > 0);
@@ -2198,6 +2252,7 @@ window.__CIA_BOOT__ = function () {
       };
     }
 
+    StudyProgress.merge(L,R,out);
     return out;
   }
 
@@ -2428,8 +2483,9 @@ window.__CIA_BOOT__ = function () {
   }
 
   async function syncNow({ manual = false, forcePush = false } = {}) {
+    if(blocked)return {ok:false,reason:'storage'};
     if (!hasSyncCreds()) return { ok: false, reason: 'disabled' };
-    if (!manual && window.CIA?.hasActiveExam?.()) return { ok:false, reason:'exam' };
+    if (window.CIA?.hasActiveExam?.()) return { ok:false, reason:'exam' };
     if (syncInFlight) {
       pendingSync = true;
       if (forcePush) pendingForcePush = true;
@@ -2646,8 +2702,8 @@ window.__CIA_BOOT__ = function () {
     QUESTIONS, Q_MAP, CARDS, CARD_MAP, OBJECTIVES, LETTERS, IC,
     esc, todayStr, parseDate, diffDays, clamp, shuffle, fmtTime,
     get state() { return STATE; },
-    setState(s) { STATE = normalizeState(s); saveState(); },
-    saveState, defaultState, normalizeState, logActivity,
+    setState(s) { STATE = normalizeState(s); return saveState(); },
+    saveState, defaultState, normalizeState, logActivity, acceptBackup, warnIfUnsaved, storageBlocked:()=>!!blocked,
     markRemoved, touchPlan, touchSettings, resetAllState,
     sm2Preview, sm2Apply, recordAnswer,
     getDueWrongIds, getDueCardIds, getTopicStats, getSectionStats, getPartStats, getStreak,
@@ -3258,6 +3314,7 @@ window.installTraining(window.CIA);
         const stat = C.state.qStats[qid];
         if (stat && ok) {
           stat.uncertain=uncertain;
+          StudyProgress.markUncertain(C.state,qid,uncertain);
           if (uncertain) stat.gapAt=Date.now();
         }
         C.sm2Apply(C.state.wrongSrs, qid, rating, {uncertain});
@@ -3925,7 +3982,7 @@ window.installTraining(window.CIA);
 
         <div class="card">
           <h3>本地数据备份与迁移</h3>
-          <p class="muted" style="font-size:14px;margin:6px 0 14px">除了自动云同步外，你也可以随时导出 JSON 文件存到苹果「档案」或电脑，实现离线双重保险。</p>
+          <p class="muted" style="font-size:14px;margin:6px 0 14px">在换机或清理浏览器前导出进度。导入后先预览变化，再选择合并或还原。备份不含同步凭证及未交卷的草稿。</p>
           <div class="row">
             <button class="btn" id="exp-json">导出学习记录 (JSON)</button>
             <label class="btn" style="cursor:pointer">
@@ -4038,39 +4095,7 @@ window.installTraining(window.CIA);
       }
     });
 
-    document.getElementById('exp-json').onclick = () => {
-      const blob = new Blob([JSON.stringify(C.state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `cia-study-backup-${C.todayStr(0)}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      C.toast('已导出学习记录备份');
-    };
-    document.getElementById('imp-json').onchange = e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !parsed.settings) throw new Error('invalid');
-          if (window.CIA.clearStudySessions) window.CIA.clearStudySessions();
-          C.setState({ ...C.defaultState(), ...parsed });
-          C.applyTheme();
-          C.applyLangButtons();
-          window.CIA.updateNavBadges();
-          C.toast('学习记录导入成功！');
-          renderStatsBody(el);
-        } catch {
-          C.toast('导入失败：文件格式不正确');
-        } finally {
-          e.target.value = '';
-        }
-      };
-      reader.readAsText(file);
-    };
+    StudyNotebook.bind(C);
     document.getElementById('rst-all').onclick = () => {
       C.openModal(`
         <h3>清空全部学习进度？</h3>
@@ -4269,6 +4294,8 @@ window.installTraining(window.CIA);
   try {
     if (!location.hash) history.replaceState(null, '', currentHash);
   } catch {}
+  C.warnIfUnsaved();
+  StudyNotebook.migrate(C);
   C.applyTheme();
   C.applyLangButtons();
   StudyLanguage.init(C);

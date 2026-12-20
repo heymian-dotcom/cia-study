@@ -260,3 +260,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .contrast-case [lang="en"]{color:var(--ink-2);font-size:14px}
 .skill-note>.btn {margin-top:8px}
 .std-card [data-reading-drill] {margin:8px 0}
+#storage-status {max-width:1050px;margin:14px auto;padding:0 12px}
+#storage-status .warning {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.import-compare {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.import-compare>div {background:var(--card-2);padding:12px;border-radius:10px}
+.import-compare b {display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.import-compare span {font-size:13px;color:var(--ink-2)}
+.import-filename {overflow-wrap:anywhere}
