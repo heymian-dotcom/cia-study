@@ -245,3 +245,19 @@ test('A temporary management assignment does not shorten the subsequent safeguar
   matches('1C3-04',/独立机构/,/independent firm/i);
   assert.match(items['1C3-04'].explanationZh,/移交后十二个月/);
 });
+
+test('An internal escalation rule counts distinct exposures within one calendar week',()=>{
+  const id='3A4-LA06';
+  const threshold=1000;
+  const counts=[[650+650],[1000],[700,600],[950]];
+  const q=items[id];
+  const ordered=counts.map((_,i)=>q.options[(q.answer+i)%4]);
+  assert.match(q.stemZh,/同一日历周.*超过1,000/);
+  assert.match(q.stemEn,/more than 1,000.*calendar week/);
+  for (const lang of ['zh','en']) {
+    const facts=ordered.map(o=>o[lang].replaceAll(',','').match(/\d+/g).map(Number));
+    assert.deepEqual(facts,[[650],[1000,200],[700,600],[1200,950]]);
+    assert.deepEqual(counts.map(weekly=>weekly.some(n=>n>threshold)),[true,false,false,false]);
+  }
+  matches(id,/各泄露650.*没有重叠/,/each expose 650.*no overlap/);
+});
