@@ -1,0 +1,430 @@
+'use strict';
+// Use a new, isolated profile. All data is disposable and no real sync is used.
+const assert=require('node:assert/strict');
+const {withSite}=require('./support.cjs');
+const app=process.env.CIA_URL;
+const errors=[];
+const javascriptErrors=p=>p.on('pageerror',e=>errors.push(e.message));
+const draft=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('cia_exam_v2')));
+const go=(p,hash)=>p.evaluate(hash=>CIA.go('#/'+hash),hash);
+const state=p=>p.evaluate(()=>CIA.state);
+const mobile={width:390,height:844};
+async function pageIn(ctx,base,hash='home'){
+  const p=await ctx.newPage();
+  javascriptErrors(p);
+  p.setDefaultTimeout(9000);
+  await p.goto(base+'#/'+hash);
+  await p.waitForFunction(()=>!!window.CIA?.getRouteKey && !!window.Exam);
+  return p;
+}
+async function fit(p,name){
+  const stats=await p.evaluate(()=>{
+    const width=document.documentElement.clientWidth;
+    return {
+      width, actual:document.documentElement.scrollWidth,
+      nodes:[...document.querySelectorAll('#view *')].filter(e=>e.getBoundingClientRect().right>width+1)
+        .slice(0,4).map(e=>[e.tagName,e.id,e.className,e.textContent?.trim().slice(0,25)])
+    };
+  });
+  assert.ok(stats.actual<=stats.width+1,name+' '+JSON.stringify(stats));
+}
+async function layouts(browser,base) {
+  const ctx=await browser.newContext({locale:'zh-HK',serviceWorkers:'block',viewport:mobile});
+  const p=await pageIn(ctx,base);
+  assert.equal(await p.locator('html').getAttribute('lang'),'zh-HK');
+  assert.equal(await p.evaluate(()=>CIA.state.settings.lang),'bilingual');
+  assert.equal(await p.locator('.overview>div').count(),5);
+  for(const width of [320,390,768,900,1366]){
+    await p.setViewportSize({width,height:800});
+    for(const hash of ['home','learn?part=2','learn/checklist?part=1','learn/checklist?part=3&item=3B1a','learn/3D8','learn/guide?part=1','learn/guide?part=2&tab=calc','learn/guide?part=3&tab=topical',
+        'practice?part=2','practice?mode=mock&part=1&paper=C','review','cards','plan','plan?tab=stats']){
+      await go(p,hash);
+      await fit(p,hash);
+    }
+    console.log('OK responsive routes',width);
+  }
+  await p.setViewportSize(mobile);
+  await p.locator('#mob-theme').click();
+  assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+  await go(p,'learn/guide?part=1');
+  const search=p.locator('#case-filter');
+  assert.match(await search.getAttribute('placeholder'),/準則/);
+  await search.fill('確認');
+  assert.ok(await p.locator('.pair').count()>0);
+  await search.fill('1A1');
+  await p.locator('.pair summary').first().click();
+  assert.ok(await p.locator('.pair[hidden]').count()===0);
+  assert.ok(await p.locator('.answers').first().isVisible());
+  await search.fill('nothingmatches12345');
+  assert.equal(await p.locator('.pair').count(),0);
+  await p.locator('#mob-lang').click();
+  await p.locator('[data-script=cn]').click();
+  assert.match(await search.getAttribute('placeholder'),/准则/);
+  assert.equal(await search.inputValue(),'nothingmatches12345');
+  await p.locator('[data-script=hk]').click();
+  await p.locator('#lang-close').click();
+  assert.match(await search.getAttribute('aria-label'),/對照/);
+  await p.locator('#mob-gias').click();
+  await p.locator('#gias-search').fill('7.1');
+  await p.waitForSelector('[data-ref-id="7.1"]');
+  await p.locator('#gias-expand-all').click();
+  assert.ok(await p.locator('#gias-scroll [data-ref-id="7.1"][open]').count());
+  await p.locator('#gias-search').fill('獨立性');
+  await p.waitForSelector('#gias-scroll [data-ref-id="7.1"]');
+  await p.locator('#gias-lang-btn').click();
+  await p.locator('#close-gias').click();
+  await go(p,'learn/guide?part=2&tab=calc');
+  await p.locator('#lab-type').selectOption('0');
+  const stem=await p.locator('.lab-stem').innerText();
+  await p.locator('#lab-value').fill('2e4');
+  await p.locator('#lab-form button').click();
+  assert.ok(await p.locator('#lab-error').innerText());
+  await p.locator('#lab-value').fill('0');
+  await p.locator('#lab-form button').click();
+  assert.ok(await p.locator('.lab-result').count());
+  await p.locator('#lab-retry').click();
+  assert.notEqual(await p.locator('.lab-stem').innerText(),stem);
+  assert.equal(await p.locator('#lab-value').inputValue(),'');
+  await go(p,'cards?topic=1A1');
+  await p.locator('#fc-flip-btn').click();
+  await p.locator('[data-fcr="2"]').click();
+  assert.equal(Object.keys((await state(p)).cardSrs).length,1);
+  await p.locator('#fct-gloss').click();
+  await p.locator('#gl-search').fill('審計');
+  assert.ok(await p.locator('#gl-tbody tr').count());
+  await go(p,'plan');
+  await p.locator('#pl-scope').selectOption('3');
+  await p.locator('#pl-goal').selectOption('20');
+  await p.locator('#pl-days').selectOption('6');
+  const end=await p.evaluate(()=>CIA.todayStr(37));
+  await p.locator('#pl-date').fill(end);
+  await p.waitForFunction(end=>CIA.state.plan.examDate===end,end);
+  await p.reload();
+  assert.equal((await state(p)).plan.examDate,end);
+  assert.equal((await state(p)).plan.daysPerWeek,6);
+  assert.equal((await state(p)).settings.dailyGoalQ,20);
+  await go(p,'home');
+  assert.equal(await p.locator('[data-focus="3"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+  await ctx.close();
+  console.log('OK languages, dark mode, search, GIAS, cases, calculations, flashcards and saved plan');
+}
+
+async function option(p,id,match=true){
+  const en=await p.evaluate(id=>{
+    const q=CIA.Q_MAP[id];
+    return q.options[q.answer].en;
+  },id);
+  const choices=await p.locator('.opt .ot .en').allInnerTexts();
+  const idx=choices.findIndex(t=>t.toLowerCase().trim()===en.replaceAll('**','').replaceAll('*','').trim().toLowerCase());
+  assert.ok(idx>=0,'Cannot find option '+id+' '+en);
+  await p.locator('.opt').nth(match?idx:(idx+1)%4).click();
+}
+async function practice(browser,base) {
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:mobile,locale:'en-US'});
+  const p=await pageIn(ctx,base,'practice?part=1');
+  await p.locator('#f-sec').selectOption('1A');
+  await p.locator('#f-top').selectOption('1A1');
+  await p.locator('#f-status').selectOption('unseen');
+  await p.locator('#f-count').selectOption('5');
+  await p.locator('#start-prac').click();
+  const id=await p.locator('.qmeta .mono').innerText();
+  assert.match(id,/^1A1-(?:\d{2}|S[a-z]\d+)$/);
+  await p.locator('#q-bm').click();
+  await p.locator('#q-exit').click();
+  await p.locator('#start-prac').click();
+  const fresh=await p.locator('.qmeta .mono').innerText();
+  assert.notEqual(id,fresh);
+  await p.locator('#q-doubt').click();
+  await option(p,fresh);
+  const first=(await state(p)).qStats[fresh];
+  assert.equal(first.firstUnsure,true);
+  assert.equal(first.firstCorrect,true);
+  assert.equal(first.firstSeen,false);
+  assert.ok((await state(p)).wrongSrs[fresh].uncertain);
+  await p.locator('[data-reason]').selectOption('1');
+  await p.locator('#q-next').click();
+  const second=await p.locator('.qmeta .mono').innerText();
+  await option(p,second,false);
+  await p.locator('[data-reason]').selectOption('3');
+  assert.equal((await state(p)).qStats[second].reason,3);
+  await p.locator('#q-prev').click();
+  assert.equal(await p.locator('.opt.right').count(),1);
+  assert.equal(await p.locator('.opt[disabled]').count(),4);
+  await p.locator('.practice-remedy a').click();
+  await p.locator('#return-practice').click();
+  assert.equal(await p.locator('.qmeta .mono').innerText(),fresh);
+  assert.equal((await state(p)).qStats[fresh].attempts,1);
+  await p.locator('#q-next').click();
+  for(let n=0;n<3;n++){
+    await p.locator('#q-next').click();
+    const next=await p.locator('.qmeta .mono').innerText();
+    await option(p,next);
+  }
+  await p.locator('#q-next').click();
+  assert.equal(await p.locator('.score-big').innerText(),'80%');
+  assert.equal(await p.locator('details.wq').count(),2);
+  await p.locator('#transfer').click();
+  const transfer=await p.locator('.qmeta .mono').innerText();
+  assert.match(transfer,/^1A1-(?:\d{2}|S[a-z]\d+)$/);
+  assert.ok(!(await state(p)).qStats[transfer]);
+  await go(p,'home');
+  assert.equal(await p.locator('.reason-summary .history-entry').count(),2);
+  await p.locator('a[href*="mode=cause"][href*="reason=3"]').click();
+  assert.notEqual(await p.locator('.qmeta .mono').innerText(),second);
+  await p.locator('#q-exit').click();
+  await go(p,'review?due=1');
+  const firstSrs=await p.evaluate(()=>CIA.getDueWrongIds(1)[0]);
+  await option(p,firstSrs,false);
+  assert.equal(await p.locator('[data-rrate][disabled]').count(),3);
+  assert.equal(await p.locator('#rs-remove').count(),0);
+  await p.locator('[data-rrate="0"]').click();
+  const secondSrs=firstSrs===fresh?second:fresh;
+  await option(p,secondSrs);
+  await p.locator('[data-rrate="1"]').click();
+  assert.equal((await state(p)).qStats[secondSrs].uncertain,true);
+  await option(p,firstSrs);
+  await p.locator('[data-rrate="2"]').click();
+  assert.equal((await state(p)).qStats[firstSrs].uncertain,false);
+  assert.equal((await state(p)).wrongSrs[firstSrs].uncertain,false);
+  assert.equal(await p.evaluate(()=>CIA.getDueWrongIds(1).length),0);
+  await p.locator('[data-rtab=all]').click();
+  assert.equal(await p.locator('details.wq').count(),2);
+  assert.equal(await p.locator('.wq .why').count(),8);
+  await p.locator('[data-rtab=bookmarks]').click();
+  await p.locator('#drill-bm').click();
+  await option(p,id);
+  assert.equal((await state(p)).qStats[id].firstSeen,true);
+  await ctx.close();
+  console.log('OK practice exposure, flags, shuffled choices, answers, reasons, transfer, lesson return, SRS and bookmarks');
+}
+
+async function timed(browser,base){
+  const ctx=await browser.newContext({locale:'zh-HK',serviceWorkers:'block',viewport:{width:320,height:694}});
+  const one=await pageIn(ctx,base,'practice?mode=mock&part=3&paper=T');
+  await one.locator('#start-mock').click();
+  const orig=await draft(one);
+  await fit(one,'timed');
+  await one.locator('[data-mopt="2"]').click();
+  await one.locator('#m-flag').click();
+  await one.locator('#m-lang').click();
+  await one.locator('[data-language=en]').click();
+  await one.locator('#lang-close').click();
+  assert.equal(await one.locator('.qstem-alt').count(),0);
+  assert.doesNotMatch(await one.locator('.qstem').innerText(),/\p{Script=Han}/u);
+  assert.equal(await one.locator('[data-mopt="2"].sel').count(),1);
+  assert.equal((await draft(one)).startedAt,orig.startedAt);
+  await one.locator('#m-lang').click();
+  await one.locator('[data-language=zh]').click();
+  await one.locator('#lang-close').click();
+  assert.match(await one.locator('.qstem').innerText(),/\p{Script=Han}/u);
+  await one.locator('#m-lang').click();
+  await one.locator('[data-language=bilingual]').click();
+  await one.locator('#lang-close').click();
+  assert.equal(await one.locator('.qstem-alt').count(),1);
+  await go(one,'learn/1A1');
+  await one.waitForSelector('#m-next');
+  assert.equal(await one.locator('.lesson').count(),0);
+  const two=await pageIn(ctx,base);
+  const copy=await draft(two);
+  assert.equal(orig.id,copy.id);
+  assert.notEqual(orig.owner,copy.owner);
+  assert.equal(copy.answers[0],orig.orders[0][2]);
+  await one.waitForFunction(()=>!CIA.hasActiveExam());
+  assert.equal(await one.locator('#m-next').count(),0);
+  await two.locator('#m-next').click();
+  await two.locator('#m-submit').click();
+  // Simulate the browser returning after the exam clock expired, while the
+  // confirmation dialog is still open. No candidate-facing wait is needed.
+  await two.evaluate(()=>{
+    const real=Date.now.bind(Date),remaining=JSON.parse(localStorage.cia_exam_v2).totalSec*1000;
+    Date.now=()=>real()+remaining+2000;
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('pageshow'));
+  });
+  await two.waitForSelector('#mr-back');
+  assert.equal(await two.locator('#sub-yes').count(),0);
+  assert.equal(await draft(two),null);
+  const r=(await state(two)).mockHistory[0];
+  assert.equal(r.unanswered,17);
+  assert.equal(r.secSpent,18*72);
+  assert.equal(r.detail.qids[1],orig.qids[1]);
+  assert.equal(r.detail.answers[1],undefined);
+  assert.equal(await two.locator('[data-rf=slow]').innerText().then(t=>t.includes('1')),true);
+  await fit(two,'report');
+  await one.waitForFunction(()=>CIA.state.mockHistory.length===1);
+  await one.evaluate(()=>CIA.recordAnswer('3A1-01',CIA.Q_MAP['3A1-01'].answer));
+  await two.waitForFunction(()=>CIA.state.qStats['3A1-01']?.attempts===1);
+  assert.equal((await state(two)).mockHistory.length,1);
+  await two.locator('[data-rf=all]').click();
+  const id=orig.qids[2];
+  const entry=two.locator('[data-report-q="'+id+'"]');
+  await entry.locator('summary').click();
+  await entry.locator('[data-save-q]').click();
+  assert.ok((await state(two)).bookmarks[id]);
+  await entry.locator('[data-reason]').selectOption('6');
+  await entry.locator('a[href="#/learn/'+id.slice(0,3)+'"]').click();
+  await two.locator('#return-practice').click();
+  assert.ok(await entry.locator('[data-save-q]').isVisible());
+  assert.equal(await entry.locator('[data-reason]').inputValue(),'6');
+  await entry.locator('[data-similar]').click();
+  const nextId=await two.locator('.qmeta .mono').innerText();
+  assert.equal(nextId.slice(0,3),id.slice(0,3));
+  assert.ok(await two.evaluate(([q,o])=>!CIA.Q_MAP[q].form && (!CIA.Q_MAP[o].objectiveId ||
+    CIA.Q_MAP[q].objectiveId===CIA.Q_MAP[o].objectiveId),[nextId,id]));
+  await two.reload();
+  assert.equal((await state(two)).mockHistory.length,1);
+  await go(two,'practice?mode=mock&part=3&paper=T');
+  assert.match(await two.locator('[data-mode=T] .fresh').innerText(),/\b0\s*\/\s*18/);
+  await ctx.close();
+  console.log('OK timer, language during exam, exclusive tab, expiry, durable report, bookmark and return');
+}
+async function recovery(browser,base){
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:mobile});
+  const p=await pageIn(ctx,base,'practice?mode=mock&part=2&paper=quick');
+  await p.locator('#start-mock').click();
+  await p.locator('#m-next').click();
+  const s=await draft(p);
+  await p.close();
+  const late=await ctx.newPage();
+  javascriptErrors(late);
+  await late.addInitScript(ts=>{const now=Date.now.bind(Date);Date.now=()=>now()+ts;},(s.totalSec+1)*1000);
+  await late.goto(base);
+  await late.waitForSelector('#mr-back',{timeout:8000});
+  assert.equal((await state(late)).mockHistory[0].unanswered,40);
+  assert.equal(await draft(late),null);
+  await late.reload();
+  assert.equal((await state(late)).mockHistory.length,1);
+  await late.evaluate(()=>{
+    const x=CIA.defaultState();
+    x.settings.dailyGoalQ='invalid';
+    x.plan.examDate='2027-13-45';
+    x.wrongSrs['1A1-01']={due:10,interval:'not numeric'};
+    x.qStats['1A1-02']={attempts:2,correct:9};
+    x.activity[CIA.todayStr()]={q:'NaN'};
+    x.mockHistory=[null,{},'bad'];
+    CIA.setState(x);
+    localStorage.cia_exam_v2=JSON.stringify({kind:'mock',mode:'quick',part:1,qids:[]});
+  });
+  await late.reload();
+  assert.equal(await draft(late),null);
+  const current=await state(late);
+  assert.ok(current.plan.examDate!=='2027-13-45');
+  assert.equal(current.qStats['1A1-02'].correct,2);
+  assert.deepEqual(current.mockHistory,[]);
+  assert.equal(current.settings.dailyGoalQ,15);
+  assert.equal(current.wrongSrs['1A1-01'].interval,0);
+  await ctx.close();
+  console.log('OK expired offline draft, no duplicate submission and malformed-data recovery');
+}
+withSite(async(browser,site)=>{
+  const base=app||site.base;
+  for(const task of [layouts,checklist,topical,practice,timed,recovery]) {
+    if(!process.env.SUITE || process.env.SUITE===task.name) await task(browser,base);
+    assert.deepEqual(errors,[]);
+  }
+});
+
+async function checklist(browser,base) {
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:mobile,locale:'zh-HK'});
+  const p=await pageIn(ctx,base,'learn?part=3');
+  const rows=p.locator('.skill-row');
+  const search=p.locator('#skill-search');
+  await p.locator('a[href="#/learn/checklist?part=3"]').click();
+  assert.equal(await rows.count(),70);
+  await search.fill('3B1');
+  assert.equal(await rows.count(),7);
+  await search.fill('audit universe');
+  assert.ok(await rows.count()>=2);
+  await p.locator('#skill-clear').click();
+  await p.locator('#skill-section').selectOption('3C');
+  assert.ok(await rows.count()>0);
+  assert.ok(await rows.evaluateAll(list=>list.every(el=>el.dataset.skill.startsWith('3C'))));
+  await p.locator('.checklist .seg a').nth(1).click();
+  assert.equal(await rows.count(),60);
+  await p.locator('.checklist .seg a').nth(0).click();
+  assert.equal(await rows.count(),97);
+  await search.fill('諮詢服務');
+  assert.ok(await p.locator('[data-skill="1A4c"]').isVisible());
+  await search.fill('1A4c');
+  assert.equal(await rows.count(),1);
+  await rows.locator('summary').click();
+  await rows.locator('[data-practise-skill]').click();
+  const ids=new Set();
+  for(let i=0;i<3;i++){
+    const id=await p.locator('.qmeta .mono').innerText();
+    assert.match(id,/^1A4-Sc[123]$/);
+    assert.ok(!ids.has(id));
+    ids.add(id);
+    assert.equal(await p.locator('.skill-note').count(),0);
+    await option(p,id,i!==2);
+    await p.locator('.skill-note a').click();
+    assert.match(await search.inputValue(),/1A4c/);
+    assert.equal(await rows.count(),1);
+    assert.match(await rows.locator('.badge').innerText(),[/練習中/,/兩題首次答對/,/待複習|待復習/][i]);
+    await p.locator('#return-practice').click();
+    assert.equal(await p.locator('.qmeta .mono').innerText(),id);
+    assert.equal((await state(p)).qStats[id].attempts,1);
+    await p.locator('#q-next').click();
+  }
+  assert.equal(await p.locator('.score-big').innerText(),'67%');
+  await p.locator('.quiz a[href="#/learn/checklist?part=1"]').click();
+  await p.locator('#skill-status').selectOption('weak');
+  assert.equal(await rows.count(),1);
+  assert.equal(await rows.getAttribute('data-skill'),'1A4c');
+  await p.locator('#return-practice').click();
+  await p.locator('#transfer').click();
+  const next=await p.locator('.qmeta .mono').innerText();
+  assert.ok(!ids.has(next));
+  assert.equal(next.slice(0,3),'1A4');
+  await go(p,'home');
+  assert.equal(await p.locator('.hero .btn.light').getAttribute('href'),'#/review?due=1');
+  await p.locator('.coverage-overview a[href*="mode=coverage"]').click();
+  for(let i=0;i<10;i++){
+    const id=await p.locator('.qmeta .mono').innerText();
+    assert.ok(!ids.has(id));
+    ids.add(id);
+    assert.ok(await p.evaluate(id=>!CIA.Q_MAP[id].form && !!CIA.Q_MAP[id].objectiveId,id));
+    await option(p,id);
+    await p.locator('#q-next').click();
+  }
+  await ctx.close();
+  console.log('OK 227 objectives, bilingual search, coverage, status changes, lesson return and fresh practice');
+}
+
+async function topical(browser,base) {
+  const ctx=await browser.newContext({locale:'zh-HK',serviceWorkers:'block',viewport:{width:320,height:680}});
+  const p=await pageIn(ctx,base,'plan');
+  await p.evaluate(()=>{CIA.state.plan.examDate='2027-04-20';CIA.rerender();});
+  const notice=p.locator('.tr-plan>p');
+  assert.match(await notice.innerText(),/第三方/);
+  assert.doesNotMatch(await notice.innerText(),/組織/);
+  await p.locator('.tr-plan summary').click();
+  assert.match(await p.locator('.tr-plan details').innerText(),/2027-10/);
+  await p.locator('.tr-plan a.btn').click();
+  assert.match(await p.locator('.tr-course h2').innerText(),/Third-Party/);
+  for(let i=0;i<4;i++){
+    await p.locator('.tr-course a.btn').nth(i).click();
+    const q=p.locator('.tr-case');
+    assert.equal(await q.count(),3);
+    for(let j=0;j<3;j++){
+      const el=q.nth(j);
+      await el.locator('.opt').nth(j%2).click();
+      assert.equal(await el.locator('.opt:disabled').count(),2);
+      assert.equal(await el.locator('.opt.right').count(),1);
+      assert.ok(await el.locator('.skill-note').isVisible());
+    }
+    assert.match(await p.locator('#tr-stat').innerText(),/3 \/ 3/);
+    await fit(p,'topical');
+    await p.locator('#mob-lang').click();
+    await p.locator('[data-language=en]').click();
+    await p.locator('#lang-close').click();
+    assert.equal(await q.locator('.opt.right').count(),3);
+    assert.doesNotMatch(await q.first().locator('.lab-stem').innerText(),/\p{Script=Han}/u);
+    await p.locator('#tr-reset').click();
+    assert.equal(await q.locator('.skill-note').count(),0);
+  }
+  assert.deepEqual((await state(p)).qStats,{});
+  await ctx.close();
+  console.log('OK timed syllabus changes and all 12 supplemental risk cases');
+}

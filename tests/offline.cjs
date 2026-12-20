@@ -1,0 +1,97 @@
+'use strict';
+// Deployment smoke tests use a disposable browser. Fault injection only
+// affects the bundled local server, never the public site.
+const {withSite}=require('./support.cjs');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
+const version=/const REVISION = '([^']+)'/.exec(source)[1];
+const files=JSON.parse(/const ASSETS = (.+);/.exec(source)[1]);
+const prefix='cia-study-pwa-v7-';
+const live=process.env.CIA_URL;
+const cacheNames=p=>p.evaluate(()=>caches.keys());
+async function update(p){
+  return p.evaluate(async()=>{
+    const reg=await navigator.serviceWorker.ready;
+    const seen=new Promise((resolve,reject)=>{
+      const guard=setTimeout(()=>reject(Error('Expected a service worker update')),15000);
+      reg.addEventListener('updatefound',()=>{
+        const sw=reg.installing;
+        const check=()=>{
+          if(!['redundant','activated'].includes(sw.state))return;
+          clearTimeout(guard);
+          resolve(sw.state);
+        };
+        sw.addEventListener('statechange',check);
+        check();
+      },{once:true});
+    });
+    await reg.update();
+    return seen;
+  });
+}
+withSite(async (browser,site)=>{
+  const base=live||site.base;
+  const ctx=await browser.newContext({locale:'zh-HK',viewport:{width:390,height:844}});
+  const p=await ctx.newPage(),errors=[];
+  p.setDefaultTimeout(30000);
+  p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(base+'#/home');
+  await p.waitForFunction(()=>window.CIA?.OBJECTIVES && !!navigator.serviceWorker.controller);
+  await p.waitForFunction(()=>localStorage.cia_pwa_cached_v7==='1');
+  const app=prefix+version;
+  assert.ok((await cacheNames(p)).includes(app),JSON.stringify(await cacheNames(p)));
+  const cached=await p.evaluate(async name=>{
+    const cache=await caches.open(name);
+    const root=(await navigator.serviceWorker.ready).scope;
+    return (await cache.keys()).map(req=>req.url.slice(root.length).split('?')[0]).sort();
+  },app);
+  assert.deepEqual(cached,Object.keys(files).sort());
+  console.log('OK all '+cached.length+' application files cached',version);
+  await p.evaluate(()=>CIA.recordAnswer('1A4-Sc1',CIA.Q_MAP['1A4-Sc1'].answer));
+  if(!live){
+    for(const kind of ['block','corrupt']){
+      site.revision='bad-'+kind;
+      site[kind]='bank/part2.js';
+      const result=await update(p);
+      site[kind]='';
+      assert.equal(result,'redundant');
+      assert.deepEqual(await cacheNames(p),[app]);
+      assert.match(await p.evaluate(()=>document.documentElement.lang),/zh-HK/);
+      console.log('OK incomplete update rejected, previous cache retained',kind);
+    }
+  }
+  await ctx.setOffline(true);
+  const retry=new URL(base);
+  retry.searchParams.set('offline','1');
+  retry.hash='#/learn/checklist?part=2';
+  await p.goto(retry.href);
+  await p.waitForSelector('.skill-row');
+  assert.equal(await p.locator('.skill-row').count(),60);
+  assert.equal(await p.evaluate(()=>CIA.state.qStats['1A4-Sc1'].attempts),1);
+  await p.locator('.skill-row [data-practise-skill]').first().click();
+  await p.locator('[data-opt="1"]').click();
+  assert.equal(await p.locator('.why-list li').count(),4);
+  await p.evaluate(()=>CIA.go('#/practice?mode=mock&part=2&paper=C'));
+  await p.locator('#start-mock').click();
+  await p.locator('[data-mopt="1"]').click();
+  await p.locator('#m-next').click();
+  await p.reload();
+  await p.waitForSelector('#m-prev');
+  await p.locator('#m-prev').click();
+  assert.equal(await p.locator('[data-mopt="1"].sel').count(),1);
+  console.log('OK offline reload, progress, checklist, feedback and test recovery');
+  if(!live){
+    await ctx.setOffline(false);
+    site.revision='good-update';
+    assert.equal(await update(p),'activated');
+    assert.deepEqual(await cacheNames(p),[prefix+site.revision]);
+    await p.reload();
+    await p.waitForSelector('#m-prev');
+    assert.equal(await p.locator('[data-mopt="1"].sel').count(),1);
+    console.log('OK complete update replaces cache and preserves an active draft');
+  }
+  assert.deepEqual(errors,[]);
+  await ctx.close();
+});

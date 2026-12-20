@@ -1,81 +1,53 @@
-const CACHE_NAME = 'cia-study-pwa-v6';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './apple-touch-icon.png',
-  './icon-192.png',
-  './icon-512.png'
-];
+
+'use strict';
+// Run node scripts/release.cjs after changing any of the offline files.
+const REVISION = 'fd390555c36b5717';
+const CACHE_PREFIX = 'cia-study-pwa-';
+const CACHE_NAME = CACHE_PREFIX + 'v7-' + REVISION;
+const ASSETS = {"apple-touch-icon.png":"sha256-GBMiCtw59eGV5tpx5Z9nMYYjeGg1D6Geb1DpHfXzniU=","bank/diagnosis.js":"sha256-twDmTtsuWJsSEPy9giRjzzD+sGkW048wPOJS5i4mp6M=","bank/part1.js":"sha256-oCzCVvHF8VR6lWi9wniyJaIw2lEf4KmVPn9HKJf9zLU=","bank/part2.js":"sha256-0lda9Y4+tLUlvJ8sRCey22dniADDDBhHNJMEWtJRjm0=","bank/part3.js":"sha256-IOoN+qvEfyCZK2IQsbQHxxA1JcdMz+YMya2KwC26Bts=","bank/reinforcement.js":"sha256-TP9apnUWVLjp/9IgBwvtg+J0/YeKGrVCQrizDfcIFeY=","coach.js":"sha256-zaXBmBSOOdpqf4D+aJ3PGtBF+nRqJ0svlMf+iSRolB0=","content/flashcards.js":"sha256-CypDdn2YJ352lX699pqBemditcNbRd1sVSltf5tI130=","content/foundation.js":"sha256-AFny21UgV836LgXm8JBVOmFJz5YEwj/yjyaJ3pL2Z8Q=","content/lessons.js":"sha256-RSluDrOPYS3WTV9DEyZ0HXpF2rZhjdYP3gNW/oupI+I=","content/skills.js":"sha256-66AT7IfA6MVhb1o7OaWhwDfMvR5ezpt8cyf0ThLHyPQ=","content/standards.js":"sha256-9iq0u+QVG+mWhclmGwL3ATKredgK8GlborQpMjYanKA=","exam.css":"sha256-ax5TtasUNF/LIoXYzB1P2tU+jaBygiaa1ce7KZWoE8k=","exam.js":"sha256-iU1F7P4Olwio2UR8Xlhe8nYh/gKW/GGoyX8P0ktp88c=","guide.js":"sha256-pjOtgeWIUH7J8axRxgZ8sUGNhM1USqr62gI/oxKBYas=","icon-192.png":"sha256-N0/cryUgGdyyYdY0FpTn0/qxamLDMeUjgFc4bo2swcs=","icon-512.png":"sha256-3vqBB75FX/a7qfH/V8zWChpu42wgfmi+C7tyjePOXOU=","index.html":"sha256-Epy54MWC02BmOn5duVleXdbub+Xp34WefAyaMttDuMc=","language.js":"sha256-bZlZBucT+OZkTIpeZerT7bEHv1/M1awotaLUHj4a8rI=","manifest.webmanifest":"sha256-37aKST1uvkpc4lApgjXOfCNxO8KvVtKegvYn8L9ThMo=","objectives.js":"sha256-Ywnjg3ud/AXK5PeU5C6Vvb6Ty6aSf97LjsPttWbCq6g=","planner.js":"sha256-nn885RBSqbqtb2Y4xl/J8/1qFID6XAAMcARpBIcWdGk=","topical.js":"sha256-iyv0Eei4DIjIH/KEW6CJOyjls39FzHGlgpl0H9m75uk=","training.js":"sha256-HmrdoRKWUaLGtTay7OxB/oCFZUm3b/nJmQ6pvqN+M7g=","vendor/opencc.js":"sha256-lbBKvxNtnCgmN3O7fTV+rIC3lU0QHv0jxNCcc309N54="};
+const root = self.registration.scope;
+const index = new URL('index.html',root);
+const urls = new Map(Object.entries(ASSETS).map(([path,integrity]) => [new URL(path,root).href, integrity]));
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS.map(url => new Request(url, { cache: 'reload' }))))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    // Cache.addAll is transactional. An unavailable question file must not
+    // evict a previous working release or install a partial one.
+    const existed = await caches.has(CACHE_NAME);
+    const cache = await caches.open(CACHE_NAME);
+    const requests = [...urls].map(([url,integrity]) => new Request(url + '?shell=' + REVISION, {
+      cache: 'reload', credentials: 'same-origin', integrity
+    }));
+    try {
+      await cache.addAll(requests);
+    } catch (error) {
+      if (!existed) await caches.delete(CACHE_NAME);
+      throw error;
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
-
-function fetchWithTimeout(req, ms) {
-  return new Promise((resolve, reject) => {
-    let settled = false;
-    const timer = setTimeout(() => {
-      if (!settled) { settled = true; reject(new Error('timeout')); }
-    }, ms);
-    fetch(req).then(res => {
-      clearTimeout(timer);
-      const ct = res.headers.get('content-type') || '';
-      if (res && res.ok && ct.includes('text/html')) {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then(c => c.put('./index.html', copy));
-        if (!settled) { settled = true; resolve(res); }
-      } else {
-        if (!settled) { settled = true; reject(new Error('non-html-or-error')); }
-      }
-    }).catch(err => {
-      clearTimeout(timer);
-      if (!settled) { settled = true; reject(err); }
-    });
-  });
-}
 
 self.addEventListener('fetch', event => {
   const req = event.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || req.cache === 'no-store' || req.headers.has('authorization')) return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Never intercept or cache authenticated / no-store / cloud-sync API calls
-  if (req.cache === 'no-store' || req.headers.has('authorization')) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.netlify/')) return;
-
-  const isHtmlRoute = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
-  if (isHtmlRoute) {
-    event.respondWith(
-      fetchWithTimeout(req, 3000)
-        .catch(() => caches.match('./index.html').then(c => c || caches.match(req)))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then(cached => {
-      if (cached) return cached;
-      return fetch(req).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy));
-        }
-        return res;
-      });
-    })
-  );
+  if (!url.href.startsWith(root)) return;
+  url.search = '';
+  url.hash = '';
+  const key = url.href === root ? index.href : url.href;
+  // Only static app resources. Do not touch API calls, sync or other Pages projects.
+  if (!urls.has(key)) return;
+  event.respondWith((async () => {
+    const response = await caches.match(key + '?shell=' + REVISION, {cacheName:CACHE_NAME});
+    return response || fetch(req);
+  })());
 });

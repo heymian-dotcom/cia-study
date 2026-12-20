@@ -1,0 +1,207 @@
+// Pure exam and study rules. Loaded by the offline app and by the Node tests.
+(function (root) {
+  'use strict';
+
+  // id | stem zh | stem en | zh ~ en ~ reasoning (key first) | ...three alternatives
+  // IDs and storage indices are stable. Display order is randomized per attempt.
+  function parseBank(sources) {
+    const seen = new Set();
+    const items = [];
+    for (const source of sources) {
+      for (const line of source.split('\n')) {
+        if (!line.trim() || line.startsWith('#')) continue;
+        const [id, stemZh, stemEn, ...fields] = line.trim().split('|');
+        const match = /^([123][A-D]\d)-([ABCT]|S[a-h])([1-9]\d*)$/.exec(id);
+        const opts = fields.map(o => o.split('~'));
+        if (!match || seen.has(id) || !stemZh || !stemEn || opts.length !== 4 ||
+            opts.some(o => o.length !== 3 || o.some(v => !v.trim()))) {
+          throw new Error('题目格式错误 ' + id);
+        }
+        seen.add(id);
+        const [, topicId, code] = match;
+        const extra = code[0] === 'S';
+        // Avoid revealing the key in the unshuffled notebook.
+        const answer = (Number(match[3]) + topicId.charCodeAt(1) + Number(topicId[2]) + code.charCodeAt(0) + (extra?code.charCodeAt(1):0)) % 4;
+        const explanationZh = opts[0][2];
+        opts.unshift(...opts.splice(4 - answer));
+        items.push({
+          id, topicId, stemZh, stemEn, answer, explanationZh,
+          ...(extra ? {objectiveId:topicId+code[1],supplement:true,difficulty:2} : {form:code}),
+          options: opts.map(([zh, en]) => ({ zh, en })),
+          whyWrongZh: opts.map(o => o[2]),
+        });
+      }
+    }
+    return items;
+  }
+
+  // Hamilton apportionment minimizes the rounding error for a fixed length.
+  function quotas(part, size) {
+    const rows = part.sections.map(s => ({
+      id: s.id, n: Math.floor(s.weight * size / 100), rest: s.weight * size % 100
+    }));
+    const left = size - rows.reduce((sum, r) => sum + r.n, 0);
+    rows.slice().sort((a, b) => b.rest - a.rest).slice(0, left).forEach(r => r.n++);
+    return rows;
+  }
+
+  const forms = ['A','B','C'];
+  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '限时短练' };
+  function paper(C, part, mode) {
+    const p = C.PART_MAP[part];
+    if (!p || !Object.hasOwn(modeName,mode)) throw new Error('无此试卷');
+    const full = forms.includes(mode);
+    const size = full ? p.questions : mode === 'T' ? p.topicIds.length : Math.round(p.questions * .4);
+    const ids = [];
+    if (mode === 'quick') {
+      for (const {id, n} of quotas(p, size)) {
+        const pool = C.shuffle(C.SECTION_MAP[id].questionIds);
+        const priority = qid => (C.state.qStats[qid]?.attempts || C.state.exposed[qid] ? 5 : 0) - C.Q_MAP[qid].difficulty;
+        ids.push(...pool.sort((a,b) => priority(a) - priority(b)).slice(0, n));
+      }
+    } else {
+      for (const q of C.QUESTIONS) if (q.part === part && q.form === mode) ids.push(q.id);
+    }
+    if (ids.length !== size || new Set(ids).size !== size) throw new Error('试卷题数异常，请联网刷新题库');
+    const fresh = ids.filter(id => !C.state.exposed[id] && !C.state.qStats[id]?.attempts);
+    const totalSec = Math.round(size * 60 * p.minutes / p.questions);
+    return { part, mode, full, size, totalSec, fresh, qids: C.shuffle(ids) };
+  }
+
+  // Map back to source indices before recording. Replaying a report uses its saved permutation.
+  const canonical = [0, 1, 2, 3];
+  function shuffled(q, shuffle) {
+    return shuffle(canonical.slice());
+  }
+  function isOrder(v) {
+    return Array.isArray(v) && v.length === 4 && canonical.every(x => v.includes(x));
+  }
+  function display(q, order = canonical) {
+    return {
+      ...q, answer: order.indexOf(q.answer),
+      options: order.map(i => q.options[i]),
+      whyWrongZh: order.map(i => q.whyWrongZh[i]),
+    };
+  }
+  function remaining(s, now) {
+    return Math.max(0, Math.min(s.leftSec, Math.ceil((s.startedAt + s.totalSec * 1000 - now) / 1000)));
+  }
+
+  function summarize(s, lookup) {
+    const bySection = {}, byTopic = {};
+    let correct = 0, unanswered = 0, doubts = 0, freshRight = 0;
+    const fresh = new Set(s.fresh);
+    s.qids.forEach((qid,i) => {
+      const q = lookup[qid];
+      const answer = s.answers[i];
+      const ok = answer === q.answer;
+      if (ok) correct++;
+      if (ok && fresh.has(qid)) freshRight++;
+      if (answer == null) unanswered++;
+      if (s.doubts[i] && ok) doubts++;
+      for (const [map,key] of [[bySection,q.sectionId], [byTopic,q.topicId]]) {
+        const r = map[key] ||= { correct: 0, total: 0, uncertain: 0, sec: 0 };
+        r.total++;
+        if (ok) r.correct++;
+        if (ok && s.doubts[i]) r.uncertain++;
+        r.sec += s.spent[i] || 0;
+      }
+    });
+    return {
+      part: s.part, mode: s.mode, total: s.qids.length, correct, unanswered, doubts,
+      rawPct: Math.round(100 * correct / s.qids.length), freshRight, freshTotal: fresh.size,
+      secSpent: s.totalSec - s.leftSec, bySection, byTopic,
+    };
+  }
+
+
+  // A repeated answer cannot replace fresh evidence on a different example.
+  // The study target is a coaching rule, not an estimate of passing probability.
+  const foundationTarget = 3;
+  const transferTarget = 2;
+  function priorities(C, part) {
+    return C.PART_MAP[part].topicIds.map(tid => {
+      const t = C.TOPIC_MAP[tid];
+      const all = t.questionIds.concat(t.testIds);
+      const stats = all.map(id => C.state.qStats[id]).filter(Boolean);
+      const base = t.questionIds.map(id=>C.state.qStats[id]).filter(x=>x?.attempts);
+      const count = stats.filter(s => s.attempts > 0).length;
+      const misses = stats.filter(s => s.lastCorrect === false && s.lastAns !== -1).length;
+      const skipped = stats.filter(s => s.lastAns === -1).length;
+      const doubtful = stats.filter(s => s.lastCorrect && s.uncertain).length;
+      const lastGap = Math.max(0,...stats.map(s => s.gapAt || (s.lastCorrect === false || s.uncertain ? s.lastAt : 0) || 0));
+      const freshChecks = base.filter(s=>s.firstAt>lastGap && s.firstCorrect && !s.firstUnsure && !s.firstSeen).length;
+      const unseen = t.questionIds.filter(id=>!C.state.qStats[id]?.attempts && !C.state.exposed[id]).length;
+      const needsBase = base.length < Math.min(foundationTarget,t.questionIds.length);
+      const needsTransfer = !!lastGap && freshChecks < transferTarget;
+      const open = !!(misses || doubtful || skipped);
+      const needsWork = needsBase || open || needsTransfer;
+      const weight = t.sectionWeight / C.SECTION_MAP[t.sectionId].topics.length;
+      const risk = (misses + skipped + .7*doubtful + 1) / (count + skipped + 2);
+      const score = weight * (risk + (open ? .85 : 0) + (needsBase ? .45 : 0) + (needsTransfer ? .6 : 0));
+      return {t,count,misses,skipped,doubtful,weight,score,base:base.length,
+        unseen,lastGap,freshChecks,open,needsBase,needsTransfer,needsWork};
+    }).sort((a,b) => Number(b.needsWork)-Number(a.needsWork) ||
+      Number(!!b.unseen)-Number(!!a.unseen) || b.score-a.score);
+  }
+
+  function drill(C, part, targetIds, size=12, exclude=[]) {
+    const targets = targetIds?.length ? new Set(targetIds) : null;
+    const skip = new Set(exclude);
+    const ranks = priorities(C, part).filter(({t})=>!targets || targets.has(t.id));
+    // Start with fresh examples. If that pool runs out, fill from earlier
+    // mistakes and only then from familiar material. Never mix in exam IDs.
+    const bins = [[],[],[]];
+    for (const {t} of ranks) {
+      const groups = [[],[],[]];
+      const ids = C.shuffle(t.questionIds.filter(id=>!skip.has(id)));
+      ids.sort((a,b)=>C.Q_MAP[b].difficulty - C.Q_MAP[a].difficulty);
+      for (const id of ids) {
+        const s=C.state.qStats[id];
+        const fresh = !s?.attempts && !C.state.exposed[id];
+        groups[fresh ? 0 : (!s?.lastCorrect || s.uncertain ? 1 : 2)].push(id);
+      }
+      groups.forEach((g,i)=>{ if(g.length) bins[i].push(g); });
+    }
+    const result=[];
+    for (const pool of bins) {
+      while(result.length<size && pool.length) {
+        const groups=pool.splice(0,5);
+        while(result.length<size && groups.some(g=>g.length)){
+          for(const g of groups) if(g.length && result.length<size) result.push(g.shift());
+        }
+      }
+    }
+    return C.shuffle(result);
+  }
+
+  function reached(p,r) {
+    if (!r || !forms.includes(r.mode) || r.part!==p.part || r.total!==p.questions ||
+        r.freshTotal!==r.total || r.unanswered!==0 || !(r.correct-r.doubts>=.8*r.total)) return false;
+    return p.sections.every(sec=>{
+      const a=r.bySection?.[sec.id];
+      return a?.total>0 && (a.correct-a.uncertain)/a.total>=.7;
+    });
+  }
+
+  // Preserve v1 summaries and the first independent achievement for each
+  // paper, even after a long run of short or repeated practice tests.
+  function history(records, limit=60) {
+    const keep = new Map(), first = new Map();
+    for(const r of Array.isArray(records) ? records : []) {
+      if(!r || typeof r.id!=='string' || !r.id || ![1,2,3].includes(r.part) ||
+        !Number.isInteger(r.total) || r.total<=0 || !Number.isInteger(r.correct) ||
+        r.correct<0 || r.correct>r.total) continue;
+      if(!keep.has(r.id) || (!keep.get(r.id).detail && r.detail)) keep.set(r.id,r);
+    }
+    const rows=[...keep.values()].sort((a,b)=>String(b.id).localeCompare(String(a.id), 'en', {numeric:true}));
+    for(const r of rows) if(r.detail && (r.mode==='T' || forms.includes(r.mode))) first.set(r.part+r.mode,r.id);
+    let retained=0;
+    return rows.filter(r=>!r.detail || retained++ < limit || first.get(r.part+r.mode)===r.id);
+  }
+
+  const api = { parseBank, quotas, forms, modeName, paper, shuffled, display, isOrder, remaining, summarize,
+    foundationTarget, transferTarget, priorities, drill, reached, history };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.Exam = api;
+})(globalThis);

@@ -1,0 +1,436 @@
+
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const Exam = require('../exam.js');
+const Objectives = require('../objectives.js');
+global.window={CIA_BANK:[]};
+for (const file of ['content/lessons','content/foundation','content/flashcards','content/standards','content/skills','bank/reinforcement',
+  'bank/diagnosis','bank/part1','bank/part2','bank/part3']) require('../'+file+'.js');
+const data=window.__CIA_DATA__;
+const sources=window.CIA_BANK;
+const parsed=Exam.parseBank(sources);
+const bank=parsed.filter(q=>q.form);
+const supplemental=parsed.filter(q=>q.supplement);
+const parts=data.syllabus.parts;
+const sections=parts.flatMap(p=>p.sections);
+const topics=sections.flatMap(s=>s.topics);
+const all=data.questions.concat(parsed);
+const keyed=rows=>Object.fromEntries(rows.map(q=>[q.id,q]));
+const map=keyed(all);
+for(const p of parts){
+  p.topicIds=p.sections.flatMap(s=>s.topics.map(t=>t.id));
+  for(const s of p.sections){
+    s.part=p.part; s.questionIds=[];
+    for(const t of s.topics){
+      t.part=p.part;
+      t.sectionWeight=s.weight;
+      t.sectionId=s.id;
+      t.questionIds=[];
+      t.testIds=[];
+      for(const q of all.filter(q=>q.topicId===t.id)){
+        q.part=p.part;
+        q.sectionId=s.id;
+        if(q.form) t.testIds.push(q.id);
+        else {t.questionIds.push(q.id);s.questionIds.push(q.id);}
+      }
+    }
+  }
+}
+const objectives=Objectives.index(topics,map,window.CIA_OBJECTIVES);
+function context(){
+  return {
+    OBJECTIVES:objectives,
+    PART_MAP:Object.fromEntries(parts.map(p=>[p.part,p])),
+    SECTION_MAP:keyed(sections),TOPIC_MAP:keyed(topics),Q_MAP:map,QUESTIONS:all,
+    shuffle:a=>a.slice().reverse(),state:{qStats:{},exposed:{}}
+  };
+}
+const normalize=s=>s.replace(/[\p{White_Space}\p{Punctuation}]/gu,'').toLowerCase();
+const displayOrders=a=>a.length ? a.flatMap(i=>displayOrders(a.filter(j=>j!==i)).map(rest=>[i,...rest])) : [[]];
+const orders=displayOrders([0,1,2,3]);
+test('Coverage, stable IDs, translations and distinct items',()=>{
+  assert.equal(data.questions.length,666);
+  assert.equal(bank.length,62+325*Exam.forms.length);
+  assert.equal(new Set(all.map(q=>q.id)).size,all.length);
+  assert.equal(topics.length,62);
+  assert.equal(sections.length,11);
+  assert.equal(Object.keys(window.__CIA_STANDARDS_REF__.standards).length,52);
+  assert.equal(new Set(data.flashcards.map(c=>c.id)).size,460);
+  for (const t of topics){
+    assert.ok(data.lessons[t.id]?.content,t.id);
+    assert.ok(t.questionIds.length>=10,t.id);
+    assert.ok(data.flashcards.some(c=>c.topicId===t.id),t.id);
+    assert.equal(t.testIds.filter(id=>map[id].form==='T').length,1,t.id);
+    for (const mode of Exam.forms) assert.ok(t.testIds.some(id=>map[id].form===mode),t.id);
+  }
+  const zh=new Map(),en=new Map();
+  for (const q of all) {
+    assert.ok(q.sectionId,q.id);
+    assert.ok(/\p{Script=Han}/u.test(q.stemZh),q.id);
+    assert.match(q.stemEn,/[A-Za-z]/,q.id);
+    assert.ok(q.explanationZh && q.options.length===4 && q.whyWrongZh.length===4,q.id);
+    for (const [seen,stem,lang] of [[zh,q.stemZh,'zh'],[en,q.stemEn,'en']]){
+      const key=normalize(stem);
+      assert.ok(!seen.has(key),q.id+' matches '+seen.get(key));
+      seen.set(key,q.id);
+      const opts=q.options.map(o=>o[lang].trim().toLowerCase());
+      assert.equal(opts.filter(Boolean).length,4,q.id);
+      assert.equal(new Set(opts).size,4,q.id);
+    }
+    assert.ok(q.whyWrongZh.every(s=>s.trim()),q.id);
+    assert.doesNotMatch(q.explanationZh,/选项\s*[A-D]\b/u,q.id);
+    for(const why of q.whyWrongZh) assert.doesNotMatch(why,/^[A-D][： ]+(?:正确|错误|对：|错：)/u,q.id);
+  }
+  assert.throws(()=>Exam.parseBank(sources.concat(sources)));
+  assert.throws(()=>Exam.parseBank(['2A1-T1|partial']));
+});
+
+test('Every permutation preserves bilingual choices, correct key and option feedback',()=>{
+  assert.equal(orders.length,24);
+  for (const q of all) {
+    for(const order of orders) {
+      assert.ok(Exam.isOrder(order));
+      const d=Exam.display(q,order);
+      assert.equal(order[d.answer],q.answer,q.id);
+      assert.equal(d.options[d.answer],q.options[q.answer],q.id);
+      for(let i=0;i<4;i++){
+        assert.equal(d.options[i],q.options[order[i]]);
+        assert.equal(d.whyWrongZh[i],q.whyWrongZh[order[i]],q.id);
+      }
+      if(q.form) assert.equal(d.whyWrongZh[d.answer],q.explanationZh,q.id);
+    }
+  }
+  assert.equal(Exam.isOrder([0,1,1,2]),false);
+});
+test('Correct option length does not dominate either language',()=>{
+  for (const group of [data.questions,bank,supplemental,...Exam.forms.flatMap(mode=>parts.map(p=>bank.filter(q=>q.part===p.part&&q.form===mode)))]) {
+    for(const lang of ['zh','en']) {
+      for(const extreme of [Math.max,Math.min]) {
+        const hits=group.reduce((value,q)=>{
+          const lens=q.options.map(o=>o[lang].length);
+          const n=extreme(...lens);
+          return value+(lens[q.answer]===n?1/lens.filter(k=>k===n).length:0);
+        },0)/group.length;
+        assert.ok(hits<.38,group[0].id+' · '+lang+' extreme length cue '+hits);
+      }
+    }
+  }
+});
+for(const p of parts){
+  const part=p.part;
+  test('Part '+part+' · weights, timing and isolation of each paper',()=>{
+    const C=context();
+    const occupied=new Set();
+    const fullCounts=[[44,25,37,19],[50,40,10],[25,15,15,45]][part-1];
+    assert.equal(p.questions,part===1?125:100);
+    assert.equal(p.minutes,part===1?150:120);
+    assert.deepEqual(Exam.quotas(p,p.questions).map(x=>x.n),fullCounts);
+    for(const mode of [...Exam.forms,'T','quick']){
+      const s=Exam.paper(C,part,mode);
+      const count=mode==='T'?[27,17,18][part-1]:mode==='quick'?p.questions*.4:p.questions;
+      assert.equal(s.size,count);
+      assert.equal(s.totalSec,count*72);
+      assert.equal(s.fresh.length,count);
+      for(const {id,n} of Exam.quotas(p,count)) {
+        const section=s.qids.filter(q=>q.startsWith(id));
+        assert.equal(section.length,mode==='T'?C.SECTION_MAP[id].topics.length:n);
+      }
+      for(const id of s.qids) {
+        assert.ok(!occupied.has(id),id);
+        occupied.add(id);
+        assert.equal(map[id].form,mode==='quick'?undefined:mode);
+        assert.equal(map[id].part,part);
+      }
+      if(s.full){
+        C.state.exposed[s.qids[0]]=Date.now();
+        C.state.qStats[s.qids[1]]={attempts:1};
+        assert.equal(Exam.paper(C,part,mode).fresh.length,count-2);
+      }
+    }
+    assert.throws(()=>Exam.paper(C,part,'unknown'));
+  });
+}
+
+test('Original first full result survives repeated short sessions',()=>{
+  const first={id:'M100',detail:{},mode:'A',part:1,correct:100,total:125};
+  const recent=Array.from({length:85},(_,i)=>({...first,id:'M'+(101+i),mode:'quick'}));
+  const legacy={...first,mode:'full',id:'M1',detail:undefined};
+  const history=Exam.history([...recent,first,recent[4],legacy]);
+  assert.equal(history[0].id,'M185');
+  assert.equal(history.filter(m=>m.mode==='quick').length,60);
+  assert.equal(history.at(-2),first);
+  assert.equal(history.at(-1),legacy);
+  assert.deepEqual(Exam.history(history),history);
+});
+test('Countdown includes time in background and cannot increase on clock rollback',()=>{
+  const s={leftSec:7,totalSec:10,startedAt:1000000};
+  assert.equal(Exam.remaining(s,1000000),7);
+  assert.equal(Exam.remaining(s,1003200),7);
+  assert.equal(Exam.remaining(s,1009000),1);
+  assert.equal(Exam.remaining(s,1010000),0);
+  assert.equal(Exam.remaining(s,1500000),0);
+});
+test('Section targets and original unseen exposure, skips, and guesses',()=>{
+  const s=Exam.paper(context(),1,'A');
+  Object.assign(s,{answers:{},doubts:{},spent:{},leftSec:221});
+  function summary(){return Exam.summarize(s,map);}
+  for(let i=0;i<s.size;i++)s.answers[i]=map[s.qids[i]].answer;
+  assert.equal(summary().correct,s.size);
+  assert.equal(Exam.reached(parts[0],summary()),true);
+  delete s.answers[0];
+  assert.equal(summary().unanswered,1);
+  assert.equal(Exam.reached(parts[0],summary()),false);
+  s.answers[0]=map[s.qids[0]].answer;
+  for(let i=0;i<6;i++){s.doubts[i]=true;s.spent[i]=72;}
+  const r=summary();
+  assert.equal(r.doubts,6);
+  const block=r.bySection[map[s.qids[0]].sectionId];
+  assert.equal(block.sec,6*72);
+  assert.equal(block.uncertain,6);
+  assert.equal(Exam.reached(parts[0],r),false);
+  s.doubts={};
+  s.fresh.shift();
+  assert.equal(Exam.reached(parts[0],summary()),false);
+  assert.equal(summary().freshRight,s.size-1);
+});
+test('A memorized answer does not clear the need for two unseen checks',()=>{
+  const C=context(), t=topics[0];
+  const [a,b,c,d]=t.questionIds;
+  const correct=at=>({attempts:1,firstAt:at,firstCorrect:true,lastCorrect:true,lastAt:at});
+  const rank=()=>Exam.priorities(C,1).find(r=>r.t===t);
+  C.state.qStats[a]={...correct(1),attempts:7,firstCorrect:false,gapAt:2,lastAt:3};
+  C.state.qStats[b]=correct(4);
+  C.state.qStats[c]={...correct(5),firstSeen:true};
+  assert.equal(rank().needsBase,false);
+  assert.ok(rank().needsTransfer);
+  assert.equal(rank().freshChecks,1);
+  const ids=Exam.drill(C,1,[t.id],5,[d]);
+  assert.ok(ids.every(id=>t.questionIds.includes(id)&&![a,b,c,d].includes(id)));
+  C.state.qStats[d]=correct(6);
+  assert.equal(rank().needsWork,false);
+  C.state.qStats[t.testIds[0]]={lastAns:-1,lastAt:7,attempts:0,lastCorrect:false};
+  assert.equal(rank().skipped,1);
+  assert.equal(rank().needsTransfer,true);
+  assert.equal(rank().count,4);
+  assert.equal(Exam.drill(C,1,['unknown']).length,0);
+});
+test('Numerical keys recomputed independently from assumptions in the cases',()=>{
+  const expected={
+    '2B6-Sa2':Number((86/(100-10)*100).toFixed(1)),
+    '2A7-Sa1':80*60+3200+400, '2A7-Sa2':Math.floor((18000-7200-90*80-600)/750),
+    '2A7-Sa3':(100-65-10)*90-1400,
+    '2A7-T1':320-2*140, '2B5-T1':(45-30)/360*360,
+    '2A3-A5':(500000-50000)/5, '2A3-A6':Math.min(60,64-9), '2A4-A3':3+Math.max(5,2)+2,
+    '2A7-A1':24*150+60*80+600, '2B5-A1':35-(800-560)*100/800, '2B5-A2':(90-15)/(60-15),
+    '2B5-A4':22000-2000*10,'2B5-A6':480/((100+140)/2),
+    '2A4-B3':Math.max(16,13+2),'2A7-B1':(30000-6000)/400,
+    '2B5-B1':90000/(80-50),'2B5-B2':100-110*.9,'2B5-B3':500/250,
+    '2B5-B4':7500-1200*6,'2B5-B5':[3,4,4,5,84][2],'2B5-B7':100*(10+5)/(1000+100),
+    '3C3-A3':100*18/24,'3D5-A3':1000000*(1-.70)-250000,'3C3-B2':100*(56/70-42/60),
+    '3D5-B1':5*2,'3D5-B4':6*2000*12-100000,
+    '2A3-C8':96000-6000+3000,'2A3-C9':80000+7000,'2A3-C10':600000-480000,
+    '2A4-C3':3+Math.max(6,4+5)+2,'2A5-C4':60000*.08-80000*.05,
+    '2A7-C1':122-2*(10*7-14),'2A7-C2':30*70+12*200+500,
+    '2B5-C1':((90000+150000)/2)/(1200000-300000)*360,
+    '2B5-C2':(5200-1000*5)*8,'2B5-C3':100*(1-1.08/1.2),
+    '2B5-C4':(400000-100000)/(600000+100000)*100,'2B5-C5':100*(70-40)/1000,
+    '3A2-C1':7600-5*1800*.8,'3C3-C2':100*18/24,'3D1-C6':5-4,
+    '3D3-C4':(50000-20000-8000)*3-60000,'3D5-C1':.04*2000000*.5,'3D5-C6':4*3-10,
+  };
+  for (const [id,value] of Object.entries(expected)){
+    const q=map[id];
+    for(const lang of ['en','zh']){
+      const answer=q.options[q.answer][lang].replaceAll(',','');
+      const n=Number(answer.match(/\d+(\.\d+)?/)?.[0])*(answer.includes('万')?10000:1);
+      assert.ok(Math.abs(n-Number(value.toFixed(2)))<.001,id+' '+answer);
+    }
+  }
+});
+
+test('Study calendar covers scope once, leaves the exam date clear and pairs full exams with reviews',()=>{
+  const schedule=require('../planner.js');
+  global.Exam=Exam;
+  const stamp=date=>new Date(date).toISOString().slice(0,10);
+  const start=Date.UTC(2028,1,24),day=864e5;
+  const C=context();
+  Object.assign(C,{TOPICS:topics,clamp:(n,a,b)=>Math.min(b,Math.max(a,n)),parseDate:d=>new Date(d+'T00:00:00'),
+    diffDays:(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/day)});
+  Object.assign(C.state,{mockHistory:[],lessonsDone:{}});
+  for(const scope of ['all','1','2',3])for(const freq of [1,2,5,7]){
+    for(const length of [-1,0,1,2,4,7,8,14,22,28,30,90,180,365,800]){
+      const plan=C.state.plan={startDate:stamp(start),examDate:stamp(start+length*day),daysPerWeek:freq,scope};
+      const {days,studyDayCount,rounds,targetParts}=schedule(C);
+      const count=Math.ceil(Math.max(0,Math.min(length,730))*freq/7);
+      assert.equal(count,studyDayCount);
+      assert.equal(days.length,count);
+      assert.equal(new Set(days.map(d=>d.date)).size,count);
+      const expected=topics.filter(t=>scope==='all'||t.part===+scope).map(t=>t.id);
+      const actual=[];
+      let tests=0;
+      for(const [i,d] of days.entries()){
+        assert.ok(d.date>=plan.startDate&&d.date<plan.examDate);
+        assert.ok(d.items.length>0);
+        for(const item of d.items) {
+          assert.ok(targetParts.includes(item.part));
+          assert.match(item.href,/^#\//);
+          if (item.kind==='topic') actual.push(item.id);
+          if (item.kind==='mock' && item.mode!=='T') {
+            tests++;
+            assert.equal(days[i+1].items[0].kind,'debrief');
+            assert.equal(days[i+1].items[0].part,item.part);
+          }
+        }
+      }
+      assert.deepEqual(actual,count?expected:[]);
+      assert.equal(tests,rounds*targetParts.length);
+    }
+  }
+});
+test('Paired drills cover all topics and bilingual standards are aligned',()=>{
+  const lab=require('../guide.js');
+  const covered=new Set(lab.pairs.flatMap(x=>x.t));
+  assert.equal(lab.pairs.length,35);
+  assert.deepEqual(covered,new Set(topics.map(t=>t.id)));
+  for(const pair of lab.pairs){
+    assert.equal(pair.cases.length,2);
+    for(const [zh,en] of pair.cases.flat()){
+      assert.match(zh,/\p{Script=Han}/u);
+      assert.match(en,/[a-z]+/i);
+    }
+  }
+  const db=window.__CIA_STANDARDS_REF__;
+  assert.equal(db.principles.length,15);
+  for(const s of Object.values(db.standards)) {
+    for(const type of s.domain==='III'?['req','ecBoard','ecMgmt']:['req']){
+      assert.ok(s[type+'Zh'].length && s[type+'Zh'].length===s[type+'En'].length,s.id);
+    }
+    assert.ok(s.examNote,s.id);
+  }
+});
+test('All calculation exercises vary, accept numeric notation and reject missing or malformed values',()=>{
+  const lab=require('../guide.js');
+  // Separate calculations for the lower endpoint of every input range.
+  const values=[100*(60000-21000)/60000,2,42500/290000*365,12000/180000*360,
+    16/15,100*8/500,500,467,(120000-1200)*2/36,7,44,132,35,30000*0.10*0.8,99000];
+  assert.equal(values.length,lab.exercises.length);
+  for(const [i,value] of values.entries()){
+    const q=lab.make(i,()=>0);
+    assert.ok(topics.some(t=>t.id===q.topic));
+    assert.equal(q.answer,+value.toFixed(2),q.title[0]);
+    assert.equal(lab.matches(String(value),q),true);
+    assert.equal(lab.matches(String(q.answer+1),q),false);
+    for(const bad of ['1,00,0','', '1e2','-3','NaN','99..0','.', ' '])assert.equal(lab.matches(bad,q),null);
+    assert.notDeepEqual(q.stem,lab.make(i,()=>.9999).stem);
+    for(let j=0;j<40;j++){
+      const row=lab.make(i,()=>j/40);
+      assert.ok(Number.isFinite(row.answer) && row.answer>=0);
+      assert.ok(row.stem.every(s=>s.length>15));
+    }
+  }
+  assert.equal(lab.matches('１２．５％',{answer:12.5,units:'%'}),true);
+  assert.equal(lab.matches('12,000',{answer:12000,units:'金额'}),true);
+});
+
+test('Every syllabus item is linked to independent practice and has a bilingual label',()=>{
+  const C=context();
+  assert.equal(Object.keys(objectives).length,227);
+  assert.deepEqual([1,2,3].map(p=>Objectives.overview(C,p).total),[97,60,70]);
+  const used=new Set();
+  for(const u of Object.values(objectives)){
+    assert.match(u.zh,/\p{Script=Han}/u,u.id);
+    assert.match(u.en,/[a-z]/i,u.id);
+    assert.ok(u.tip.length>=12,u.id);
+    assert.ok(u.base.length>=3,u.id+' has only '+u.base.length+' practice cases');
+    assert.ok(u.timed.some(id=>Exam.forms.includes(map[id].form)),u.id+' not in any full paper');
+    const work=Objectives.drill(C,u.part,[u.id],3);
+    assert.equal(new Set(work).size,3,u.id);
+    for(const id of work) {
+      assert.ok(!map[id].form,id);
+      assert.ok(u.base.includes(id),id);
+      assert.equal(map[id].topicId,u.topic,id);
+    }
+    for(const id of [...u.base,...u.timed]){
+      assert.equal(map[id].objectiveId,u.id,id);
+      assert.ok(!used.has(id),id);
+      used.add(id);
+    }
+    const without=Objectives.drill(C,u.part,[u.id],3,[work[0]]);
+    assert.ok(!without.includes(work[0]));
+  }
+  for(const q of supplemental)assert.ok(used.has(q.id),q.id);
+  for(const p of [1,2,3]){
+    const initial=Objectives.drill(C,p);
+    assert.equal(new Set(initial.map(id=>map[id].objectiveId)).size,10);
+  }
+});
+test('One wrong or doubtful answer reopens a specific skill, with new work preferred',()=>{
+  const C=context(), u=objectives['1A1a'];
+  const [a,b,c,d]=u.base;
+  const fresh=at=>({attempts:1,lastAt:at,firstAt:at,firstCorrect:true,lastCorrect:true});
+  const status=()=>Objectives.measure(C,u).status;
+  const pick=()=>Objectives.drill(C,1,[u.id],2);
+  assert.equal(status(),'new');
+  C.state.qStats[a]=fresh(2);
+  assert.equal(status(),'working');
+  C.state.qStats[b]=fresh(3);
+  assert.equal(status(),'strong');
+  const timed=u.timed[0];
+  C.state.qStats[timed]={...fresh(4),gapAt:4,uncertain:true};
+  assert.equal(status(),'weak');
+  assert.ok(pick().every(i=>![a,b,timed].includes(i)));
+  C.state.qStats[timed].uncertain=false;
+  assert.equal(status(),'working');
+  C.state.qStats[c]=fresh(5);
+  C.state.qStats[d]=fresh(6);
+  assert.equal(status(),'strong');
+  assert.equal(Objectives.overview(C,1).strong,1);
+});
+
+test('New cases after mistakes stay on the same decision, then broaden to the topic, never to sealed forms',()=>{
+  const C=context();
+  for(const u of Object.values(objectives)){
+    const q=map[u.timed[0]||u.base[0]];
+    const pool=Objectives.remedy(C,[q],2);
+    assert.equal(pool.length,2,u.id);
+    for(const id of pool){
+      assert.ok(!map[id].form,id);
+      assert.notEqual(id,q.id);
+      assert.equal(map[id].objectiveId,u.id);
+    }
+  }
+  const u=objectives['1A4c'];
+  const timed=map[u.timed[0]];
+  for(const [i,id] of u.base.entries())C.state.exposed[id]=i+1;
+  const alt=Objectives.remedy(C,[timed],5);
+  assert.ok(alt.length);
+  assert.ok(alt.every(id=>!C.state.exposed[id]&&!map[id].form&&map[id].topicId===timed.topicId));
+  const exclude=C.TOPIC_MAP[u.topic].questionIds;
+  assert.deepEqual(Objectives.remedy(C,[timed],3,exclude),[]);
+  const many=C.QUESTIONS.filter(q=>q.form==='T'||q.form==='B');
+  const block=many.map(q=>q.id);
+  const work=Objectives.remedy(C,many,5000,block);
+  assert.equal(new Set(work).size,work.length);
+  assert.ok(work.every(id=>!C.state.exposed[id]&&!map[id].form));
+  assert.ok(work.length>=666);
+});
+
+test('Planning uses published CIA testing months separately from effective dates',()=>{
+  const TR=require('../topical.js');
+  for(const [date,n] of Object.entries({
+    '2026-12-20':1,'2027-02-28':1,'2027-03-01':2,'2027-05-31':2,
+    '2027-06-01':3,'2027-09-30':3,'2027-10-01':4,'2028-01-01':4,
+  }))assert.equal(TR.inScope(date).length,n,date);
+  for(const t of TR.topics){
+    for(const id of t.anchors)assert.ok(objectives[id],id);
+    assert.equal(t.cases.length,3);
+    for(const row of t.cases){
+      assert.equal(row.length,4);
+      for(const [zh,en] of row){
+        assert.match(zh,/\p{Script=Han}/u);
+        assert.match(en,/[a-z]/i);
+      }
+      assert.notDeepEqual(row[1],row[2]);
+    }
+  }
+});
