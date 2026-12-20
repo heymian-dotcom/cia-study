@@ -261,3 +261,27 @@ test('An internal escalation rule counts distinct exposures within one calendar 
   }
   matches(id,/各泄露650.*没有重叠/,/each expose 650.*no overlap/);
 });
+
+test('Part 3 · retained loss, group vs local limits and verified vs reported completion',()=>{
+  check({
+    '3D3-C4': (50000-20000-8000)*3-60000,
+    '3D3-LC06': 500000-200000-180000,
+    '3D5-A3': 1000000*(1-.7)-250000,
+    '3D5-B1': 5*2,
+    '3D5-B4': 6*2000*12-100000,
+    '3D5-C1': .04*2000000*(1-.5),
+    '3D5-C6': 4*3-10,
+    '3D6-LB04': 600000*2,
+    '3D7-LT03': 27/40*100,
+  });
+  matches('3D5-A3',/高/,/above/);
+  matches('3D5-B1',/中风险/,/moderate/);
+  matches('3D5-B4',/超/,/above/);
+  assert.ok(600000<700000 && 600000*2>1000000);
+  matches('3D6-LB04',/高[级管]/,/executive|senior management/i);
+  const q=items['3D7-LT03'];
+  for(const lang of ['zh','en']){
+    const values=Array.from({length:4},(_,i)=>parseFloat(q.options[(q.answer+i)%4][lang]));
+    assert.deepEqual(values,[27/40,32/40,27/32,(27+3)/40].map(r=>round(r*100,1)));
+  }
+});

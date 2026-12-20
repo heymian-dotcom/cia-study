@@ -12,7 +12,7 @@ withSite(async(browser,site)=>{
   // without putting a question into the learner's session or changing progress.
   const checked=await page.evaluate(()=>{
     const root=document.createElement('div'), source=document.createElement('span');
-    const questions=CIA.QUESTIONS.filter(q=>q.whyWrongEn);
+    const questions=CIA.QUESTIONS;
     const text=value=>{source.innerHTML=CIA.inlineMd(value);return source.textContent;};
     const before=JSON.stringify(CIA.state);
     for(const lang of ['zh','en','bilingual']){
@@ -36,7 +36,7 @@ withSite(async(browser,site)=>{
     if(JSON.stringify(CIA.state)!==before)throw Error('render mutated progress');
     return questions.length;
   });
-  assert.ok(checked>=785);
+  assert.equal(checked,3307);
   console.log('OK rendered all four rationales per question in three language modes for '+checked+' questions');
   await page.evaluate(()=>CIA.startPractice(['1B3-LT02','1B5-Sb2','2B2-Sc1'],'双语解析'));
   for(let i=0;i<3;i++){

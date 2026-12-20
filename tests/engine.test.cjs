@@ -59,7 +59,7 @@ test('Coverage, stable IDs, translations and distinct items',()=>{
   assert.equal(all.length,3307);
   assert.equal(all.filter(q=>!q.form).length,2270);
   assert.ok([...data.applied,...data.cases].every(q=>!q.form && q.whyWrongZh[q.answer]===q.explanationZh));
-  assert.equal(Object.keys(decisions).length,382);
+  assert.equal(Object.keys(decisions).length,383);
   for(const d of Object.values(decisions)){
     assert.ok(d.base.length>=3,d.id);
     assert.ok(d.base.every(id=>map[id].decisionId===d.id&&!map[id].form),d.id);
@@ -124,7 +124,7 @@ test('Every permutation preserves bilingual choices, correct key and option feed
       for(let i=0;i<4;i++){
         assert.equal(d.options[i],q.options[order[i]]);
         assert.equal(d.whyWrongZh[i],q.whyWrongZh[order[i]],q.id);
-        if(q.whyWrongEn)assert.equal(d.whyWrongEn[i],q.whyWrongEn[order[i]],q.id);
+        assert.equal(d.whyWrongEn[i],q.whyWrongEn[order[i]],q.id);
       }
       if(q.form) assert.equal(d.whyWrongZh[d.answer],q.explanationZh,q.id);
     }
@@ -932,6 +932,7 @@ test('An immediate drill keeps a new case for the next day, including a single r
 });
 
 test('English option explanations remain distinct, complete and aligned with their choices',()=>{
+  assert.deepEqual(Object.keys(window.CIA_REASON_EN).sort(),Object.keys(map).sort());
   for(const [id,items] of Object.entries(window.CIA_REASON_EN)){
     assert.ok(map[id]);
     assert.equal(items.length,4,id);
@@ -946,7 +947,9 @@ test('English option explanations remain distinct, complete and aligned with the
   for(const [id,key] of Object.entries({
     '1B3-LT02':/CAE.*board/, '1B5-Sb2':/renewal/, '1C5-B2':/opportunity.*delays/,
     '1D4-C1':/hotel.*invoice/, '2B2-Sc1':/timestamp.*order/, '2B7-C4':/reproducible/,
-    '2C2-06':/confidentiality/, '3B1-B1':/cross-brand/, '3B3-B4':/Standard 9.5/
+    '2C2-06':/confidentiality/, '3B1-B1':/cross-brand/, '3B3-B4':/Standard 9.5/,
+    '3D2-05':/which requirement was missed/,'3D5-LT03':/4%.*12,000/,
+    '3D7-LT03':/27 verified.*40 due/,'3D8-03':/inaction.*acceptance/
   })){
     const q=map[id];
     for(const order of orders){
