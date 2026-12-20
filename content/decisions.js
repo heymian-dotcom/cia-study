@@ -136,10 +136,13 @@ window.CIA_DECISIONS = {
     ["气候、资源与社区影响","08 B3 C3 C5 LA06 LB04 LC04","COSO_ERM","洪水冲毁厂房是物理损害。政府为转向低碳经济提高排放收费，则经由政策影响成本。还要查迁厂会怎样影响当地居民。","Flooding damages a factory directly. Higher emissions charges alter its costs through transition policy. Assess community effects separately if the factory relocates."]
   ],
   "1C5": [
-    ["容忍度、偏好与承受力","01 05 T1 A4 B3 C1 Sb1 LA01 LA04 LB03 LB05 LC01 LC05 LT02 LT03","COSO_ERM","董事会愿为增长承担信贷风险，是总体偏好。逾期率目标及可接受偏离范围让业务人员判断何时需要行动。","Willingness to take credit risk for growth expresses appetite. A delinquency target and acceptable variation tell staff when to act."],
+    ["服务目标与容许偏差","01 T1 C1 Sb1 LA01 LB03 LB05 LT02 LT03","COSO_ERM","董事会愿为增长承担信贷风险，是总体偏好。逾期率目标及可接受偏离范围让业务人员判断何时需要行动。","Willingness to take credit risk for growth expresses appetite. A delinquency target and acceptable variation tell staff when to act."],
     ["风险转移与分担","02 03 A2 C2 C4 LB01 LC02 LT04","COSO_ERM","购买保险可将部分经济损失转给保险公司。自付额、承保上限及声誉损害仍会形成剩余风险。","Insurance can transfer part of a financial loss. Deductibles, policy limits and reputational harm still leave residual exposure."],
-    ["规避、接受与降低","04 06 10 A1 B1 B5 LA02 LA05 LB04 LC03 LT01 Pa3","COSO_ERM","停止高危产品线可规避该项活动的风险。继续生产并加装安全装置属于降低风险。","Discontinuing a hazardous product line can avoid that activity's risk. Adding safety equipment while continuing production reduces it."],
-    ["识别、评价与监测","07 08 09 A3 A5 B2 B4 C3 C5 Sa1 Sa2 Sa3 LA03 LB02 LC04 Pa1 Pa2 Pa4 Pc1","ISO_31000","登记风险和评定等级后，还要跟踪关键指标。若客户集中度突然上升，应重新评估风险及现有应对。","After recording and rating a risk, track indicators. A sudden rise in customer concentration warrants reassessing exposure and the response."]
+    ["规避、接受与降低","04 06 10 A1 B1 B5 LA02 LA05 LB04 LC03 LT01","COSO_ERM","停止高危产品线可规避该项活动的风险。继续生产并加装安全装置属于降低风险。","Discontinuing a hazardous product line can avoid that activity's risk. Adding safety equipment while continuing production reduces it."],
+    ["识别、评价与监测","07 A3 C5 LA03 LC04 Pa2 Pc1","ISO_31000","登记风险和评定等级后，还要跟踪关键指标。若客户集中度突然上升，应重新评估风险及现有应对。","After recording and rating a risk, track indicators. A sudden rise in customer concentration warrants reassessing exposure and the response."],
+    ["在决策中运用风险管理","B2 Sa1 Sa2 Sa3 Pa1 Pa3 Pa4","COSO_ERM","兴建新仓库可能减少运费，也会占用营运资金。比较备选地点、延迟投产和需求下跌的影响，再决定投资时点并安排持续跟踪。","A new warehouse could cut shipping costs and tie up cash. Compare sites, delays and downside demand scenarios before committing funds, then track the assumptions."],
+    ["评价可能性、影响及风险指标","08 09 A5 B4 C3 LB02","ISO_31000","两项风险的预期损失相同，共用供应商仍会使它们同时发生。结合最坏情境、影响速度及预警指标，评价总体暴露。","Two risks can have the same expected loss and still materialize together through a common supplier. Consider combined losses, speed of onset and early warnings."],
+    ["愿意承担与能够承担的风险","05 A4 B3 LA04 LC01 LC05","COSO_ERM","信用限额以公司可承受的损失为约束，但董事会可选择较低的总体风险偏好。限额即使低于承受上限，仍须检查是否符合董事会意向。","A lender may be able to absorb more credit losses than its board wants to take. A limit below capacity can still exceed appetite."]
   ],
   "1C6": [
     ["企业风险管理与战略","01 08 10 A4 LB01 LC01 LT02","COSO_ERM","开拓新市场前比较不同进入方案的风险，可影响战略选择。选定方案后仍要监控执行中的偏差。","Comparing market entry risks can inform strategy selection. Once a route is chosen, monitor departures from expected performance during execution."],
