@@ -60,14 +60,17 @@ window.CIA_DECISIONS = {
     ["兼任职责和先前咨询的保障","05 A6 Sc1 LA04 LB05 LT02 Pc1","7.1 2.2","曾经引导风险会议，承接确认前应评估工作的性质及个人客观性。若内审主管临时负责风险部门，则任内及其后十二个月须由独立第三方确认。","Facilitating a workshop calls for an objectivity review before assurance. A CAE running risk management temporarily requires independent third-party assurance during the role and twelve months afterward."]
   ],
   "1B1": [
-    ["诚信与如实沟通","01 02 03 04 09 T1 A1 A2 B1 B3 B4 C1 C2 LA01 LA04 LB02 LB04 LC01 LC02 LT01","1.1","新证据显示原先金额有误，应修正。若只有部门主管担心影响奖金，便没有撤销有根据发现的理由。","Correct a finding if new evidence changes the amount. A manager's concern about a bonus provides no evidential basis for withdrawing it."],
+    ["面对压力如实报告","01 02 04 09 T1 A1 B3 C2 LA01 LB02 LC01 LC02 LT01","1.1","业务方愿意在月底前追回款项，可以在报告中列明承诺。若款项仍未到账，不能据此把已确认的损失写成零。","Management offers to recover funds by month-end. Describe its commitment, but do not reduce the reported loss to zero while funds remain outstanding."],
     ["违反道德与法律的处理","05 06 10 A3 B2 C3 LA02 LA03 LB03 LC03 LT02","1.2 1.3","涉嫌收受回扣时先识别适用报告责任。直属主管若牵涉其中，须按程序使用其他适当渠道。","Identify reporting duties for suspected kickbacks. If the usual supervisor is implicated, follow the applicable alternative reporting route."],
-    ["合法行为与专业信誉","07 08 A4 C4 LB01 LC04 LT03 LT04","1.3","履历上写明协助过舞弊调查可以属实。若改称亲自领导调查，便可能误导使用者对经验的判断。","Reporting that you assisted an investigation can be accurate. Claiming to have led it instead could misrepresent your experience."]
+    ["合法行为与专业信誉","07 08 A4 C4 LB01 LC04 LT04","1.3","履历上写明协助过舞弊调查可以属实。若改称亲自领导调查，便可能误导使用者对经验的判断。","Reporting that you assisted an investigation can be accurate. Claiming to have led it instead could misrepresent your experience."],
+    ["如实记录工作和更正错误","03 A2 B1 B4 C1 LA04 LB04 LT03","1.1 1.3","底稿显示只测了本地订单，但初稿对全球业务下结论。先向督导说明，补测或收窄结论，再签发报告。","The file shows only domestic orders were tested, while the draft covers global operations. Notify the reviewer, then extend testing or narrow the conclusion before issue."]
   ],
   "1B2": [
-    ["客观判断与偏见","01 05 10 A1 A4 B1 C1 LA02 LA04 LC01 LC02 LT02 LT03","2.1 4.3","长期零投诉可能表示服务优良，也可能是投诉入口失效。用独立交易回访来检验两种解释。","No complaints may indicate excellent service or a broken complaints channel. Check both explanations by contacting customers selected from independent transaction data."],
-    ["曾负责活动与自我复核","02 03 04 09 T1 B2 C2 LA01 LA03 LB01 LB02 LC03","2.2","离任十个月仍在确认工作的推定受损期内。满十二个月后也要评估人际关系、自我复核等剩余威胁。","Ten months after leaving a role, presumed impairment still applies to assurance over that activity. Later, assess any remaining personal ties or self-review threats."],
-    ["实际利益与外界观感","06 07 08 A2 A3 B3 B4 C3 C4 LB03 LB04 LC04 LT01","2.1 2.2","配偶持有受审供应商股份，即使审计师没有获利，知情第三方仍可能合理怀疑其判断。","If an auditor's spouse owns shares in a supplier under review, an informed observer may question objectivity even without a personal gain to the auditor."]
+    ["熟悉度偏差与重新查证","01 05 A1 B1 LA02 LC01","2.1 4.3","连续多年检查同一车间后，团队对工序十分熟悉。今年更换设备，即使班组长没变，也应重新核实安全联锁是否有效。","The same team visits a workshop every year. Once equipment changes, it needs fresh evidence about the safety interlocks even if the same foreman remains in charge."],
+    ["曾负责活动与自我复核","02 09 T1 LA01 LB01 LB02 LC03","2.2","离任十个月仍在确认工作的推定受损期内。满十二个月后也要评估人际关系、自我复核等剩余威胁。","Ten months after leaving a role, presumed impairment still applies to assurance over that activity. Later, assess any remaining personal ties or self-review threats."],
+    ["实际利益与外界观感","06 07 08 A2 A3 B3 B4 C3 C4 LB03 LB04 LC04","2.1 2.2","配偶持有受审供应商股份，即使审计师没有获利，知情第三方仍可能合理怀疑其判断。","If an auditor's spouse owns shares in a supplier under review, an informed observer may question objectivity even without a personal gain to the auditor."],
+    ["先入为主与选择性取证","10 A4 C1 LA04 LC02 LT02 LT03","2.1 4.3","怀疑经理在月底推迟入账，可以查延期记录。同时也应检查按时入账的交易及月末系统停机记录，测试其他解释。","If a manager is suspected of delaying postings, inspect late entries alongside timely postings and month-end outage logs to test other explanations."],
+    ["区分曾经负责、咨询与观察","03 04 B2 C2 LA03 LT01","2.2","借调时只旁听授信会议，与亲自审批授信不同。如果曾经负责审批，现在收到流程咨询请求，承接前应向请求方披露潜在受损。","Observing credit meetings differs from approving loans. A former approver asked to advise on that process must disclose potential impairment to the requester before accepting."]
   ],
   "1B3": [
     ["预防与重新指派","01 02 A3 B2 C4 C5 Sa1 LB05 LC01 LT01 LT05","2.2","轮换项目负责人可以减少熟悉度偏差。若实际测试员仍须复核自己设计并执行的控制，应重新分配相关测试。","Rotating the lead can reduce familiarity bias. Reassign testing too if a team member would review controls they designed and operated."],
