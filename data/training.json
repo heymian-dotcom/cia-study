@@ -14888,8 +14888,8 @@
   {
     "id": "2C1-02",
     "difficulty": 1,
-    "stemZh": "在确定某项内部审计业务所需的督导程度和频率时，业务督导员最主要应考虑哪两项因素？",
-    "stemEn": "When determining the extent and frequency of supervision required for an internal audit engagement, which two factors should the engagement supervisor primarily consider?",
+    "stemZh": "在内审职能成熟度相同的情况下，决定某项业务的督导力度时，按准则 12.3 还应着重考虑哪两项因素？",
+    "stemEn": "Holding the maturity of the internal audit function constant, which two factors should guide the extent of supervision under Standard 12.3?",
     "options": [
       {
         "zh": "被审计部门的年度预算规模以及该部门上一次接受审计的间隔年限。",
@@ -14909,11 +14909,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "根据 GIAS 准则 12.3，恰当的督导程度并非一成不变，而主要取决于两项关键因素：参与业务的内部审计师的熟练程度与经验（proficiency and experience），以及业务的复杂程度（complexity of the engagement）。新手较多或业务越复杂，所需督导越密集。",
+    "explanationZh": "督导程度取决于内部审计职能的成熟度、人员的熟练程度和经验，以及业务的复杂性。本题给定成熟度相同，须比较余下两项因素。",
     "whyWrongZh": [
       "A 错误：预算规模与审计间隔时间属于风险评估和审计计划排期因素，并非决定督导深度的主要依据。",
       "B 错误：部门总预算和报告格式要求不能决定具体业务的督导力度。",
-      "C 正确：符合 GIAS 准则 12.3 对决定督导程度的两大核心要素的明确界定。",
+      "督导程度取决于内部审计职能的成熟度、人员的熟练程度和经验，以及业务的复杂性。本题给定成熟度相同，须比较余下两项因素。",
       "D 错误：管理层配合度与既往整改数量会影响沟通策略与风险判断，但不是决定督导程度的首要准则因素。"
     ],
     "topicId": "2C1"
@@ -14929,8 +14929,8 @@
         "en": "Allow testing to continue and retroactively sign off on the work program after fieldwork ends to save engagement time."
       },
       {
-        "zh": "暂停尚未获批的测试工作，及时审阅并批准工作方案，同时评估已执行测试是否符合批准后的程序。",
-        "en": "Pause unapproved testing, promptly review and approve the work program, and evaluate whether work already performed aligns with approved procedures."
+        "zh": "暂停测试，按规定完成工作方案的审阅及批准，再核实已执行的程序是否合适。",
+        "en": "Pause the tests, secure review and approval of the program and check the work already done against it."
       },
       {
         "zh": "立即作废两名助理审计师已收集的所有测试底稿，并将该主审审计师调离本次业务团队。",
@@ -14942,10 +14942,10 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "根据 GIAS 准则 13.6（工作方案）和准则 12.3，业务工作方案及其后续变更必须在实施前获得 CAE 或其委派督导员的批准。督导员应立即暂停未经批准的测试，尽快完成审阅和批准，并核查已完成部分是否符合获批方案要求，同时借机辅导主审审计师遵守流程。",
+    "explanationZh": "按 13.6，首席审计执行官须在实施前审阅批准工作方案，后续有变动亦须及时审批。先停止未经批准的工作、取得必要批准，再核实已做程序是否符合要求，必要时重做。",
     "whyWrongZh": [
       "A 错误：事后补签违背了“执行前批准工作方案”的强制要求，可能导致无效测试、遗漏关键风险或范围偏差。",
-      "B 正确：既严格落实了准则 13.6/12.3 的事前审批控制，又务实地评估了已有工作成果，避免不必要的返工。",
+      "按 13.6，首席审计执行官须在实施前审阅批准工作方案，后续有变动亦须及时审批。先停止未经批准的工作、取得必要批准，再核实已做程序是否符合要求，必要时重做。",
       "C 错误：若已完成测试经评估符合获批方案要求，无需盲目作废全部底稿；直接调离也过于极端。",
       "D 错误：该问题属于内部督导可控的操作偏差，及时纠偏即可，无需直接上报董事会或终止业务。"
     ],
@@ -14954,33 +14954,33 @@
   {
     "id": "2C1-04",
     "difficulty": 2,
-    "stemZh": "审计经理正在为一项“薪酬与福利流程确认业务”分配团队成员。可供调配的人员包括：甲（拥有 5 年经验，但在 8 个月前曾担任薪酬主管）、乙（具备 3 年运营审计经验的资深审计师）、丙（入职 4 个月、擅长数据分析的初级审计师）。在协调工作分配时，以下哪种安排最恰当？",
-    "stemEn": "An audit manager is assigning staff to a payroll and benefits assurance engagement. Available auditors are: A (5 years of experience, served as payroll supervisor 8 months ago), B (senior auditor with 3 years of operational audit experience), and C (junior auditor hired 4 months ago with strong data analytics skills). Which staffing arrangement is most appropriate?",
+    "stemZh": "经理筹备薪酬确认业务。李先生八个月前还在管理薪酬，林女士有三年相关营运审计经验，陈小姐入职四个月且擅长数据分析。怎样分工最恰当？",
+    "stemEn": "Lee managed payroll eight months ago. Lam has three years of relevant operational audit experience. Chan joined four months ago and excels in data analysis. How should the manager staff a payroll assurance engagement?",
     "options": [
       {
-        "zh": "安排甲担任主审负责薪酬控制测试，由丙协助数据分析，以最大化团队的业务熟悉度。",
-        "en": "Assign A as lead auditor for payroll control testing and C for data analytics to maximize process familiarity."
+        "zh": "李先生负责薪酬控制测试，陈小姐协助分析，以发挥两人的专长。",
+        "en": "Have Lee lead payroll control testing and Chan provide analytics to use their respective strengths."
       },
       {
-        "zh": "安排甲仅负责复核丙的工作底稿而不直接测试，以兼顾甲的经验并避免自我复核风险。",
-        "en": "Assign A solely to review C's workpapers without performing direct testing to leverage A's experience while avoiding self-review."
+        "zh": "李先生只复核陈小姐的测试底稿而不直接测试，经理复核结论。",
+        "en": "Have Lee review Chan’s workpapers without direct testing and the manager review the conclusion."
       },
       {
-        "zh": "将全部测试与复核任务交由丙独立承担，以快速培养新人并节省资深审计师乙的工时。",
-        "en": "Assign all testing and review tasks solely to C to accelerate development and conserve senior auditor B's hours."
+        "zh": "陈小姐独自完成所有测试及底稿复核，让林女士负责其他项目。",
+        "en": "Have Chan carry out all testing and workpaper review alone, leaving Lam free for other work."
       },
       {
-        "zh": "回避安排甲参与该确认业务，由乙担任主审并指导丙执行数据分析测试，同时由经理加强督导。",
-        "en": "Exclude A from this assurance engagement, assign B as lead to guide C on analytics testing, and provide enhanced managerial supervision."
+        "zh": "李先生回避，由林女士主审、陈小姐协助分析，经理加强督导。",
+        "en": "Have Lee step aside, Lam lead and Chan assist with analytics under close managerial supervision."
       }
     ],
     "answer": 3,
-    "explanationZh": "根据 GIAS 准则 2.2（维护客观性），审计师若在过去 12 个月内曾负责某项活动，则向该活动提供确认服务会被推定为客观性受损（自我复核风险），因此甲在 8 个月冷却期内不得参与该确认业务（包括测试和复核）。在协调工作分配（准则 12.3）时，应由乙担任主审发挥经验优势，由丙发挥数据分析特长，并通过强化督导弥补丙的审计资历不足。",
+    "explanationZh": "按 2.2，李先生八个月前仍负责薪酬，落在过去十二个月的推定受损期内，不宜参与该项确认的测试或复核。安排林女士带领新人并加强督导较为恰当。",
     "whyWrongZh": [
-      "A 错误：甲离任薪酬主管未满 12 个月，参与确认业务测试会直接触发客观性受损。",
-      "B 错误：复核工作底稿同样属于参与该确认业务的核心判断活动，无法消除甲的自我复核偏见。",
-      "C 错误：丙仅有 4 个月审计经验，独立承担全部测试与复核违背了按胜任能力合理分工及恰当督导的要求。",
-      "D 正确：同时兼顾了客观性保护（排除甲）、能力互补（乙+丙）以及与经验相匹配的督导安排。"
+      "李先生离开薪酬职责未满十二个月，有自我复核风险。",
+      "复核仍涉及对过往职责作判断，并未排除客观性风险。",
+      "新人擅长分析但审计经验有限，仍须有合适督导。",
+      "按 2.2，李先生八个月前仍负责薪酬，落在过去十二个月的推定受损期内，不宜参与该项确认的测试或复核。安排林女士带领新人并加强督导较为恰当。"
     ],
     "topicId": "2C1"
   },
@@ -15029,7 +15029,7 @@
       },
       {
         "zh": "确认每条复核意见已在底稿中妥善解决后关闭意见，并保留清晰的督导复核签批证据与日期。",
-        "en": "Verify each review note is adequately resolved in the workpapers, clear the notes, and retain documented evidence of supervisory review sign-off and date."
+        "en": "Resolve each note in the workpapers, verify closure and retain dated evidence of supervisory review and sign-off."
       },
       {
         "zh": "将五条未修改的原始复核意见直接作为附件纳入最终审计报告，向董事会证明督导过程十分严格。",
@@ -15065,8 +15065,8 @@
         "en": "The senior auditor should bypass the supervisor and CAE to email the Chief Information Officer (CIO) to decide the risk rating."
       },
       {
-        "zh": "遵循内部审计方法论中的分歧解决机制，将双方基于证据和标准的分析提交 CAE 裁决，并在底稿中记录最终依据。",
-        "en": "Follow the internal audit methodology's disagreement protocol by escalating both evidence-based positions to the CAE for resolution and documenting the rationale."
+        "zh": "按既定分歧处理程序将证据与评级理由交首席审计执行官处理，记录最终判断依据。",
+        "en": "Use the dispute process, present both analyses to the CAE for resolution and record the final rationale."
       },
       {
         "zh": "在最终审计报告中同时列出资深审计师的高风险意见和督导员的低风险意见，由董事会自行选择采信。",
@@ -15102,8 +15102,8 @@
         "en": "Provide feedback only to underperforming auditors about workpaper errors while skipping formal discussions with strong performers."
       },
       {
-        "zh": "及时开展一对一建设性反馈，基于业务表现客观评价优势与能力短板，并衔接后续辅导与培训计划。",
-        "en": "Conduct timely one-on-one constructive feedback objectively assessing strengths and skill gaps, linked to follow-up coaching and training plans."
+        "zh": "及时个别讨论表现、肯定优势及指出不足，并安排具体辅导或培训。",
+        "en": "Give timely individual feedback on strengths and gaps, linked to specific coaching or development opportunities."
       }
     ],
     "answer": 3,
@@ -15123,8 +15123,8 @@
     "stemEn": "A bank's internal audit function engages an external firm via co-sourcing to evaluate the cybersecurity architecture of a newly launched core trading system. Which action is most critical for the internal audit engagement supervisor?",
     "options": [
       {
-        "zh": "确保外部专家的工作方案与业务目标一致，持续监控进度并复核其关键交付物与工作底稿是否充分支持结论。",
-        "en": "Ensure the external specialists' work program aligns with engagement objectives, monitor progress, and review key deliverables and workpapers to confirm conclusions are supported."
+        "zh": "核实专家方案与业务目标一致，监察进度并复核交付物及底稿是否足以支持结论。",
+        "en": "Check alignment with engagement objectives, monitor progress and review key deliverables and working papers for support of the conclusions."
       },
       {
         "zh": "因外部专家具备更高技术水平，内部审计督导员只需直接采用其最终结论，无需过问其测试范围或底稿。",
@@ -15160,8 +15160,8 @@
         "en": "Holding a team kickoff meeting before fieldwork to clarify engagement objectives, key risks, and individual role boundaries."
       },
       {
-        "zh": "在整个现场测试期间不进行阶段性检查，直到最终审计报告草稿撰写完成后再首次集中复核全部工作底稿。",
-        "en": "Skipping interim checkpoints during fieldwork and reviewing all workpapers for the first time only after the final report draft is written."
+        "zh": "外勤全程没有中期检查，到最终报告草稿完成后才首次集中复核所有工作底稿。",
+        "en": "Conduct no interim checks during fieldwork and review all workpapers for the first time only after drafting the final report."
       },
       {
         "zh": "在业务中期对比实际工时与预算进度，并根据新发现的重大控制缺陷审批工作方案调整。",
@@ -15222,8 +15222,8 @@
     "stemEn": "During the planning phase of most assurance engagements, internal auditors send a formal advance engagement notification and hold an opening conference. In which scenario is omitting advance notification most appropriate?",
     "options": [
       {
-        "zh": "对一家零售门店开展库存现金与贵重商品的突击盘点，此前匿名举报称该门店存在挪用货款嫌疑。",
-        "en": "Conducting a surprise count of cash and high-value merchandise at a retail branch following a tip alleging misappropriation."
+        "zh": "收到挪用货款的举报后，到零售门店突击盘点现金及贵重商品。",
+        "en": "An unannounced count of store cash and valuable merchandise after a confidential report of possible theft."
       },
       {
         "zh": "对集团总部的人力资源薪酬与绩效考核政策执行情况开展年度例行合规确认业务。",
@@ -15267,8 +15267,8 @@
         "en": "Verbally alert the warehouse clerk and close the matter without issuing an interim written communication or mentioning it in the final report."
       },
       {
-        "zh": "立即升级通知业务督导员/CAE，并通过及时的口头及书面中期沟通向有权立即处置的管理层报告该紧急风险。",
-        "en": "Immediately escalate to the supervisor/CAE and communicate the urgent risk via prompt oral and written interim communication to management authorized to act."
+        "zh": "立即向有处置权的管理层及内审督导报告紧急风险，及时记录并跟进。",
+        "en": "Promptly alert authorized management and audit supervision to the immediate danger, document the communication and follow up."
       }
     ],
     "answer": 3,
@@ -15293,7 +15293,7 @@
       },
       {
         "zh": "中期沟通用于及时通报紧急事项、范围变更或长周期业务进展，但不能消除发布最终业务沟通的必要。",
-        "en": "Interim communications promptly convey urgent matters, scope changes, or extended engagement progress, but do not eliminate the need for final communication."
+        "en": "Interim updates can cover urgent matters, scope changes or progress on long engagements. A final communication is still required."
       },
       {
         "zh": "中期沟通只能以非正式口头形式向被审计部门基层员工传达，不得以书面形式提交给高级管理层。",
@@ -15321,16 +15321,16 @@
     "stemEn": "During fieldwork on vendor onboarding controls, an internal auditor finds that 6 of 30 newly onboarded vendors lack required due diligence approval forms. To practice effective ongoing engagement communication, what should the auditor do next?",
     "options": [
       {
-        "zh": "暂不告知采购团队，将这 6 个例外保密到最终报告发布当天，以检验采购主管的临场反应。",
-        "en": "Withhold the 6 exceptions from procurement until final report issuance to observe the procurement manager's reaction."
+        "zh": "等到全部现场程序完成并确定最终评级后，才请采购负责人解释这六宗异常。",
+        "en": "Finish fieldwork and assign the final rating before asking the procurement lead about the six exceptions."
       },
       {
         "zh": "直接向外部审计师和监管机构发函通报该 6 家供应商涉嫌违规，而不与内部管理层核对事实。",
         "en": "Notify external auditors and regulators about the 6 vendors immediately without verifying facts with internal management."
       },
       {
-        "zh": "及时与采购流程负责人沟通这些初步观察结果，核实是否存在未归档审批记录或替代控制，并探讨根本原因。",
-        "en": "Promptly discuss these preliminary observations with the procurement process owner to verify facts, check for missing documentation or compensating controls, and explore root causes."
+        "zh": "及时向采购负责人核实初步发现，检查其他审批记录或替代控制，了解根本原因。",
+        "en": "Discuss the exceptions with procurement promptly, check for other approval records or controls, and explore root causes."
       },
       {
         "zh": "要求采购主管在 24 小时内补签这 6 份审批表，只要补签完成就将测试结论直接修改为“无例外”。",
@@ -15340,7 +15340,7 @@
     "answer": 2,
     "explanationZh": "按照 GIAS 准则 13.1 的持续沟通与“无意外原则”，内部审计师在现场发现初步异常（不涉及舞弊嫌疑时）应尽早与流程负责人核实事实：确认是否因资料存放位置不同导致误判、是否存在有效补偿控制，并共同剖析根本原因。这不仅能确保发现准确（准则 11.2），也为后续退场会达成行动计划奠定良好基础。",
     "whyWrongZh": [
-      "A 错误：刻意隐瞒初步观察直至终稿发布严重违背“无意外原则”，容易导致事实误判与管理层抵触。",
+      "过迟沟通可能妨碍取得佐证，使初步判断在验证前便成为评级。",
       "B 错误：未经事实核实且未经授权直接向外部通报内部初步观察，既违反保密要求也违背核实程序。",
       "C 正确：体现了现场阶段及时沟通、核实事实、探究根本原因并保持透明的专业做法。",
       "D 错误：事后补签表单不能消除历史控制失效的事实，据此将结论改为“无例外”违背客观性与诚信原则。"
@@ -15366,8 +15366,8 @@
         "en": "Email the branch finance manager to ask about the shell company and request help gathering additional approval vouchers."
       },
       {
-        "zh": "保持严格保密，绕过分公司总经理立即将证据升级报告给业务督导员和 CAE，由其协调高管、法务或调查人员处理。",
-        "en": "Maintain strict confidentiality, bypass the branch general manager, and immediately escalate the evidence to the supervisor and CAE to coordinate with senior management, legal, or investigators."
+        "zh": "保密并保护证据，绕过涉案经理向督导及首席审计执行官报告，按程序协调调查。",
+        "en": "Protect confidentiality and evidence, bypass the implicated manager and notify audit supervision and the CAE under the fraud protocol."
       }
     ],
     "answer": 3,
@@ -15387,31 +15387,32 @@
     "stemEn": "During a key outsourcing contract compliance audit, the procurement director refuses to provide pricing schedules for the top five vendors citing 'commercial sensitivity,' preventing verification of fee accuracy. After the auditor explains the charter's unrestricted access authority and confidentiality obligations, the director still refuses. What is the auditor's best next escalation step?",
     "options": [
       {
-        "zh": "立即将该范围受限情况升级报告给业务督导员与 CAE，由 CAE 与高级管理层协商解决，若未解决则上报董事会并在最终报告中披露。",
-        "en": "Immediately escalate the scope limitation to the supervisor and CAE to resolve with senior management, and if unresolved, report to the board and disclose in the final report."
+        "zh": "向督导和首席审计执行官报告限制，与管理层寻求解决，未解决由首席审计执行官报董事会。",
+        "en": "Alert the supervisor and CAE to seek resolution with management. The CAE escalates to the board if the matter is unresolved."
       },
       {
-        "zh": "直接跳过 CAE 和高级管理层，致电审计委员会主席要求立即解雇不配合的采购总监。",
-        "en": "Bypass the CAE and senior management to call the audit committee chair demanding the procurement director's immediate dismissal."
+        "zh": "待其他项目完成后直接在报告附录写明无法取证，把是否通知董事会留给采购总监决定。",
+        "en": "Disclose the missing evidence in an appendix at the end of the engagement and let procurement decide whether to alert the board."
       },
       {
         "zh": "尊重采购总监的顾虑，仅测试其余小型供应商合同，并在最终审计报告中出具无保留的“合规有效”结论。",
         "en": "Respect the director's concern, test only smaller vendor contracts, and issue an unqualified 'effective compliance' conclusion in the final report."
       },
       {
-        "zh": "通过 IT 部门熟人私下导出采购系统数据库中的定价附件，以避免与采购总监产生正面冲突。",
-        "en": "Ask an acquaintance in IT to covertly extract the pricing schedules from the procurement database to avoid confrontation."
+        "zh": "接受采购总监对定价正确性的书面声明，用以替代验证费率和计提所需的全部证据。",
+        "en": "Rely on the director’s written representation that pricing is correct instead of seeking evidence of rates and accruals."
       }
     ],
     "answer": 0,
-    "explanationZh": "无法获取前五大供应商定价附件属于严重的**范围受限（scope limitation）**，直接影响业务目标的实现与独立性（准则 7.1、13.1、15.1）。在向被审计方重申授权与保密义务仍无法解决后，内部审计师必须立即按层级升级给业务督导员和 CAE，由 CAE 出面与高级管理层沟通消除限制；若仍无法解决，CAE 须向董事会报告该限制的影响，并在最终业务沟通中明确披露范围受限情况。",
+    "explanationZh": "按准则 13.3，取证限制使原方案不能按计划执行时，应与管理层寻求解决。若未解决，首席审计执行官须依既定程序向董事会升级，最终确认沟通还须按 15.1 解释范围限制。",
     "whyWrongZh": [
-      "A 正确：遵循恰当的内部升级路径（督导员/CAE → 高级管理层 → 董事会）并确保最终报告如实披露范围受限。",
-      "B 错误：内部审计师不应绕过 CAE 直接联系审计委员会主席，且建议解雇管理层超出审计职责范围。",
+      "按准则 13.3，取证限制使原方案不能按计划执行时，应与管理层寻求解决。若未解决，首席审计执行官须依既定程序向董事会升级，最终确认沟通还须按 15.1 解释范围限制。",
+      "仅在报告说明不能替代及时与管理层解决和向董事会升级的程序。",
       "C 错误：隐瞒重大范围受限并仅凭小型合同得出全面有效结论，严重违背客观性、完整性与准则 15.1。",
-      "D 错误：通过非正规途径私下获取受限数据违反职业诚信、合规流程与信息安全规范。"
+      "同一被审查方的保证并不足以替代必要的合约定价证据。"
     ],
-    "topicId": "2C2"
+    "topicId": "2C2",
+    "ref": "13.3"
   },
   {
     "id": "2C2-08",
@@ -15420,16 +15421,16 @@
     "stemEn": "At the close of a cloud infrastructure security assurance engagement, auditors find production databases lack critical patch management, exposing the organization to severe ransomware risk. The business unit VP decides to accept the risk due to uptime concerns and cost, which the CAE deems unacceptable to the organization. Under GIAS Standard 11.5, what escalation sequence must the CAE follow?",
     "options": [
       {
-        "zh": "CAE 应直接跳过高级管理层，在下次年度股东大会上公开披露业务副总裁的失职行为。",
-        "en": "The CAE should bypass senior management and publicly disclose the VP's inaction at the next annual shareholders' meeting."
+        "zh": "由首席审计执行官把风险直接交董事会决定，无须与高管讨论业务副总裁接受风险的理由。",
+        "en": "Submit the risk directly to the board without first discussing the vice president’s reasons for acceptance with senior management."
       },
       {
         "zh": "CAE 应指示信息安全团队强制在周末为生产数据库安装补丁，以消除组织面临的重大安全隐患。",
         "en": "The CAE should direct the cybersecurity team to force-install patches over the weekend to eliminate the critical security exposure."
       },
       {
-        "zh": "CAE 应先与高级管理层讨论该不可接受的风险；如果问题仍未得到解决，CAE 必须将该事项升级报告给董事会。",
-        "en": "The CAE must first discuss the unacceptable risk with senior management; if unresolved, the CAE must escalate the matter to the board."
+        "zh": "先与高级管理层讨论超出组织容忍度的风险。若问题未获解决，再向董事会升级。",
+        "en": "Discuss the excessive risk with senior management first. Escalate it to the board if the matter remains unresolved."
       },
       {
         "zh": "只要业务副总裁书面签署风险接受声明，CAE 即完成全部职责，无需再向高级管理层或董事会报告。",
@@ -15439,7 +15440,7 @@
     "answer": 2,
     "explanationZh": "根据 GIAS 准则 11.5（沟通风险接受，Communicating the Acceptance of Risks），当 CAE 认为管理层接受的风险水平对组织而言不可接受时，必须严格遵循两步法：第一步，与高级管理层讨论该事项；第二步，若经与高级管理层讨论后仍未解决，CAE 必须将该事项升级报告给董事会。同时须注意，决定是否承担风险属于管理层与董事会的治理职权，CAE 不得越权强制整改。",
     "whyWrongZh": [
-      "A 错误：跳过高级管理层且擅自对外披露既违反准则 11.5 的升级路径，也违背保密义务。",
+      "11.5 的处理顺序是先与高级管理层讨论，未解决再报董事会。",
       "B 错误：强制安排 IT 团队安装补丁属于管理层运营决策，CAE 不可替代管理层承担风险处置责任。",
       "C 正确：精准符合 GIAS 准则 11.5 的法定升级顺序：先讨论高级管理层，未解决再上报董事会。",
       "D 错误：局部业务负责人签署接受声明不能替代组织层面的风险容忍评估，CAE 仍须按准则 11.5 启动升级程序。"
@@ -15457,8 +15458,8 @@
         "en": "Send the exact same 80-page detailed testing report to all stakeholders to ensure complete symmetry and transparency."
       },
       {
-        "zh": "向运营经理提供详尽发现、根本原因与操作性建议，向高级管理层与审计委员会提供简洁的执行摘要、整体结论及重大风险影响。",
-        "en": "Provide operational managers with detailed findings, root causes, and actionable recommendations, while giving senior management and the audit committee concise executive summaries, overall conclusions, and key risk implications."
+        "zh": "向门店说明具体发现、根因和行动建议，向高管与审计委员会概括整体结论和重大风险。",
+        "en": "Give stores findings, causes and practical actions. Summarize overall conclusions and significant exposures for executives and the audit committee."
       },
       {
         "zh": "仅向审计委员会提交完整报告，由审计委员会自行决定是否将具体整改细节转达给门店运营经理。",
@@ -15498,17 +15499,17 @@
         "en": "Have internal auditors rewrite departmental operating manuals for management and assign disciplinary actions for staff."
       },
       {
-        "zh": "核实审计发现的事实准确性，讨论根本原因与重要性，并就管理层行动计划、责任人及完成时限达成共识。",
-        "en": "Verify factual accuracy of findings, discuss root causes and significance, and align on management action plans, owners, and target completion dates."
+        "zh": "核实发现和重要性，讨论根因并争取就行动计划、责任人和期限达成共识。",
+        "en": "Verify facts, discuss causes and significance, and seek agreement on actions, owners and target dates."
       }
     ],
     "answer": 3,
-    "explanationZh": "退场会（exit conference）是业务报告阶段承上启下的关键正式沟通环节（准则 13.1、14.4、15.1）。其核心目的在于：在最终报告定稿前与业务管理层确认事实无误、消除误解、就发现的根本原因和风险重要性达成充分交流，并商定切实可行的管理层行动计划（明确整改责任人与目标完成日期）。",
+    "explanationZh": "结束会议有助核实事实并讨论可行的补救。双方应争取共识，仍有分歧就按内审方法处理及记录，不能将管理层同意当作内审结论成立的前提。",
     "whyWrongZh": [
       "A 错误：退场会应在终稿发布前召开，正是为了倾听反馈并核实事实准确性，而非单向宣读不可更改的定稿。",
       "B 错误：利益相关者反馈可作为 QAIP 参考，但绝非退场会的核心目的，也不能替代内部督导评估。",
       "C 错误：编写操作手册和员工奖惩属于管理层职责，内部审计师代劳会损害独立性与客观性。",
-      "D 正确：完整准确地概括了退场会核实事实、共识原因及落地行动计划的核心目标。"
+      "结束会议有助核实事实并讨论可行的补救。双方应争取共识，仍有分歧就按内审方法处理及记录，不能将管理层同意当作内审结论成立的前提。"
     ],
     "topicId": "2C2"
   },
