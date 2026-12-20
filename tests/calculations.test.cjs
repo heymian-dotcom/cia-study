@@ -480,3 +480,20 @@ test('Temporary nonaudit duties cover the assignment plus twelve months after ha
   matches(q.id,/四月一日至翌年六月三十日/,/April 1 through June 30 of the following year/);
   assert.match(q.explanationZh,/卸任后十二个月/);
 });
+
+test('Mandatory coverage leaves a shortfall in regional assurance hours',()=>{
+  const q=items['3B2-C5'];
+  for(const stem of [q.stemZh,q.stemEn])assert.deepEqual(numbers(stem),[900,300,400]);
+  const [available,mandatory,minOther]=numbers(q.stemEn);
+  assert.match(q.stemZh,/两项/);
+  assert.match(q.stemEn,/Two high-risk/);
+  const deficit=mandatory+2*minOther-available;
+  for(const option of Object.values(key(q.id)))assert.deepEqual(numbers(option),[mandatory,deficit]);
+  const r=items['3D8-C3'];
+  for(const stem of [r.stemZh,r.stemEn]){
+    const [n,blocked,bypassed]=numbers(stem);
+    assert.equal(blocked+bypassed,n);
+    assert.equal(bypassed/n,0.3);
+  }
+  matches(r.id,/记录.*讨论/,/record.*discuss/i);
+});
