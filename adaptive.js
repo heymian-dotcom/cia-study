@@ -197,10 +197,12 @@
       return m.topics[k].decisions<t.decisionIds.length||m.topics[k].objectives<t.objectiveIds.length;
     });
     const serial=Math.floor(m.parts[0].tries/SIZE)+part;
-    // Keep at least one genuinely untested target for each part even
-    // when several previous mistakes need another case. Alternating the
-    // third slot avoids letting review or new coverage monopolize a round.
-    const breadth=needCoverage?Math.min(n,Math.min(fresh.length,n<=2?1:n===3?1+Number(serial%3!==2):Math.ceil(.45*n))):0;
+    // While there are gaps, reserve two of a subject's three places for
+    // new targets. In a two-place allocation, rotate a second new target
+    // every fifth round, staggered by part. Otherwise that place is free
+    // for delayed recall or an independent scenario after a mistake.
+    const target=n===2 ? 1+Number(serial%5===0) : Math.ceil(.55*n);
+    const breadth=needCoverage?Math.min(fresh.length,n,target):0;
     const minFresh=needCoverage?breadth:n>=5?(due.length>n*2?1:2):Number(serial%3===0);
     // Alternate ordinary recall and a new scenario after an error. Do not
     // let either practice type crowd out breadth in a two-question slot.

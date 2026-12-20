@@ -59,7 +59,7 @@ test('Coverage, stable IDs, translations and distinct items',()=>{
   assert.equal(all.length,3307);
   assert.equal(all.filter(q=>!q.form).length,2270);
   assert.ok([...data.applied,...data.cases].every(q=>!q.form && q.whyWrongZh[q.answer]===q.explanationZh));
-  assert.equal(Object.keys(decisions).length,288);
+  assert.equal(Object.keys(decisions).length,289);
   for(const d of Object.values(decisions)){
     assert.ok(d.base.length>=3,d.id);
     assert.ok(d.base.every(id=>map[id].decisionId===d.id&&!map[id].form),d.id);
@@ -836,6 +836,44 @@ test('Combined study calendar books distinct fresh forms with debriefs, non-stud
   assert.equal(Calendar.build(C,m).slots.filter(v=>v.part===2).length,0);
   assert.deepEqual(Object.keys(Seven.split(C,m)),['1','3']);
 });
+test('The default plan covers the syllabus on practice days while leaving paper and debrief days free',()=>{
+  const C=calendarC(),plan=Calendar.build(C,Seven.analyze(C));
+  let seed=1637,round=0;
+  const random=()=>((seed=(seed*48271)%2147483647)/2147483647);
+  C.shuffle=values=>{
+    const a=values.slice();
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+    return a;
+  };
+  for(const day of plan.days.filter(x=>x.type==='practice')){
+    const previous=[],seen=new Set();
+    for(let left=day.goal;left>0;left-=Seven.SIZE){
+      const n=Math.min(left,Seven.SIZE),m=Seven.analyze(C,day.d);
+      const run=Seven.session(C,m,0,n,previous);
+      assert.equal(run.length,n);
+      for(const id of run){
+        assert.ok(!map[id].form&&!seen.has(map[id].decisionId),day.d+' '+id);
+        seen.add(map[id].decisionId);
+        const x=random();
+        observe(C,id,day.d,'D0calendar'+round,{ok:x>=.24,uncertain:x>=.24&&x<.34});
+      }
+      previous.push(...run);
+      round++;
+    }
+  }
+  const m=Seven.analyze(C,plan.end);
+  for(const day of plan.days)if(day.type!=='practice')assert.equal(m.activeDays[day.d],undefined);
+  for(const p of parts){
+    const counts=m.parts[p.part];
+    assert.equal(counts.objectives,p.topicIds.reduce((n,id)=>n+C.TOPIC_MAP[id].objectiveIds.length,0));
+    assert.equal(counts.decisions,p.topicIds.reduce((n,id)=>n+C.TOPIC_MAP[id].decisionIds.length,0));
+    assert.ok(counts.delayed>40,JSON.stringify(counts));
+    assert.deepEqual(Calendar.evidence(C,p).unseen,['A','B','C']);
+  }
+  assert.ok(m.checks.length>40);
+  assert.equal(new Set(m.checks.map(t=>t.id)).size,m.checks.length);
+});
+
 test('Calendar flags overloaded deadlines and exhausted new forms without booking repeats',()=>{
   const C=calendarC(),m=Seven.analyze(C);
   for(const id of ['A','B','C'].map(f=>C.QUESTIONS.find(q=>q.form===f&&q.part===2).id))C.state.exposed[id]=1;

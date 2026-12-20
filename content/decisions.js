@@ -171,8 +171,9 @@ window.CIA_DECISIONS = {
   "1D1": [
     ["故意行为与舞弊分类","01 04 08 A4 B4 C4 Sb2 LB04 LC01","GLOSSARY ACFE_FRAUD","重复录入可源于失误。若有人故意伪造收款资料图利，就多了蓄意欺骗的证据，须按程序处理。","A duplicate entry can be accidental. Deliberately falsifying payee details for gain adds evidence of intentional deception and warrants the prescribed response."],
     ["舞弊三角","02 03 A1 B1 C2 Sa1 LA01 LA04 LB02 LC02 LT01","ACFE_FRAUD","债务增加可能带来压力。一个人既建供应商又批付款提供机会。认为自己只是暂借款项，属于合理化。","Debt can create pressure. Creating vendors and approving their payments provides opportunity. Calling the money a temporary loan is rationalization."],
-    ["现金、货款及资产侵占","05 06 10 T1 A2 B3 C1 Sb1 LA02 LB01 LC03 LT02 Pb1","ACFE_FRAUD","现金在入账前被截留，检查账簿未必找到。改从顾客收据或发货记录出发，追查对应入账和存款。","Cash diverted before recording may leave no ledger entry. Start with customer receipts or dispatches and trace them to records and deposits."],
-    ["贿赂、串标及腐败","07 09 A3 B2 C3 LA03 LB03 LC04 LT03","ACFE_FRAUD","几份标书报价接近可由市场行情解释。若连罕见错字和文件作者也相同，应进一步核实投标方关系。","Market prices may explain close bids. Shared unusual typos and file authors warrant investigating relationships between bidders."]
+    ["现金、货款及资产侵占","05 10 A2 B3 Sb1 LB01 LC03","ACFE_FRAUD","现金在入账前被截留，检查账簿未必找到。改从顾客收据或发货记录出发，追查对应入账和存款。","Cash diverted before recording may leave no ledger entry. Start with customer receipts or dispatches and trace them to records and deposits."],
+    ["贿赂、串标及腐败","07 09 A3 B2 C3 LA03 LB03 LC04 LT03","ACFE_FRAUD","几份标书报价接近可由市场行情解释。若连罕见错字和文件作者也相同，应进一步核实投标方关系。","Market prices may explain close bids. Shared unusual typos and file authors warrant investigating relationships between bidders."],
+    ["收款挪后补前与支票空转","06 T1 C1 LA02 LT02 Pb1","ACFE_FRAUD","一笔短缺在客户明细账之间移动，要查付款人和入账客户是否一致。若同一笔资金在两家银行的年末余额都出现，要查跨行转账截止。","If a shortfall moves among customer balances, compare payers with accounts credited. If one transfer appears in two year-end bank balances, check transfer cutoff."]
   ],
   "1D2": [
     ["舞弊风险与职业审慎","01 02 03 A4 LC01","4.2 13.2","小额款项若反复流向同一员工控制的账户，也可能涉及重大舞弊风险。测试范围要考虑模式和动机。","Small payments repeatedly reaching an employee-controlled account can signal significant fraud risk. Consider patterns and incentives when planning tests."],
