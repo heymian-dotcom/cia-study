@@ -59,7 +59,7 @@ test('Coverage, stable IDs, translations and distinct items',()=>{
   assert.equal(all.length,3307);
   assert.equal(all.filter(q=>!q.form).length,2270);
   assert.ok([...data.applied,...data.cases].every(q=>!q.form && q.whyWrongZh[q.answer]===q.explanationZh));
-  assert.equal(Object.keys(decisions).length,306);
+  assert.equal(Object.keys(decisions).length,307);
   for(const d of Object.values(decisions)){
     assert.ok(d.base.length>=3,d.id);
     assert.ok(d.base.every(id=>map[id].decisionId===d.id&&!map[id].form),d.id);

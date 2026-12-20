@@ -265,9 +265,10 @@ window.CIA_DECISIONS = {
     ["预算与资金","A1 B1 C2 Sa1 Sa2 Sa3 LA05 LB04 LT04 LT07 LT08","10.1 13.5","个别项目超支先评估剩余工作和可调资源。若整体资金不足影响计划，CAE 要向董事会和高管说明影响。","For a project overrun, assess remaining work and resources. If overall funding cannot support the plan, the CAE communicates the impact to the board and senior management."]
   ],
   "2B1": [
-    ["观察和穿行测试","01 02 07 T1 A1 B3 C1 LA01 LA03 LB01 LB04 LC01 LT02","14.1","现场看见员工锁柜，只证明观察时的行为。若要判断平日是否上锁，还要检查其他时段及独立记录。","Seeing staff lock a cabinet supports what happened during observation. Check other periods and independent records before inferring daily compliance."],
-    ["访谈、问卷和自评","04 05 06 08 10 A2 A4 C2 LA02 LB02 LC02 LC03","14.1","九成受访者说会复核订单。若回覆率很低，又没有抽查复核痕迹，不能据此推断全体员工都遵守。","Nine in ten respondents report checking orders. With low response and no review evidence, avoid generalizing to the entire workforce."],
-    ["数据验证与多来源佐证","03 09 11 12 A3 B1 B2 B4 C3 C4 LA04 LB03 LC04 LT01","14.1","两张报表金额一致，若都漏掉同一间分店就会一起出错。先用独立门店清单复核覆盖范围。","Matching reports may both omit one shop. Reconcile their coverage with an independent store list."]
+    ["观察和穿行测试","01 02 T1 A1 B3 C1 LA01 LA03 LB01 LB04 LC01 LT02","14.1","现场看见员工锁柜，只证明观察时的行为。若要判断平日是否上锁，还要检查其他时段及独立记录。","Seeing staff lock a cabinet supports what happened during observation. Check other periods and independent records before inferring daily compliance."],
+    ["访谈、问卷和自评","04 05 08 10 A2 A4 C2 LA02 LB02 LC02","14.1","九成受访者说会复核订单。若回覆率很低，又没有抽查复核痕迹，不能据此推断全体员工都遵守。","Nine in ten respondents report checking orders. With low response and no review evidence, avoid generalizing to the entire workforce."],
+    ["记录验证与跨来源佐证","03 09 11 B2 B4 C3 LA04 LB03 LC04 LT01","14.1","两张报表金额一致，若都漏掉同一间分店就会一起出错。先用独立门店清单复核覆盖范围。","Matching reports may both omit one shop. Reconcile their coverage with an independent store list."],
+    ["适用条款、政策与检查表","06 07 12 A3 B1 C4 LC03","14.1 13.4","去年的检查表覆盖本地业务。今年增加跨境销售，须先核实新政策的适用范围和生效日，再更新项目。全表打勾不能证明新义务已覆盖。","A checklist built for domestic sales may omit new cross-border duties. Verify which requirements applied on each transaction date before relying on completed checks."]
   ],
   "2B2": [
     ["充分性及相关性","01 02 T1 A2 A5 B1 B4 C1 C4 C6 Sc1 LA02 LA03 LB01 LB03 LC01 LT01 Pc1 Pc2","14.1","一千张送货单能支持交货事实。要判断价格是否获批，仍须取得价目表、合同和相关审批。","A thousand delivery notes may support delivery. To test price authorization, obtain price schedules, contracts and applicable approvals."],
