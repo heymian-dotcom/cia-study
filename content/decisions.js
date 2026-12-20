@@ -74,9 +74,11 @@ window.CIA_DECISIONS = {
   ],
   "1B3": [
     ["预防与重新指派","01 02 A3 B2 C4 C5 Sa1 LB05 LC01 LT01 LT05","2.2","轮换项目负责人可以减少熟悉度偏差。若实际测试员仍须复核自己设计并执行的控制，应重新分配相关测试。","Rotating the lead can reduce familiarity bias. Reassign testing too if a team member would review controls they designed and operated."],
-    ["何时向谁披露","03 06 07 10 T1 A2 A4 B1 LA01 LA03 LA05 LB02 LB04 LC02 LC03 LT02","2.3","一般组员发现利益冲突，向 CAE 或指定督导披露。若冲突涉及 CAE 本人，则须向董事会披露。","Team members disclose conflicts to the CAE or designated supervisor. If the CAE is personally impaired, disclosure goes to the board."],
-    ["外部监督与外包","04 05 B4 C1 C3 Sb1 LA04 LB03 LC04 LT03 LT06","2.2 7.1","对 CAE 负责的职能做确认要由内审以外的独立方督导。临时兼任另有独立第三方提供确认的要求。","Assurance over a function the CAE manages needs independent oversight outside internal audit. Temporary duties also trigger a separate requirement for third-party assurance."],
-    ["礼品与优待","08 09 A1 B3 C2 Sd1 LA02 LB01 LC05 LT04 LT07","2.2","招待金额低于公司上限，仍要考虑发生时间和外界观感。若足以影响或看来会影响判断，就不能接受。","Even below a gift limit, consider timing and appearance. Decline hospitality that could impair judgment or be presumed to do so."]
+    ["谁须向谁披露","03 06 10 T1 A2 B1 LA01 LA05 LB02 LC02 LT02","2.3 2.2","团队成员兼任受审供应商顾问，应及时报告首席审计执行官或指定督导。若兼职的是首席审计执行官本人，则要向董事会披露。","An auditor who consults for a supplier under review must promptly tell the CAE or designated supervisor. If it is the CAE who holds the appointment, disclosure goes to the board."],
+    ["委外执行与能力缺口","04 B4 C3 Sb1 LB03","2.2 3.1","全组刚调离资金部，却须立即对原来审批的交易提供确认。合资格且无冲突的外部团队可解决内部无人能独立执行的问题。","A newly transferred treasury team cannot provide assurance on payments it approved last month. A competent external team without that conflict can perform the work."],
+    ["礼品与优待","08 09 A1 B3 C2 Sd1 LA02 LB01 LC05 LT04 LT07","2.2","招待金额低于公司上限，仍要考虑发生时间和外界观感。若足以影响或看来会影响判断，就不能接受。","Even below a gift limit, consider timing and appearance. Decline hospitality that could impair judgment or be presumed to do so."],
+    ["受损影响既有判断与已发结论","07 A4 LA03 LB04 LC03","2.3 11.4","发现原主审与供应商合伙，先与受影响者讨论可信性及补救。若证实原报告有重大遗漏，还须及时向全部原接收者发出更正。","When a lead auditor's business ties emerge after issue, discuss reliability and remedies with affected parties. A significant omission requires prompt correction to everyone who received the report."],
+    ["独立督导的条件","05 C1 LA04 LC04 LT03 LT06","2.2 7.1","内审主管兼管合规时，找另一地区的内审经理监督合规审计仍属职能内部。由董事会聘用、与合规工作无关的独立专家可提供外部督导。","When the CAE runs compliance, a regional audit manager remains inside the function. A board-appointed independent specialist with no compliance duties can oversee the assurance work."]
   ],
   "1B4": [
     ["胜任能力缺口","01 02 LA01 LC01 LT01 LT06","3.1 13.5","团队没有估值专长，找合资格专家能解决技术缺口。增加同样缺乏专长的人手只会增加工时。","A qualified valuation specialist can close a technical gap. More hours from staff without that expertise only add capacity."],
