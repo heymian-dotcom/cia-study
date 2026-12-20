@@ -182,9 +182,11 @@ window.CIA_DECISIONS = {
     ["期末操纵与收入风险","08 09 T1 A2 B1 C1 LA03 LB02 LC03 LT01","13.2 14.1","年末销售激增可能是促销。若次月又大量退货，核对交付条款、签收时间及期后贷项。","A promotion could explain a year-end sales spike. Major returns next month warrant checking delivery terms, receipt dates and subsequent credit notes."]
   ],
   "1D3": [
-    ["评价舞弊治理与风险流程","01 02 T1 A2 A4 B3 B4 C1 C2 Sa1 LA02 LB03 LC01 LT02","9.1 ACFE_FRAUD","已有反舞弊政策，仍要追踪一宗重大举报从受理、调查到整改的实际过程，确认职责有没有落实。","Beyond reading the fraud policy, trace a significant allegation from intake through investigation and remediation to test whether responsibilities were fulfilled."],
-    ["辨别警讯与行为诱因","03 04 05 06 10 A1 B2 C3 LA01 LA04 LB01 LB02 LC02 LC03 LT01 LT03","4.3 ACFE_FRAUD","员工从不休假并独占交易流程，是值得核实的线索。先查是否有人复核及是否有异常交易，避免先下定论。","An employee never taking leave and controlling a process warrants inquiry. Check independent reviews and unusual transactions before drawing conclusions."],
-    ["保密报告及风险升级","07 08 09 A3 B1 C4 LA03 LB04 LC04 Pc1","5.2 8.1","若举报对象正是一般收件人，按独立渠道上报，并把身份资料限制在获授权且确有需要的人员范围内。","If the usual recipient is implicated, use an independent reporting route. Limit identity details to authorized recipients who need them."]
+    ["评价舞弊治理与风险流程","01 02 T1 A2 A4 B3 C2 Sa1 LB03 LC01 LT02","9.1 ACFE_FRAUD","已有反舞弊政策，仍要追踪一宗重大举报从受理、调查到整改的实际过程，确认职责有没有落实。","Beyond reading the fraud policy, trace a significant allegation from intake through investigation and remediation to test whether responsibilities were fulfilled."],
+    ["辨别警讯与行为诱因","04 06 10 C3 LB02 LC02","4.3 ACFE_FRAUD","员工从不休假并独占交易流程，是值得核实的线索。先查是否有人复核及是否有异常交易，避免先下定论。","An employee never taking leave and controlling a process warrants inquiry. Check independent reviews and unusual transactions before drawing conclusions."],
+    ["保密报告及风险升级","07 08 09 A3 C4 LA03 LB04 LC04 Pc1","5.2 8.1","若举报对象正是一般收件人，按独立渠道上报，并把身份资料限制在获授权且确有需要的人员范围内。","If the usual recipient is implicated, use an independent reporting route. Limit identity details to authorized recipients who need them."],
+    ["解读举报趋势与渠道成效","B1 B4 C1 LA02 LA04 LB01 LT03","4.3 9.1","新厂开业后人数增至三倍，举报宗数增加一倍。每千人举报率反而下降。还要核实渠道知悉程度、员工信任及独立查证的事件。","A new plant triples the workforce and reports double. The rate per thousand falls. Review staff awareness, trust in the channel and independently substantiated incidents."],
+    ["核实异常交易与潜在关联","03 05 A1 B2 LA01 LC03 LT01","4.3 13.2","两家供应商登记同一电话，可能由同一代理人办手续。核实实益拥有人、审批人员及实际交易，才可判断是否存在隐瞒的关系。","Two vendors share a phone number, possibly through a registration agent. Check beneficial owners, authorizations and actual transactions before inferring a concealed link."]
   ],
   "1D4": [
     ["举报与高层示范","01 07 08 A2 C2 Sa1 Sa2 LA04 LC01 Pa1 Pa2 Pa3","1.2 COSO_IC","增加举报渠道有助发现问题。若主管公开惩罚善意举报人，要同时处理报复风险和制度可信度。","More reporting routes can improve detection. A manager punishing good-faith reporters also creates retaliation risk and undermines trust in the process."],
