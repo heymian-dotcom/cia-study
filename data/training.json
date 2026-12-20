@@ -4665,8 +4665,8 @@
         "en": "It is a third-line role that joins internal audit in providing fully independent assurance to the board."
       },
       {
-        "zh": "属于管理层范畴的第二道线角色，通过专业知识、政策支持与监控协助第一道线管理风险。",
-        "en": "It is a second-line role within management that provides expertise, policy support, and monitoring to help the first line manage risk."
+        "zh": "作为管理层的第二道线角色，以专业指导、风险监控及质询支持第一道线",
+        "en": "A second-line management role supporting the first line through specialist guidance, monitoring and challenge"
       },
       {
         "zh": "属于第一道线角色，直接负责销售、生产和供应链等核心业务流程的日常交易执行。",
@@ -4702,8 +4702,8 @@
         "en": "Mandating that organizations of all sizes structurally separate first- and second-line roles into distinct departments."
       },
       {
-        "zh": "从单纯防御性视角拓展为兼顾价值创造与价值保护，并强调基于原则的灵活协作与对齐。",
-        "en": "Shifting from a purely defensive focus to balancing value creation and protection, emphasizing principles-based collaboration and alignment."
+        "zh": "兼顾创造和保护价值，并强调各道线按原则灵活分工、协调和合作。",
+        "en": "A focus on creating and protecting value through flexible, coordinated roles guided by shared principles."
       },
       {
         "zh": "将外部审计师与政府监管机构并入第三道线，由首席审计执行官统一指挥与考核。",
@@ -4739,41 +4739,41 @@
         "en": "Ask the external auditor to review the compliance report and remove the engagement once the external auditor signs off."
       },
       {
-        "zh": "先评估合规部的胜任能力、客观性、评估范围与方法论，再决定可依赖的程度并与董事会沟通计划调整。",
-        "en": "Evaluate compliance's competency, objectivity, scope, and methodology before determining reliance and communicating any plan changes to the board."
+        "zh": "评估可依赖程度并记录依据，若属重大计划变动须提请董事会批准。",
+        "en": "Evaluate and document the basis for reliance and obtain board approval for significant plan changes."
       }
     ],
     "answer": 3,
-    "explanationZh": "根据 GIAS Standard 9.5（协调与依赖），CAE 应与其他内部和外部确认服务提供者协调以减少重复、提高效率；但在依赖他人工作之前，必须制定系统方法以评估提供者的胜任能力、客观性、工作范围及方法论充分性，并保留支持依赖结论的依据。此外，对经批准审计计划的重大变更须与董事会沟通确认。",
+    "explanationZh": "按准则 9.5，应先评价合规部的能力、客观性、范围、方法及证据，再决定能否依赖。依赖时要记录依据，首席审计执行官仍对内审结论负责。按 9.4，重大计划变更须经董事会批准。",
     "whyWrongZh": [
       "A：错误。第二道线属于管理层，不能在未经评估的情况下无条件等同于内部审计的独立确认。",
       "B：错误。完全不协调而机械重复他人工作会浪费组织资源，不符合 GIAS 协调确认的精神。",
       "C：错误。决定是否依赖其他确认提供者是 CAE 自身的专业判断责任，且计划变更应向董事会报告而非交由外部审计师批准。",
-      "D：正确。先按标准评估胜任能力、客观性与方法论，再审慎确定依赖程度并向董事会汇报计划调整，完全符合 GIAS。"
+      "按准则 9.5，应先评价合规部的能力、客观性、范围、方法及证据，再决定能否依赖。依赖时要记录依据，首席审计执行官仍对内审结论负责。按 9.4，重大计划变更须经董事会批准。"
     ],
     "topicId": "1C1"
   },
   {
     "id": "1C1-05",
     "difficulty": 2,
-    "stemZh": "某企业拟在境外上市，董事会希望选择一种强调“结果导向”、要求组织不仅应用治理原则还要向利益相关者公开说明如何落实这些原则以实现治理成果的框架。下列哪一项最符合该需求？",
-    "stemEn": "A company preparing for cross-border listing wants a governance framework that emphasizes an outcomes-based approach requiring organizations to apply principles and explain how those practices achieve governance outcomes. Which framework BEST fits this need?",
+    "stemZh": "董事会在比较不同版本的治理文献。哪份文件采用以治理成果为导向的「应用并解释」做法，要求说明如何通过具体实践落实各项原则？",
+    "stemEn": "The board is comparing governance publications. Which uses an outcomes-based “apply and explain” approach, asking organizations to explain how practices put the principles into effect?",
     "options": [
       {
-        "zh": "南非《King IV 公司治理报告》(King IV Report)，采用“应用并解释 (Apply and Explain)”理念。",
-        "en": "South Africa's King IV Report on Corporate Governance, which adopts an 'Apply and Explain' approach."
+        "zh": "南非《King IV 公司治理报告》",
+        "en": "South Africa’s King IV Report on Corporate Governance"
       },
       {
-        "zh": "美国《萨班斯-奥克斯利法案》(SOX)，采用强制立法与刑事罚则的“规则导向”模式。",
-        "en": "The U.S. Sarbanes-Oxley Act (SOX), which relies on statutory mandates and a strict rules-based compliance regime."
+        "zh": "美国《萨班斯–奥克斯利法案》",
+        "en": "The US Sarbanes–Oxley Act"
       },
       {
-        "zh": "英国《公司治理守则》(UK Code)，采用允许偏离但须说明原因的“遵守或解释 (Comply or Explain)”模式。",
-        "en": "The UK Corporate Governance Code, which uses a 'Comply or Explain' model permitting justified departures."
+        "zh": "英国《公司治理守则》",
+        "en": "The UK Corporate Governance Code"
       },
       {
-        "zh": "《反虚假财务报告委员会赞助组织内部控制框架》(COSO 2013)，专注于财务报告内部控制评估。",
-        "en": "The COSO 2013 Internal Control–Integrated Framework, which focuses primarily on internal control evaluation."
+        "zh": "COSO《内部控制整合框架》（2013）",
+        "en": "COSO Internal Control—Integrated Framework (2013)"
       }
     ],
     "answer": 0,
@@ -4793,16 +4793,16 @@
     "stemEn": "When analyzing corporate governance through classic Agency Theory, what is the PRIMARY purpose of establishing independent directors, an audit committee, and an internal audit function?",
     "options": [
       {
-        "zh": "取代高级管理层制定每季度的营销预算与产品定价策略，提高决策速度。",
-        "en": "Replacing senior management in setting quarterly marketing budgets and product pricing strategies to accelerate decisions."
+        "zh": "将经营决策集中于独立董事和审计委员会，缩短股东干预日常经营所需的时间。",
+        "en": "Centralize operating decisions with independent directors to shorten the time owners need to intervene in operations."
       },
       {
-        "zh": "缓解所有权与经营权分离引起的信息不对称与利益冲突，确保代理人按委托人利益行事。",
-        "en": "Mitigating information asymmetry and conflicts of interest from the separation of ownership and control so agents act in principals' interests."
+        "zh": "缓解所有权与经营权分离所产生的信息不对称和委托代理利益冲突。",
+        "en": "Mitigate information gaps and conflicting interests between owners and the managers who act on their behalf."
       },
       {
-        "zh": "将企业的全部法律与财务风险转移给外部独立机构，从而完全消除经营不确定性。",
-        "en": "Transferring all legal and financial risks to independent external parties to completely eliminate operating uncertainty."
+        "zh": "通过增加外部机构参与监督，把管理层未能达成绩效目标的风险转移给第三方。",
+        "en": "Shift the risk of managers failing to meet performance targets to third parties by expanding external oversight."
       },
       {
         "zh": "减少董事会向股东披露非财务信息的义务，从而降低上市公司合规成本。",
@@ -4812,9 +4812,9 @@
     "answer": 1,
     "explanationZh": "代理理论指出，在现代公司中股东（委托人）与管理层（代理人）之间存在信息不对称和目标分歧。独立董事、审计委员会和独立内部审计职能作为核心治理与监督机制，能够降低代理成本、制约机会主义行为并增强信息透明度。",
     "whyWrongZh": [
-      "A：错误。董事会和内部审计均不取代管理层执行营销预算和定价等日常经营决策。",
+      "独立监督有助约束代理行为，不能将管理层的营运决策交由内审执行。",
       "B：正确。制约代理冲突、缓解信息不对称是代理理论下治理监督机制的根本目的。",
-      "C：错误。治理机制有助于管理和监督风险，但无法完全消除经营不确定性或转嫁全部法律责任。",
+      "增加监督不表示转移管理层的经营责任或风险。",
       "D：错误。健全治理旨在提升而非削弱信息透明度与披露质量。"
     ],
     "topicId": "1C1"
@@ -4834,8 +4834,8 @@
         "en": "Personally drafting and issuing the company's new executive performance appraisal policy and annual bonus distribution plan."
       },
       {
-        "zh": "评估组织战略目标制定、道德文化建设、信息向董事会汇报及绩效问责机制的设计与运行有效性。",
-        "en": "Evaluating the design and operating effectiveness of strategic goal-setting, ethical culture, board reporting, and performance accountability mechanisms."
+        "zh": "评价战略目标设定、道德文化、向董事会汇报及追究绩效责任的机制。",
+        "en": "Assess how objectives are set, ethics are promoted, the board is informed and performance is monitored."
       },
       {
         "zh": "担任审计委员会的正式投票委员，以确保每项管理层提案都经过审计人员批准。",
@@ -4859,28 +4859,28 @@
     "stemEn": "A conglomerate transitioning from family management to modern corporate governance currently has a CEO who also serves as board chair, and an audit committee composed entirely of internal executive officers. As the newly appointed CAE, which governance deficiency should you prioritize when advising the governing body?",
     "options": [
       {
-        "zh": "公司尚未向国际标准化组织申请 ISO 37000 组织治理体系的第三方认证证书。",
-        "en": "The company has not yet obtained third-party ISO 37000 organizational governance certification."
+        "zh": "现有董事会会议报告未有采用国际组织治理指引所列的全部推荐格式。",
+        "en": "Board reporting does not use all of the formats suggested by a voluntary governance guide."
       },
       {
-        "zh": "一线业务部门尚未将所有业务流程全部外包给外部专业服务机构以实现风险转移。",
-        "en": "First-line operating units have not yet outsourced all business processes to external providers to transfer risk."
+        "zh": "董事会尚未设立独立提名委员会，新成员由全体董事共同进行甄选。",
+        "en": "The full board selects new members without a separate nominations committee."
       },
       {
-        "zh": "公司没有设立独立的第二道线首席可持续发展官来负责全部社区慈善捐赠项目。",
-        "en": "The company lacks a dedicated second-line Chief Sustainability Officer to oversee all community charitable donations."
+        "zh": "集团尚未另设专门风险委员会，风险议题由董事会在例会上讨论。",
+        "en": "Risk is discussed at scheduled board meetings without a separate risk committee."
       },
       {
-        "zh": "审计委员会缺乏独立非执行董事导致监督独立性缺失，且权力高度集中削弱了对管理层的制衡。",
-        "en": "The lack of independent non-executive directors on the audit committee compromises oversight independence, while concentrated power weakens checks on management."
+        "zh": "执行人员控制整个审计委员会，兼任安排进一步削弱了对管理层的独立监督。",
+        "en": "Executive control of the audit committee, compounded by the dual role, weakens independent oversight."
       }
     ],
     "answer": 3,
     "explanationZh": "独立有效的董事会监督（尤其是审计委员会由独立非执行董事组成）以及对管理层权力的有效制衡，是现代公司治理和内部审计独立性的基石。若审计委员会全部由内部高管构成，等于管理层自我监督，将直接危及财务报告、内控监督和内部审计职能汇报线的独立性。",
     "whyWrongZh": [
-      "A：错误。ISO 37000 是自愿性治理指南而非认证标准，且形式认证无法解决核心治理制衡缺失问题。",
-      "B：错误。业务外包既不能转嫁最终治理问责，也与解决当前顶层监督独立性缺陷无关。",
-      "C：错误。虽然可持续发展重要，但相比顶层审计委员会无独立董事和权力失衡，其优先级远低。",
+      "报告格式可以改进，但不足以解决管理层监督自身的重大冲突。",
+      "全体董事参与提名未必造成直接冲突，审计委员会完全由高管组成则会削弱独立监督。",
+      "可由董事会整体履行风险监督职责，应先处理已存在的独立性缺陷。",
       "D：正确。审计委员会缺乏独立董事且 CEO 与董事长兼任无制衡机制，是最根本、风险最高的顶层治理缺陷。"
     ],
     "topicId": "1C1"
@@ -4892,7 +4892,7 @@
     "stemEn": "A 60-person fintech startup cannot afford standalone risk and compliance departments, so business directors perform certain compliance monitoring tasks alongside operational duties. Under The IIA's 2020 Three Lines Model, what is the internal auditor's MOST appropriate view of this arrangement?",
     "options": [
       {
-        "zh": "第一道线与第二道线角色均可由管理层结合组织规模灵活整合，但需关注潜在利益冲突并设置补偿性监督。",
+        "zh": "第一及第二道线职责可灵活合并，但须考虑利益冲突及如何提供补偿性监督。",
         "en": "First- and second-line roles may be blended by management based on organizational size, provided potential conflicts are managed with compensating oversight."
       },
       {
@@ -4904,8 +4904,8 @@
         "en": "To fill the staffing gap, internal audit should permanently take over compliance monitoring while continuing to provide independent assurance over it."
       },
       {
-        "zh": "小微企业完全不需要建立治理与监督机制，只需依靠外部税务代理即可满足所有治理要求。",
-        "en": "Small companies do not need governance or oversight mechanisms at all and can rely solely on external tax agents to meet governance needs."
+        "zh": "小型金融机构若已聘用外部审计师，便无需另行评价合规监测人员的利益冲突。",
+        "en": "If a small financial company has appointed an external auditor, the compliance monitoring role no longer needs a conflict assessment."
       }
     ],
     "answer": 0,
@@ -4914,7 +4914,7 @@
       "A：正确。符合三道线模型关于一、二道线可因地制宜整合、但需管控冲突与强化监督的原则。",
       "B：错误。2020 版明确反对僵化的结构教条，允许根据组织规模与复杂度整合第一、二道线角色。",
       "C：错误。内部审计不能既永久承担第二道线管理职责又对其出具独立确认，这会直接损害独立性与客观性 (GIAS Standard 7.1)。",
-      "D：错误。无论组织规模大小均需相称的治理架构，外部税务代理无法替代内部治理监督。"
+      "财务报表审计不能替代对兼任人员自我监控风险的处理。"
     ],
     "topicId": "1C1"
   },
@@ -4925,16 +4925,16 @@
     "stemEn": "While evaluating combined assurance at a large enterprise, an internal auditor builds an assurance map and finds heavy overlapping reviews of cybersecurity by IT security, external penetration testers, and internal audit, but zero second- or third-line coverage over supply chain ESG compliance. What is the MOST valuable governance takeaway for the board?",
     "options": [
       {
-        "zh": "应立即停止所有网络安全确认工作，将全部网络安全预算永久转入供应链部门的日常采购。",
-        "en": "All cybersecurity assurance should stop immediately so the entire cybersecurity budget can be permanently moved to routine supply chain purchasing."
+        "zh": "按参与机构数目平均分配确认工时，令每一风险领域的检查次数逐年趋向一致。",
+        "en": "Allocate hours equally among assurance providers so that the number of reviews in each risk area converges over time."
       },
       {
         "zh": "应协调各道线及外部确认提供者的覆盖范围，以减少高成本的确认重叠并填补关键风险的确认盲区。",
         "en": "Coverage across all lines and external providers should be coordinated to reduce costly assurance duplication and close critical assurance gaps."
       },
       {
-        "zh": "应要求外部审计师对全部非财务 ESG 供应链事务承担第一道线管理责任，以减轻内部人员负担。",
-        "en": "External auditors should be assigned first-line management responsibility for all nonfinancial ESG supply chain activities to ease internal workload."
+        "zh": "将供应链合规工作移交给财务报表审计师，以其审计意见弥补当前确认缺口。",
+        "en": "Transfer supply chain compliance reviews to the financial statement auditor and rely on the existing financial audit opinion."
       },
       {
         "zh": "信息安全部与内部审计同时检查网络安全证明治理极其健全，无需对供应链领域采取任何额外措施。",
@@ -4944,9 +4944,9 @@
     "answer": 1,
     "explanationZh": "确认地图（Assurance Mapping）是落实综合确认与 GIAS Standard 9.5（协调与依赖）的重要治理工具。通过可视化呈现各关键风险在第一、二、三道线及外部提供者之间的覆盖情况，董事会和 CAE 能够识别“过度确认（浪费资源）”与“确认盲区（未覆盖高风险）”，从而优化整体治理资源配置。",
     "whyWrongZh": [
-      "A：错误。网络安全仍是高风险领域，不应完全停止确认，更不应将确认预算挪作一线采购用途。",
+      "确认次数应取决于风险和工作覆盖程度，平分工时不一定消除重大缺口。",
       "B：正确。确认地图的核心价值正是优化跨道线协同：消除无效重叠并及时补齐重要风险的确认缺口。",
-      "C：错误。外部审计师不能承担企业第一道线管理职责，否则丧失外部独立性。",
+      "现有财报意见一般未涵盖这项 ESG 风险，要先核实范围和可依赖程度。",
       "D：错误。局部重复检查并不代表整体治理健全，忽视重要领域的确认盲区会给组织带来重大风险。"
     ],
     "topicId": "1C1"
@@ -4962,8 +4962,8 @@
         "en": "The ERP system automatically requires dual electronic approvals for purchase orders exceeding $50,000."
       },
       {
-        "zh": "高级管理层在日常会议中鼓励员工坦诚质疑潜在风险，并对及时上报失误者予以正向认可。",
-        "en": "Senior management encourages employees to candidly challenge risks in meetings and positively recognizes those who promptly report errors."
+        "zh": "管理层在例会上鼓励坦诚质疑风险，公开肯定及时上报失误的员工。",
+        "en": "Managers encourage open challenge in meetings and recognize staff who promptly report mistakes."
       },
       {
         "zh": "财务部门每月月底由独立于出纳的会计人员编制银行存款余额调节表。",
@@ -4991,29 +4991,29 @@
     "stemEn": "A company maintains a detailed Code of Conduct and the board repeatedly emphasizes a zero-tolerance compliance culture. However, during interviews at regional branches, internal auditors learn that regional managers privately tell sales staff, 'Just close the deal before month-end; we can backfill credit approvals later.' What control environment weakness does this MOST directly illustrate?",
     "options": [
       {
-        "zh": "公司缺乏足够先进的自动化信息系统来自动生成销售合同模板。",
-        "en": "The company lacks sufficiently advanced automated IT systems to generate standard sales contract templates."
+        "zh": "信用控制的书面政策未向分支机构说明具体审批时点及金额限制。",
+        "en": "The written credit policy fails to specify approval timing and limits for branches."
       },
       {
-        "zh": "董事会未能亲自审阅并签署所有区域分支机构的每一笔客户信用评估表。",
-        "en": "The board failed to personally review and sign every customer credit evaluation form across regional branches."
+        "zh": "管理层授予各区的信贷额度偏低，令一线员工难以满足客户需求。",
+        "en": "Credit limits delegated to regions are too low for front-line staff to meet customer demand."
       },
       {
-        "zh": "“中层基调 (Tone in the Middle)”与高层宣导脱节，导致基层形成默许规避控制的亚文化。",
-        "en": "A disconnect in 'tone in the middle' relative to board messaging, fostering a local subculture that normalizes control circumvention."
+        "zh": "中层管理人员的实际要求偏离高层宣导，使前线逐渐形成默许绕过控制的文化。",
+        "en": "The tone in the middle conflicts with leadership’s stated values, encouraging local acceptance of control overrides."
       },
       {
-        "zh": "外部审计师在年度财务报表审计中未能对所有分支机构实施 100% 全面抽样测试。",
-        "en": "External auditors failed to perform 100% population testing across all branches during the annual financial statement audit."
+        "zh": "合规部门对地区业绩的考评依赖销售额，形成不适当的薪酬激励。",
+        "en": "Compliance assesses branch performance by sales volume, creating inappropriate pay incentives."
       }
     ],
     "answer": 2,
     "explanationZh": "即使董事会和最高层发布了良好的书面政策（高层基调），若区域经理等中层管理者在业绩压力下向一线传递“结果优先于合规”的信号（中层基调扭曲），员工就会遵循直属上级的实际指示绕过控制，造成严重的控制环境失效。",
     "whyWrongZh": [
-      "A：错误。问题根源在于中层管理者主动教唆规避现有审批流程，而非缺少合同模板系统。",
-      "B：错误。董事会负责监督而非逐笔审批日常客户信用表。",
+      "经理明知须审批却要求事后补签，没有证据说明政策遗漏这些内容。",
+      "题干没有额度是否适当的数据，直接证据是经理鼓励规避规定。",
       "C：正确。区域经理的私下指令典型体现了“中层基调”失灵及分支亚文化对控制环境的侵蚀。",
-      "D：错误。维护内部控制环境是管理层责任，且外部审计基于抽样而非 100% 测试。"
+      "签约压力可能存在，但没有证据可将问题归因于合规部门的薪酬安排。"
     ],
     "topicId": "1C2"
   },
@@ -5032,12 +5032,12 @@
         "en": "Excessively burdensome control procedures causing significant delays in routine point-of-sale checkout times."
       },
       {
-        "zh": "员工因缺乏足够业绩压力而出现普遍怠工，导致全公司季度销售额必然下降。",
-        "en": "Widespread employee complacency due to insufficient performance pressure, inevitably lowering quarterly sales."
+        "zh": "店长将更多资源转向存货盘点准确率，令高峰期可供销售的人手不足。",
+        "en": "Managers divert staff to improving inventory-count accuracy, reducing sales coverage at peak times."
       },
       {
-        "zh": "门店虚增收入、提前确认销售、隐瞒退货或强迫不当销售等舞弊与合规违规风险。",
-        "en": "Heightened fraud and compliance risks such as fictitious revenue, premature sales cutoff, concealed returns, or improper sales practices."
+        "zh": "门店提前确认销售、隐瞒退货或强迫不当销售，增加舞弊及违规风险。",
+        "en": "Stores may recognize revenue early, conceal returns or pressure customers into unsuitable purchases."
       }
     ],
     "answer": 3,
@@ -5045,7 +5045,7 @@
     "whyWrongZh": [
       "A：错误。高压业绩排名加惩罚机制会刺激激进冒险，而非过度保守。",
       "B：错误。题干反映的是激励失衡导致的道德与舞弊风险，而非流程过度控制导致的效率问题。",
-      "C：错误。末位降职和 100% 销售挂钩意味着极高压力，而非压力不足。",
+      "存货准确率未列入考核，题干没有加强盘点的诱因。",
       "D：正确。失衡的唯结果论激励直接推高舞弊压力与违规操作风险。"
     ],
     "topicId": "1C2"
@@ -5057,8 +5057,8 @@
     "stemEn": "The CAE plans a company-wide organizational culture audit to evaluate how the control environment actually operates. To reach objective, persuasive conclusions, what is the MOST appropriate evidence-gathering strategy?",
     "options": [
       {
-        "zh": "综合运用匿名员工问卷、分层访谈，并与政策例外率、员工离职率、举报案件处理及奖惩记录等客观数据交叉印证。",
-        "en": "Combine anonymous employee surveys and stratified interviews with objective metrics such as policy exception rates, turnover, hotline resolutions, and disciplinary records."
+        "zh": "将匿名调查和分层访谈结果，与政策例外、离职、举报处理及奖惩记录交叉核对。",
+        "en": "Compare anonymous survey and interview evidence across levels with exceptions, turnover, whistleblowing outcomes and rewards."
       },
       {
         "zh": "仅审阅公司官网发布的《企业核心价值观手册》和董事长在年度股东大会上的致辞文本。",
@@ -5069,8 +5069,8 @@
         "en": "Interview only the CEO and division presidents individually, since only top executives can accurately define corporate culture."
       },
       {
-        "zh": "用标准财务比率分析（如流动比率和存货周转率）替代所有文化访谈，因为财务数据完全客观。",
-        "en": "Replace all cultural interviews with standard financial ratios such as current ratio and inventory turnover because financial data are purely objective."
+        "zh": "对比同业员工流失率、营业利润率和年度客户满意度，按差距大小直接判定各单位的文化优劣。",
+        "en": "Benchmark staff turnover, operating margins and customer satisfaction against peers and rank each unit’s culture by the size of the gaps."
       }
     ],
     "answer": 0,
@@ -5079,7 +5079,7 @@
       "A：正确。多维度定性与定量指标交叉验证，能够客观揭示“宣称文化”与“真实文化”的差距。",
       "B：错误。书面价值观与致辞只反映“宣称的期望文化”，无法证明控制环境在实际中的运行效果。",
       "C：错误。仅访谈高管会遗漏中层基调和一线真实体验，存在严重的来源偏见。",
-      "D：错误。流动性或周转率等通用财务比率与文化行为缺乏直接相关性，无法替代文化审计证据。"
+      "这些指标会受市场等多种因素影响，不能直接归因于组织文化。"
     ],
     "topicId": "1C2"
   },
@@ -5090,29 +5090,29 @@
     "stemEn": "A technology group operates under highly decentralized decision-making where overseas subsidiary general managers independently approve local vendors, pricing, and IT purchases while headquarters reviews only year-end net profit. Following multiple local data privacy breaches and vendor kickback scandals, which critical governance element was MOST notably missing?",
     "options": [
       {
-        "zh": "将所有子公司的全部日常采购审批收回总部由首席执行官逐笔签字。",
-        "en": "Requiring the headquarters CEO to personally sign off on every routine purchase order across all subsidiaries."
+        "zh": "由总部采购委员会接管超过统一限额的合同，并按利润贡献审批采购。",
+        "en": "Central review of large contracts by a head office committee using profit contribution as the test."
       },
       {
-        "zh": "与分权相匹配的统一风险偏好、清晰授权边界、最低控制标准及持续监控问责机制。",
-        "en": "Enterprise-wide risk appetite, clear delegation thresholds, minimum control standards, and ongoing monitoring aligned with decentralization."
+        "zh": "与分权配套的风险偏好、授权边界、最低控制标准及持续监督问责。",
+        "en": "Shared risk appetite, clear delegated authority, minimum control standards and ongoing monitoring and accountability."
       },
       {
-        "zh": "要求每个海外子公司各自独立制定一套互不兼容的会计准则和道德规范。",
-        "en": "Allowing each overseas subsidiary to design its own incompatible accounting policies and ethics standards."
+        "zh": "按各地业务增长率授权总经理自行决定风险承受水平和例外标准。",
+        "en": "Local discretion over risk appetite and exception criteria linked to regional business growth."
       },
       {
-        "zh": "彻底取消子公司总经理的净利润绩效考核，以避免其关注任何财务目标。",
-        "en": "Eliminating all profit-based performance metrics for subsidiary general managers so they ignore financial goals."
+        "zh": "由总部统一设定财务绩效目标，按季度比较各地利润和采购成本的变化。",
+        "en": "Group financial targets with quarterly comparisons of local profits and procurement costs."
       }
     ],
     "answer": 1,
     "explanationZh": "分权本身并非原罪，它有助于贴近市场、提高敏捷度；但有效的分权必须建立在清晰边界之上——即统一的企业风险偏好与核心道德底线、明确的分级授权矩阵、最低内控标准以及总部持续的监控与问责，否则必然导致控制碎片化与合规失守。",
     "whyWrongZh": [
-      "A：错误。过度集权至 CEO 逐笔审批不切实际，会扼杀运营效率，并非最优治理方案。",
+      "只看大额采购和利润，仍遗漏资料私隐和利益冲突风险。",
       "B：正确。分权必须搭配统一风险偏好、清晰授权门槛、底线控制标准及有效监控。",
-      "C：错误。各自为政的标准只会加剧控制碎片化和治理混乱。",
-      "D：错误。问题不是存在财务目标，而是只看净利润而忽略合规、控制与风险监控。"
+      "进一步分散风险政策且没有共同边界，会加剧原有治理问题。",
+      "财务比较仍难发现隐私违规或回扣，须有相应的监测和问责。"
     ],
     "topicId": "1C2"
   },
@@ -5123,29 +5123,29 @@
     "stemEn": "During an executive meeting on a high-risk venture, the CEO opens by stating, 'This deal must pass; I don't want anyone throwing cold water on it.' Executives quickly agree, and the CRO puts away a prepared risk analysis. This decision-making flaw is BEST described as:",
     "options": [
       {
-        "zh": "职责分离冲突 (Segregation of duties conflict)。",
-        "en": "A segregation of duties conflict."
+        "zh": "锚定偏差（Anchoring bias）",
+        "en": "Anchoring bias"
       },
       {
-        "zh": "样本抽样误差 (Statistical sampling error)。",
-        "en": "A statistical sampling error."
+        "zh": "结果偏差（Outcome bias）",
+        "en": "Outcome bias"
       },
       {
-        "zh": "群体思维与权威压制 (Groupthink and suppression of constructive challenge)。",
-        "en": "Groupthink and suppression of constructive challenge."
+        "zh": "群体思维（Groupthink）",
+        "en": "Groupthink"
       },
       {
-        "zh": "控制过度设计 (Over-engineering of controls)。",
-        "en": "Over-engineering of controls."
+        "zh": "风险补偿（Risk compensation）",
+        "en": "Risk compensation"
       }
     ],
     "answer": 2,
     "explanationZh": "当领导者以权威压制异议、团队成员为迎合共识而自我审查并放弃理性风险质询时，就会产生典型的“群体思维 (Groupthink)”。这种决策文化会系统性屏蔽关键负面信息，严重削弱治理与风险管理的有效性。",
     "whyWrongZh": [
-      "A：错误。职责分离涉及不相容操作岗位的划分，与会议中压制异议的决策文化不同。",
-      "B：错误。抽样误差属于统计测试技术范畴，与题干场景无关。",
+      "题干重点是团队为迎合权威而压抑异议，没有依附初始数值调整估计的描述。",
+      "并未在看到投资结果后回头评价当初的决策。",
       "C：正确。高管压制反对声音致使风险总监噤声，是群体思维与缺乏建设性质疑的典型表现。",
-      "D：错误。此处体现的是风险评估与制衡严重缺失，而非控制过度。"
+      "未见安全措施令成员觉得可以承担更多风险。"
     ],
     "topicId": "1C2"
   },
@@ -5156,28 +5156,28 @@
     "stemEn": "During a procurement audit at a manufacturer, the auditor finds that 38% of large purchases over the past six months bypassed competitive bidding via an 'emergency exception' channel, with no post-approval management review. What does this finding MOST directly indicate?",
     "options": [
       {
-        "zh": "公司已通过灵活变通实现了最优的采购成本控制与供应链效率。",
-        "en": "The company has achieved optimal procurement cost control and supply chain efficiency through flexibility."
+        "zh": "例外比例说明一般采购审批时限过长，应先放宽正常流程的金额上限。",
+        "en": "The exception rate shows routine approvals take too long, so thresholds should be raised."
       },
       {
         "zh": "三方比价属于指导性控制，因此是否执行完全取决于采购员的个人判断。",
         "en": "Competitive bidding is merely a directive control, so execution depends entirely on each buyer's discretion."
       },
       {
-        "zh": "该企业完全不存在预防性控制设计，仅缺少事后财务账务核对程序。",
-        "en": "The company lacks any preventive control design and is only missing post-transaction accounting reconciliations."
+        "zh": "例外比例达到重大水平，已足以确认对应采购的价格都高于市场水平。",
+        "en": "The exception rate is material and confirms that the affected purchases were overpriced."
       },
       {
-        "zh": "例外审批常态化与缺乏事后监督，表明实际控制文化正在瓦解既定的预防性控制。",
-        "en": "Normalized exception bypassing without post-review indicates that actual control culture is undermining established preventive controls."
+        "zh": "频繁例外又无人复核，使比价这项预防控制的实际效果受到削弱。",
+        "en": "Frequent unreviewed exceptions undermine the effectiveness of the preventive price comparison."
       }
     ],
     "answer": 3,
     "explanationZh": "例外通道本应仅适用于极少数真正紧急的情形，且必须辅以严格的事后补偿性审查。高达 38% 的比例且无人复核，说明“绕过控制”已成为默许的部门习惯，反映出控制文化薄弱，使原有三方比价这一预防性控制名存实亡。",
     "whyWrongZh": [
-      "A：错误。跳过比价会显著放大高价采购、利益输送和舞弊风险，绝非最优成本控制。",
+      "需要进一步分析原因，不能单凭例外比例推断审批时间或合理限额。",
       "B：错误。三方比价属于重要的预防性控制而非可随意忽略的软建议。",
-      "C：错误。企业已设计了三方比价这一预防性控制，问题在于实际运行中被大比例绕行且缺乏监督。",
+      "没有比价会增加风险，但是否买贵要与市场等证据比较。",
       "D：正确。高频例外且无复核，典型暴露了控制文化侵蚀既定控制有效性的风险。"
     ],
     "topicId": "1C2"
@@ -5189,29 +5189,29 @@
     "stemEn": "A bank suffers a customer data breach. Root cause analysis reveals a senior engineer spotted the API permission flaw weeks earlier but stayed silent due to a 'don't bring bad news; whoever reports it takes the blame' culture. Which internal audit recommendation BEST addresses both organizational culture and the control environment?",
     "options": [
       {
-        "zh": "建立无责主动报告机制与保护性升级渠道，将隐患早报纳入团队正向考核，并由高层公开示范复盘学习文化。",
-        "en": "Establish a blameless early-reporting and escalation channel, positively recognize proactive risk reporting in evaluations, and have leadership model learning-oriented reviews."
+        "zh": "设受保护的善意报告渠道，肯定主动早报，由高层带头检讨事件并分享改进经验。",
+        "en": "Protect good-faith reporting, recognize early warnings and have leaders model learning from incidents."
       },
       {
-        "zh": "立即解雇该资深工程师并向全员通报，以震慑其他技术人员未来必须按时完成代码开发。",
-        "en": "Immediately terminate the senior engineer and announce it company-wide to deter other engineers from missing coding deadlines."
+        "zh": "在部门月报公布每位工程师所负责系统的漏洞宗数，以漏报宗数调整个人绩效。",
+        "en": "Publish monthly vulnerability counts by engineer and adjust individual performance ratings for missed reports."
       },
       {
-        "zh": "要求所有 IT 开发人员每年签署一次长达五十页的保密承诺书，但不改变现有绩效与汇报文化。",
-        "en": "Require all IT developers to sign a 50-page confidentiality pledge annually without changing existing performance or reporting norms."
+        "zh": "每年安排所有开发人员修读汇报流程，再以通过书面测验作为完成培训的标准。",
+        "en": "Require yearly training on the reporting process and a written test for all developers."
       },
       {
-        "zh": "将信息安全漏洞监测工作全部转交给财务部门，因为工程师团队已经失去管理层信任。",
-        "en": "Transfer all information security vulnerability monitoring to the finance department because engineers have lost management's trust."
+        "zh": "将接口漏洞扫描交给独立技术团队，并把所有未关闭问题集中到每季度会议处理。",
+        "en": "Move interface scanning to an independent team and review outstanding issues at quarterly meetings."
       }
     ],
     "answer": 0,
     "explanationZh": "此事件的深层根因是缺乏心理安全感的“惩戒报忧”文化。建立无责隐患上报机制、保护升级渠道、调整考核导向并由领导层示范“对事不对人”的复盘文化，能够直击文化根因并重建健康的控制环境。",
     "whyWrongZh": [
       "A：正确。直接针对“害怕背锅不敢报错”的根因，以制度与领导示范同步重塑软控制与控制环境。",
-      "B：错误。单纯严惩知情未报者而不改变追责文化，只会进一步加剧员工隐瞒问题的倾向。",
-      "C：错误。形式化签署承诺书无法消除报复恐惧，属于治标不治本。",
-      "D：错误。财务部门缺乏 IT 安全胜任能力，转交职责不能解决恐惧文化和权限控制缺陷。"
+      "把漏洞宗数与个人惩罚挂钩可能进一步压制上报。",
+      "培训能解决不知道怎样报告的问题，未解除害怕受报复的顾虑。",
+      "扫描有助发现技术问题，无法直接改变员工发现风险却害怕发声的文化。"
     ],
     "topicId": "1C2"
   },
@@ -5226,16 +5226,16 @@
         "en": "Preserve the startup's informal practices entirely so compliance requirements never dampen team morale."
       },
       {
-        "zh": "开展文化融合差距评估，明确监管合规不可妥协的硬控制底线，同时通过培训与激励对齐期望行为。",
-        "en": "Conduct a cultural alignment gap assessment, define non-negotiable regulatory hard-control baselines, and align behaviors via training and incentives."
+        "zh": "评估文化和流程差距，明确强制要求并以培训和考核引导相应行为。",
+        "en": "Assess cultural gaps, identify mandatory controls and align training and incentives with them."
       },
       {
-        "zh": "在完成收购后的前三年内暂停对该子公司的全部内部审计，待其自然融入后再行评估。",
-        "en": "Suspend all internal audits of the subsidiary for the first three years until it naturally assimilates."
+        "zh": "保持收购前的上线方式，待首次年度合规审计后才决定是否修改测试和记录要求。",
+        "en": "Keep the existing launch process and decide whether to change testing requirements after the first annual compliance audit."
       },
       {
-        "zh": "立即解散初创公司的全部研发团队，全部改由母公司合规人员编写医疗软件代码。",
-        "en": "Disband the startup's R&D team immediately and have parent compliance staff write the healthcare software code."
+        "zh": "先统一两家公司的组织架构并集中所有发布决策，再讨论监管和文化差距。",
+        "en": "Unify reporting structures and centralize release decisions before discussing regulatory and cultural differences."
       }
     ],
     "answer": 1,
@@ -5243,8 +5243,8 @@
     "whyWrongZh": [
       "A：错误。在强监管医疗行业放任“先上线后补流程”会引发严重安全、合规与声誉风险。",
       "B：正确。既识别文化冲突又明确合规底线，辅以培训与激励对齐，是平衡创新与控制的专业做法。",
-      "C：错误。并购整合期正是控制最脆弱、风险最高的阶段，暂停审计会放大盲区风险。",
-      "D：错误。解散研发并由合规人员写代码违背专业胜任能力原则，会毁灭并购的商业价值。"
+      "等待年度审计会让已知的合规风险继续存在。",
+      "改动组织架构未必解决实际的测试与留痕要求，应先识别必须遵守的界限。"
     ],
     "topicId": "1C2"
   },
@@ -5259,12 +5259,12 @@
         "en": "Support the proposal because automated hard controls technically eliminate 100% of employee collusion and management override risks."
       },
       {
-        "zh": "建议同时停用 ERP 权限控制，改用纯道德宣誓来降低整体控制成本。",
-        "en": "Recommend disabling ERP access controls as well and relying purely on ethics pledges to lower total control costs."
+        "zh": "建议只保留系统管理员的伦理培训，将其他预算集中于访问权限及操作日志复核。",
+        "en": "Retain ethics training for system administrators and redirect the remaining budget to access reviews and log monitoring."
       },
       {
-        "zh": "指出硬控制与软控制相互依存，削弱道德文化与软控制会增加系统参数被篡改、管理层凌驾及线下规避的风险。",
-        "en": "Explain that hard and soft controls are interdependent; weakening ethics and soft controls increases risks of parameter manipulation, management override, and offline workarounds."
+        "zh": "指出道德文化和系统控制相辅相成，文化薄弱会增加篡改配置、凌驾或绕过系统的风险。",
+        "en": "Explain how weak ethical norms can undermine automated controls through changes to settings, overrides or off-system workarounds."
       },
       {
         "zh": "表示内部审计无权对预算削减发表任何意见，因为文化投入完全属于人力资源的行政决定。",
@@ -5275,7 +5275,7 @@
     "explanationZh": "任何自动化硬控制都由人设计、配置和维护，无法免疫拥有特权的管理层凌驾、多人串通或系统外绕行。削弱软控制与控制环境会使昂贵的硬控制暴露在人为破坏之下。依据 GIAS Domain I，CAE 应主动提供前瞻性洞察，提醒审计委员会维持软硬控制的平衡。",
     "whyWrongZh": [
       "A：错误。任何内部控制（含自动化控制）都有固有局限，无法 100% 杜绝管理层凌驾和串通。",
-      "B：错误。软控制无法取代硬控制，停用 ERP 权限控制将造成灾难性控制缺失。",
+      "其他人员仍可串通、施压或转向线下，单靠 IT 复核不能涵盖这些风险。",
       "C：正确。阐明了软硬控制互补的本质及削弱控制环境对自动化控制有效性的传导风险。",
       "D：错误。控制环境与文化是治理和内部控制的核心组成部分，CAE 负有向董事会提供相关风险洞察的职责。"
     ],
@@ -5292,12 +5292,12 @@
         "en": "Any business conduct that complies with local statutory law automatically satisfies the highest organizational ethical expectations."
       },
       {
-        "zh": "组织道德仅适用于非营利慈善机构，营利性上市公司只需专注于满足强制性法律合规即可。",
-        "en": "Organizational ethics applies only to nonprofits, whereas for-profit public companies need only satisfy mandatory legal compliance."
+        "zh": "商业伦理只有在写入雇佣合约以后才对员工的日常决策构成有效的组织期望。",
+        "en": "Business ethics become relevant to everyday decisions only when expressed as binding terms of an employment contract."
       },
       {
-        "zh": "法律合规设定了强制性的最低行为底线，而组织道德基于核心价值观提出更高标准并规范法律灰色地带。",
-        "en": "Legal compliance establishes a mandatory behavioral floor, whereas organizational ethics sets higher value-based standards including gray areas."
+        "zh": "法律规定必须遵守的底线，组织价值观可设更高要求，并为法律未明确的情况提供指引。",
+        "en": "Legal compliance sets a mandatory baseline. Organizational values may set higher expectations and guide conduct where the law is silent."
       },
       {
         "zh": "当组织内部道德准则与当地反腐败强制法律发生冲突时，企业可自行决定优先遵守内部准则。",
@@ -5308,7 +5308,7 @@
     "explanationZh": "法律法规是组织必须遵守的最低强制底线；组织道德则在合法基础上进一步确立基于诚信、公平与社会责任的更高标准，指引员工在法律未明确界定的情境下做出正确决策。",
     "whyWrongZh": [
       "A：错误。合法并不必然合乎道德，许多损害客户或社会信任的行为虽未触犯刑法却违背道德期望。",
-      "B：错误。所有类型的组织（含上市公司）都需要强健的道德框架以保护长期价值与声誉。",
+      "组织价值观、榜样和激励制度都会影响道德行为，毋须等到写入合约才生效。",
       "C：正确。法律是强制底线，道德是更高的价值观标准，两者相辅相成且不可偏废。",
       "D：错误。组织必须始终遵守适用法律法规，内部政策绝不能凌驾于强制法律之上。"
     ],
@@ -5321,28 +5321,28 @@
     "stemEn": "A multinational operates an anonymous ethics whistleblower hotline. One year later, internal auditors find zero reports logged, while confidential interviews reveal employees fear the hotline tracks employee IDs. What is the auditor's MOST appropriate initial conclusion?",
     "options": [
       {
-        "zh": "零举报证明公司道德文化极其优秀，全年未发生任何违规行为或利益冲突。",
-        "en": "Zero reports prove the ethical culture is exemplary and that no violations or conflicts occurred during the year."
+        "zh": "零举报支持道德风险较低的结论，可在下年度缩减该领域的测试范围。",
+        "en": "The absence of reports supports a low ethics risk rating and reduced testing next year."
       },
       {
-        "zh": "应立即关闭该举报热线以节约外包运行费用，因为员工根本不需要此类渠道。",
-        "en": "The hotline should be shut down immediately to save outsourcing fees since employees have no need for it."
+        "zh": "先把热线改由部门主管代收，能直接消除员工对追踪身份的担忧。",
+        "en": "Routing calls through line managers should resolve employees’ doubts about anonymity."
       },
       {
-        "zh": "应要求所有部门经理每月强制摊派至少一条举报线索，以证明热线正在有效运转。",
-        "en": "Department managers should be required to submit a monthly quota of tips to demonstrate the hotline is active."
+        "zh": "员工访谈已证实热线能追踪工号，可直接记录为实际身份泄露事件。",
+        "en": "Interviews establish that employee numbers are tracked, confirming an actual disclosure of identity."
       },
       {
-        "zh": "零举报结合对匿名性的不信任属于重要红旗，表明举报机制的设计沟通或信任基础存在缺陷。",
-        "en": "Zero reports paired with distrust of anonymity is a major red flag indicating weaknesses in hotline trust, design, or communication."
+        "zh": "零举报与匿名疑虑并存，须查证保密安排及员工对渠道的信任程度。",
+        "en": "Silence plus doubts about anonymity warrant checking confidentiality safeguards and staff trust in the channel."
       }
     ],
     "answer": 3,
     "explanationZh": "在有一定规模的组织中，“零举报”通常不是无违规的证明，而是重要的警示红旗，往往源于员工不信任保密与反报复承诺、不了解渠道或认为举报无用。访谈结果进一步印证了信任缺失这一关键控制缺陷。",
     "whyWrongZh": [
-      "A：错误。零举报在大型组织中极不寻常，不能直接推定不存在违规行为。",
-      "B：错误。问题在于员工缺乏信任而非不需要举报渠道，关闭热线会进一步削弱发现舞弊的控制。",
-      "C：错误。强制摊派指标会导致虚假举报和形式主义，扭曲机制本意。",
+      "在员工可能不敢发声的情况下，零记录不能代表实际违规较少。",
+      "主管代收可能令身份更易识别，亦未核实问题所在。",
+      "访谈显示的是担忧，是否存在追踪和泄露仍须检查技术及权限记录。",
       "D：正确。零举报叠加员工对匿名性的担忧，直接揭示举报机制运行有效性存在严重隐患。"
     ],
     "topicId": "1C3"
@@ -5354,29 +5354,29 @@
     "stemEn": "A mid-sized manufacturer creates a Chief Compliance and Ethics Officer role, and the CEO proposes that the CAE permanently hold both roles, with internal audit drafting all compliance policies and enforcing discipline. Under GIAS, what is the PRIMARY issue with this proposal?",
     "options": [
       {
-        "zh": "让内部审计永久承担管理层合规运营与处分职责，将损害其独立性与客观性，使其无法对合规计划提供独立确认。",
-        "en": "Permanently assigning compliance operations and disciplinary enforcement to internal audit impairs independence and objectivity, preventing independent assurance over the program."
+        "zh": "内审会承担合规决策与执行职责，如再审查该计划就会产生自我复核及独立性风险。",
+        "en": "Operating and enforcing the program creates self-review and independence risks when audit assesses that same program."
       },
       {
-        "zh": "内部审计师不具备理解企业法律法规的基本能力，因此严禁参与任何合规或道德相关的审计评估。",
-        "en": "Internal auditors lack basic competency in laws and regulations and are strictly barred from auditing compliance or ethics."
+        "zh": "主要风险是现有审计师缺乏合规资格，增加法律培训便可保障日后独立评价。",
+        "en": "The main issue is a gap in regulatory qualifications, which additional legal training would address for future independent reviews."
       },
       {
-        "zh": "合规与道德职能只能由外部律师事务所全权托管，公司内部任何高管均不得担任首席合规官。",
-        "en": "Compliance and ethics may only be managed by external law firms; no internal executive may serve as chief compliance officer."
+        "zh": "兼任改变了内审的行政汇报安排，改为直接向财务总监汇报即可恢复独立性。",
+        "en": "The dual role changes administrative reporting, so reporting to the CFO instead would restore independence."
       },
       {
-        "zh": "GIAS 禁止首席审计执行官与管理层就合规风险和道德框架建设开展任何形式的交流与咨询。",
-        "en": "GIAS forbids the CAE from engaging in any communication or advisory work with management regarding ethics and compliance."
+        "zh": "合规负责人兼任期超过一年，改为每年续聘一次即可满足临时兼任的规定。",
+        "en": "The appointment exceeds one year, so renewing the dual role annually would meet the temporary assignment requirements."
       }
     ],
     "answer": 0,
-    "explanationZh": "根据 GIAS Standard 7.1 及 IIA 三道线模型，制定合规政策、日常运行合规计划和实施纪律处分均属管理层（第二道线）职责。若内部审计永久承担这些管理职能，会因“自我复核”而丧失独立性与客观性，无法对该合规与道德计划出具独立确认。",
+    "explanationZh": "运行合规计划及决定处分属于管理职责。按 7.1，持续兼任须在章程说明职责和保障。相关领域若需审计，必须另设适当的独立确认程序。",
     "whyWrongZh": [
-      "A：正确。永久承担管理层合规执行与处罚职责会导致严重的独立性受损与自我复核冲突。",
-      "B：错误。依据 GIAS Standard 9.4，评估合规与道德计划恰恰是内部审计的法定核心职责之一。",
-      "C：错误。企业完全可以在管理层内部设立独立的第二道线首席合规官，无需全部外包给外部律所。",
-      "D：错误。在不承担管理决策责任的前提下，内部审计可以就道德与合规框架提供咨询服务。"
+      "运行合规计划及决定处分属于管理职责。按 7.1，持续兼任须在章程说明职责和保障。相关领域若需审计，必须另设适当的独立确认程序。",
+      "能力培训不能消除自己审查自己工作的独立性威胁。",
+      "更换行政汇报对象不会移除直接执行管理职责的事实。",
+      "持续性由实际职责决定，年度续聘不能将永久安排转化为有移交计划的临时安排。"
     ],
     "topicId": "1C3"
   },
@@ -5391,16 +5391,16 @@
         "en": "The CAE may immediately lead an assurance audit the day after transition because the CAE knows the program design best."
       },
       {
-        "zh": "在 CAE 卸任该非审计职责后的 12 个月内，对该合规计划的确认服务必须由独立第三方执行，以防范自我复核风险。",
-        "en": "For 12 months after the CAE's non-audit role ends, assurance over the compliance program must be performed by an independent third party to mitigate self-review."
+        "zh": "移交完成后十二个月内，仍须由独立第三方负责对这项合规计划提供确认。",
+        "en": "Continue to use an independent third party for assurance over the program for 12 months after the transfer."
       },
       {
-        "zh": "只要 CAE 在审计报告附注中口头声明自己保持了客观心态，便可省略任何第三方监督或冷却期。",
-        "en": "As long as the CAE verbally declares personal objectivity in the audit report notes, no third-party oversight or cooling-off period is needed."
+        "zh": "由独立第三方再执行三个月，令兼任期与移交后的保障期合计满十二个月。",
+        "en": "Continue third-party assurance for three months so that the assignment and subsequent safeguard total one year."
       },
       {
-        "zh": "由于曾经临时兼任，内部审计职能今后永久丧失对该合规计划开展任何审计的资格。",
-        "en": "Because of the temporary role, the internal audit function is permanently barred from ever auditing the compliance program again."
+        "zh": "由合规官安排部门自评，首席审计执行官在移交后十二个月内复核自评工作。",
+        "en": "Use a compliance self-assessment reviewed by the CAE for the first year following handover."
       }
     ],
     "answer": 1,
@@ -5408,8 +5408,8 @@
     "whyWrongZh": [
       "A：错误。移交次日即开展确认审计存在明显的自我复核受损，违反 GIAS Standard 7.1 与 2.2 的 12 个月回溯原则。",
       "B：正确。符合 GIAS Standard 7.1 关于临时非审计角色期间及卸任后 12 个月由独立第三方提供确认的明确要求。",
-      "C：错误。仅靠口头声明不能消除客观性受损，必须落实实质性保障措施。",
-      "D：错误。保障期为兼任期间及结束后的 12 个月，并非永久禁止。"
+      "保障期限从兼任结束起再计十二个月，不能扣减任职时间。",
+      "部门自评再由前负责人复核不能取代独立第三方确认。"
     ],
     "topicId": "1C3"
   },
@@ -5424,12 +5424,12 @@
         "en": "Respect local business customs and verbally remind the GM to improve invoice formatting going forward."
       },
       {
-        "zh": "直接向当地媒体公开披露该笔交易，以最快速度展现内部审计师的社会正义感。",
-        "en": "Publicly disclose the transaction to local media immediately to demonstrate social integrity."
+        "zh": "先与当地采购负责人协商退还款项，若成功追回资金便按一般费用差错处理。",
+        "en": "First negotiate repayment with the procurement officer and treat a refund as an ordinary expense correction."
       },
       {
-        "zh": "坚持诚实与职业勇气，拒绝隐瞒疑似商业贿赂线索，保留充分证据并依程序立即向 CAE、法务及董事会层面升级报告。",
-        "en": "Exercise honesty and professional courage, refuse to omit suspected bribery, preserve evidence, and promptly escalate to the CAE, legal, and board level per protocol."
+        "zh": "保全疑似贿赂的证据，如实记录并依规定及时向审计主管等适当层级报告。",
+        "en": "Preserve evidence of possible bribery, document it accurately and report promptly through designated channels."
       },
       {
         "zh": "要求该咨询顾问公司补签一份详细的服务协议以补全凭证，随后将此事项视为已整改关闭。",
@@ -5437,11 +5437,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "此情形具有典型的反贿赂/反腐败违法特征（如 FCPA/UKBA 风险）。根据 GIAS Principle 1（Standard 1.1 诚实与职业勇气、Standard 1.3 合法与道德行为），内部审计师绝不能被“潜规则”说服或参与掩盖，而应妥善留证并按升级机制向 CAE、独立法务/合规及董事会（审计委员会）及时汇报。",
+    "explanationZh": "重要的是如实保留证据、拒绝隐瞒并依法规及内部程序报告，按情况咨询法律顾问并升级。并非每名审计师都须亲自越级向董事会报告，法律适用性也要核实。",
     "whyWrongZh": [
       "A：错误。纵容涉嫌贿赂的违法行为直接违反 GIAS Standard 1.3，并将组织暴露于重大法律刑责风险。",
-      "B：错误。未经法律授权擅自向媒体泄密违反 GIAS Principle 5 保密原则及既定内部治理升级路径。",
-      "C：正确。体现职业勇气与依法依规升级报告义务，同时妥善保护审计证据。",
+      "自行联系涉事方可能破坏调查，退款也不能排除涉嫌行贿的性质。",
+      "重要的是如实保留证据、拒绝隐瞒并依法规及内部程序报告，按情况咨询法律顾问并升级。并非每名审计师都须亲自越级向董事会报告，法律适用性也要核实。",
       "D：错误。指导对方补造伪证属于参与掩盖非法行为，严重违背职业道德与法律底线。"
     ],
     "topicId": "1C3"
@@ -5453,28 +5453,28 @@
     "stemEn": "A multinational wants its ethics and compliance framework to mitigate bribery, forced labor, and data breach risks arising from third-party agents and suppliers. Which measure is MOST directly effective?",
     "options": [
       {
-        "zh": "仅要求本公司总部全职员工每年签署行为准则，不对任何外部代理商设限以保持合作弹性。",
-        "en": "Require only full-time headquarters staff to sign the code annually while imposing no restrictions on external agents."
+        "zh": "要求总部采购员工接受年度道德培训，以当地经理的表现评分作为续约依据。",
+        "en": "Train head office buyers annually and use local managers’ service ratings to decide on contract renewals."
       },
       {
-        "zh": "在所有供应商合同中删除审计权条款，以表示公司对商业伙伴的绝对信任。",
-        "en": "Remove right-to-audit clauses from all vendor contracts to demonstrate absolute trust in business partners."
+        "zh": "统一要求供应商购买责任保险并承诺赔偿因违规引起的全部直接损失。",
+        "en": "Require liability insurance and contractually shift direct financial losses to each supplier."
       },
       {
-        "zh": "完全依赖供应商在投标文件中口头承诺自己合法合规，不做任何背景核查或持续监控。",
-        "en": "Rely exclusively on vendors' verbal compliance assurances in bid proposals without background checks or ongoing monitoring."
+        "zh": "把最近一次的合规自评问卷作为准入标准，以投诉数量决定是否需要复查。",
+        "en": "Use the latest compliance self-assessment at entry and trigger further checks based on complaints."
       },
       {
-        "zh": "建立基于风险的第三方尽职调查、在合同中嵌入供应商行为准则与审计权条款，并实施持续合规监测。",
-        "en": "Implement risk-based third-party due diligence, embed supplier ethics clauses and audit rights in contracts, and perform ongoing compliance monitoring."
+        "zh": "按风险尽职调查，将行为准则与审计权写入合同，持续监测履约情况。",
+        "en": "Use risk-based due diligence, contractual conduct and audit clauses, and ongoing monitoring."
       }
     ],
     "answer": 3,
     "explanationZh": "第三方引发的反腐败、人权与隐私违规常会追溯至委托企业（如 FCPA、GDPR 均涵盖第三方代理/数据处理者责任）。建立准入前基于风险的尽职调查、合同约束（含行为准则与审计权条款）及合作期间的持续监控，是第三方合规管理的标准闭环。",
     "whyWrongZh": [
-      "A：错误。仅约束内部员工无法防范外部代理商与供应商带来的连带法律和声誉风险。",
-      "B：错误。删除审计权条款会剥夺组织核实第三方合规履约的关键手段。",
-      "C：错误。未经核验的口头承诺缺乏可靠性，无法满足监管对有效合规计划的要求。",
+      "员工培训和服务评分未直接核实第三方遵守反贿赂等要求的状况。",
+      "转移部分经济损失并非预防或发现供应商违规的有效手段。",
+      "自评未必可靠，部分严重违规也可能没有投诉，需要主动核查。",
       "D：正确。准入尽调、合同约束与审计权、持续监控构成了完整的第三方合规风险防控链条。"
     ],
     "topicId": "1C3"
@@ -5486,8 +5486,8 @@
     "stemEn": "An internal audit team is evaluating the effectiveness of a large company's ethics program. Which finding MOST directly indicates a significant design or operating deficiency in the ethics framework?",
     "options": [
       {
-        "zh": "过去两年中，多名基层员工因违规接受供应商礼品被辞退，而两位存在同类违规的高级副总裁仅受到私下口头提醒且照常领取全额奖金。",
-        "en": "Over two years, several junior staff were terminated for accepting improper vendor gifts, while two senior VPs with identical violations received private verbal reminders and full bonuses."
+        "zh": "违规收礼的情节相同且无其他差别，基层员工被解雇，高级副总裁却只获口头提醒并照领奖金。",
+        "en": "For equivalent gift violations with no mitigating differences, staff were dismissed while vice presidents kept full bonuses and received informal warnings."
       },
       {
         "zh": "公司的《商业行为准则》每两年由合规委员会结合新颁布法规修订一次，并翻译成所有子公司当地语言。",
@@ -5523,16 +5523,16 @@
         "en": "Accept a $450 vendor gift card because staying below the corporate policy limit ensures audit objectivity is unimpaired."
       },
       {
-        "zh": "遵守更严格的 GIAS 职业要求，拒绝接受可能损害或看似损害客观性的重要礼卡，并在评估公司道德政策时指出 500 美元免申报门槛过高的风险。",
-        "en": "Follow the stricter GIAS requirements by declining significant vendor gift cards that could impair or appear to impair objectivity, and flag the overly high $500 threshold when evaluating the policy."
+        "zh": "拒绝可能使人质疑客观性的礼卡，在评价政策时指出免申报限额可能带来的利益冲突。",
+        "en": "Decline cards that could appear to impair objectivity and flag the conflict risk in the exemption threshold."
       },
       {
         "zh": "先收下礼卡再在年底转赠给审计部门同事，从而避免个人直接获益并规避披露义务。",
         "en": "Accept the gift card and pass it to an audit colleague at year-end to avoid personal benefit and disclosure."
       },
       {
-        "zh": "私下修改公司全员《礼品与招待政策》，直接将全公司标准下调为 20 美元并强制发布执行。",
-        "en": "Unilaterally rewrite the corporate gift policy to a $20 limit for all employees and issue it immediately."
+        "zh": "先向供应商说明审计师的独立职责，要求改发相同面额但只可在指定商户使用的礼卡。",
+        "en": "Explain the need for independence and request a card of equal value usable only at specified stores."
       }
     ],
     "answer": 1,
@@ -5541,7 +5541,7 @@
       "A：错误。500 美元供应商礼卡明显属于可能损害事实或表面客观性的重大馈赠，公司政策宽松不能豁免 GIAS 义务。",
       "B：正确。既严守自身更严格的 GIAS 客观性要求，又在专业职责内指出企业政策缺陷，完全合规。",
       "C：错误。转赠给审计团队同事同样导致部门层面的利益冲突与客观性受损。",
-      "D：错误。修订并发布全公司政策是管理层职责，内部审计只能建议而无权单方面越权改写公司政策。"
+      "限制商户未消除经济利益和外界对客观性的合理疑虑。"
     ],
     "topicId": "1C3"
   },
@@ -5556,12 +5556,12 @@
         "en": "Audit only the headquarters country's regulations because foreign penalties will not affect parent reputation."
       },
       {
-        "zh": "严格按字母顺序轮流审查所有现行法规，确保每条无论风险高低的法规获得完全相同的审计工时。",
-        "en": "Rotate alphabetically through all applicable laws so every rule receives identical audit hours regardless of risk."
+        "zh": "以客户人数决定法域排名，统一采用总部的合规检查表以保证各地结果可比。",
+        "en": "Rank countries by customer count and use the same head office compliance checklist to ensure comparability."
       },
       {
-        "zh": "结合合规风险评估，优先聚焦违规处罚最严厉、法规变动最频繁、数据敏感度最高及控制最薄弱的法域与业务流程。",
-        "en": "Use a compliance risk assessment to prioritize jurisdictions and processes with the severest penalties, frequent regulatory shifts, sensitive data, and weakest controls."
+        "zh": "比较各法域的违规后果、法规变动、资料敏感度与控制缺口，按风险安排审计先后。",
+        "en": "Prioritize jurisdictions and processes by exposure to penalties, change, data sensitivity and control gaps."
       },
       {
         "zh": "完全交由各区域市场营销负责人自主挑选今年希望接受审计的合规条目，以提升业务配合度。",
@@ -5572,7 +5572,7 @@
     "explanationZh": "依据 GIAS Standard 9.4（内部审计计划），内部审计必须采用基于风险的方法分配有限资源。在多法域合规审计中，应综合考量法定罚则严重性（如 GDPR 高额罚款）、业务复杂度、法规更新频率、过往违规史及现有控制成熟度来确定优先级。",
     "whyWrongZh": [
       "A：错误。跨境运营同样受当地域外管辖法规约束（如 GDPR），海外巨额罚款与禁令会重创整个集团。",
-      "B：错误。平均分配工时违背基于风险的审计原则，会导致高风险合规领域覆盖不足。",
+      "人数只是因素之一，通用清单会遗漏当地特有义务。",
       "C：正确。基于风险严重性、变化速度与控制薄弱环节确定优先级，完全符合 GIAS 基于风险的规划要求。",
       "D：错误。让被审计业务负责人自行挑选范围会严重损害审计独立性，掩盖真正的高风险点。"
     ],
@@ -5597,8 +5597,8 @@
         "en": "Have internal auditors draft the final revised Code of Conduct clauses and submit regulatory filings for legal."
       },
       {
-        "zh": "以无表决权的咨询顾问 (advisory) 身份列席，提供成熟度框架建议与控制风险洞察，同时明确管理层对方案设计与决策负全责。",
-        "en": "Participate in a non-voting advisory capacity offering framework insights and risk feedback while keeping design and decision ownership solely with management."
+        "zh": "以无表决权的顾问身份提出风险及控制建议，由管理层负责设计和决策。",
+        "en": "Participate without a vote, advise on risk and controls and leave design and decisions to management."
       }
     ],
     "answer": 3,
@@ -5626,12 +5626,12 @@
         "en": "The risk that an internal auditor fails to detect a material control weakness due to testing a sample."
       },
       {
-        "zh": "董事会设定的组织在追求战略目标过程中愿意承担的最大可接受风险上限。",
-        "en": "The maximum level of risk the board is willing to accept while pursuing strategic objectives."
+        "zh": "组织在追求战略目标过程中愿意接受的风险类别和总体水平。",
+        "en": "The types and amount of risk an organization is willing to accept in pursuing its objectives."
       },
       {
-        "zh": "在管理层未采取任何控制措施或行动来改变风险可能性或影响之前，业务活动本身存在的风险。",
-        "en": "The risk inherent to an activity in the absence of any management controls or actions to alter its likelihood or impact."
+        "zh": "在管理层采取行动改变可能性或影响之前，业务活动本身所带来的风险。",
+        "en": "Risk inherent in an activity before management acts to change its likelihood or potential impact."
       }
     ],
     "answer": 3,
@@ -5639,7 +5639,7 @@
     "whyWrongZh": [
       "A：错误。实施控制和购买保险后残留的风险是“剩余风险 (Residual Risk)”。",
       "B：错误。因抽样未能发现缺陷属于“抽样风险/审计检查风险”。",
-      "C：错误。董事会愿承担的总体风险水平属于“风险偏好 (Risk Appetite)”。",
+      "愿意承担的类别与程度属于风险偏好，不是采取措施前的风险。",
       "D：正确。准确描述了未施加控制和应对措施之前的原始风险即固有风险。"
     ],
     "topicId": "1C4"
@@ -5684,29 +5684,29 @@
     "stemEn": "An export textile firm shows strong accounting profit, yet 70% of its receivables are concentrated in an overseas department store entering bankruptcy, while a major bank loan matures next month. Which two financial risk subtypes are MOST acute for this firm?",
     "options": [
       {
-        "zh": "战略风险与环境物理风险。",
-        "en": "Strategic risk and environmental physical risk."
+        "zh": "信用风险与利率风险。",
+        "en": "Credit risk and interest rate risk."
       },
       {
         "zh": "信用风险与流动性风险。",
         "en": "Credit risk and liquidity risk."
       },
       {
-        "zh": "合规范畴的税务风险与产品研发风险。",
-        "en": "Tax compliance risk and R&D operational risk."
+        "zh": "汇率风险与价格风险。",
+        "en": "Currency risk and price risk."
       },
       {
-        "zh": "利率风险与劳动力短缺风险。",
-        "en": "Interest rate risk and labor shortage risk."
+        "zh": "流动性风险与汇率风险。",
+        "en": "Liquidity risk and exchange rate risk."
       }
     ],
     "answer": 1,
     "explanationZh": "核心大客户破产重整导致 70% 应收账款可能无法收回，属于典型的**信用风险 (Credit Risk)**（且伴随客户集中度风险）；由此引发到期银行贷款无法按时以现金偿付，属于典型的**流动性风险 (Liquidity Risk)**。",
     "whyWrongZh": [
-      "A：错误。题干聚焦大客户违约与短期偿债现金压力，属于财务风险而非气候物理风险。",
+      "客户违约会造成信用损失，但贷款到期需要现金，题干没有利率变动。",
       "B：正确。客户违约对应信用风险，无足够现金偿付即将到期债务对应流动性风险。",
-      "C：错误。题干未涉及税务违规或研发失败问题。",
-      "D：错误。题干未提及利率变动或用工短缺。"
+      "海外客户不一定意味着未对冲的外汇风险，也没有给出价格波动。",
+      "现金到期压力属流动性风险，但客户破产重整最直接威胁收款能力。"
     ],
     "topicId": "1C4"
   },
@@ -5725,21 +5725,21 @@
         "en": "Conclude that existing controls reduced inherent risk to 'low' and review it only once every ten years."
       },
       {
-        "zh": "认识到低剩余风险高度依赖关键控制持续有效，仍需将其纳入定期审计周期以验证关键控制的运行有效性。",
-        "en": "Recognize that low residual risk depends heavily on key controls remaining effective, so keep it on a periodic audit cycle to verify control operation."
+        "zh": "保留该领域，考虑低剩余风险对关键控制的依赖，按风险安排运行有效性验证。",
+        "en": "Keep the area in the audit universe and plan risk-based checks on controls supporting low residual risk."
       },
       {
-        "zh": "建议管理层撤除双人盘点与监控以节约成本，从而让剩余风险升至中等水平再开展审计。",
-        "en": "Recommend removing dual counts and surveillance to cut costs until residual risk rises to medium."
+        "zh": "以保险保额能否覆盖账面现金为主要准则，据此决定是否还需要验证金库的日常控制。",
+        "en": "Use the insurance limit relative to cash balances as the basis for deciding whether to test controls."
       }
     ],
     "answer": 2,
-    "explanationZh": "高固有风险叠加低剩余风险意味着“控制依赖度极高”：一旦双人门禁或每日盘点等关键控制因人员懈怠或变更而失效，原始的高固有风险会立刻暴露无遗。因此，内部审计绝不能因剩余风险目前评级为低而忽视此类领域，仍应按适当周期验证其关键控制持续有效。",
+    "explanationZh": "固有风险高而剩余风险低，说明当前评估对控制成效很敏感。应按风险及其他确认覆盖决定何时验证关键控制，不宜机械套用固定周期或永久删除。",
     "whyWrongZh": [
       "A：错误。永久移出审计总体会形成致命盲区，无法及时发现高固有风险领域的关键控制退化。",
       "B：错误。控制降低的是剩余风险而非固有风险，且十年一审周期过长。",
-      "C：正确。高固有风险/低剩余风险领域高度依赖控制有效性，需要周期性确认关键控制未失效。",
-      "D：错误。撤除有效关键控制以制造风险违背内部审计保护组织价值的宗旨。"
+      "固有风险高而剩余风险低，说明当前评估对控制成效很敏感。应按风险及其他确认覆盖决定何时验证关键控制，不宜机械套用固定周期或永久删除。",
+      "保险或能分担损失，未处理未保风险、索赔条件或控制失效本身。"
     ],
     "topicId": "1C4"
   },
@@ -5750,27 +5750,27 @@
     "stemEn": "A traditional combustion-engine automaker underestimates regulatory phase-out timelines and rapid consumer shift to electric vehicles, committing 90% of five-year capex to expanding legacy engine factories. This risk is MOST accurately classified as:",
     "options": [
       {
-        "zh": "单一的财务报告记账差错风险。",
-        "en": "Solely a financial reporting bookkeeping error risk."
+        "zh": "传统生产设备的日常维护风险。",
+        "en": "Operational risk from legacy equipment maintenance."
       },
       {
-        "zh": "基层车间日常操作安全风险。",
-        "en": "Shop-floor daily operational safety risk."
+        "zh": "碳排放数据的财务披露风险。",
+        "en": "Reporting risk from carbon emissions disclosures."
       },
       {
         "zh": "应收账款回收周期的短期信用风险。",
         "en": "Short-term accounts receivable credit risk."
       },
       {
-        "zh": "兼具市场与气候转型特征的战略风险（并与 ESG 转型风险交织）。",
-        "en": "Strategic risk intertwined with market disruption and ESG climate transition risk."
+        "zh": "市场与气候转型引起的战略风险。",
+        "en": "Strategic risk from market and climate transition."
       }
     ],
     "answer": 3,
     "explanationZh": "在行业结构性变革与低碳转型浪潮中，错判市场趋势并将巨额长期资本配置在即将被淘汰的商业模式上，是典型的**战略风险**，同时也直接体现了碳减排政策和消费趋势演变带来的 **ESG 转型风险**。",
     "whyWrongZh": [
-      "A：错误。题干反映的是顶层商业模式与资本配置失误，而非会计记账错误。",
-      "B：错误。题干并非关于生产车间工伤或操作事故。",
+      "核心是长期资本配置失配，没有出现维修或生产事故。",
+      "风险源自产品需求与政策变化，题干没有涉及披露准确性。",
       "C：错误。题干未涉及客户拖欠货款问题。",
       "D：正确。准确识别了重大商业模式错配的战略风险及其与低碳转型 ESG 风险的联动。"
     ],
@@ -5783,29 +5783,29 @@
     "stemEn": "A fast-fashion brand advertises '100% eco-friendly fabrics,' but media expose toxic wastewater dumping and child labor at its main contract factories, sparking global consumer boycotts and a stock plunge. What core secondary risk drives the boycott and brand value destruction?",
     "options": [
       {
-        "zh": "声誉风险 (Reputational risk)，由供应链环境与社会责任 (ESG) 失守及虚假宣传触发。",
-        "en": "Reputational risk, triggered by supply chain environmental/social (ESG) failures and misleading claims."
+        "zh": "声誉风险（Reputational risk）",
+        "en": "Reputational risk"
       },
       {
-        "zh": "利率风险 (Interest rate risk)，由央行货币政策调整引发。",
-        "en": "Interest rate risk, driven by central bank monetary policy shifts."
+        "zh": "合规风险（Compliance risk）",
+        "en": "Compliance risk"
       },
       {
-        "zh": "物理资产自然折旧风险 (Physical asset depreciation risk)。",
-        "en": "Physical asset depreciation risk."
+        "zh": "信用风险（Credit risk）",
+        "en": "Credit risk"
       },
       {
-        "zh": "系统带宽不足引发的 IT 容灾风险 (IT disaster recovery risk)。",
-        "en": "IT disaster recovery risk caused by insufficient bandwidth."
+        "zh": "营运风险（Operational risk）",
+        "en": "Operational risk"
       }
     ],
     "answer": 0,
-    "explanationZh": "代工厂污染环境与使用童工属于环境、可持续发展与社会责任 (ESG) 风险及合规风险；而由此叠加“漂绿”虚假宣传引发的大规模公众信任崩塌与消费者抵制，是典型的**声誉风险**，常对企业价值产生数倍于直接罚款的长期破坏。",
+    "explanationZh": "供应链失当令公众失去信任，引发抵制和品牌受损。环境污染和劳工问题是起点，题目问的是客户反应产生的次生影响。单凭排污不一定能判断面料成分宣传是否失实。",
     "whyWrongZh": [
-      "A：正确。精准指出 ESG 失范与虚假环保宣传引发了极具破坏力的声誉风险。",
-      "B：错误。事件与利率变动毫无关联。",
-      "C：错误。资产正常折旧属于会计计量范畴，与消费者抵制无关。",
-      "D：错误。事件根源在供应链 ESG 与诚信问题，而非 IT 容灾。"
+      "供应链失当令公众失去信任，引发抵制和品牌受损。环境污染和劳工问题是起点，题目问的是客户反应产生的次生影响。单凭排污不一定能判断面料成分宣传是否失实。",
+      "违规排污等带来合规风险，但消费者信任受损属于声誉层面。",
+      "没有交易对手无法履行还款义务的证据。",
+      "供应链管理失误可归入营运问题，题目集中在随后发生的品牌影响。"
     ],
     "topicId": "1C4"
   },
@@ -5816,29 +5816,29 @@
     "stemEn": "A cloud provider compares two equally likely risks: Risk A is gradual 5% annual revenue erosion from outdated contract terms, while Risk B is ransomware encrypting all production databases within 30 minutes. Beyond likelihood and impact, which risk dimension should the internal auditor MOST emphasize for Risk B?",
     "options": [
       {
-        "zh": "风险的会计年度跨期摊销特征 (Accounting amortization period)。",
-        "en": "Accounting amortization period."
+        "zh": "风险持续性（Persistence）",
+        "en": "Risk persistence"
       },
       {
-        "zh": "风险速度 (Risk velocity)，即风险从触发到对组织造成实质冲击的极短时间窗口。",
-        "en": "Risk velocity—the extremely short time between trigger and severe operational impact."
+        "zh": "风险速度（Risk velocity）",
+        "en": "Risk velocity"
       },
       {
-        "zh": "风险的固定资产折旧率 (Fixed asset depreciation rate)。",
-        "en": "Fixed asset depreciation rate."
+        "zh": "风险可恢复性（Recoverability）",
+        "en": "Risk recoverability"
       },
       {
-        "zh": "风险的地理位置经纬度坐标 (Geographic latitude and longitude)。",
-        "en": "Geographic latitude and longitude."
+        "zh": "风险相依性（Interdependence）",
+        "en": "Risk interdependence"
       }
     ],
     "answer": 1,
     "explanationZh": "风险速度 (Risk Velocity) 衡量风险事件一旦发生，多快会对组织造成实质性冲击，以及管理层拥有多少缓冲时间来响应。勒索软件加密数据库在 30 分钟内即可令全线业务瘫痪，属于极高速度风险，需要事前自动化预防和预演应急响应，不能仅靠事后人工纠偏。",
     "whyWrongZh": [
-      "A：错误。会计摊销不是风险严重性的评估维度。",
+      "持续性是影响会维持多久，半小时描述的是产生影响的速度。",
       "B：正确。风险速度直接决定管理层响应窗口的长短，对网络安全与应急类风险尤为关键。",
-      "C：错误。资产折旧率与风险爆发速度无关。",
-      "D：错误。勒索软件攻击跨越网络边界，地理经纬度并非衡量其冲击紧迫性的核心维度。"
+      "可恢复性关注事后恢复正常的难易，题干未提供恢复时间。",
+      "相依性关注风险如何互相影响，题目明确比较触发至受影响的时间。"
     ],
     "topicId": "1C4"
   },
@@ -5857,12 +5857,12 @@
         "en": "Transition risk and physical risk, respectively."
       },
       {
-        "zh": "前者属于气候物理风险 (Physical risk)，后者属于气候转型风险 (Transition risk)。",
+        "zh": "前者为气候物理风险，后者为气候转型风险。",
         "en": "Climate physical risk and climate transition risk, respectively."
       },
       {
-        "zh": "两者均仅属于短期流动性财务风险，与环境与可持续发展风险无关。",
-        "en": "Both are purely short-term financial liquidity risks unrelated to environmental sustainability."
+        "zh": "前者为急性物理风险，后者为慢性物理风险。",
+        "en": "Acute physical risk for the first and chronic physical risk for the second."
       }
     ],
     "answer": 2,
@@ -5871,7 +5871,7 @@
       "A：错误。厂房遭台风损毁并非交易对手违约（信用风险），碳税也首先是政策转型成本而非单纯舆论声誉风险。",
       "B：错误。顺序颠倒：台风与海平面上升是物理风险，碳排放税是转型风险。",
       "C：正确。精准区分了气候物理风险与气候转型风险。",
-      "D：错误。两者都是典型的环境与可持续发展 (ESG) 风险，并会进一步传导为财务和战略影响。"
+      "台风属急性、海平面上升属慢性物理风险，碳税是政策带来的转型风险。"
     ],
     "topicId": "1C4"
   },
@@ -5890,12 +5890,12 @@
         "en": "Adding segregation of duties and password controls sharply lowers inherent risk without changing residual risk."
       },
       {
-        "zh": "剩余风险在任何情况下都必然高于固有风险，因为控制本身也会引入额外操作成本。",
-        "en": "Residual risk is always higher than inherent risk because controls introduce additional operating costs."
+        "zh": "控制执行成本属于新增风险，因此只要控制成本上升，剩余风险一定高于固有风险。",
+        "en": "Control costs add exposure, so a cost increase means residual risk exceeds inherent risk."
       },
       {
-        "zh": "实施有效内部控制降低的是剩余风险而非固有风险；且由于控制固有局限，剩余风险通常只能降至可接受水平而难以归零。",
-        "en": "Effective internal controls reduce residual risk rather than inherent risk, and due to inherent limitations, residual risk is brought to an acceptable level rather than zero."
+        "zh": "在业务活动不变时，有效控制降低剩余风险，固有风险仍按控制前的情况衡量。",
+        "en": "Effective controls reduce residual risk. Inherent risk in the same activity is measured before controls."
       }
     ],
     "answer": 3,
@@ -5903,7 +5903,7 @@
     "whyWrongZh": [
       "A：错误。控制既不能改变固有风险，也无法将剩余风险降至绝对零。",
       "B：错误。完全说反了：职责分离和密码控制降低的是剩余风险，不改变业务本身的固有风险。",
-      "C：错误。有效控制使剩余风险低于固有风险；控制成本高属于效率问题，并不意味着风险高于无控制状态。",
+      "控制成本与目标受影响的风险并非同一概念，需比较净风险和成本效益。",
       "D：正确。准确揭示了控制对剩余风险的作用机制以及合理保证的本质。"
     ],
     "topicId": "1C4"
@@ -5915,20 +5915,20 @@
     "stemEn": "During a risk review, a medical device firm notes that investing extra R&D to optimize an algorithm before regulatory approval carries budget overrun uncertainty but offers a strong chance of capturing 40% of an emerging niche market. What key modern risk management principle does this illustrate?",
     "options": [
       {
-        "zh": "风险具有双重属性，既包括负面威胁也包含正面机会，管理层应在风险偏好内权衡并审慎把握上行机会以创造价值。",
-        "en": "Risk has two sides—both downside threats and upside opportunities—and management should evaluate and prudently pursue upside opportunities within risk appetite to create value."
+        "zh": "不确定性也可能带来机会，应在风险偏好内权衡超支风险与扩大市场的潜在收益。",
+        "en": "Uncertainty presents opportunities too. Weigh potential growth and overruns against risk appetite."
       },
       {
         "zh": "所有伴随不确定性的新项目都属于不可接受的负面威胁，企业应当一律规避以避免任何研发超支。",
         "en": "All uncertain new projects are unacceptable threats that must be avoided to prevent any R&D cost overrun."
       },
       {
-        "zh": "机会型上行风险无需进行任何风险评估或控制设计，可直接跳过董事会战略审查推进。",
-        "en": "Upside opportunity risks require no risk assessment or controls and may bypass board strategic review."
+        "zh": "市场份额的上升潜力可抵销研发超支，因此只需比较预计收入与新增日常费用。",
+        "en": "Potential market gains offset overruns, so compare forecast sales only with new recurring expenses."
       },
       {
-        "zh": "内部审计应仅关注纯粹损失类风险，绝不允许在评价战略与风险管理时考量机会与价值创造。",
-        "en": "Internal audit must focus exclusively on pure loss risks and never consider opportunity or value creation."
+        "zh": "将研发作为战略机会单独审批，在风险评估中只衡量可能超支的绝对金额。",
+        "en": "Approve the opportunity separately and assess only the possible amount of any development overrun."
       }
     ],
     "answer": 0,
@@ -5936,16 +5936,16 @@
     "whyWrongZh": [
       "A：正确。精准阐释了现代风险管理中“威胁与机会并存、兼顾价值创造与保护”的核心理念。",
       "B：错误。盲目规避一切不确定性会导致企业丧失竞争力，无法实现战略成长。",
-      "C：错误。追求上行机会同样伴随研发失败、资金占用和合规审批风险，必须经过严谨的风险评估与治理审查。",
-      "D：错误。GIAS Domain I 明确指出内部审计致力于增强组织创造、保护和持续维持价值的能力。"
+      "可能收益并不保证发生，还需分析研发失败、审批或超支等情景。",
+      "分开考虑而没有权衡机会、目标与风险偏好会遗漏重要因素。"
     ],
     "topicId": "1C4"
   },
   {
     "id": "1C5-01",
     "difficulty": 1,
-    "stemZh": "某电商平台设定核心支付系统的可用性目标为 99.9%，并规定在任何单月内允许偏离至最低 99.85%（即最多停机约 65 分钟）。这“0.05% 的允许偏离幅度”最准确地体现了以下哪个概念？",
-    "stemEn": "An e-commerce platform sets a 99.9% availability target for its payment system and permits an acceptable monthly deviation down to 99.85%. This allowable 0.05% variation best illustrates:",
+    "stemZh": "支付系统的月度可用性目标为 99.90%，最低可接受水平为 99.85%。在 30 天的月份相当于最多停机约 65 分钟。容许低于目标 0.05 个百分点体现什么概念？",
+    "stemEn": "A payment platform targets 99.90% monthly uptime and accepts a minimum of 99.85%, or about 65 minutes of downtime in a 30-day month. What does the allowed shortfall of 0.05 percentage points represent?",
     "options": [
       {
         "zh": "风险容忍度（Risk Tolerance）",
@@ -5965,9 +5965,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "风险容忍度（Risk Tolerance）是指围绕某一具体业务或运营目标可接受的偏离幅度（Acceptable Level of Variation），通常比战略层面的风险偏好更为具体和可量化。",
+    "explanationZh": "围绕具体目标可接受的表现偏差是风险容忍度。目标对应 43.2 分钟停机，底线对应 30 × 24 × 60 × 0.15% = 64.8 分钟，额外容许偏差是 21.6 分钟。",
     "whyWrongZh": [
-      "正确：围绕具体可用性目标（99.9%）设定的允许波动下限（99.85%）正是风险容忍度的标准定义。",
+      "围绕具体目标可接受的表现偏差是风险容忍度。目标对应 43.2 分钟停机，底线对应 30 × 24 × 60 × 0.15% = 64.8 分钟，额外容许偏差是 21.6 分钟。",
       "错误：风险规避是完全退出高风险业务活动。",
       "错误：固有风险是在未采取任何控制前的原始风险水平。",
       "错误：风险转移是将风险后果分担给第三方（如投保）。"
@@ -5985,8 +5985,8 @@
         "en": "Avoidance"
       },
       {
-        "zh": "风险分担/转移（Sharing / Transfer）",
-        "en": "Sharing / Transfer"
+        "zh": "风险分担（Sharing）",
+        "en": "Sharing"
       },
       {
         "zh": "风险接受（Acceptance）",
@@ -6014,16 +6014,16 @@
     "stemEn": "A bank outsources its credit card call center to a third-party provider to manage staffing and operational risks. Which statement is most accurate regarding the risk management impact of this outsourcing?",
     "options": [
       {
-        "zh": "银行已彻底消除了客户数据泄露风险与监管合规风险",
-        "en": "The bank has completely eliminated customer data breach and regulatory compliance risks"
+        "zh": "客户资料风险转由服务商承担，银行只需监督交易差错率和服务时效。",
+        "en": "Data exposure moves to the provider. The bank need only monitor errors and service times."
       },
       {
-        "zh": "银行不再需要对呼叫中心服务质量承担任何法律或声誉责任",
-        "en": "The bank no longer bears any legal or reputational responsibility for call center service quality"
+        "zh": "约定违约赔偿后，银行便把服务中断的声誉和合规风险转嫁给服务商。",
+        "en": "Contractual damages shift reputational and compliance risk from the bank to the service provider."
       },
       {
-        "zh": "外包分担了部分日常运营执行风险，但银行仍须承担最终问责与声誉风险，且引入了新的第三方管理风险",
-        "en": "Outsourcing shares operational execution risk, but the bank retains ultimate accountability and reputational risk while introducing new third-party risks"
+        "zh": "银行仍须问责，并在分担部分营运风险的同时承担供应商风险。",
+        "en": "Some operating risk is shared, but the bank retains accountability and faces vendor risk."
       },
       {
         "zh": "外包属于风险规避策略，因此内部审计无需再关注呼叫中心业务",
@@ -6033,8 +6033,8 @@
     "answer": 2,
     "explanationZh": "外包属于风险分担（Sharing），可以转移日常操作工作，但**管理层对客户、股东和监管机构的最终问责（Accountability）以及品牌声誉风险永远无法外包**，同时还会衍生出供应商履约、数据跨境与集中度等第三方风险。",
     "whyWrongZh": [
-      "错误：数据交给外部服务商处理甚至可能增加数据泄露风险，绝非消除。",
-      "错误：一旦第三方泄密或服务糟糕，受罚和声誉受损的仍是银行本身。",
+      "资料处理可外包，对客户资料保障的责任和声誉影响仍然存在。",
+      "赔偿条款可以分担部分经济损失，无法转移客户观感或监管问责。",
       "正确：深刻揭示了外包分担风险的边界及新增的第三方风险。",
       "错误：外包是分担而非规避，第三方审计（含 IIA 第三方专题要求）反而是内部审计重要关注点。"
     ],
@@ -6080,29 +6080,29 @@
     "stemEn": "Which statement best describes the relationship among risk appetite, risk tolerance, and risk capacity?",
     "options": [
       {
-        "zh": "风险承受能力是组织生存所能负担的客观上限；风险偏好是战略上愿意承担的风险量（应低于承受能力）；风险容忍度是将偏好落实到具体目标上的可接受偏离幅度",
-        "en": "Risk capacity is the maximum risk an organization can objectively absorb; risk appetite is the strategic amount it is willing to accept (within capacity); risk tolerance defines acceptable variation around specific objectives"
+        "zh": "承受能力界定上限，偏好指愿承担的风险，容忍度指具体目标的允许偏差。",
+        "en": "Capacity is the limit, appetite the risk sought or accepted, and tolerance the allowed variation from a target."
       },
       {
-        "zh": "风险偏好与风险容忍度完全同义，在任何场合都可以互换使用",
-        "en": "Risk appetite and risk tolerance are exact synonyms and interchangeable in all contexts"
+        "zh": "承受能力反映愿意承担多少风险，偏好界定生存上限，容忍度反映目标偏差。",
+        "en": "Capacity expresses willingness, appetite sets the survival limit, and tolerance measures variation from targets."
       },
       {
-        "zh": "组织的风险偏好应当始终高于其风险承受能力以鼓励创新",
-        "en": "Risk appetite should always exceed risk capacity to encourage innovation"
+        "zh": "承受能力反映每项业务的目标偏差，偏好反映目标值，容忍度代表集团最大负担。",
+        "en": "Capacity measures variation by activity, appetite sets the target, and tolerance reflects the group’s maximum exposure."
       },
       {
-        "zh": "风险容忍度仅由内部审计部门单方面设定，董事会只负责设定风险承受能力",
-        "en": "Risk tolerance is set solely by internal audit while the board only sets risk capacity"
+        "zh": "承受能力是可负担上限，偏好是个别指标的容许偏差，容忍度指战略上愿承担的量。",
+        "en": "Capacity is the upper limit, appetite the permitted variance by metric, and tolerance the strategic willingness to take risk."
       }
     ],
     "answer": 0,
     "explanationZh": "三者呈清晰的层级包含关系：风险承受能力（Capacity，能扛多少）决定硬边界；风险偏好（Appetite，想扛多少）处于承受能力之内；风险容忍度（Tolerance，具体指标允许偏多少）将宏观偏好转化为可监控的操作边界。",
     "whyWrongZh": [
       "正确：精准界定了三个核心概念的定义与层级关系。",
-      "错误：两者存在清晰的战略宏观 vs. 目标具体波动的层次差异。",
-      "错误：风险偏好若高于承受能力，一旦发生风险事件将直接危及组织存续。",
-      "错误：内部审计绝不设定风险偏好或容忍度，这是董事会与管理层的职责。"
+      "这把能够承担的上限与愿意承担的程度调转了。",
+      "具体目标的容许偏差是容忍度，能承担的上限才是承受能力。",
+      "偏好描述战略层面愿意承受的风险，容忍度用于具体目标。"
     ],
     "topicId": "1C5"
   },
@@ -6146,29 +6146,29 @@
     "stemEn": "In the risk management cycle, what foundational step must an organization establish BEFORE conducting risk identification and risk assessment?",
     "options": [
       {
-        "zh": "购买全额商业责任保险",
-        "en": "Purchasing comprehensive commercial liability insurance"
+        "zh": "确定每项风险的应对成本",
+        "en": "Estimate the cost of treating each exposure"
       },
       {
-        "zh": "对所有低风险流程执行详细的控制测试",
-        "en": "Performing detailed control testing on all low-risk processes"
+        "zh": "计算每项剩余风险的等级",
+        "en": "Rate each exposure after taking controls into account"
       },
       {
-        "zh": "确立内外部环境背景与清晰的组织/业务目标（Establish Context and Objectives）",
-        "en": "Establishing the internal/external context and clear organizational/business objectives"
+        "zh": "厘清内外环境和业务目标",
+        "en": "Establish the operating context and business objectives"
       },
       {
-        "zh": "向董事会提交年度内部审计质量评估报告",
-        "en": "Submitting the annual QAIP report to the board"
+        "zh": "选择需要转移的主要风险",
+        "en": "Select the material risks to transfer to other parties"
       }
     ],
     "answer": 2,
     "explanationZh": "风险的定义是“不确定性对**目标**的影响”。因此，在识别和评估风险之前，必须先清晰界定组织的战略、运营、报告与合规目标以及所处的内外部环境背景（Context）。",
     "whyWrongZh": [
-      "错误：投保属于风险应对阶段，在评估之后。",
-      "错误：控制测试是后续监控与审计验证步骤。",
+      "先识别和评估相关风险，再比较应对方案的成本。",
+      "判断剩余风险须先明确威胁哪项目标和有哪些措施。",
       "正确：没有明确的目标与背景，就无法判断哪些事件构成风险及其影响程度。",
-      "错误：QAIP 报告与企业风险管理循环的起点无关。"
+      "选择转移属风险应对阶段。"
     ],
     "topicId": "1C5"
   },
@@ -6179,28 +6179,28 @@
     "stemEn": "In its risk assessment, a bank evaluates not only likelihood and financial impact, but also 'risk velocity.' What does high risk velocity indicate?",
     "options": [
       {
-        "zh": "该风险造成的总财务损失金额一定极小",
-        "en": "The total financial loss from the risk is guaranteed to be small"
+        "zh": "企业在事件后能迅速恢复关键业务的运作",
+        "en": "The organization can quickly restore essential operations after the event"
       },
       {
-        "zh": "该风险只能在年末财务结账时才会被管理层察觉",
-        "en": "The risk can only be noticed during year-end financial closing"
+        "zh": "事件会在较短的观察期内高频率地重复出现",
+        "en": "The event recurs frequently during a relatively brief observation period"
       },
       {
-        "zh": "该风险一旦发生，可以通过事后缓慢整改轻松挽回",
-        "en": "Once triggered, the risk can easily be reversed through slow post-event remediation"
+        "zh": "事件产生的影响会在短时间内自行消失",
+        "en": "The impact will subside within a short time even without intervention"
       },
       {
-        "zh": "风险事件从触发到对组织造成重大冲击的时间极短，留给管理层响应的时间窗口非常有限（如社交媒体挤兑或勒索软件攻击）",
-        "en": "The time between a risk event's onset and its severe impact on the organization is very short, leaving little reaction time (e.g., social-media bank run or ransomware)"
+        "zh": "事件发生后很快造成实质影响，响应时间短",
+        "en": "A short interval between the event and material impact limits response time"
       }
     ],
     "answer": 3,
     "explanationZh": "风险速度（Velocity / Speed of Onset）衡量风险事件发生后冲击扩散的快慢。高速度风险（如勒索病毒加密全网、社交媒体舆情引发的流动性挤兑）要求组织提前部署预防性控制和预演好的危机应急预案，而不能依赖缓慢的事后发现。",
     "whyWrongZh": [
-      "错误：风险速度描述时间快慢，不代表损失金额小，反而常伴随巨大损失。",
-      "错误：高速度风险往往在几分钟到几小时内就会爆发显现。",
-      "错误：正因为爆发极快，事后缓慢整改往往为时已晚。",
+      "恢复速度描述韧性及复原，风险速度看触发到冲击的时间。",
+      "频率描述重复发生次数，不是冲击出现的快慢。",
+      "风险迅速造成冲击也可能持续很久。",
       "正确：准确阐述了风险速度的含义及其对预警与应急响应的紧迫要求。"
     ],
     "topicId": "1C5"
@@ -6208,33 +6208,33 @@
   {
     "id": "1C5-09",
     "difficulty": 2,
-    "stemZh": "为了在风险演变至失控之前提前预警，管理层建立了多项监控指标。下列哪项最属于前瞻性的**关键风险指标（KRI）**，而非滞后性的关键绩效指标（KPI）？",
-    "stemEn": "To provide early warning before risks exceed tolerance, management monitors several metrics. Which is best classified as a forward-looking Key Risk Indicator (KRI) rather than a lagging Key Performance Indicator (KPI)?",
+    "stemZh": "管理层希望在网络入侵造成损失前获得预警。下列哪项指标最适合用作这项风险的前瞻性关键风险指标？",
+    "stemEn": "Management wants early warning before a network intrusion results in losses. Which metric is the BEST leading key risk indicator for this purpose?",
     "options": [
       {
-        "zh": "核心网络安全岗位的季度离职率飙升及高危未打补丁服务器数量持续上升",
-        "en": "A sharp rise in quarterly turnover among core cybersecurity staff and a growing backlog of unpatched critical servers"
+        "zh": "逾期未修复高风险漏洞的服务器占比",
+        "en": "Proportion of servers overdue for remediation of high-risk vulnerabilities"
       },
       {
-        "zh": "上一会计年度的净利润增长率",
-        "en": "Net profit growth rate for the prior fiscal year"
+        "zh": "上季因已确认网络事故而作出的赔偿总额",
+        "en": "Total compensation paid for confirmed security incidents last quarter"
       },
       {
-        "zh": "过去十二个月已实际发生并赔付的客户诉讼总金额",
-        "en": "Total customer litigation settlements actually paid over the past 12 months"
+        "zh": "过去十二个月入侵事件导致的停机总时数",
+        "en": "Total downtime attributable to intrusions in the previous twelve months"
       },
       {
-        "zh": "上季度已完成的销售订单总金额",
-        "en": "Total completed sales order revenue for the last quarter"
+        "zh": "上月安全服务台已处理的查询数量",
+        "en": "Total number of inquiries resolved by the security help desk last month"
       }
     ],
     "answer": 0,
-    "explanationZh": "KRI（Key Risk Indicator）重在捕捉风险暴露正在恶化的**领先信号（Leading Indicators）**，在事故真正发生前拉响警报。核心安全人员流失加未打补丁服务器积压，直接预示未来网络入侵风险急剧升高。",
+    "explanationZh": "高风险漏洞久未修复，说明未来受攻击的暴露面可能在扩大。其他选项反映已发生事件或以往工作量。指标的前瞻性取决于它所要预警的风险。",
     "whyWrongZh": [
-      "正确：提前预警潜在网络安全事故风险攀升，属于典型的领先型 KRI。",
-      "错误：上年度净利润增长率属于衡量历史经营成果的滞后性 KPI。",
-      "错误：过去一年已赔付的诉讼总额是已实现的历史损失统计（滞后指标）。",
-      "错误：上季度销售额属于绩效成果指标（KPI）。"
+      "高风险漏洞久未修复，说明未来受攻击的暴露面可能在扩大。其他选项反映已发生事件或以往工作量。指标的前瞻性取决于它所要预警的风险。",
+      "已支付赔偿是损失发生以后的结果。",
+      "已发生停机是后果数据，作为提前预警较弱。",
+      "查询量反映工作量，未必显示关键资产还有多少未处理的风险。"
     ],
     "topicId": "1C5"
   },
@@ -6249,8 +6249,8 @@
         "en": "Avoidance"
       },
       {
-        "zh": "风险降低/缓解（Reduction / Mitigation）",
-        "en": "Reduction / Mitigation"
+        "zh": "风险降低（Reduction）",
+        "en": "Reduction"
       },
       {
         "zh": "风险接受（Acceptance）",
@@ -6286,12 +6286,12 @@
         "en": "Governance and culture, strategy and objective-setting, performance, review and revision, and information, communication, and reporting"
       },
       {
-        "zh": "计划、执行、检查、处理、报告",
-        "en": "Plan, do, check, act, and report"
+        "zh": "治理与文化、事件识别、风险评估、风险应对、控制活动",
+        "en": "Governance and culture, event identification, risk assessment, risk response, and control activities"
       },
       {
-        "zh": "原则、框架、流程、政策、审计",
-        "en": "Principles, framework, process, policies, and audit"
+        "zh": "风险偏好、目标设定、风险识别与评价、持续监督、信息与沟通",
+        "en": "Risk appetite, objective-setting, risk identification and assessment, ongoing monitoring, information and communication"
       }
     ],
     "answer": 1,
@@ -6299,8 +6299,8 @@
     "whyWrongZh": [
       "错误：这是 COSO 2013《内部控制——整合框架》的五大要素（17 项原则），而非 COSO ERM 2017。",
       "正确：完整准确列出 COSO ERM 2017 的五大要素。",
-      "错误：这是戴明环（PDCA）质量管理循环，不是 COSO ERM 框架。",
-      "错误：原则、框架、流程是 ISO 31000 的三大组成部分。"
+      "把部分早期框架要素与 2017 版名称混合在一起，未列战略和绩效。",
+      "这些都是相关概念，风险偏好与识别等属于具体原则或活动，并非五个要素的正式划分。"
     ],
     "topicId": "1C6"
   },
@@ -6319,8 +6319,8 @@
         "en": "ISO 31000 applies only to listed financial institutions and not to public-sector entities"
       },
       {
-        "zh": "ISO 31000 以价值创造和保护为核心目的，以“领导力与承诺”为框架中心，提供通用指南但不用于认证",
-        "en": "ISO 31000 centers on value creation and protection with leadership and commitment at the core of its framework, serving as guidance rather than for certification"
+        "zh": "它以创造和保护价值为目的，框架核心为领导力及承诺，属于非认证用途的通用指南。",
+        "en": "It offers guidance for creating and protecting value, with leadership and commitment central to its framework."
       },
       {
         "zh": "ISO 31000 要求所有企业采用完全一致的量化风险矩阵，严禁根据企业特点定制",
@@ -6344,28 +6344,28 @@
     "stemEn": "Three divisions of a conglomerate each judge that sourcing key parts from Vendor A stays within their own tolerances. Aggregated across the enterprise, however, a shutdown at Vendor A would halt 70% of total revenue—far exceeding group appetite. This best illustrates the value of which COSO ERM 2017 concept?",
     "options": [
       {
-        "zh": "部门孤岛化管理（Siloed Risk Management）",
-        "en": "Siloed risk management"
+        "zh": "分析业务环境",
+        "en": "Analyzes business context"
       },
       {
-        "zh": "风险规避原则（Risk Avoidance）",
-        "en": "Risk avoidance"
+        "zh": "确定风险偏好",
+        "en": "Defines risk appetite"
       },
       {
-        "zh": "职责分离（Segregation of Duties）",
-        "en": "Segregation of duties"
+        "zh": "评估替代战略",
+        "en": "Evaluates alternative strategies"
       },
       {
-        "zh": "形成全企业风险组合视图（Developing a Portfolio View of Risk）",
-        "en": "Developing an entity-wide portfolio view of risk"
+        "zh": "建立风险组合视图",
+        "en": "Develops a portfolio view"
       }
     ],
     "answer": 3,
     "explanationZh": "COSO ERM 2017“绩效”要素中强调形成**全企业组合视图（Portfolio View）**，以识别跨部门、跨条线叠加累积的集中度风险（Concentration Risk），避免局部看似安全但整体失控。",
     "whyWrongZh": [
-      "错误：各事业部各自为战正是“孤岛化管理”导致该集中度风险被忽视的根源。",
-      "错误：题干强调的是跨部门聚合识别集中度风险，而非直接退出业务。",
-      "错误：职责分离用于防范内部单人舞弊，与跨事业部供应链集中风险无关。",
+      "业务环境提供背景，题干关键是将多个业务单位的共同暴露合并来看。",
+      "集团已有风险偏好，问题出在各单位的风险合起来才超过界限。",
+      "未出现不同经营战略的比较，重点在汇总风险。",
       "正确：全企业风险组合视图正是为了捕捉跨部门叠加效应和整体风险偏好冲突。"
     ],
     "topicId": "1C6"
@@ -6377,29 +6377,29 @@
     "stemEn": "While evaluating ERM effectiveness, an internal auditor notes that although an attractive annual risk heat map is produced, management never consults it when setting strategy, capital budgets, or performance targets. What key deficiency does this indicate?",
     "options": [
       {
-        "zh": "风险管理流于形式，未能与组织战略制定、资源配置及日常决策深度整合",
-        "en": "Risk management is a compliance exercise not genuinely integrated into strategy setting, resource allocation, and decision-making"
+        "zh": "风险评估没有融入战略、预算和绩效决策",
+        "en": "Risk assessments are disconnected from strategy and budgeting"
       },
       {
-        "zh": "风险热力图使用了错误的颜色编码",
-        "en": "The risk heat map used improper color coding"
+        "zh": "风险没有按发生可能性及财务影响评分",
+        "en": "Risks were not scored for likelihood and financial impact"
       },
       {
-        "zh": "公司缺少足够数量的外部保险单",
-        "en": "The company lacks sufficient external insurance policies"
+        "zh": "风险登记册中没有列明各项风险的责任人",
+        "en": "The register does not identify each risk’s owner"
       },
       {
-        "zh": "内部审计部门没有亲自代替管理层编制风险热力图",
-        "en": "Internal audit failed to prepare the risk heat map on management's behalf"
+        "zh": "各事业部在评价风险时采用了不同的划分标准",
+        "en": "Business units apply different rating criteria"
       }
     ],
     "answer": 0,
     "explanationZh": "无论 COSO ERM 2017 还是 ISO 31000，都把“与战略和日常决策整合（Integration）”视为 ERM 有效性的试金石。脱离战略与预算的年度风险表只是走过场的纸面工程。",
     "whyWrongZh": [
       "正确：精准指出了孤立的“填表式风控”未与战略和决策融合的本质缺陷。",
-      "错误：热力图颜色属于呈现形式，不是流程失效的根本原因。",
-      "错误：题干未涉及投保不足问题。",
-      "错误：编制和维护企业风险评估是管理层职责，不应由内部审计代劳。"
+      "题干没有提供热力图评分方法，不能下结论。",
+      "未说明登记册遗漏了责任人，已知事实是决策时没有使用风险资料。",
+      "未发现跨部门口径不一致的证据。"
     ],
     "topicId": "1C6"
   },
@@ -6410,29 +6410,29 @@
     "stemEn": "A fast-growing company has no formal ERM process yet (risk-naive maturity). When developing the annual internal audit plan, what is the CAE's most appropriate approach?",
     "options": [
       {
-        "zh": "暂缓开展任何内部审计工作，直到管理层建成成熟的 ERM 体系",
-        "en": "Suspend all internal audit work until management establishes a mature ERM system"
+        "zh": "以高管提名的项目暂代风险评估，等正式风险登记册完成后再调整年度审计计划",
+        "en": "Use executives’ nominations for now and reassess the plan once a formal corporate risk register exists"
       },
       {
-        "zh": "由内部审计职能独立开展自身的风险评估以支撑风险导向审计计划，同时向管理层和董事会建议并可提供建立 ERM 框架的咨询支持",
-        "en": "Conduct internal audit's own independent risk assessment to drive the risk-based audit plan, while recommending ERM adoption and offering advisory support to management"
+        "zh": "听取董事会与高管意见，独立评估风险编制计划，并可就建立风险框架提供咨询",
+        "en": "Assess risk with board and senior management input to plan audits, and offer advice on ERM"
       },
       {
-        "zh": "由内部审计部门直接接管公司全部风险应对决策和风险所有权",
-        "en": "Have internal audit assume full ownership of risk responses and risk management accountability"
+        "zh": "先替各业务主管完成风险决策和例外审批，再用已批准的结果安排重点审计工作",
+        "en": "Make risk and exception decisions for business owners, then plan audits using the approved results"
       },
       {
-        "zh": "完全按照部门字母顺序轮流开展审计，无需考虑风险高低",
-        "en": "Audit departments in alphabetical rotation without considering risk levels"
+        "zh": "按各部门历年审计间隔安排轮审，待风险管理成熟后才正式引入风险评估",
+        "en": "Use time since the last audit to rotate coverage, introducing risk assessment once ERM matures"
       }
     ],
     "answer": 1,
     "explanationZh": "当管理层缺乏成熟的风险评估时，内部审计师绝不能停摆或放弃风险导向，而必须独立进行风险评估（结合管理层与董事会访谈）来编制审计计划（Standard 9.4），并可在不越界承担管理责任的前提下通过咨询助力 ERM 建设。",
     "whyWrongZh": [
-      "错误：不能因 ERM 不成熟就放弃审计监督，反而此时更需要内部审计揭示重大风险。",
+      "高管意见是输入资料，不能替代内审为编制计划而作的风险评估。",
       "正确：独立开展风险评估支撑审计计划 + 合法咨询推动 ERM 建设，是成熟度低时的最佳策略。",
-      "错误：接管风险决策与所有权会严重损害内部审计独立性。",
-      "错误：按字母顺序审计违背基于风险的审计计划要求（Standard 9.4）。"
+      "内审可提供咨询，替业务作出风险决策会造成自我复核。",
+      "轮审可协助考虑覆盖面，不能替代对当前重大风险的判断。"
     ],
     "topicId": "1C6"
   },
@@ -6443,29 +6443,29 @@
     "stemEn": "What is one of the primary benefits of adopting a recognized risk management framework (such as COSO ERM or ISO 31000) across an organization?",
     "options": [
       {
-        "zh": "彻底消除企业经营过程中面临的所有不确定性和财务损失",
-        "en": "Completely eliminating all business uncertainty and financial losses"
+        "zh": "为各类风险指定同一量化公式，避免定性判断的差异",
+        "en": "One formula for all exposures removes the need for judgment"
       },
       {
-        "zh": "免除董事会对战略和风险管理的治理监督责任",
-        "en": "Relieving the board of its governance oversight responsibilities"
+        "zh": "将风险监督责任集中于风险管理部，以简化董事会流程",
+        "en": "Risk oversight moves from the board to the risk function"
       },
       {
-        "zh": "建立全组织通用的风险语言与一致的评估标准，提升跨部门沟通效率及董事会决策质量",
-        "en": "Establishing a common risk language and consistent evaluation criteria across the organization, improving communication and board decision-making"
+        "zh": "建立共同语言和评价标准，方便跨部门比较风险和决策",
+        "en": "Common terms and criteria support risk comparison and decisions"
       },
       {
-        "zh": "替代组织的所有内部控制活动与合规检查",
-        "en": "Replacing all internal control activities and compliance reviews"
+        "zh": "以全集团统一的风险登记册取代各业务现有控制测试",
+        "en": "A central register replaces process-level control testing"
       }
     ],
     "answer": 2,
     "explanationZh": "采用公认框架的最大实用价值在于统一全企业的风险术语、分类和打分标准（Common Risk Language），使不同业务线和董事会能在同一尺度上讨论、汇总并排序风险。",
     "whyWrongZh": [
-      "错误：任何框架都只能提供合理保证，无法消除所有不确定性。",
-      "错误：框架强化而非免除董事会的风险监督职责。",
+      "统一框架可兼用定量与定性方法，判断仍有必要。",
+      "董事会依然承担风险监督责任。",
       "正确：通用语言、一致标准和提升决策透明度是采用风险管理框架的核心益处。",
-      "错误：ERM 涵盖并依托内部控制，绝不替代具体控制活动。"
+      "风险登记册记录风险，不能证明控制运行成效。"
     ],
     "topicId": "1C6"
   },
@@ -6488,17 +6488,17 @@
         "en": "Whether appropriate risk responses align risks with the organization's risk appetite"
       },
       {
-        "zh": "是否将所有业务风险的剩余风险均降至绝对零水平",
-        "en": "Whether residual risk for every business activity has been reduced to absolute zero"
+        "zh": "各部门是否统一采用同一套风险量化模型",
+        "en": "Whether every unit uses the same quantitative risk model"
       }
     ],
     "answer": 3,
-    "explanationZh": "风险管理的目标是将剩余风险控制在组织的**风险偏好**之内并在风险与收益之间取得平衡，而非将所有风险降至不可能实现的“绝对零水平”。",
+    "explanationZh": "有效管理风险需要可比较、合适的评价方法。不同业务可用不同模型，再映射到集团共同标准。统一模型并非必要条件。",
     "whyWrongZh": [
       "错误：目标与使命对齐是评估 ERM 有效性的核心要素之一。",
       "错误：识别与评估重大风险是核心要素之一。",
       "错误：应对策略与风险偏好对齐是核心要素之一。",
-      "正确：追求绝对零风险既不现实也不符合成本效益和价值创造原则，不属于评估标准。"
+      "有效管理风险需要可比较、合适的评价方法。不同业务可用不同模型，再映射到集团共同标准。统一模型并非必要条件。"
     ],
     "topicId": "1C6"
   },
@@ -6538,33 +6538,33 @@
   {
     "id": "1C6-09",
     "difficulty": 3,
-    "stemZh": "在评估一家跨国制药企业的 ERM 流程时，内部审计师发现各海外子公司每年仅以“高/中/低”主观定性打分，且对“高影响”缺乏统一金额门槛（德国子公司把 500 万欧元定为高影响，巴西子公司把 5 万美元定为高影响）。这最直接削弱了 ERM 的哪项功能？",
-    "stemEn": "When reviewing a multinational pharma firm's ERM process, an auditor finds subsidiaries score risks as High/Medium/Low without standard thresholds (Germany defines 'High' as >€5M, Brazil as >$50K). Which ERM capability is most directly undermined?",
+    "stemZh": "两家子公司按自身规模采用不同的「高影响」门槛，一家为 500 万欧元，另一家为 5 万美元。总部只汇集高、中、低标签，既没有金额也没有换算规则。这最直接削弱哪项功能？",
+    "stemEn": "One subsidiary defines high impact as €5 million, another as US$50,000. Head office collects only high, medium or low labels, without amounts or a conversion scale. Which function suffers MOST directly?",
     "options": [
       {
-        "zh": "员工日常考勤与薪酬核算的准确性",
-        "en": "Accuracy of employee attendance and payroll calculations"
+        "zh": "由子公司决定本地的风险应对责任人",
+        "en": "Assigning responsibility for local risk responses"
       },
       {
-        "zh": "集团层面跨子公司汇总比较风险、形成全企业组合视图并合理排序资源的能力",
-        "en": "Group-level ability to aggregate, compare, and prioritize risks in an enterprise portfolio view to allocate resources appropriately"
+        "zh": "在集团层面比较和汇总风险并安排资源",
+        "en": "Comparing risks and prioritizing resources across the group"
       },
       {
-        "zh": "外部审计师出具标准无保留意见财务报告的资格",
-        "en": "External auditors' qualification to issue an unmodified financial opinion"
+        "zh": "追踪个别子公司本地风险随时间的变化",
+        "en": "Monitoring changes within one subsidiary over time"
       },
       {
-        "zh": "公司使用加密技术保护研发专利数据的能力",
-        "en": "The company's ability to encrypt R&D patent data"
+        "zh": "识别子公司在当地须遵守的法定要求",
+        "en": "Identifying statutory requirements in each jurisdiction"
       }
     ],
     "answer": 1,
-    "explanationZh": "缺乏统一的风险评价标准和量化门槛，会导致“苹果与橘子混在一起”，集团总部无法将各子公司上报的“高风险”准确汇总排序，严重扭曲全企业组合视图和资源投放决策。",
+    "explanationZh": "本地门槛可以有差异。缺少金额及统一换算规则时，相同评级可能代表完全不同的集团风险，故难以汇总排序。",
     "whyWrongZh": [
-      "错误：与考勤薪酬核算无直接关联。",
-      "正确：评价尺度不统一直接破坏了跨单位汇总、对比与全企业优先级排序能力。",
-      "错误：不直接决定外部审计师的执业资格。",
-      "错误：与数据加密保护无关。"
+      "同一部门仍可确定风险责任人，主要困难出现在集团横向比较。",
+      "本地门槛可以有差异。缺少金额及统一换算规则时，相同评级可能代表完全不同的集团风险，故难以汇总排序。",
+      "只要当地口径稳定，该单位仍可进行纵向比较。",
+      "法定义务由适用法规决定，与财务影响如何分级不同。"
     ],
     "topicId": "1C6"
   },
@@ -6579,25 +6579,25 @@
         "en": "Removing the role of board governance and organizational culture from risk management"
       },
       {
-        "zh": "将风险管理仅限定于财务报告合规领域",
-        "en": "Restricting risk management exclusively to financial reporting compliance"
+        "zh": "将风险管理的主要任务改为核实财务报告控制是否达到统一监管要求",
+        "en": "It makes financial reporting control compliance the primary task of enterprise risk management"
       },
       {
-        "zh": "更加突出风险管理与“战略制定和绩效提升”的深度整合，并从关注防损失扩展至强调创造、保持和实现价值",
-        "en": "Highlighting deeper integration of risk management with strategy setting and performance, expanding focus from preventing loss to creating, preserving, and realizing value"
+        "zh": "更强调将风险融入战略选择和绩效管理，以支持价值创造、保持和实现",
+        "en": "It integrates risk with strategy and performance to create, preserve and realize value"
       },
       {
-        "zh": "规定每个企业必须设立不少于 50 人的专职风险委员会",
-        "en": "Mandating that every company establish a dedicated risk committee of at least 50 staff"
+        "zh": "将风险管理职能与内部审计职能合并，以统一收集资料并决定风险应对方案",
+        "en": "It combines the risk function and internal audit to centralize information and select responses"
       }
     ],
     "answer": 2,
     "explanationZh": "2017 版 COSO ERM 标题即为《与战略和绩效整合》，打破了过去“先定好战略、事后再管风险”的割裂做法，强调在制定战略时就评估风险如何影响战略选择本身，服务于价值创造、保持与实现。",
     "whyWrongZh": [
       "错误：2017 版反而将“治理与文化”提升为第一大核心要素。",
-      "错误：COSO ERM 覆盖全企业战略与运营，远超财务报告合规。",
+      "企业风险管理涵盖战略、业务目标和绩效，范围更广。",
       "正确：与战略和绩效整合、聚焦价值创造是 2017 版最核心的升级。",
-      "错误：COSO 属于原则导向框架，从未强制规定固定人数。"
+      "2017 版重视整合入业务决策，未规定合并风险管理与内审。"
     ],
     "topicId": "1C6"
   },
@@ -6682,8 +6682,8 @@
         "en": "Backup restoration, vulnerability patching, business continuity plan"
       },
       {
-        "zh": "月度银行存款余额调节表、年末存货实地盘点、预算与实际差异分析报告",
-        "en": "Monthly bank reconciliations, physical inventory counts, and budget-to-actual variance reports"
+        "zh": "每月银行对账、年末存货实盘与预算差异分析",
+        "en": "Monthly bank reconciliations, stock counts and budget variance analysis"
       },
       {
         "zh": "员工道德准则、标准操作规程（SOP）、新员工入职培训",
@@ -6740,29 +6740,29 @@
     "stemEn": "Compared with manual controls, what is a key advantage of automated application controls, and what does their ongoing effectiveness heavily depend upon?",
     "options": [
       {
-        "zh": "对海量同类交易执行高度一致且不易受人为疲劳影响；高度依赖有效的 IT 一般控制（如程序变更管理与访问控制）",
-        "en": "Consistent execution across high-volume transactions without human fatigue; heavily dependent on effective IT general controls (such as change management and access controls)"
+        "zh": "大量同类交易处理一致，但依赖有效的访问权限及程序变更控制",
+        "en": "Consistent high-volume processing supported by effective access and program change controls"
       },
       {
-        "zh": "最擅长处理高度主观、非常规的复杂会计估计；完全无需任何 IT 治理支持",
-        "en": "Best suited for highly judgmental, non-routine accounting estimates; requires no IT governance support"
+        "zh": "能自行处理需专业判断的估值，只要输入已获审批便可确保结果可靠",
+        "en": "Complex estimates requiring judgment are reliable once users approve the data entered"
       },
       {
-        "zh": "一旦开发上线就永远不会失效，因此内部审计只需在第一年测试一次",
-        "en": "Once deployed they can never fail, so internal audit only needs to test them in year one"
+        "zh": "同一版本可反复运行，只需追踪版本编号就能确认每次配置是否有效",
+        "en": "Repeatable execution means a version log alone confirms the configuration remains effective"
       },
       {
-        "zh": "能够彻底防止高级管理层串通凌驾于系统之外的线下舞弊",
-        "en": "Completely prevents senior management collusion occurring outside the system"
+        "zh": "系统会强制执行审批，故只需依赖处理成功率便可识别线下串通",
+        "en": "Enforced approvals allow processing success rates to identify collusion outside the system"
       }
     ],
     "answer": 0,
     "explanationZh": "自动化应用控制处理大批量标准化交易时一致性极高、效率出众；但是一旦程序代码被未授权修改或权限管理失控，错误就会以 100% 比例系统性复制，因此高度依赖 IT 一般控制（ITGCs）。",
     "whyWrongZh": [
       "正确：精准概括了自动化控制的核心优势与对 ITGC 的依赖性。",
-      "错误：复杂主观判断和非常规交易反而是手工控制更擅长的场景。",
-      "错误：若程序变更或接口配置改动导致逻辑破坏，自动控制也会失效。",
-      "错误：管理层线下串通或绕过系统审批无法仅靠系统应用控制杜绝。"
+      "批准输入遗漏模型、假设及判断风险，自动化较适合规则清晰的交易。",
+      "配置可在版本不变时改变，须验证相关权限、参数及变更。",
+      "系统以外的安排未必会产生可见的系统例外。"
     ],
     "topicId": "1C7"
   },
@@ -6777,8 +6777,8 @@
         "en": "Dual-authorization wire release passwords enforced in the ERP system"
       },
       {
-        "zh": "管理层以身作则营造的诚信文化、开放沟通氛围及员工对合规价值观的认同",
-        "en": "An ethical culture modeled by leadership, open communication climate, and shared integrity values"
+        "zh": "管理层以身作则建立的诚信和开放文化",
+        "en": "A culture of integrity and open communication modeled by leaders"
       },
       {
         "zh": "财务部每月编制的应收账款账龄调节表",
@@ -6802,20 +6802,20 @@
   {
     "id": "1C7-07",
     "difficulty": 3,
-    "stemZh": "某公司发现销售人员频繁在 ERP 系统中手工给予客户超额折扣（超出公司规定上限 15%），导致毛利率严重下滑。内部审计师应向管理层优先推荐哪项最具针对性与成本效益的控制？",
-    "stemEn": "A company discovers sales reps frequently grant manual customer discounts exceeding the 15% policy cap in the ERP system, eroding gross margins. Which control should internal audit recommend FIRST as most effective and cost-efficient?",
+    "stemZh": "销售人员经常在系统手动输入高于 15% 的折扣，影响毛利。政策规定超过 15% 必须事先获销售总监批准，现有系统可直接配置审批。哪项控制最能以合理成本减少违规？",
+    "stemEn": "Frequent manual discounts over 15% are eroding margins. Policy requires prior director approval above 15%, and the existing system supports configurable approvals. Which control is MOST cost-effective?",
     "options": [
       {
-        "zh": "要求内部审计师每月抽查 5 笔销售订单并写审计报告",
-        "en": "Having internal audit sample 5 sales orders monthly and issue reports"
+        "zh": "财务部每日汇总超过 15% 的订单，交总监于下一工作日补批",
+        "en": "Send a daily list of orders above 15% to the director for approval the next day"
       },
       {
-        "zh": "禁止销售部门使用 ERP 系统，全部改为手工纸质开单",
-        "en": "Banning the ERP system for sales and reverting to manual paper invoices"
+        "zh": "系统弹出提示要求销售员再次确认折扣，并输入提供折扣的原因",
+        "en": "Prompt sales staff to reconfirm the discount and record a business reason"
       },
       {
-        "zh": "在 ERP 系统中配置自动限额控制：超过 15% 的折扣自动阻断并触发销售总监线上审批，同时定期生成超额折扣异常报告复核",
-        "en": "Configuring an automated ERP limit that blocks discounts above 15% pending sales director online approval, paired with periodic exception reports"
+        "zh": "由系统在折扣超过 15% 时暂停订单，获总监批准才放行",
+        "en": "Hold orders above 15% in the system until the director approves"
       },
       {
         "zh": "每季度末才由财务部统计一次全公司平均折扣率",
@@ -6823,11 +6823,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "利用现有 ERP 配置自动阈值阻断加线上升级审批，属于低成本高一致性的自动化**预防性控制**，再配合异常报告（发现性控制），既堵住根因漏洞又避免过度增加人工负担。",
+    "explanationZh": "以现有功能在交易前拦截超额折扣，使未经授权的订单无法生效。可再用异常报告监控获批例外。",
     "whyWrongZh": [
-      "错误：内部审计不应承担日常业务监控控制（损害独立性），且每月抽 5 笔覆盖极低。",
-      "错误：退回纸质开单大幅降低效率并增加人为错误，属于本末倒置。",
-      "正确：系统自动预防 + 异常报告发现，直击根因且极具成本效益。",
+      "次日补批可能发现问题，但当日已成交，亦不符合事前批准要求。",
+      "同一销售员确认不能代替政策规定的总监授权。",
+      "以现有功能在交易前拦截超额折扣，使未经授权的订单无法生效。可再用异常报告监控获批例外。",
       "错误：季度末汇总平均数滞后太久，且平均数容易掩盖个别大额违规折扣。"
     ],
     "topicId": "1C7"
@@ -6851,8 +6851,8 @@
         "en": "Absence of entity-level soft controls"
       },
       {
-        "zh": "控制过度（Over-controlling），控制成本与效率损耗远远超过其所防范的潜在风险",
-        "en": "Over-controlling, where control costs and operational friction far exceed the risk being mitigated"
+        "zh": "控制成本与风险不相称",
+        "en": "Controls disproportionate to risk"
       }
     ],
     "answer": 3,
@@ -6905,16 +6905,16 @@
     "stemEn": "Why do organizations typically pair detective controls with preventive controls in high-risk processes (such as wire transfers) rather than relying solely on preventive controls?",
     "options": [
       {
-        "zh": "因为预防性控制完全不起作用，只能靠发现性控制",
-        "en": "Because preventive controls do not work at all"
+        "zh": "发现性控制能独立纠正每笔差错，因而无需后续跟进",
+        "en": "Detective checks correct every error without further action"
       },
       {
-        "zh": "因为预防性控制可能因配置错误、人为失误、串通或管理层凌驾而失效，发现性控制能够提供独立验证并及时暴露漏网异常",
-        "en": "Because preventive controls can fail due to misconfiguration, human error, collusion, or override, and detective controls verify effectiveness and catch anomalies that slip through"
+        "zh": "预防措施可能被绕过，发现性控制能揭示遗漏的异常",
+        "en": "Detective checks can reveal exceptions that bypass initial safeguards"
       },
       {
-        "zh": "因为发现性控制总比预防性控制更便宜",
-        "en": "Because detective controls are always cheaper than preventive controls"
+        "zh": "发现性控制的执行成本通常固定，能抵销预防性控制的成本",
+        "en": "Fixed detection costs offset variable prevention costs"
       },
       {
         "zh": "因为 COSO 框架禁止在任何流程中单独使用预防性控制",
@@ -6924,9 +6924,9 @@
     "answer": 1,
     "explanationZh": "没有任何单一预防性控制是万无一失的（纵深防御原则 Defense in Depth）。配对发现性控制（如独立银行余额调节表、大额电汇次日异常日志复核）既能检验预防性控制是否持续有效，也能尽早拦截漏网之鱼。",
     "whyWrongZh": [
-      "错误：预防性控制通常是成本效益最高的防线，并非不起作用。",
+      "发现、调查和改正是不同步骤，揭示异常不等于已纠正。",
       "正确：清晰说明了纵深防御和独立验证预防控制有效性的核心逻辑。",
-      "错误：预防性控制往往在事前拦截损失，综合成本通常低于事后纠错和损失追讨。",
+      "两类控制结合重在覆盖残余风险，成本结构并无这项固定关系。",
       "错误：COSO 不作机械禁止，而是基于风险大小决定控制组合。"
     ],
     "topicId": "1C7"
@@ -6942,16 +6942,16 @@
         "en": "Test a sample of 100 payments to verify whether the buyer consistently followed the designed approval process"
       },
       {
-        "zh": "直接记录该关键控制存在设计缺陷（Design Deficiency），无需对该有缺陷的控制执行运行有效性抽样，转而评估实际风险影响（如排查异常付款）并提出控制设计改进建议",
-        "en": "Document a control design deficiency without wasting effort testing operating effectiveness of a flawed control, assess actual risk exposure (e.g., screen for unauthorized payments), and recommend design remediation"
+        "zh": "记录职责分离设计缺陷，检查潜在异常付款并评估影响",
+        "en": "Document the design gap and assess the exposure by examining unusual payments"
       },
       {
-        "zh": "由于系统运行顺畅未报错，得出内部控制设计有效的结论",
-        "en": "Conclude controls are well designed because the system ran without technical errors"
+        "zh": "查核系统有否产生错误讯息，若无则将权限设计列为有效",
+        "en": "Check system error logs and conclude that the permissions work if no errors appear"
       },
       {
-        "zh": "直接登录 ERP 系统修改所有采购员的用户角色权限",
-        "en": "Log directly into the ERP system to reconfigure buyers' user roles"
+        "zh": "先请采购主管重新批准现有角色表，将已签署的角色表作为关闭依据",
+        "en": "Obtain approval of the existing role matrix and use it to close the issue"
       }
     ],
     "answer": 1,
@@ -6959,8 +6959,8 @@
     "whyWrongZh": [
       "错误：对已经确认设计失效的控制抽样测试运行有效性纯属浪费审计资源。",
       "正确：先判定设计缺陷、评估实际风险敞口并提出改进建议，完全符合审计逻辑。",
-      "错误：系统无报错不等于控制设计合理。",
-      "错误：直接修改生产系统权限属于管理职责，严重损害独立性。"
+      "系统可以按原有配置正常运行，即使权限组合本身有缺陷。",
+      "批准既有冲突没有改变权限组合，亦未提供补偿性复核。"
     ],
     "topicId": "1C8"
   },
@@ -6971,29 +6971,29 @@
     "stemEn": "Under the COSO Internal Control—Integrated Framework (2013), what is required to conclude that an organization's system of internal control is 'effective'?",
     "options": [
       {
-        "zh": "只要控制环境和控制活动两项要素有效即可",
-        "en": "Only control environment and control activities need to be effective"
+        "zh": "对高风险交易的控制有效，控制环境及控制活动均运作良好",
+        "en": "Key transactions are controlled, with an effective control environment and functioning control activities"
       },
       {
-        "zh": "只要书面制度齐全（存在 Present），无需验证实际是否持续运行",
-        "en": "Having written policies present is sufficient without confirming ongoing functioning"
+        "zh": "五个要素均载于政策，管理层已指定负责人定期更新控制清单",
+        "en": "All five components are covered by policy and management has assigned owners to update the control inventory"
       },
       {
-        "zh": "全部五大要素及十七项相关原则均“存在（Present）”且“有效运行（Functioning）”，并且五大要素以整合方式协同运作",
-        "en": "All five components and 17 relevant principles are present and functioning, and the five components operate together in an integrated manner"
+        "zh": "五个要素及相关原则均存在并运行，且各要素共同发挥作用",
+        "en": "The five components and relevant principles are present and functioning, with the components operating together."
       },
       {
-        "zh": "只要上一年度未发生金额超过 100 万美元的财务舞弊案件即可",
-        "en": "No financial fraud exceeding $1 million occurred in the prior year"
+        "zh": "五个要素分别有合格测试结果，即使要素之间未能协同运作",
+        "en": "Each component passes an individual test, even if the components do not operate together"
       }
     ],
     "answer": 2,
-    "explanationZh": "COSO 2013 明确规定了有效内控体系的三重要求：全部 5 要素与 17 项相关原则同时“存在（Present）”且“运行（Functioning）”，且 5 要素协同整合运作（Operating Together），不存在重大缺陷。",
+    "explanationZh": "COSO 2013 有五个要素和十七项原则。评价有效性要看各要素和相关原则是否存在并运行，五要素是否协同发挥作用。有重大缺陷就不能认定相关目标的内控有效。",
     "whyWrongZh": [
-      "错误：五大要素缺一不可，不能只靠其中两项。",
-      "错误：只“存在”而不“运行”属于纸面内控，不能认定有效。",
-      "正确：精准对应 COSO 2013 对内控体系有效性的官方认定标准。",
-      "错误：未发现大额舞弊不代表内控设计或运行有效。"
+      "风险评估、信息与沟通、监督活动同样重要，不能只评价两个要素。",
+      "有制度和责任人不等于实际运行有效。",
+      "COSO 2013 有五个要素和十七项原则。评价有效性要看各要素和相关原则是否存在并运行，五要素是否协同发挥作用。有重大缺陷就不能认定相关目标的内控有效。",
+      "五个要素要整合运作，逐项合格并不足够。"
     ],
     "topicId": "1C8"
   },
@@ -7049,8 +7049,8 @@
         "en": "Preventive transaction controls"
       },
       {
-        "zh": "外部监管强制处罚（External Regulatory Enforcement）",
-        "en": "External regulatory enforcement"
+        "zh": "管理层自我评价（Management Self-Assessment）",
+        "en": "Management self-assessment"
       }
     ],
     "answer": 0,
@@ -7059,7 +7059,7 @@
       "正确：内部审计定期独立开展的评估正是“独立评价（Separate Evaluations）”的典型形式。",
       "错误：持续评价是由一线/二线管理层嵌入日常运营自动或持续执行的。",
       "错误：内部审计监督不属于日常交易预防性控制。",
-      "错误：内部审计是组织内部第三道线，不是外部监管处罚。"
+      "内部审计可执行独立评价，执行者并非负责该控制的管理层。"
     ],
     "topicId": "1C8"
   },
@@ -7070,29 +7070,29 @@
     "stemEn": "To test the operating effectiveness of a well-designed manager approval control over large purchases, which audit procedure provides the most reliable evidence?",
     "options": [
       {
-        "zh": "仅阅读采购部门最新的书面《采购审批制度手册》",
-        "en": "Reading only the latest written Procurement Approval Policy Manual"
+        "zh": "将最新审批手册与董事会授权表对照，确认经理权限符合书面规定",
+        "en": "Compare the latest purchasing manual with the board’s delegation schedule for the appropriate approval limits"
       },
       {
-        "zh": "抽取审计期间的大额采购交易样本，独立核查系统审批日志、时间戳及审批人权限是否一贯按政策执行",
-        "en": "Selecting a sample of large purchases across the audit period and independently inspecting system approval logs, timestamps, and approver authority for consistent execution"
+        "zh": "从期间内抽取大额交易，核对审批日志的时间、人员及授权额度",
+        "en": "Sample large purchases across the period and verify approval time, approver and authority in the logs"
       },
       {
-        "zh": "口头询问采购经理“你平时是否都按规定审批了”",
-        "en": "Asking the procurement manager verbally whether they always follow the approval rules"
+        "zh": "访问经理和采购员，逐项核实他们对审批门槛和程序的理解",
+        "en": "Interview managers and buyers about their understanding of thresholds and procedures"
       },
       {
-        "zh": "检查采购部门的组织架构图是否标明了经理职位",
-        "en": "Checking whether the organizational chart lists a procurement manager position"
+        "zh": "请经理现场示范一次正确审批，并核对当前系统角色的授权设置",
+        "en": "Observe one demonstration by a manager and check the current user role configuration"
       }
     ],
     "answer": 1,
     "explanationZh": "阅读手册和查看组织架构只能证明控制“纸面设计存在（Design）”；口头询问证据效力极弱；唯有抽取整个审计期间的交易样本并独立核查客观审批记录与系统日志，才能验证控制是否持续一贯地**有效运行（Operating Effectiveness）**。",
     "whyWrongZh": [
-      "错误：阅读书面制度仅能评价控制设计，不能证明实际是否执行。",
+      "文件对照主要说明设计是否合理，不能证明每次实际获批。",
       "正确：跨期间抽样核查独立系统审批日志是测试运行有效性的黄金标准。",
-      "错误：单靠被审计人口头保证可靠性最低，且违背职业怀疑态度。",
-      "错误：组织架构图无法证明实际交易经过审批。"
+      "对流程熟悉不能代替在真实交易中实际执行的证据。",
+      "示范和现时配置不能反映整个期间是否持续执行。"
     ],
     "topicId": "1C8"
   },
@@ -7103,29 +7103,29 @@
     "stemEn": "A bank plans to evaluate its enterprise IT governance, IT general controls (ITGCs), and system delivery management. Which internationally recognized framework is MOST specifically designed for IT governance and control?",
     "options": [
       {
-        "zh": "GAAP（公认会计原则）",
-        "en": "GAAP (Generally Accepted Accounting Principles)"
+        "zh": "ISO 31000",
+        "en": "ISO 31000"
       },
       {
-        "zh": "ISO 9001（质量管理体系）",
-        "en": "ISO 9001 (Quality Management Systems)"
+        "zh": "ITIL",
+        "en": "ITIL"
       },
       {
-        "zh": "COBIT（信息及相关技术控制目标，ISACA 发布）",
-        "en": "COBIT (Control Objectives for Information and Related Technologies, by ISACA)"
+        "zh": "COBIT",
+        "en": "COBIT"
       },
       {
-        "zh": "IIA 舞弊三角理论",
-        "en": "The Fraud Triangle"
+        "zh": "COSO ERM",
+        "en": "COSO ERM"
       }
     ],
     "answer": 2,
     "explanationZh": "由 ISACA 发布的 **COBIT** 是专门面向企业信息与科技治理及管理（Governance and Management of Enterprise IT）的权威框架，常作为 IT 审计的评价标准。",
     "whyWrongZh": [
-      "错误：GAAP 是财务会计报告准则，不是 IT 治理框架。",
-      "错误：ISO 9001 聚焦产品与服务质量管理体系。",
+      "这是通用风险管理指南，未专门覆盖企业信息与技术的治理管理目标。",
+      "ITIL 主要聚焦服务管理与价值交付，题目要求全面评价企业信息技术治理及管理。",
       "正确：COBIT 是专门用于 IT 治理与控制的国际主流框架。",
-      "错误：舞弊三角是分析舞弊成因的理论模型，不是 IT 控制框架。"
+      "COSO ERM 整合战略与企业风险，技术治理目标可用更专门的 COBIT 来评价。"
     ],
     "topicId": "1C8"
   },
@@ -7148,8 +7148,8 @@
         "en": "Approval of allowance for doubtful accounts calculations"
       },
       {
-        "zh": "工厂安全生产准入检查、客户隐私数据脱敏控制以及 ESG 碳排放数据核验流程",
-        "en": "Plant safety pre-entry inspections, customer privacy data masking controls, and ESG carbon emissions data verification"
+        "zh": "客户资料的隐私脱敏检查",
+        "en": "Checks that mask personal details in customer data"
       }
     ],
     "answer": 3,
@@ -7202,20 +7202,20 @@
     "stemEn": "Although 100% of expense claims carry manager approval signatures, an auditor discovers managers receive 300 claims daily, spend 2 seconds clicking 'Approve All,' and approved several personal vacation bills mixed in. This finding is most accurately classified as:",
     "options": [
       {
-        "zh": "纯技术架构故障",
-        "en": "Pure technical architecture failure"
+        "zh": "系统技术故障导致员工绕过复核流程",
+        "en": "An application defect enabled approval bypass"
       },
       {
-        "zh": "控制运行有效性缺陷（Operating Effectiveness Deficiency — 形式签字/橡皮图章，未实质履职）",
-        "en": "An operating effectiveness deficiency (rubber-stamping without substantive review)"
+        "zh": "经理没有实质复核，控制未有效运行",
+        "en": "The approval control was not operating effectively"
       },
       {
-        "zh": "外部审计独立性受损",
-        "en": "Impairment of external audit independence"
+        "zh": "审批制度没有设置任何复核责任人",
+        "en": "The control design failed to designate a reviewer"
       },
       {
-        "zh": "无需报告的正常业务现象，因为签字率已达 100%",
-        "en": "A normal phenomenon requiring no reporting since signature completion is 100%"
+        "zh": "签字记录足以证明审批持续有效",
+        "en": "Recorded signatures confirm effective operation"
       }
     ],
     "answer": 1,
@@ -7223,7 +7223,7 @@
     "whyWrongZh": [
       "错误：问题出在人工复核敷衍失职，而非软件故障。",
       "正确：虽然签字形式完备，但实质运行失效（橡皮图章），属于典型的运行有效性缺陷。",
-      "错误：与外部审计师独立性无关。",
+      "制度有经理审批，问题是经理没有进行实质检查。",
       "错误：100% 形式签字却放行虚假报销正是内审必须揭露的实质缺陷。"
     ],
     "topicId": "1C8"
@@ -7235,16 +7235,16 @@
     "stemEn": "Which statement best describes the benefit of using a recognized internal control framework (such as COSO 2013) during internal audit engagements?",
     "options": [
       {
-        "zh": "可以免去内部审计师收集审计证据和编制工作底稿的责任",
-        "en": "It eliminates the need for internal auditors to gather evidence and prepare workpapers"
+        "zh": "可引用框架的权威性替代对实际控制的测试及底稿记录",
+        "en": "Citing the recognized framework substitutes for testing and documenting actual controls"
       },
       {
-        "zh": "可以确保被审计部门永远不会发生任何运营失误",
-        "en": "It guarantees the audited unit will never experience operational errors"
+        "zh": "可从制度与框架的一致性直接推断控制在整个期间有效",
+        "en": "Alignment of policy with the framework confirms effective operation throughout the period"
       },
       {
-        "zh": "提供系统、权威、可公认的评价标准（Evaluation Criteria），避免遗漏软控制、风险评估或监督等关键维度，并增强报告说服力",
-        "en": "It provides systematic, authoritative evaluation criteria that prevent overlooking key dimensions (like soft controls, risk assessment, or monitoring) and strengthens report credibility"
+        "zh": "提供系统的评价标准，有助识别遗漏的控制维度并支持结论",
+        "en": "It provides consistent criteria and helps identify gaps across control components"
       },
       {
         "zh": "要求所有规模的企业必须部署完全相同的控制数量与流程",
@@ -7255,7 +7255,7 @@
     "explanationZh": "公认内控框架为审计师提供了符合 GIAS Standard 13.4 的客观评价标准，确保评估不仅盯着零散的具体交易控制，而是系统覆盖控制环境、风险评估、控制活动、信息沟通与监督全链条。",
     "whyWrongZh": [
       "错误：框架提供评价标准，不能替代收集证据和编制工作底稿。",
-      "错误：内控仅提供合理保证，不能保证永无失误。",
+      "框架提供标准，实际运行仍需证据。",
       "正确：提供权威全面的评价标准、防止评估片面化并提升报告公信力，是采用内控框架的核心益处。",
       "错误：COSO 是原则导向的灵活框架，允许不同规模企业按需裁剪实施。"
     ],
