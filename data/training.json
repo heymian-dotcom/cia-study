@@ -8918,8 +8918,8 @@
     "stemEn": "What is the primary difference between assurance services and advisory services when establishing engagement objectives and scope?",
     "options": [
       {
-        "zh": "确认服务的目标与范围由内部审计基于风险评估独立确定，而咨询服务的目标与范围由内部审计与管理层共同商定。",
-        "en": "Assurance objectives and scope are determined independently by internal audit based on risk assessment, whereas advisory objectives and scope are agreed upon with management."
+        "zh": "确认业务的范围一般由内审按风险独立决定，咨询业务的性质和范围通常与相关方共同协商。",
+        "en": "Internal audit generally sets the scope of assurance based on risk, while the parties usually agree on the nature and scope of advisory work."
       },
       {
         "zh": "确认服务不需要与业务管理层沟通业务范围，而咨询服务必须事先获得董事会的逐项书面批准。",
@@ -8935,9 +8935,9 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "根据 GIAS 准则 13.3，在确认业务中，内部审计职能必须保持独立性，依据业务风险评估自行确定能够评估治理、风险管理与控制的目标和范围（同时通过准则 13.1 与管理层沟通）；在咨询业务中，由于服务性质旨在协助管理层改进流程，目标与范围需由内部审计师与委托管理层共同协商确定。",
+    "explanationZh": "确认工作要独立决定达到目标所需范围，咨询服务通常与相关方协商性质和范围。两类均须记录目标及范围，并由首席审计执行官批准目标、范围及变更。",
     "whyWrongZh": [
-      "A 正确：准确反映了 GIAS 准则 13.3 下确认服务与咨询服务在目标和范围决定权上的根本差异。",
+      "确认工作要独立决定达到目标所需范围，咨询服务通常与相关方协商性质和范围。两类均须记录目标及范围，并由首席审计执行官批准目标、范围及变更。",
       "B 错误：准则 13.1 明确要求确认业务在规划阶段须与管理层沟通目标与范围；咨询业务通常由 CAE 批准而非董事会逐项审批。",
       "C 错误：确认服务覆盖治理、风险管理与控制的全部领域（包括运营、IT、战略、合规等），绝不限于财务报告。",
       "D 错误：确认业务在发现重大新风险时可经审批修改目标；咨询业务的目标变更同样需要与管理层重新商定并经主管审批。"
@@ -8947,8 +8947,8 @@
   {
     "id": "2A1-02",
     "difficulty": 2,
-    "stemZh": "某内部审计团队正在规划一项关于云端客户数据平台的确认业务，该领域属于某项已发布 IPPF 专题要求（如网络安全专题要求）的涵盖范围。被审计部门经理表示去年已通过第三方渗透测试，要求审计师跳过该专题要求中的治理控制评估。审计师最恰当的做法是？",
-    "stemEn": "An internal audit team is planning an assurance engagement on a cloud customer data platform covered by an issued IPPF Topical Requirement (e.g., Cybersecurity). The IT manager argues that a third-party penetration test was passed last year and asks to skip the Topical Requirement's governance control assessment. What is the MOST appropriate action?",
+    "stemZh": "云端客户平台的确认业务已将网络安全列为主要风险，相关 IIA 主题要求已经生效。部门经理以去年通过第三方渗透测试为由，请内审跳过网络安全治理评估。审计师应如何处理？",
+    "stemEn": "Cybersecurity is a key risk in an assurance review of a cloud customer platform. The relevant IIA Topical Requirement is effective. The manager asks audit to omit governance because the platform passed a third-party penetration test last year. How should audit respond?",
     "options": [
       {
         "zh": "同意跳过该评估，仅在业务规划备忘录中引用第三方渗透测试报告作为完整替代证据。",
@@ -8959,12 +8959,12 @@
         "en": "Reclassify the engagement as an advisory service solely to bypass the mandatory applicability of the Topical Requirement."
       },
       {
-        "zh": "将专题要求中的适用内容纳入业务目标与范围，并可评估是否符合标准 9.5 以部分依赖或结合第三方测试结果。",
-        "en": "Incorporate the applicable elements of the Topical Requirement into engagement objectives and scope, while evaluating whether the third-party test can be partially relied upon under Standard 9.5."
+        "zh": "评估并记录条款适用性，涵盖相关要求，另评价第三方测试可依赖的部分。",
+        "en": "Document applicability, cover the relevant requirements and evaluate how far the external testing can be relied upon."
       },
       {
-        "zh": "无限期推迟该项业务，直到管理层书面承诺全面通过所有外部网络安全认证。",
-        "en": "Defer the engagement indefinitely until management commits in writing to pass all external cybersecurity certifications."
+        "zh": "先只评估技术控制，待第三方测试发现重大漏洞才将治理列入范围。",
+        "en": "Focus on technical controls and examine governance only if the third party identifies a critical weakness."
       }
     ],
     "answer": 2,
@@ -8973,7 +8973,7 @@
       "A 错误：单一技术渗透测试不能替代专题要求中涵盖的治理与控制设计评估，直接跳过将导致不符合准则。",
       "B 错误：人为将确认业务改名为咨询业务以规避强制要求违背职业诚信与准则精神。",
       "C 正确：既维护了专题要求在确认业务中的强制性，又兼顾了审计效率与与其他保证提供者的协调（准则 9.5）。",
-      "D 错误：推迟高风险业务会令重大风险持续暴露，且外部认证并非开展内部审计的前提条件。"
+      "技术测试未发现漏洞并不能证明治理健全，相关条款的适用性仍须评价。"
     ],
     "topicId": "2A1"
   },
@@ -8988,8 +8988,8 @@
         "en": "The work program and sampling tables used during the same process audit three years ago."
       },
       {
-        "zh": "针对当前应付账款活动开展的业务风险评估结果及该活动的核心业务目标。",
-        "en": "The results of the engagement risk assessment for the current accounts payable activity and its key objectives."
+        "zh": "应付账款活动的目标与本次业务所评估的主要风险。",
+        "en": "The objectives of accounts payable and the key risks identified by the current engagement assessment."
       },
       {
         "zh": "应付账款部门经理最希望审计师协助检查的若干日常核算问题清单。",
@@ -9013,20 +9013,20 @@
   {
     "id": "2A1-04",
     "difficulty": 2,
-    "stemZh": "在采购审计的规划阶段，采购总监告知审计负责人，某三家“战略核心供应商”的合同涉及高度商业机密，拒绝内部审计团队查阅相关采购档案与比价记录。审计负责人首先应采取的行动是什么？",
-    "stemEn": "During planning for a procurement audit, the procurement director informs the auditor-in-charge that contracts for three 'strategic vendors' are highly confidential and refuses to grant access to their files and bidding records. What should the auditor-in-charge do FIRST?",
+    "stemZh": "规划采购确认业务时，采购总监以商业机密为由拒绝提供三家供应商的合同及比价记录，内审章程允许查阅这些记录，也没有法律限制。负责人首先应怎样做？",
+    "stemEn": "While planning a procurement assurance engagement, the director refuses access to three suppliers’ contracts and bid comparisons on confidentiality grounds. Access is authorized by the charter and legally permitted. What should the audit lead do FIRST?",
     "options": [
       {
         "zh": "立即跳过这三家供应商并继续审计其他中小供应商，以免延误既定审计进度。",
         "en": "Immediately exclude the three vendors and proceed with auditing smaller suppliers to avoid delaying the audit schedule."
       },
       {
-        "zh": "直接向外部监管机构和警方举报采购总监涉嫌隐瞒舞弊证据。",
-        "en": "Report the procurement director directly to external regulators and law enforcement for suspected concealment of fraud."
+        "zh": "将限制直接提交董事会决定，再由董事会指定可查阅的资料范围。",
+        "en": "Take the matter directly to the board to have it designate which records can be examined."
       },
       {
-        "zh": "向采购总监说明内部审计章程授予的无限制访问权限及保密义务，尝试沟通解决该访问限制。",
-        "en": "Explain the unrestricted access granted by the internal audit charter and confidentiality obligations to the procurement director to seek resolution."
+        "zh": "与总监讨论查阅授权和保密安排，争取在受控条件下取得所需记录。",
+        "en": "Discuss the mandate and confidentiality safeguards with the director to resolve the restriction."
       },
       {
         "zh": "直接签发一份无法表示意见的最终审计报告并结束本次业务。",
@@ -9034,14 +9034,15 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "面对规划阶段的访问/范围限制，审计师首先应通过专业沟通尝试在业务层面化解障碍：向对方说明内部审计章程（准则 6.2）赋予的无限制接触记录、人员和实物的授权，以及内部审计师遵守保密原则（原则 5）的义务。若沟通无效，再向 CAE 升级并记录范围限制，必要时上报董事会（准则 7.1）。",
+    "explanationZh": "准则 13.3 要求发现范围限制时与管理层讨论，争取解决。若仍无法解决，首席审计执行官须按既定方法向董事会升级。最终确认沟通还须解释适用的范围限制。",
     "whyWrongZh": [
       "A 错误：战略核心供应商往往金额大、舞弊与合规风险最高，未经评估和审批擅自剔除会破坏审计目标与独立性。",
-      "B 错误：尚未核实原因也未走内部升级渠道便对外举报，既违反保密要求（准则 5.1）也缺乏事实依据。",
-      "C 正确：先通过说明章程授权与保密承诺争取消除误解和限制，是符合准则 13.1 与 7.1 的恰当第一步。",
+      "在已获授权且没有其他紧急风险的情况下，先与管理层讨论，未解决才由首席审计执行官升级。",
+      "准则 13.3 要求发现范围限制时与管理层讨论，争取解决。若仍无法解决，首席审计执行官须按既定方法向董事会升级。最终确认沟通还须解释适用的范围限制。",
       "D 错误：尚未完成沟通、升级至 CAE 或评估替代程序即草率终止审计是不恰当的。"
     ],
-    "topicId": "2A1"
+    "topicId": "2A1",
+    "ref": "13.3"
   },
   {
     "id": "2A1-05",
@@ -9054,8 +9055,8 @@
         "en": "Both constitute independence impairments that must be reported to the board, and the team cannot issue any engagement conclusion."
       },
       {
-        "zh": "办公耗材仓属于正常的范围排除，在范围中说明即可；海外高价值仓无法核验属于客观范围限制，必须明确披露其性质及对结论的影响。",
-        "en": "The office-supplies storeroom is a normal scope exclusion stated in the scope section; the inability to verify the overseas warehouse is a scope limitation whose nature and impact on conclusions must be explicitly disclosed."
+        "zh": "前者属按风险决定的范围排除，后者属范围限制，应在最终沟通中解释及说明其影响。",
+        "en": "Explain the planned exclusion of supplies and disclose the overseas scope limitation and its effect on the conclusion."
       },
       {
         "zh": "两者均属于客观情况，均无需在工作底稿或最终审计报告中提及。",
@@ -9067,10 +9068,10 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "依据准则 13.3 和 15.1，基于风险评估主动将低风险、非重大领域划出范围属于正常的“范围排除 (scope exclusion)”，只需在范围说明中清晰界定边界；而无论源于管理层阻挠还是外部客观条件（战乱、数据损毁等），凡妨碍审计师就高风险重要目标获取充分证据的障碍，均构成“范围限制 (scope limitation)”，必须记录并在最终报告中披露其对结论的影响。",
+    "explanationZh": "有理由地不涵盖低风险耗材是界定范围。无法完成原定的重要核验属于范围限制，即使成因并非管理层。按 13.3 处理未解决限制，并按 15.1 在最终确认沟通解释限制，结论要与实际证据相称。",
     "whyWrongZh": [
       "A 错误：基于风险主动排除低风险区域不属于独立性受损；客观环境造成的范围限制也未必阻止对其他已核查部分发表限定结论。",
-      "B 正确：精准区分了“风险导向的范围排除”与“影响重大目标达成的客观范围限制”的界定及披露要求。",
+      "有理由地不涵盖低风险耗材是界定范围。无法完成原定的重要核验属于范围限制，即使成因并非管理层。按 13.3 处理未解决限制，并按 15.1 在最终确认沟通解释限制，结论要与实际证据相称。",
       "C 错误：范围排除应在范围中清晰说明以防误解，而高价值资产无法核验必须作为范围限制正式披露。",
       "D 错误：范围限制既包括管理层施加的限制，也包括不可抗力或资源造成的客观限制，均须披露。"
     ],
@@ -9083,8 +9084,8 @@
     "stemEn": "During the opening meeting for a payroll assurance engagement, the HR director asks the audit team to also review the wording of a new employee satisfaction survey. This item was not identified as a significant risk and would consume an extra 25% of budgeted hours. What is the MOST appropriate response?",
     "options": [
       {
-        "zh": "记录该利益相关者请求并评估其风险与资源影响，向 HR 总监说明本次确认业务聚焦高风险薪资控制，建议将该需求作为独立咨询请求提交 CAE 评估排期。",
-        "en": "Document the stakeholder request, evaluate its risk and resource impact, explain that the current assurance scope focuses on high-risk payroll controls, and suggest submitting it to the CAE as a separate advisory request."
+        "zh": "评估额外工作对既定目标的影响，说明本次重点，建议将问卷设计另作咨询申请。",
+        "en": "Assess the impact, explain the payroll priorities and suggest submitting the survey work separately for advisory review."
       },
       {
         "zh": "为维持良好的被审计单位关系，直接将其纳入当前工作方案并压缩薪资主数据测试的样本量以控制总工时。",
@@ -9095,8 +9096,8 @@
         "en": "Verbally decline the request without recording it in the workpapers so it does not appear management tried to interfere."
       },
       {
-        "zh": "要求 HR 总监书面承诺承担全部额外审计成本，否则内部审计永远不再受理其任何建议。",
-        "en": "Require the HR director to fund all additional audit costs in writing or refuse any future suggestions from HR."
+        "zh": "若人力资源总监能提供额外预算，即按其要求把问卷设计并入现有业务，无须重估目标。",
+        "en": "Add the survey if HR funds the extra hours, without reconsidering the existing objectives and scope."
       }
     ],
     "answer": 0,
@@ -9105,7 +9106,7 @@
       "A 正确：兼顾了文档留痕、风险导向、资源纪律与建设性利益相关者沟通。",
       "B 错误：削减高风险领域的测试样本去满足低风险额外请求，严重违背风险导向审计原则与应有职业审慎。",
       "C 错误：利益相关者请求及其处理理由应适当记录在规划底稿中，确保决策透明可追溯。",
-      "D 错误：以消极对立的方式拒绝未来沟通违背准则 11.1（建立利益相关者关系）和 13.1（有效业务沟通）。"
+      "即使有额外预算，也须考虑目标关联、授权、资源和变更审批。"
     ],
     "topicId": "2A1"
   },
@@ -9128,17 +9129,17 @@
         "en": "Conclude in the final report that the interface involves material fraud even though no audit procedures have been performed on it."
       },
       {
-        "zh": "评估该接口的风险与资源需求，向 CAE（或指定督导）申请批准扩大业务范围并更新工作方案，同时及时与业务管理层沟通变更。",
-        "en": "Assess the interface's risk and resource needs, obtain CAE (or designated supervisor) approval to expand scope and update the work program, and communicate the change to engagement management."
+        "zh": "评估新增风险和资源，请首席审计执行官批准范围及方案变更并及时通知管理层。",
+        "en": "Assess risk and resources, obtain CAE approval for scope and program changes, and promptly notify management."
       }
     ],
     "answer": 3,
-    "explanationZh": "根据准则 13.3 和 13.1，当审计过程中识别出新的重大风险（15% 季度收入且绕过 IT 变更控制）时，审计范围应具备动态调整机制，但重大范围变更必须经过规范评估、获得 CAE 或指定督导的书面批准、更新工作方案（准则 13.6），并及时与管理层沟通。",
+    "explanationZh": "准则 13.3 要求目标及范围的变更经首席审计执行官批准。准则 13.6 要求及时批准工作方案变动，13.1 要求及时向管理层沟通。发现未批接口不能直接认定舞弊。",
     "whyWrongZh": [
       "A 错误：忽视已暴露的重大高风险漏洞违背应有职业审慎（准则 4.2）与风险导向原则。",
       "B 错误：未经 CAE/督导审批擅自改变范围违反准则 13.3，且隐瞒变更违背准则 13.1 的透明沟通要求。",
       "C 错误：未经充分可靠证据支持便主观断定舞弊违反准则 14.1、14.2 及职业审慎原则。",
-      "D 正确：完整体现了重大范围变更的“评估—审批—更新方案—沟通”标准闭环。"
+      "准则 13.3 要求目标及范围的变更经首席审计执行官批准。准则 13.6 要求及时批准工作方案变动，13.1 要求及时向管理层沟通。发现未批接口不能直接认定舞弊。"
     ],
     "topicId": "2A1"
   },
@@ -9153,12 +9154,12 @@
         "en": "The systems, processes, entities, and time period covered, explicit exclusions, and any known scope limitations."
       },
       {
-        "zh": "所有被访谈员工的个人薪资明细、审计师加班补贴标准及最终整改完成的精确日期。",
-        "en": "Individual salary details of interviewees, auditor overtime rates, and exact remediation completion dates."
+        "zh": "业务目标、预计风险等级、各项测试的抽样方法以及预定汇报时间表。",
+        "en": "Objectives, projected risk ratings, sampling methods for each test and the planned reporting calendar."
       },
       {
-        "zh": "完整的最终审计结论、每位管理人员的问责处分建议及董事会决议草案。",
-        "en": "Final engagement conclusions, disciplinary sanctions for managers, and draft board resolutions."
+        "zh": "已知重大风险、各项控制负责人、项目预算与负责复核底稿的审计人员。",
+        "en": "Key risks, control owners, the engagement budget and the auditors responsible for reviewing working papers."
       },
       {
         "zh": "仅需列出业务名称与预计结束日期，具体覆盖流程留待报告阶段再按实际测试情况补写。",
@@ -9169,8 +9170,8 @@
     "explanationZh": "业务范围说明书旨在清晰划定审计边界，必须明确涵盖的流程、系统、地点/实体、审查期间（如 2025 年 1–12 月）、有意识排除的事项以及规划阶段识别的任何范围限制，确保范围与目标匹配并避免各方误解。",
     "whyWrongZh": [
       "A 正确：涵盖了 GIAS 准则 13.3 要求界定业务边界与管理利益相关者预期的全部关键内容。",
-      "B 错误：薪资明细与加班补贴非范围构成，整改日期要在发现问题后由管理层在行动计划中提出。",
-      "C 错误：规划阶段尚未实施测试，不可能预先写出最终审计结论与问责建议。",
+      "这些是规划资料，未界定要查哪些系统、地点和期间。",
+      "人员和风险清单未说明业务边界。",
       "D 错误：范围必须在实施前明确界定并获批，不能事后倒补，否则会导致测试随意与范围蔓延。"
     ],
     "topicId": "2A1"
@@ -9186,16 +9187,16 @@
         "en": "Decline the entire advisory engagement because management has no right to influence scope in any internal audit engagement."
       },
       {
-        "zh": "在确认排除该模块不会影响剩余咨询目标的合理性且不违背章程后，与管理层书面确认范围排除，同时记录若发现重大税务红旗仍需按准则沟通。",
-        "en": "After confirming the exclusion still allows meaningful advisory objectives and aligns with the charter, agree to the scope exclusion in writing while noting that any significant tax risks observed will still be communicated."
+        "zh": "核实排除后仍能达成目标且符合授权，与委托方记录范围，并保留重大风险沟通安排。",
+        "en": "Confirm the remaining scope meets the objectives and mandate, document it with the client and agree how to flag major exposures."
       },
       {
-        "zh": "表面答应管理层排除该模块，但在实地工作中暗中对该税务模块实施完整合规审计。",
-        "en": "Agree outwardly to exclude the module while secretly performing a full compliance audit of it during fieldwork."
+        "zh": "先同意排除，随后把完整税务测试加入内部工作方案，不再与委托方确认。",
+        "en": "Accept the exclusion, then add full tax testing to the internal program without reconfirming scope with the client."
       },
       {
-        "zh": "同意排除该模块，但要求外部税务师事务所将全部工作底稿所有权无条件移交内部审计部门。",
-        "en": "Agree to exclude the module only if the external tax firm transfers full ownership of its workpapers to internal audit."
+        "zh": "以取得税务顾问全套底稿的所有权为条件，书面同意不再查阅该模块。",
+        "en": "Accept the exclusion only if the tax adviser transfers ownership of all related workpapers to internal audit."
       }
     ],
     "answer": 1,
@@ -9203,16 +9204,16 @@
     "whyWrongZh": [
       "A 错误：混淆了确认服务与咨询服务的规则；在咨询业务中管理层可以与审计方共同协商确定范围。",
       "B 正确：准确把握了咨询服务范围协商机制、书面明确边界以及关注重大风险的职业审慎平衡。",
-      "C 错误：未经同意暗中审计超出约定范围的内容违背诚实原则（准则 1.1）与业务沟通要求（准则 13.1）。",
-      "D 错误：外部专业机构工作底稿归属该机构所有，强制移交所有权既不合理也不切实际。"
+      "实际执行超出约定范围，需先评估和沟通变动。",
+      "约定咨询边界不需要取得第三方所有底稿的所有权。"
     ],
     "topicId": "2A1"
   },
   {
     "id": "2A1-10",
     "difficulty": 3,
-    "stemZh": "某银行内部审计部门在规划一项核心支付系统确认业务时，发现一项强制性 IPPF 专题要求中包含 12 项控制评估主题，其中 2 项涉及组织根本不开展的加密货币清算业务。CAE 应如何记录与执行？",
-    "stemEn": "While planning a core payment system assurance engagement, a bank's internal audit team notes that a mandatory IPPF Topical Requirement contains 12 control themes, 2 of which concern cryptocurrency settlement—an activity the bank does not conduct. How should the CAE document and execute this?",
+    "stemZh": "假设一项已经生效、适用于本次确认业务的 IIA 主题要求有 12 项条文。经风险评估，有 2 项只涉及银行没有开展的业务，另外 10 项均适用。应如何处理？",
+    "stemEn": "Assume an effective IIA Topical Requirement relevant to this assurance engagement has 12 provisions. The assessment finds two apply solely to operations the bank does not conduct. The other ten apply. What should the CAE do?",
     "options": [
       {
         "zh": "由于无法执行全部 12 项主题，必须在最终审计报告中声明“未完全符合《全球内部审计准则》”。",
@@ -9227,8 +9228,8 @@
         "en": "Omit the 2 themes without documenting any explanation as long as the remaining 10 themes are tested."
       },
       {
-        "zh": "对其余 10 项适用主题进行全面评估，并在业务工作底稿中清晰记录那 2 项主题因组织不从事相关业务而不适用的合理依据。",
-        "en": "Evaluate the 10 applicable themes thoroughly and document in the engagement workpapers the valid rationale for why the remaining 2 themes are not applicable to the bank."
+        "zh": "记录每项要求的适用性评估和两项条文不适用的具体依据，并将其余十项加入本次评估。",
+        "en": "Record the applicability assessment and reasons for both exclusions and apply the other ten provisions."
       }
     ],
     "answer": 3,
@@ -9252,8 +9253,8 @@
         "en": "To grant engagement management veto power over assurance scope so they can approve final audit procedures."
       },
       {
-        "zh": "建立双方共同理解、澄清业务边界、争取资源配合并及早识别潜在限制或关键变化。",
-        "en": "To establish mutual understanding, clarify boundaries, secure cooperation, and surface potential limitations or key changes early."
+        "zh": "及早澄清范围与时间，协调资源并识别潜在限制或重大变化。",
+        "en": "Clarify boundaries and timing, coordinate resources and identify constraints or changes early."
       },
       {
         "zh": "将审计底稿中的所有抽样细节和突击检查日期提前告知一线操作人员。",
@@ -9289,8 +9290,8 @@
         "en": "Keep the budget and team unchanged and instruct auditors to work overtime to absorb the added scope within the original deadline."
       },
       {
-        "zh": "记录该请求并评估新并购子公司的风险、所需专业技能及预算影响，向审计委员会提出修订范围、增配资源或调整计划优先级的方案供批准。",
-        "en": "Document the request, evaluate the subsidiary's risks, required skills, and budget impact, and present options to the audit committee to revise scope, add resources, or reprioritize the audit plan for approval."
+        "zh": "评估并购风险、专长和预算影响，提交调整范围、增配资源或修订优先次序的方案。",
+        "en": "Assess acquisition risk, expertise and budget needs. Present options to revise scope, add resources or reprioritize the plan."
       },
       {
         "zh": "立即取消华东分公司原有的全部运营审计程序，将预算全部转移给新并购子公司且无需通知高级管理层。",
@@ -9314,12 +9315,12 @@
     "stemEn": "Under GIAS Standard 13.4 (Evaluation Criteria) and Standard 14.2 (Analyses and Potential Engagement Findings), what is the CORE role of evaluation criteria in an internal audit engagement?",
     "options": [
       {
-        "zh": "用以估算内部审计部门的年度薪资预算和审计团队绩效奖金分配比例。",
-        "en": "To estimate the internal audit function's annual payroll budget and staff bonus allocation ratios."
+        "zh": "按各项业务的预期风险分配年度工时，并排定审计项目先后次序。",
+        "en": "Allocate annual hours based on expected risks and establish the order of engagements."
       },
       {
-        "zh": "作为衡量“应然状态”的客观基准，用于与被审查活动的实际现状进行对比以评估治理、风险管理与控制的有效性。",
-        "en": "To serve as objective benchmarks of 'what should exist' against which actual conditions are compared to evaluate governance, risk management, and controls."
+        "zh": "描述预期达到的状态，用来对照现状、评价控制成效并识别潜在发现。",
+        "en": "Define the desired state against which actual conditions are compared to identify potential findings."
       },
       {
         "zh": "替代业务工作方案中的全部详细测试程序，从而减少审计工作底稿的编制工作量。",
@@ -9333,7 +9334,7 @@
     "answer": 1,
     "explanationZh": "GIAS 准则 13.4 要求识别最相关的评价标准作为评估治理、风险管理与控制流程的基准（应然状态）。在执行业务分析时（准则 14.2），审计师将证据反映的“现状 (condition)”与“标准 (criteria)”对比，从而客观识别差异与潜在审计发现。",
     "whyWrongZh": [
-      "A 错误：评价标准用于评估被审计活动的控制与绩效，而非分配审计部门内部奖金。",
+      "这是计划与资源分配的用途，评价标准关注业务内的预期状态。",
       "B 正确：准确阐明了评价标准作为“应然状态”基准、连接规划与发现分析的核心功能。",
       "C 错误：评价标准回答“按什么标准评判”，业务工作方案（准则 13.6）回答“执行什么程序取证”，二者互补而非替代。",
       "D 错误：充分且有效的内部政策、流程、预算与 SLA 同样是重要的评价标准来源，并非一律禁用。"
@@ -9351,25 +9352,25 @@
         "en": "Specific, practical, relevant, aligned with organizational objectives, and able to produce reliable comparisons."
       },
       {
-        "zh": "抽象、严格、保密、完全独立于公司战略，且仅适用于财务报表数据。",
-        "en": "Abstract, strict, confidential, completely independent of corporate strategy, and limited to financial statement data."
+        "zh": "具体、适用于多个行业、由外部机构制定，且能量化为统一的财务指标。",
+        "en": "Specific, set externally, applicable across industries and reducible to a common monetary measure."
       },
       {
-        "zh": "灵活多变、主观定性、由被审计部门事后补定，且优先满足管理层满意度。",
-        "en": "Flexible, subjective, defined by the auditee after fieldwork, and prioritizing management satisfaction."
+        "zh": "具可比性、以现有实际做法为准，取得部门主管同意便可替代合约要求。",
+        "en": "Comparable and based on current practice, with local agreement sufficient to supersede contract requirements."
       },
       {
-        "zh": "绝对零容忍、行业最高成本配置、无需考虑组织规模，且每年固定不变。",
-        "en": "Zero tolerance, highest industry cost configuration, size-agnostic, and permanently unchanged year to year."
+        "zh": "有书面依据、按统一行业标杆制定，长期固定以维持年度可比性。",
+        "en": "Documented and based on uniform industry benchmarks kept fixed to ensure year-on-year comparability."
       }
     ],
     "answer": 0,
     "explanationZh": "IIA 2025 考纲及准则 13.4 明确界定优质评价标准的五大特征：具体 (specific)、实用 (practical)、相关 (relevant)、对齐 (aligned) 以及能够产生可靠可比的结论 (produce reliable comparisons)。",
     "whyWrongZh": [
       "A 正确：完整且准确对应考纲与准则 13.4 规定的五大优质评价标准特征。",
-      "B 错误：标准必须具体、公开透明、与战略对齐且适用于所有业务领域，而非抽象保密或仅限财务。",
-      "C 错误：标准须客观可靠且在测试前明确，事后补定或主观迎合管理层会摧毁审计客观性。",
-      "D 错误：不考虑组织规模与成本效益的极端零容忍标准违背“实用性”与风险偏好对齐原则。"
+      "标准可以是内部的，也可以针对特定业务或采用适当的定性标准。",
+      "现状未必就是恰当标准，也不能用内部同意取代合同约束。",
+      "环境、目标、法规和风险会变，沿用固定标杆未必符合当前目标。"
     ],
     "topicId": "2A2"
   },
@@ -9384,12 +9385,12 @@
         "en": "Use the company's existing internal policy (30 days) as the sole criterion because internal audit only tests compliance with internal rules."
       },
       {
-        "zh": "取两者的折中值（例如 15 天）作为实用且兼顾管理层接受度的折中评价标准。",
-        "en": "Use a compromise timeframe (such as 15 days) as a practical middle ground acceptable to management."
+        "zh": "按旧政策测试近期个案，将新法规仅列为下次修订政策时参考的建议标准。",
+        "en": "Test recent cases against existing policy and treat the new law as guidance for the next revision."
       },
       {
-        "zh": "以强制性新法规（72 小时）为核心评价标准，并将公司滞后的内部政策本身识别为控制设计与合规治理缺陷。",
-        "en": "Use the mandatory new law (72 hours) as the primary evaluation criterion and identify the outdated internal policy itself as a control design and compliance deficiency."
+        "zh": "依据已生效的法定 72 小时时限评估实际通报，并指出内部政策未能满足新规定。",
+        "en": "Use the statutory 72-hour deadline to assess reporting and identify the gap in the outdated policy."
       },
       {
         "zh": "暂停审计业务直至法务部自行完成内部政策修订，因为当前内部政策与法律冲突无法评估。",
@@ -9400,7 +9401,7 @@
     "explanationZh": "当内部政策与强制性法律法规冲突或滞后于法规底线时，法定要求具有绝对优先权。依据准则 13.4，审计师必须先评估内部标准的充分性，确认其不充分后直接采用法规要求作为核心评价标准，并就内部制度未及时更新提出设计缺陷发现。",
     "whyWrongZh": [
       "A 错误：无视强制性法律而沿用过时宽松的内部政策，会导致合规审计得出严重误导性的“合格”结论。",
-      "B 错误：强制性法律底线不容讨价还价或折中妥协，15 天依然严重违法。",
+      "法规已经生效，不能以内部政策尚未更新为由延后评价。",
       "C 正确：精准遵循了准则 13.4 的层级原则，既确立了合法有效的评价标准，又指出制度滞后的根本缺陷。",
       "D 错误：政策滞后本身就是重大合规风险，立即评估实际事件响应能力并推动整改正是审计的价值所在，不应搁置。"
     ],
@@ -9425,17 +9426,17 @@
         "en": "Apply legacy paper-claims filing policies directly without addressing AI-specific risks."
       },
       {
-        "zh": "参考公认的外部权威框架（如 NIST AI RMF、ISO 相关标准及 COSO），在测试前与管理层共同讨论并明确恰当的评价标准。",
-        "en": "Reference recognized external authoritative frameworks (such as NIST AI RMF, relevant ISO standards, and COSO) and work with management before fieldwork to clarify and agree on suitable criteria."
+        "zh": "参考适用的人工智能风险框架，与董事会或高级管理层讨论并明确符合试点风险的评价标准。",
+        "en": "Use recognized frameworks to identify relevant criteria in discussion with the board or senior management."
       }
     ],
     "answer": 3,
-    "explanationZh": "根据 GIAS 准则 13.4，当管理层尚未为新兴领域建立充分的评价标准时，内部审计师应识别权威的外部框架与行业良好实践，并在实施测试前与管理层协作沟通、确认适用的评价标准，既保证专业客观性，又避免报告阶段因标准分歧陷入僵局。",
+    "explanationZh": "按 13.4，现有标准不足时，要与董事会及／或高管讨论以识别适当标准。可参考 NIST AI RMF 等，结合模型验证、理赔准确性、私隐及人工复核风险，不应把整套外部框架直接视为法定要求。",
     "whyWrongZh": [
       "A 错误：缺乏制度的新兴高风险领域恰恰是最需要内部审计尽早介入评估的领域，不能因无政策而放弃审计。",
       "B 错误：未经沟通暗中拟定个人主观标准违背准则 13.1 与 13.4，极易引发管理层质疑且难以产出可靠可比结论。",
       "C 错误：纸质归档制度无法覆盖算法偏差、数据泄露与模型幻觉等核心风险，严重违背“相关性 (Relevant)”特征。",
-      "D 正确：完全契合准则 13.4 在缺乏内部标准时采用权威外部框架并与管理层前置协商的最佳实践。"
+      "按 13.4，现有标准不足时，要与董事会及／或高管讨论以识别适当标准。可参考 NIST AI RMF 等，结合模型验证、理赔准确性、私隐及人工复核风险，不应把整套外部框架直接视为法定要求。"
     ],
     "topicId": "2A2"
   },
@@ -9450,25 +9451,25 @@
         "en": "The IT department should revoke terminated employees' system access promptly and within a reasonable timeframe."
       },
       {
-        "zh": "HR 发出离职生效通知后 24 小时内（非自愿离职须于生效当时立即执行），IT 须撤销员工所有核心系统与 VPN 账号，并保留系统工单时间戳记录。",
-        "en": "Within 24 hours of HR's termination notice (immediately upon effect for involuntary terminations), IT must disable all core system and VPN accounts with timestamped ticket logs."
+        "zh": "离职生效后 24 小时内停用全部核心账户，核对工单与停用时间。",
+        "en": "Disable all core accounts within 24 hours of departure, verified using ticket and system timestamps."
       },
       {
         "zh": "管理层应高度重视离职账号管理，努力将未及时注销的安全事件降到行业最低水平。",
         "en": "Management should prioritize terminated-account management and strive to minimize delayed revocations relative to peers."
       },
       {
-        "zh": "系统管理员可根据离职员工平时表现与信任程度，自行决定是否延后一周冻结账号。",
-        "en": "System administrators may use personal judgment based on employee trustworthiness to decide whether to delay account suspension by a week."
+        "zh": "各系统主管按部门惯例及时处理离职账号，每月检查一次异常情况。",
+        "en": "Each system owner promptly handles departures according to local practice and reviews exceptions monthly."
       }
     ],
     "answer": 1,
-    "explanationZh": "优质评价标准必须清晰、可量化、无歧义，使任何两位胜任的审计师对同一组数据得出一致结论。选项 B 明确规定了触发事件（HR 通知）、精确时限（24 小时 / 非自愿离职立即）、覆盖范围（核心系统与 VPN）及客观留痕（工单时间戳），完全满足具体性与可靠可比性。",
+    "explanationZh": "该标准指明起点、时限、适用账户和核实方法，便于不同审计师用相同数据比较。24 小时是题设候选要求，不是通用法定时限。",
     "whyWrongZh": [
       "A 错误：“尽快”“合理时间”属于模糊措辞，不同审计师会做出截然不同的判断，缺乏具体性与可靠可比性。",
-      "B 正确：时限、情形区分、范围与证据要求均精确可测量，能保证高度客观且可重复的对比评价。",
+      "该标准指明起点、时限、适用账户和核实方法，便于不同审计师用相同数据比较。24 小时是题设候选要求，不是通用法定时限。",
       "C 错误：“高度重视”“努力降低”是抽象愿景而非可测试的评价标准。",
-      "D 错误：基于主观“信任程度”自由裁量本身就是严重控制缺陷，且完全无法产出可靠一致的比较。"
+      "每月复核有时间标准，但「及时」和各部门惯例没有界定实际停用的统一期限。"
     ],
     "topicId": "2A2"
   },
@@ -9479,16 +9480,16 @@
     "stemEn": "During an IT general controls audit of an 80-employee regional food processor, the auditor applies a global investment bank's benchmark requiring a 24/7 dedicated Security Operations Center (SOC) and active-active real-time dual data centers as mandatory criteria, rating the company 'unsatisfactory.' Which criterion attribute is MOST clearly violated?",
     "options": [
       {
-        "zh": "实用性与对齐性（Practical and Aligned）——未考虑组织规模、业务复杂度、风险偏好与成本效益。",
-        "en": "Practical and aligned—failing to reflect the organization's size, complexity, risk appetite, and cost-benefit realities."
+        "zh": "实用性与目标一致性，未考虑公司的实际风险、营运需要和成本效益。",
+        "en": "Practicality and alignment, since risk, business needs and cost-effectiveness were not considered."
       },
       {
         "zh": "具体性（Specific）——因为 7×24 小时 SOC 与双活数据中心的概念表述模糊不清。",
         "en": "Specific—because the concepts of a 24/7 SOC and active-active data centers are ambiguously worded."
       },
       {
-        "zh": "合法性（Legality）——因为食品加工企业被法律禁止部署高可用 IT 架构。",
-        "en": "Legality—because food processors are legally barred from deploying high-availability IT architecture."
+        "zh": "独立性，因为引用另一行业的控制要求，就等同将审计判断交给外部机构。",
+        "en": "Independence, because using another sector’s benchmarks delegates judgment to an outside party."
       },
       {
         "zh": "时效性（Timeliness）——因为投资银行的网络安全架构在技术上已经过时。",
@@ -9496,11 +9497,11 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "评价标准必须具备实用性 (practical) 并与组织目标、规模、风险偏好对齐 (aligned)。80 人规模的食品加工厂无须也无力承担顶级投行的 7×24 专属 SOC 与双活数据中心成本（违背准则 4.2 成本效益考量），盲目套用过高行业标杆会产出不切实际的审计结论。",
+    "explanationZh": "问题是直接移植别家机构的解决方案，没有先评价本厂的业务需求、关键性和风险容忍度。单凭人数也不能断定该厂不需要高可用性。",
     "whyWrongZh": [
-      "A 正确：精准指出生搬硬套超大型金融巨头标杆违背了“实用性”与“对齐性”两大核心要求。",
+      "问题是直接移植别家机构的解决方案，没有先评价本厂的业务需求、关键性和风险容忍度。单凭人数也不能断定该厂不需要高可用性。",
       "B 错误：该要求本身非常具体明确，问题不在于表述不清，而在于严重脱离被审计组织的实际情况。",
-      "C 错误：法律并未禁止食品企业采用高可用 IT，问题在于商业可行性与风险匹配度。",
+      "可以参考外部做法，关键是恰当判断其适用性。",
       "D 错误：该标准并非技术过时，而是超出中小企业的风险敞口与成本承受能力。"
     ],
     "topicId": "2A2"
@@ -9516,12 +9517,12 @@
         "en": "Topical Requirements are non-mandatory guidance that auditors may freely choose to adopt or ignore in both assurance and advisory engagements."
       },
       {
-        "zh": "专题要求仅适用于外部财务报表审计师，不构成内部审计师制定评价标准的依据。",
-        "en": "Topical Requirements apply solely to external financial auditors and are not used by internal auditors as evaluation criteria."
+        "zh": "同一主题的确认和咨询业务都须执行全部要求，是否适用取决于委托方。",
+        "en": "Every provision applies equally to assurance and advisory engagements unless the client waives it."
       },
       {
-        "zh": "对于属于专题要求覆盖范围的确认业务，专题要求构成强制性评价标准底线；对于咨询业务，则作为建议采用的参考标准。",
-        "en": "For in-scope assurance engagements, Topical Requirements establish mandatory baseline evaluation criteria; for advisory engagements, their use is recommended."
+        "zh": "相关确认业务须评估并应用已生效且适用的主题要求，咨询业务中则建议参照这些要求。",
+        "en": "Effective and applicable provisions are mandatory in relevant assurance work and recommended for advisory work."
       },
       {
         "zh": "只要采用了专题要求作为评价标准，审计师便无需再考虑任何国家法律法规或企业内部政策。",
@@ -9529,11 +9530,11 @@
       }
     ],
     "answer": 2,
-    "explanationZh": "在 2025 版 IPPF 架构中，专题要求与 GIAS 同属强制层。依据 GIAS 准则 13.4，只要确认业务涉及某项已生效专题要求涵盖的领域，审计师必须将其治理、风险与控制要求纳入评价标准（不适用部分须有合理书面依据）；而在咨询业务中，专题要求属于建议采用。",
+    "explanationZh": "IIA 主题要求的适用规则来自 IPPF 的主题要求及其应用指引。确认业务中按风险判断哪些要求相关，记录适用性及排除理由。13.4 另规定选择合适评价标准，法律、合同及内部目标仍须考虑。",
     "whyWrongZh": [
       "A 错误：混淆了专题要求（强制层）与全球指南 Global Guidance（补充参考层）的效力。",
-      "B 错误：专题要求由 IIA 专门面向全球内部审计职能发布，旨在提升关键风险领域的内审一致性与质量。",
-      "C 正确：准确界定了专题要求在确认业务（强制底线）与咨询业务（建议采用）中的不同定位。",
+      "委托方无法豁免适用要求，咨询与确认的强制性也不同。",
+      "IIA 主题要求的适用规则来自 IPPF 的主题要求及其应用指引。确认业务中按风险判断哪些要求相关，记录适用性及排除理由。13.4 另规定选择合适评价标准，法律、合同及内部目标仍须考虑。",
       "D 错误：专题要求是底线要求，仍须结合更严格的当地法规及组织特定内部政策共同形成完整评价标准。"
     ],
     "topicId": "2A2"
@@ -9557,17 +9558,17 @@
         "en": "Drop all operational efficiency objectives and test only physical existence of warehouse fixed assets."
       },
       {
-        "zh": "验证内部 KPI 与客户 SLA 确实与董事会批准战略和风险容忍度对齐后，采纳内部 KPI 与合同 SLA 作为核心评价标准（可酌情将自动化趋势作为前瞻性洞察另行沟通）。",
-        "en": "After verifying that internal KPIs and customer SLAs genuinely align with board-approved strategy and risk tolerance, adopt them as primary criteria (while optionally sharing automation insights separately)."
+        "zh": "核实内部绩效指标和客户服务协议确实配合董事会批准的策略与风险容忍度后，采用这些标准。",
+        "en": "Use the internal performance targets and client agreement once verified against the approved strategy and risk tolerance."
       }
     ],
     "answer": 3,
-    "explanationZh": "评价标准必须与组织经批准的战略和风险偏好对齐（Aligned）且切合实际（Practical）。在非强制合规领域，既然董事会明确选择了低资本投入的人工半自动模式，且经审计师核实内部 KPI 与客户 SLA 充分有效，审计师应采纳该充分对齐的内部与契约标准，而非强加背离公司战略的自动化标杆；行业自动化趋势可作为增值洞察（insight/foresight）分享而非作为不合格发现的依据。",
+    "explanationZh": "按 13.4，若组织已有适当标准，便须采用。核实客户合约、经批准的业务模式和风险容忍度后，可以另将自动化趋势作为改进信息，不能直接把同业策略当作强制标准。",
     "whyWrongZh": [
       "A 错误：管理层并未超出董事会批准的风险偏好，不存在需要按准则 11.5 升级的“不可接受风险”。",
       "B 错误：使用与组织战略明显冲突的标准会直接导致不公平、不可用的审计结论。",
       "C 错误：半自动仓储依然存在丰富的运营效率、SLA 达标与差错控制等可审计目标，不应放弃。",
-      "D 正确：既验证了内部标准的充分性与战略对齐，又展现了现代内审兼顾客观确认与战略前瞻的成熟度。"
+      "按 13.4，若组织已有适当标准，便须采用。核实客户合约、经批准的业务模式和风险容忍度后，可以另将自动化趋势作为改进信息，不能直接把同业策略当作强制标准。"
     ],
     "topicId": "2A2"
   },
@@ -9578,29 +9579,29 @@
     "stemEn": "An internal auditor is planning a 'vendor onboarding and performance management' assurance engagement aimed at preventing fraudulent credentials, conflicts of interest, and fulfillment failures. Which criterion is MOST relevant to this objective?",
     "options": [
       {
-        "zh": "公司《供应商管理办法》规定的独立工商/征信背景核查、关联方利益冲突声明、财务稳健性评估及季度 SLA 交付达标门槛。",
-        "en": "Requirements in the Vendor Management Policy for independent registration/credit checks, conflict-of-interest declarations, financial health reviews, and quarterly SLA delivery thresholds."
+        "zh": "按政策核验资质、利益冲突申报、财务稳健性和交付能力门槛。",
+        "en": "Policy thresholds for credentials, conflicts disclosures, financial health and delivery capacity."
       },
       {
         "zh": "采购部门员工每年度平均参加外部商务谈判培训的学时不得低于 40 小时。",
         "en": "Procurement staff completing an average of at least 40 hours per year of external negotiation training."
       },
       {
-        "zh": "公司市场部在行业媒体上发布的年度品牌知名度调研得分排名。",
-        "en": "The marketing department's annual brand awareness ranking published in trade media."
+        "zh": "供应商参加采购平台简报会的比例及回复一般商务查询的平均时间。",
+        "en": "The rate of vendor attendance at procurement briefings and average response time to general inquiries."
       },
       {
-        "zh": "公司财务部月末关账完成时间不超过次月第 5 个工作日的内部考核标准。",
-        "en": "The finance department's internal target of completing month-end close within 5 business days."
+        "zh": "采购部门本年度节省成本的目标及合同审批周期的平均时限。",
+        "en": "Annual savings targets and average contract approval time for the purchasing function."
       }
     ],
     "answer": 0,
-    "explanationZh": "相关性 (Relevance) 要求评价标准直接衡量业务目标所指向的具体风险与控制。背景核查、利益冲突声明、财务健康评估及季度 SLA 达标门槛直接针对资质造假、舞弊冲突与履约中断三大目标风险。",
+    "explanationZh": "背景核查、利益冲突声明、财务与交付能力要求直接对应资质、关联利益和履约中断风险。",
     "whyWrongZh": [
-      "A 正确：每一项标准要素都精准映射到本业务防范造假、利益冲突和履约中断的核心目标。",
+      "背景核查、利益冲突声明、财务与交付能力要求直接对应资质、关联利益和履约中断风险。",
       "B 错误：谈判培训学时虽属采购部门人力发展指标，但不能直接控制资质造假或利益冲突风险。",
-      "C 错误：市场品牌知名度与供应商准入及履约风险毫无关联。",
-      "D 错误：财务月末关账速度属于财务结账效率指标，与供应商准入筛选目标不相关。"
+      "日常参与及回应时间没有证明资质真实性和利益独立性。",
+      "节省成本及审批速度衡量效率，没有直接验证供应商风险。"
     ],
     "topicId": "2A2"
   },
@@ -9619,8 +9620,8 @@
         "en": "An internal audit charter revision"
       },
       {
-        "zh": "潜在业务发现（Potential Engagement Finding）及其根本原因与影响分析",
-        "en": "A potential engagement finding, prompting analysis of root cause and effect"
+        "zh": "潜在业务发现（Potential Engagement Finding）",
+        "en": "A potential engagement finding"
       },
       {
         "zh": "外部质量评估报告（External Quality Assessment Report）",
@@ -9648,8 +9649,8 @@
         "en": "The legacy policy is adequate because it is formally documented and violates no external laws."
       },
       {
-        "zh": "旧版政策不充分，因为它不再与组织最新风险容忍度对齐（Aligned），审计师应以董事会批准的新容忍度（2%）作为核心评价标准并指出政策未及时更新的缺陷。",
-        "en": "The legacy policy is inadequate because it is no longer aligned with the organization's current risk tolerance; the auditor should use the board-approved 2% threshold as core criteria and flag the outdated policy."
+        "zh": "手册与现行容忍度不符，应依据董事会批准的 2% 评价并指出政策未及时更新。",
+        "en": "The manual is outdated. Assess against the approved 2% limit and identify the policy gap."
       },
       {
         "zh": "因政策手册与董事会要求不一致，审计师应取消本次应收账款审计并转为纯粹的咨询培训。",
@@ -9689,8 +9690,8 @@
         "en": "Eliminating the need for auditors to understand the process or perform walkthroughs and risk assessments."
       },
       {
-        "zh": "尽早验证标准的准确性与实用性、建立各方对“应然状态”的共识，并显著减少报告阶段对审计发现的无效争议。",
-        "en": "Validating the accuracy and practicality of criteria early, establishing shared understanding of 'what should exist,' and reducing unproductive disputes at the reporting stage."
+        "zh": "及早验证标准的相关性与实用性，就应有状态建立共识，减少报告阶段的争议。",
+        "en": "Validate the relevance and practicality of criteria and reach a common understanding of the desired state early."
       }
     ],
     "answer": 3,
@@ -9710,29 +9711,29 @@
     "stemEn": "While planning an audit of the core ERP system, an internal auditor discovers that software developers have direct privileges to migrate code into the production environment. This primarily exposes a deficiency in which IT general control (ITGC)?",
     "options": [
       {
-        "zh": "程序变更管理与职责分离控制（Change Management & Segregation of Duties）",
-        "en": "Program change management and segregation of duties"
+        "zh": "程序变更中的职责分离",
+        "en": "Segregation of change duties"
       },
       {
-        "zh": "输入数据校验位控制（Check Digit Control）",
-        "en": "Input check-digit control"
+        "zh": "交易输入数据的校验",
+        "en": "Input field validation"
       },
       {
-        "zh": "灾备冷站场地租赁控制（Cold Site Leasing）",
-        "en": "Cold site leasing control"
+        "zh": "生产作业的批次调度",
+        "en": "Production job scheduling"
       },
       {
-        "zh": "物理机房温湿度控制（Environmental Control）",
-        "en": "Data center environmental control"
+        "zh": "程序版本的保留期限",
+        "en": "Retention of program versions"
       }
     ],
     "answer": 0,
     "explanationZh": "IT 一般控制中，程序变更管理要求开发环境、测试环境与生产环境隔离，开发人员严禁直接将未经独立审批和测试的代码发布到生产环境，否则可植入恶意后门或破坏财务逻辑。",
     "whyWrongZh": [
       "正确：开发人员直接发布代码至生产环境是典型的变更管理与 IT 职责分离重大缺陷。",
-      "错误：校验位属于应用输入控制，用于检测单号录入拼写错误。",
-      "错误：与灾难恢复冷站租赁无关。",
-      "错误：与物理机房环境控制无关。"
+      "资料录入检查与开发及发布权限的分工不同。",
+      "问题是发布代码权限，未见调度问题。",
+      "版本保留有助追溯，但不能阻止开发者自行发布。"
     ],
     "topicId": "2A3"
   },
@@ -9772,8 +9773,8 @@
   {
     "id": "2A3-03",
     "difficulty": 2,
-    "stemZh": "某银行核心清算系统要求在发生重大自然灾害后 30 分钟内必须恢复对外服务（极短 RTO）。在规划灾难恢复审计时，审计师应预期该系统配备哪种类型的备用恢复设施？",
-    "stemEn": "A bank's core clearing system has an RTO of 30 minutes following a major disaster. When planning a DR audit, which type of recovery facility should the auditor expect?",
+    "stemZh": "银行要求灾难发生后 30 分钟内恢复清算服务。只比较以下设施的准备程度，哪种最有可能满足这项恢复时间目标？",
+    "stemEn": "A bank needs clearing services restored within 30 minutes of a disaster. Based on readiness, which facility is MOST likely to meet this recovery time objective?",
     "options": [
       {
         "zh": "冷站（Cold Site）",
@@ -9784,53 +9785,53 @@
         "en": "Warm site"
       },
       {
-        "zh": "热站（Hot Site）或实时双活云灾备架构",
-        "en": "Hot site or active-active real-time cloud replication"
+        "zh": "热站（Hot site）",
+        "en": "A hot site"
       },
       {
-        "zh": "仅保存纸质打印账簿的异地仓库",
-        "en": "Offsite paper ledger storage warehouse"
+        "zh": "异地备份库",
+        "en": "Off-site backup storage"
       }
     ],
     "answer": 2,
-    "explanationZh": "30 分钟极短 RTO 意味着灾备站点必须预先配置完整的硬件、网络、应用和近实时同步的数据，即**热站（Hot Site）**或双活容灾架构。",
+    "explanationZh": "热站预先配备运行所需设施，较温站和冷站更快投入服务。是否能在 30 分钟内恢复还要检查演练结果、系统依赖及数据可用性。",
     "whyWrongZh": [
       "错误：冷站只有空房间、电力和空调，采购安装硬件与恢复数据通常需要数天甚至数周。",
       "错误：温站虽有部分硬件但需加载最新软件与备份数据，恢复通常需数小时至一天以上。",
-      "正确：只有热站或实时双活架构能满足 30 分钟内切换恢复的要求。",
-      "错误：纸质账簿完全无法支持现代银行核心清算系统 30 分钟恢复。"
+      "热站预先配备运行所需设施，较温站和冷站更快投入服务。是否能在 30 分钟内恢复还要检查演练结果、系统依赖及数据可用性。",
+      "有备份资料不等于能即时投入服务。"
     ],
     "topicId": "2A3"
   },
   {
     "id": "2A3-04",
     "difficulty": 2,
-    "stemZh": "在规划企业业务连续性计划（BCP）审计时，评估管理层编制 BCP 流程的首要基础步骤应当是什么？",
-    "stemEn": "When planning an audit of an organization's Business Continuity Plan (BCP), what should the auditor verify was performed as the foundational FIRST step in developing the BCP?",
+    "stemZh": "管理层已界定业务连续性计划的范围。为确定各流程中断后的恢复优先顺序，审计师应先查阅哪项分析或方案？",
+    "stemEn": "Management has set the scope of the continuity plan. Which analysis or plan should the auditor examine first to understand priorities for restoring interrupted processes?",
     "options": [
       {
-        "zh": "直接采购最昂贵的异地热站机房",
-        "en": "Immediately leasing the most expensive offsite hot site"
+        "zh": "备用设施采购成本效益分析",
+        "en": "Cost-benefit analysis for standby facilities"
       },
       {
-        "zh": "通知所有外部客户公司可能随时停机",
-        "en": "Notifying all external customers of possible outages"
+        "zh": "对外发布服务中断通告的方案",
+        "en": "External service interruption communication plan"
       },
       {
-        "zh": "为所有低优先级行政打印机购买备用机器",
-        "en": "Buying redundant backup units for all administrative printers"
+        "zh": "总部的年度设备更新和维护计划",
+        "en": "Annual equipment replacement and maintenance plan"
       },
       {
-        "zh": "开展业务影响分析（Business Impact Analysis, BIA），识别关键业务流程、中断影响及 RTO/RPO 优先级",
-        "en": "Conducting a Business Impact Analysis (BIA) to identify critical processes, outage impacts, and RTO/RPO priorities"
+        "zh": "业务影响分析及关键依赖关系",
+        "en": "Business impact analysis and critical dependencies"
       }
     ],
     "answer": 3,
     "explanationZh": "业务影响分析（BIA）是整个 BCP/DRP 规划的基石，通过量化各业务中断对财务、合规与声誉的影响来确定关键流程优先级及 RTO/RPO，避免资源错配。",
     "whyWrongZh": [
-      "错误：未做 BIA 就盲目购买热站可能造成严重过度投资或覆盖错对象。",
-      "错误：无故预警会引发客户恐慌。",
-      "错误：忽略优先级盲目采购低价值设备违背成本效益原则。",
+      "先弄清可容忍的中断及依赖，才能判断什么恢复设施合适。",
+      "通知安排不负责评估中断的业务影响。",
+      "设备更新周期不能反映关键服务须多快恢复。",
       "正确：BIA 是确定恢复优先级与目标的必备起点。"
     ],
     "topicId": "2A3"
@@ -9842,16 +9843,16 @@
     "stemEn": "While planning a procurement and receiving audit, the auditor notes that the receiving department's copy of the purchase order omits the quantity ordered (a blind PO). What is the primary purpose of this control?",
     "options": [
       {
-        "zh": "迫使收货人员独立清点实际到货数量并如实填报，防止其直接照抄订单数量掩盖供应商短交或勾结窃货",
-        "en": "To force receiving staff to independently count actual goods received rather than copying ordered quantities, preventing undetected short shipments or collusion"
+        "zh": "让收货员独立点算，防止照抄订单数量",
+        "en": "Ensure an independent count of quantities received"
       },
       {
-        "zh": "向收货员隐瞒供应商名称以保护商业秘密",
-        "en": "To hide the vendor's identity from receiving clerks"
+        "zh": "限制收货人员识别供应商及采购单价",
+        "en": "Conceal supplier identity and unit prices from receivers"
       },
       {
-        "zh": "加快财务部门在收货前提前付款的速度",
-        "en": "To accelerate payment by finance before goods arrive"
+        "zh": "允许供应商把不同批次的交货合并开票",
+        "en": "Allow suppliers to combine deliveries on one invoice"
       },
       {
         "zh": "替代年末的存货实地盘点",
@@ -9862,8 +9863,8 @@
     "explanationZh": "盲收（Blind Receiving）通过隐去采购数量（通常也隐去单价），确保收货员必须清点实物并录入实收数，随后由应付账款系统自动与原始 PO 和供应商发票执行三单匹配。",
     "whyWrongZh": [
       "正确：精准解释了盲收单迫使独立清点、防止短交和勾结的核心设计意图。",
-      "错误：收货单需核对发货方与品名，不隐藏供应商或品名，而是隐藏数量。",
-      "错误：应先收货验收匹配后再付款，而非提前付款。",
+      "隐藏订购数量不会自动隐藏名称或单价。",
+      "收货员看不到订购量，不会改变供应商的开票权限。",
       "错误：收货控制不能替代定期存货盘点。"
     ],
     "topicId": "2A3"
@@ -9879,16 +9880,16 @@
         "en": "Physical security patrols and fire suppression at the cloud provider's data centers"
       },
       {
-        "zh": "客户数据分类保护、用户身份与访问权限配置、多因素认证启用以及对云服务商的 SOC 报告监控",
-        "en": "Customer data classification/protection, user identity and access configuration, MFA enforcement, and reviewing the cloud provider's SOC reports"
+        "zh": "分类保护客户资料，管理账户权限，监督服务商履约",
+        "en": "Classify and protect customer data, manage user access and monitor provider performance"
       },
       {
-        "zh": "更换云服务商机房底层物理服务器的故障硬盘",
-        "en": "Replacing failed hard drives in the cloud provider's underlying physical servers"
+        "zh": "管理底层服务器操作系统补丁及数据中心网络设备",
+        "en": "Maintain the underlying server operating systems and physical networking equipment"
       },
       {
-        "zh": "管理层迁移至 SaaS 后不再承担任何数据泄露合规责任",
-        "en": "Management retains no compliance responsibility for data breaches after moving to SaaS"
+        "zh": "把隐私问责转交平台方，保留对使用费用的审批",
+        "en": "Transfer privacy accountability to the platform and retain subscription cost approval"
       }
     ],
     "answer": 1,
@@ -9896,8 +9897,8 @@
     "whyWrongZh": [
       "错误：数据中心物理安保与消防由云服务商负责。",
       "正确：数据、身份权限配置与第三方尽职监控永远由客户企业自身负责。",
-      "错误：底层服务器硬件维护由云服务商负责。",
-      "错误：合规与客户隐私最终问责永远无法转移给云服务商。"
+      "典型 SaaS 的底层系统与设施维护由服务商执行。",
+      "上云后企业仍须落实适用的资料保护义务与监督。"
     ],
     "topicId": "2A3"
   },
@@ -9916,8 +9917,8 @@
         "en": "Current-period expenses and liabilities are overstated"
       },
       {
-        "zh": "当期费用被低估，导致当期净利润与固定资产账面价值同时被虚增高估",
-        "en": "Current-period expenses are understated, causing both net income and fixed assets to be overstated"
+        "zh": "当期利润和固定资产均被高估",
+        "en": "Current profit and fixed assets are both overstated"
       },
       {
         "zh": "对利润表和资产负债表均无任何影响",
@@ -9941,28 +9942,28 @@
     "stemEn": "A payroll system automatically rejects timecards if weekly hours entered are negative or exceed 168 hours (7 days × 24 hours). This is an example of which IT application control?",
     "options": [
       {
-        "zh": "输出分发控制（Output Distribution Control）",
-        "en": "Output distribution control"
+        "zh": "批次控制总额（Batch control total）",
+        "en": "Batch control total"
       },
       {
-        "zh": "程序变更管理控制（Change Management Control）",
-        "en": "Change management control"
+        "zh": "顺序编号检查（Sequence check）",
+        "en": "Sequence check"
       },
       {
-        "zh": "热站灾备切换控制（Hot Site Failover Control）",
-        "en": "Hot site failover control"
+        "zh": "完整性检查（Completeness check）",
+        "en": "Completeness check"
       },
       {
-        "zh": "输入合理性/界限校验控制（Input Limit / Range / Reasonableness Check）",
-        "en": "Input limit / range / reasonableness edit check"
+        "zh": "输入范围校验（Range check）",
+        "en": "Input range check"
       }
     ],
     "answer": 3,
     "explanationZh": "界限检查（Limit Check）和范围检查（Range Check）属于经典的 IT **输入应用控制（Input Edit Checks）**，在数据进入处理前拦截明显不合理的错误录入。",
     "whyWrongZh": [
-      "错误：输出控制针对已生成报表的对账与安全分发。",
-      "错误：变更管理属于 ITGC，管代码修改上线，而非单笔录入校验。",
-      "错误：与灾难恢复切换无关。",
+      "总额核对用于检查整批资料的完整性或准确性，题目逐项比较上下界。",
+      "顺序检查找缺号、重号等，没有对工时设上下界。",
+      "完整性检查侧重缺失栏位，负数等输入并非没有填写。",
       "正确：设定 0 至 168 小时的合法区间阻断异常数据录入，是典型的输入范围/合理性校验。"
     ],
     "topicId": "2A3"
@@ -9970,24 +9971,24 @@
   {
     "id": "2A3-09",
     "difficulty": 2,
-    "stemZh": "在规划对应付账款（Accounts Payable）和应计负债（Accrued Liabilities）的财务审计业务时，内部审计师通常应当把最主要的风险关注点放在哪一方向？",
-    "stemEn": "When planning an engagement covering accounts payable and accrued liabilities, which directional misstatement risk should the auditor typically prioritize?",
+    "stemZh": "管理层面对年末流动比率的贷款条款压力。审计师检查期后付款及年末已收货未收票记录，首要针对应付账款哪项风险？",
+    "stemEn": "Management faces pressure to meet a year-end current ratio covenant. The auditor reviews subsequent disbursements and unmatched year-end receiving records. Which payables risk is the PRIMARY focus?",
     "options": [
       {
-        "zh": "负债的低估或漏记（Understatement / Completeness），例如年末已收货但故意推迟入账以美化利润和流动比率",
-        "en": "Understatement or omission of liabilities (completeness), such as delaying recording received goods at year-end to inflate earnings and liquidity ratios"
+        "zh": "遗漏应记负债导致应付账款低估",
+        "en": "Omitted liabilities causing understated payables"
       },
       {
         "zh": "管理层故意大幅虚增应付账款以降低当期净利润",
         "en": "Management intentionally inflating accounts payable to reduce earnings"
       },
       {
-        "zh": "固定资产折旧年限过短的风险",
-        "en": "Risk of fixed-asset depreciation lives being too short"
+        "zh": "汇兑差额使外币债务估值偏高",
+        "en": "Overvaluation of foreign-currency obligations"
       },
       {
-        "zh": "应收账款客户信用审批流程",
-        "en": "Customer credit approval in accounts receivable"
+        "zh": "长期负债误按流动负债列报",
+        "en": "Long-term debt misclassified as current"
       }
     ],
     "answer": 0,
@@ -9995,24 +9996,24 @@
     "whyWrongZh": [
       "正确：低估/漏记负债是应付账款与应计负债规划中的首要方向性风险。",
       "错误：除特定避税动机外，常态下企业粉饰报表更倾向隐藏负债而非虚增负债。",
-      "错误：属于固定资产范畴，与应付账款无关。",
-      "错误：属于销售与收款循环，非应付负债风险。"
+      "估值主要需要适用汇率及外币金额，期后付款追查主要针对未入账项目。",
+      "区分流动与非流动通常要检查到期日和还款条款。"
     ],
     "topicId": "2A3"
   },
   {
     "id": "2A3-10",
     "difficulty": 3,
-    "stemZh": "某公司计划开展一项关于“企业网络安全治理与控制”的确认业务。根据 2024《全球内部审计准则》及 IIA 强制性《专题要求（Topical Requirements）》，审计师在规划该业务时必须如何处理适用的网络安全专题要求？",
-    "stemEn": "An internal audit team is planning an assurance engagement on enterprise cybersecurity governance and controls. Under the 2024 GIAS and IIA Topical Requirements, how must the team treat the Cybersecurity Topical Requirement during planning?",
+    "stemZh": "一项网络安全治理确认业务的风险评估显示，已生效的 IIA 网络安全主题要求与本次工作相关。审计师在规划时应如何处理？",
+    "stemEn": "A cybersecurity governance assurance engagement identifies the effective IIA Cybersecurity Topical Requirement as relevant. What should the auditors do when planning the work?",
     "options": [
       {
         "zh": "专题要求纯属自愿参考指南，规划确认业务时可完全不予考虑",
         "en": "Topical Requirements are purely optional guidance and may be ignored during assurance planning"
       },
       {
-        "zh": "必须评估专题要求各项条款的适用性，将适用要求纳入业务风险评估与评价标准；如因范围限制或客观不适用而排除某些条款，须记录合理书面依据",
-        "en": "Must assess applicability of the Topical Requirement's provisions, integrate applicable requirements into risk assessment and evaluation criteria, and document written justification for any excluded items"
+        "zh": "逐项评估及记录适用性，应用相关条款并记录个别排除的理由",
+        "en": "Assess and document each provision’s applicability, apply those relevant and record any reasons for exclusion"
       },
       {
         "zh": "仅需在咨询业务中强制适用专题要求，确认业务无需适用",
@@ -10024,10 +10025,10 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "在 2024 新 IPPF 中，**专题要求（Topical Requirements）**与 GIAS 同属强制性层。对涵盖相关主题的**确认业务**，在规划阶段（Standard 13.2 / 13.4）必须评估适用性并将其作为最低评价基线，任何不适用排除均须书面记录理由。",
+    "explanationZh": "要留下适用性评估及任何排除的理由。若相关程序因取证限制而无法执行，须另依 13.3 处理范围限制，不能直接写成不适用。",
     "whyWrongZh": [
       "错误：专题要求对确认业务具有强制约束力，并非纯自愿指南。",
-      "正确：准确体现了 2025 考纲 2A3(a) 对专题要求在规划阶段强制适用与例外留痕的规定。",
+      "要留下适用性评估及任何排除的理由。若相关程序因取证限制而无法执行，须另依 13.3 处理范围限制，不能直接写成不适用。",
       "错误：刚好说反了——对确认业务强制适用，对咨询服务为建议参考。",
       "错误：必须在业务规划阶段融入风险评估与评价标准，不能事后补救。"
     ],
@@ -10040,29 +10041,29 @@
     "stemEn": "When planning a third-party outsourcing audit, which contractual provision is most critical to enable the organization and internal audit to verify the vendor's control effectiveness?",
     "options": [
       {
-        "zh": "自动永久续约条款",
-        "en": "Automatic perpetual renewal clause"
+        "zh": "按表现自动延长合约的条款",
+        "en": "A performance-based renewal clause"
       },
       {
-        "zh": "禁止审查供应商分包商的保密条款",
-        "en": "Clause prohibiting visibility into the vendor's subcontractors"
+        "zh": "发生服务中断时的赔偿上限",
+        "en": "A cap on service outage damages"
       },
       {
-        "zh": "审计权条款（Right-to-Audit Clause）以及要求提供独立第三方控制报告（如 SOC 2 Type II）的约定",
-        "en": "A Right-to-Audit clause and contractual requirement for independent assurance reports (such as SOC 2 Type II)"
+        "zh": "约定可以审查供应商控制的审计权",
+        "en": "The right to audit vendor controls"
       },
       {
-        "zh": "允许供应商免责的无限责任豁免条款",
-        "en": "Unlimited liability waiver exempting the vendor from breaches"
+        "zh": "保证系统可用率的服务条款",
+        "en": "A service availability target"
       }
     ],
     "answer": 2,
-    "explanationZh": "缺少合同中的**审计权条款（Right-to-Audit）**和定期提供 SOC 1/SOC 2 独立鉴证报告的义务，组织在面对外包风险时将陷入“黑盒”困境，甚至导致审计范围受限。",
+    "explanationZh": "审计权为取得适当证据提供合同依据，可补充约定提供独立服务组织报告。仍须核实报告的范围、期间和例外是否切合业务风险。",
     "whyWrongZh": [
-      "错误：永久自动续约反而增加供应商锁定风险，削弱议价与退出能力。",
-      "错误：禁止了解分包商（第四方风险）会制造重大盲区。",
-      "正确：审计权与独立控制报告约定是第三方风险治理与可审计性的核心抓手。",
-      "错误：无限责任豁免会将全部损失风险转嫁回本组织。"
+      "续约规定未赋予查阅控制资料的权利。",
+      "赔偿限额只规定损失分担，不能赋予检查权限。",
+      "审计权为取得适当证据提供合同依据，可补充约定提供独立服务组织报告。仍须核实报告的范围、期间和例外是否切合业务风险。",
+      "可用率可作标准，但不保证有权检查支持指标的底稿。"
     ],
     "topicId": "2A3"
   },
@@ -10073,28 +10074,28 @@
     "stemEn": "While planning a data privacy audit, an auditor notices that an online store's checkout form requires marital status, religion, and household income—unrelated to shipping—and retains them indefinitely. Which core data privacy principle is most directly violated?",
     "options": [
       {
-        "zh": "系统高可用性原则（High Availability）",
-        "en": "High availability principle"
+        "zh": "资料准确性与更正申请权利",
+        "en": "Data accuracy and rights to rectification"
       },
       {
-        "zh": "数据冗余备份原则（Data Redundancy）",
-        "en": "Data redundancy principle"
+        "zh": "资料可携性与跨系统转移",
+        "en": "Data portability and transfer between systems"
       },
       {
-        "zh": "业务连续性切换原则（Failover Principle）",
-        "en": "Failover principle"
+        "zh": "访问验证与传输保密管理",
+        "en": "Access verification and secure transmission"
       },
       {
-        "zh": "数据最小化与留存限制原则（Data Minimization and Storage Limitation）",
-        "en": "Data minimization and storage limitation principles"
+        "zh": "资料最少化与保存期限限制",
+        "en": "Data minimization and storage limitation"
       }
     ],
     "answer": 3,
     "explanationZh": "数据最小化（Data Minimization）要求仅收集实现特定合法业务目的所必需的最少个人数据；留存限制（Storage Limitation）要求数据达到目的后不得无期限留存，应按周期安全删除或匿名化。",
     "whyWrongZh": [
-      "错误：高可用性关注系统不宕机，与过度收集隐私无关。",
-      "错误：数据冗余用于容灾防丢失。",
-      "错误：故障切换属于灾备技术概念。",
+      "资料即使真实也可能收集过多，题干没有说明更正遭拒。",
+      "没有发生要求移交或转移资料的情况。",
+      "题干描述收集和保存过多资料，未提及未经授权访问或传输。",
       "正确：强迫收集与业务无关的敏感信息且永久保存，直接违背数据最小化与留存限制原则。"
     ],
     "topicId": "2A3"
@@ -10106,8 +10107,8 @@
     "stemEn": "A fintech firm is releasing updates to a new AI robo-advisor every two weeks, and senior management wants early, continuous feedback on high-risk control issues rather than waiting six months for one final report. Which engagement approach is MOST suitable?",
     "options": [
       {
-        "zh": "敏捷审计（Agile Auditing）",
-        "en": "Agile auditing"
+        "zh": "短周期迭代的敏捷审计（Agile auditing）",
+        "en": "Agile auditing in short iterations"
       },
       {
         "zh": "传统瀑布式审计（Traditional Waterfall Auditing）",
@@ -10143,16 +10144,16 @@
         "en": "Because agile prioritizes speed, teams may skip formal engagement risk assessments and workpapers"
       },
       {
-        "zh": "敏捷审计改变了规划与沟通的迭代节奏，但仍必须全面满足 GIAS 对风险评估、督导复核、证据充分性与文档记录的全部要求",
-        "en": "Agile changes the iterative cadence of planning and communication, but still requires full conformance with GIAS for risk assessment, supervision, evidence, and documentation"
+        "zh": "可以分段规划并频密沟通，但仍须符合评估、督导、证据及记录等适用要求",
+        "en": "Planning and feedback can be iterative. Evidence, supervision and documentation requirements still apply"
       },
       {
-        "zh": "采用敏捷审计后，内部审计师必须直接加入产品研发团队编写并批准业务代码",
-        "en": "Agile auditors must join the product dev team to code and approve software releases"
+        "zh": "以业务部门在每轮结束时的验收代替审计主管对工作底稿的督导与复核",
+        "en": "Business acceptance at each sprint review replaces supervisory review of the audit workpapers"
       },
       {
-        "zh": "GIAS 明确禁止在确认业务中使用敏捷审计方法",
-        "en": "GIAS prohibits using agile methods for assurance engagements"
+        "zh": "规划阶段结束后必须固定全部测试项目，此后迭代仅能调整人员及交付时间",
+        "en": "After initial planning, tests must stay fixed and iterations may adjust only staffing and timing"
       }
     ],
     "answer": 1,
@@ -10160,8 +10161,8 @@
     "whyWrongZh": [
       "错误：无论采用何种方法，风险评估和工作底稿都是 GIAS Domain V 的强制要求。",
       "正确：迭代节奏灵活，但 GIAS 质量与合规底线丝毫不打折。",
-      "错误：编写并批准代码属于管理职责，会损害独立性。",
-      "错误：GIAS 鼓励创新高效的方法论，并未禁止在确认业务中采用敏捷方式。"
+      "客户反馈有价值，但不能替代内审督导责任。",
+      "在履行适当的审批和沟通后仍可按风险调整测试内容。"
     ],
     "topicId": "2A4"
   },
@@ -10172,29 +10173,29 @@
     "stemEn": "A manufacturer's Order-to-Cash process relies heavily on automated ERP credit checks, automated billing interfaces, and manual bad-debt approvals. To evaluate end-to-end risks holistically while minimizing audit fatigue, which approach is best?",
     "options": [
       {
-        "zh": "上半年由业务审计组单独审计手工流程，下半年再由 IT 审计组单独审计 ERP 系统且双方不共享底稿",
-        "en": "Have operational auditors audit manual controls in H1 and IT auditors audit ERP separately in H2 without sharing workpapers"
+        "zh": "由两个小组分期独立审查业务和系统，出报告前才集中整理已发现的问题",
+        "en": "Run separate process and systems reviews and combine findings only when producing the report"
       },
       {
-        "zh": "完全放弃测试 ERP 自动控制，只抽查手工坏账审批表",
-        "en": "Skip testing ERP automated controls and test only manual bad-debt forms"
+        "zh": "先核实坏账审批表，审批正常就以该结果作为系统信用控制有效的依据",
+        "en": "Rely on sound manual write-off approvals as evidence that automated credit checks work"
       },
       {
-        "zh": "采用整合审计（Integrated Auditing），由业务审计师与 IT 审计师组建联合团队协同评估 ITGC、自动应用控制及人工业务控制",
-        "en": "Use integrated auditing, combining business and IT auditors in one team to jointly assess ITGCs, automated controls, and manual controls"
+        "zh": "由业务和 IT 审计师组成联合小组，整合评估一般控制、应用控制及手工控制",
+        "en": "Use an integrated team to assess IT general controls, application controls and manual procedures"
       },
       {
-        "zh": "仅发放一份控制自我评估问卷让销售经理自填",
-        "en": "Send only a self-assessment questionnaire to the sales manager"
+        "zh": "让业务与 IT 负责人完成同一份自评表，再由两组审计师讨论评分差距",
+        "en": "Ask process and IT owners to self-assess, then have auditors reconcile their ratings"
       }
     ],
     "answer": 2,
     "explanationZh": "整合审计（Integrated Auditing）将运营/财务视角与 IT 视角融合于同一个端到端项目，既能验证业务流程依赖的底层 IT 控制是否可靠，又能显著减少向被审计方重复索要资料的审计疲劳。",
     "whyWrongZh": [
-      "错误：割裂开展两次审计会导致视角脱节并重复打扰业务部门。",
-      "错误：忽略占主导地位的自动控制将导致重大风险盲区。",
+      "分开规划容易重复索取资料，也可能遗漏手工与自动控制的衔接。",
+      "事后核销审批不能证明事前信用限制有效。",
       "正确：整合审计完美匹配高度自动化的端到端核心业务流程。",
-      "错误：仅靠问卷无法提供独立的确认证据。"
+      "自评有助了解风险，仍需独立测试所依赖的各层控制。"
     ],
     "topicId": "2A4"
   },
@@ -10217,8 +10218,8 @@
         "en": "Interviewing regional finance managers via video conference"
       },
       {
-        "zh": "突击实地盘点高价值存货实物状况、检查库房物理安保漏洞以及现场感受一线作业安全文化",
-        "en": "Conducting unannounced physical inventory verification, inspecting facility physical security gaps, and observing on-site safety culture"
+        "zh": "突击盘点高价值存货并直接观察库房实物安保",
+        "en": "Surprise inventory counts and direct inspection of physical security"
       }
     ],
     "answer": 3,
@@ -10234,33 +10235,33 @@
   {
     "id": "2A4-05",
     "difficulty": 2,
-    "stemZh": "在审计项目进度管理中，关于“关键路径法（Critical Path Method, CPM）”中的关键路径（Critical Path），下列哪项描述是正确的？",
-    "stemEn": "In audit project scheduling using the Critical Path Method (CPM), which description of the 'critical path' is correct?",
+    "stemZh": "按关键路径法，在工期估计确定、没有额外资源约束或强制交付日期的进度网络中，哪项最准确描述关键路径？",
+    "stemEn": "In a critical path schedule with fixed duration estimates, no additional resource constraints and no imposed finish date, which description of the critical path is MOST accurate?",
     "options": [
       {
-        "zh": "它是项目网络图中持续时间最长的相互依赖任务链，其浮动时间（Slack/Float）为零，任何延误都会直接推迟整个项目的完工日期",
-        "en": "It is the longest sequence of dependent tasks in the project network with zero slack/float; any delay directly delays project completion"
+        "zh": "决定最早完工日期、总浮动时间为零的最长依赖路径",
+        "en": "The longest chain of dependencies with zero total float, setting earliest completion"
       },
       {
-        "zh": "它是项目中最便宜且耗时最短的任务路径",
-        "en": "It is the cheapest and shortest sequence of tasks in the project"
+        "zh": "累计预算成本最高、占用最多稀缺专家工时的依赖路径",
+        "en": "The path with the highest budget cost and the largest use of scarce specialists"
       },
       {
-        "zh": "它包含的任务拥有最多的缓冲时间，可以随意推迟而不影响总工期",
-        "en": "Its tasks carry the maximum buffer time and can be delayed freely without affecting completion"
+        "zh": "总浮动时间最大，任务延迟后仍有最大调整空间的路径",
+        "en": "The path with the greatest total float and the most flexibility to absorb a delay"
       },
       {
-        "zh": "它只包含审计报告打印与装订环节",
-        "en": "It includes only the final printing and binding of the audit report"
+        "zh": "包含最多独立任务的路径，与每项工作实际持续多久无关",
+        "en": "The path with the largest number of tasks, irrespective of task duration"
       }
     ],
     "answer": 0,
     "explanationZh": "关键路径决定整个项目的最短可能完工工期，它是所有路径中**总耗时最长**的那一条，路径上的每项关键活动浮动时间为 0，必须受到审计项目经理的最严密监控。",
     "whyWrongZh": [
       "正确：精准界定了关键路径“最长路径 + 零浮动 + 直接决定总工期”的三大特征。",
-      "错误：关键路径是耗时最长而非最短的路径。",
-      "错误：拥有充裕缓冲时间的是非关键路径任务。",
-      "错误：关键路径贯穿规划、关键测试、复核等核心依赖环节。"
+      "成本不决定时间依赖路径，须比较持续时间。",
+      "浮动越多，任务越能在不延误完工的情况下调整。",
+      "应比较依赖路径的累计时长，不能只数节点。"
     ],
     "topicId": "2A4"
   },
@@ -10304,61 +10305,61 @@
     "stemEn": "Under the project management triple constraint, if a stakeholder insists on substantially expanding audit scope mid-fieldwork to add three extra branches while keeping the deadline and budget strictly fixed, what is the most likely consequence?",
     "options": [
       {
-        "zh": "审计效率自动翻倍且不影响任何质量",
-        "en": "Audit efficiency automatically doubles with zero quality impact"
+        "zh": "原有项目的审批自动涵盖新分支，不再需要额外资源",
+        "en": "The existing mandate covers the added branches at no further resource cost"
       },
       {
-        "zh": "项目关键路径自动缩短",
-        "en": "The critical path automatically shrinks"
+        "zh": "即使不调整任务次序，关键路径也会随覆盖增加而缩短",
+        "en": "The critical path shortens as coverage grows without any schedule changes"
       },
       {
-        "zh": "审计质量面临严重受损风险（如测试深度不足或复核仓促），审计经理应正式沟通范围变更对时间/资源的影响",
-        "en": "Audit quality is seriously jeopardized (e.g., shallow testing or rushed review), so the audit manager must formally communicate scope-change impacts on schedule/resources"
+        "zh": "可用的测试和督导复核时间可能不足，令审计质量受影响",
+        "en": "Testing and supervisory review may be rushed, putting audit quality at risk"
       },
       {
-        "zh": "无需评估影响，直接口头答应并加班硬扛即可",
-        "en": "Accept verbally without impact analysis and force staff to work unapproved overtime"
+        "zh": "只要分支执行相同政策，新增范围就不会影响取证需求",
+        "en": "Additional sites create no evidence needs if they follow the same policies"
       }
     ],
     "answer": 2,
     "explanationZh": "项目管理铁三角表明范围、时间与成本紧密联动并共同维系质量。单方面扩大范围而不追加时间或资源，必然挤压审计质量（如缩水样本量或走过场复核），必须走正式的范围变更审批与资源重估程序。",
     "whyWrongZh": [
-      "错误：违反铁三角规律，固定时间预算下大幅扩范围不可能零代价。",
-      "错误：增加工作量通常会拉长而非缩短关键路径。",
+      "扩大覆盖会消耗实际资源，须重估影响及批准变更。",
+      "范围扩大通常增加工作，未说明会缩短依赖链。",
       "正确：准确指出对质量的威胁以及正式变更管理的必要性。",
-      "错误：不评估影响盲目承诺是导致范围蔓延与质量事故的主因。"
+      "各地执行情况仍可能不同，不能自动推论无需取证。"
     ],
     "topicId": "2A4"
   },
   {
     "id": "2A4-08",
     "difficulty": 1,
-    "stemZh": "在规划一项大型跨国集团内部审计项目时，审计经理将整个审计拆解为“规划与访谈 → 流程图与风险矩阵 → IT 控制测试 → 业务交易测试 → 底稿复核 → 报告定稿”等层层细化的任务单元，以便估算工时和分配责任人。这一项目管理工具是？",
-    "stemEn": "When planning a large multinational audit, the audit manager breaks the engagement into hierarchical deliverables and tasks (planning, RCM, IT testing, business testing, review, reporting) to estimate hours and assign owners. This tool is called:",
+    "stemZh": "审计经理将项目按交付成果分层拆解，例如「系统测试」再细分为访问权限、变更管理和接口核对等工作包，以便估算工时并分派负责人。这是哪种工具？",
+    "stemEn": "The audit manager decomposes deliverables into a hierarchy of work packages. For example, systems testing is split into access, change and interface reviews for estimating effort and assigning owners. Which tool is this?",
     "options": [
       {
-        "zh": "本福特定律（Benford's Law）",
-        "en": "Benford's Law"
+        "zh": "责任分配矩阵（RACI）",
+        "en": "Responsibility assignment matrix"
       },
       {
-        "zh": "鱼骨图（Ishikawa Diagram）",
-        "en": "Ishikawa (fishbone) diagram"
+        "zh": "项目网络图",
+        "en": "Project network diagram"
       },
       {
-        "zh": "帕累托图（Pareto Chart）",
-        "en": "Pareto chart"
+        "zh": "风险控制矩阵（RCM）",
+        "en": "Risk and control matrix"
       },
       {
-        "zh": "工作分解结构（Work Breakdown Structure, WBS）",
-        "en": "Work Breakdown Structure (WBS)"
+        "zh": "工作分解结构（WBS）",
+        "en": "Work breakdown structure"
       }
     ],
     "answer": 3,
     "explanationZh": "工作分解结构（WBS）是将复杂项目按可交付成果和工作包逐层拆解为核心管理单元的基础工具，是编制时间预算、分工和甘特图的前提。",
     "whyWrongZh": [
-      "错误：本福特定律是数字分布舞弊分析工具。",
-      "错误：鱼骨图用于根本原因分析（Root Cause Analysis）。",
-      "错误：帕累托图遵循 80/20 原则用于按频次/重要性排序问题。",
+      "责任矩阵界定谁负责、批准、提供意见及接收信息，题干核心是分解交付成果。",
+      "网络图重点是先后依赖，这里描述分层工作包。",
+      "风险控制矩阵对应风险、控制与测试，不是项目范围的分层分解。",
       "正确：将项目逐层拆分为可估算、可分配的工作单元正是 WBS 的定义。"
     ],
     "topicId": "2A4"
@@ -10366,33 +10367,33 @@
   {
     "id": "2A4-09",
     "difficulty": 2,
-    "stemZh": "某审计经理为了缩短一项年度审计的日历周期，在规划工作方案尚未全部定稿时，安排部分团队成员同步并行启动已经确定的高风险子模块测试。这种做法属于哪种进度压缩技术？其主要伴随风险是什么？",
-    "stemEn": "To compress an audit's calendar timeline, an audit manager starts fieldwork on confirmed high-risk sub-modules in parallel before the full engagement work program is finalized. This technique and its main risk are:",
+    "stemZh": "两个工作模块的方案均已获批准。为缩短工期，经理让原定依次开展的两个模块部分重叠进行，未增加人员或删减测试。哪种进度技术及其主要风险与此相符？",
+    "stemEn": "Both work modules have approved programs. To shorten the schedule, the manager overlaps tests originally planned in sequence, adding no staff and removing no procedures. Which technique and principal risk does this illustrate?",
     "options": [
       {
-        "zh": "快速跟进（Fast-Tracking）；主要风险是后续规划变更可能导致已做测试返工（Rework）或协调失误",
-        "en": "Fast-tracking; primary risk is rework or coordination issues if final planning changes"
+        "zh": "快速跟进，前项结果改变可能造成后续返工",
+        "en": "Fast-tracking with the risk of rework"
       },
       {
-        "zh": "赶工（Crashing）；主要风险是零成本节约",
-        "en": "Crashing; primary risk is zero cost savings"
+        "zh": "赶工，新增专业资源可能推高总成本",
+        "en": "Crashing with higher resourcing costs"
       },
       {
-        "zh": "资源平滑（Resource Smoothing）；主要风险是工期无限延长",
-        "en": "Resource smoothing; primary risk is infinite delay"
+        "zh": "资源平衡，调整人员可能令工期延长",
+        "en": "Resource leveling with a longer schedule"
       },
       {
-        "zh": "范围缩减（Descope）；主要风险是报告字数过多",
-        "en": "Descoping; primary risk is overly long reports"
+        "zh": "缩减范围，可能令重大风险未获测试",
+        "en": "Reducing scope with possible gaps in coverage"
       }
     ],
     "answer": 0,
-    "explanationZh": "将原本按顺序进行的活动改为并行或重叠执行称为**快速跟进（Fast-Tracking）**。它通常不直接增加人工费用，但会显著提高因前置阶段调整而引发的**返工风险（Rework）**和沟通复杂度。",
+    "explanationZh": "让原先先后进行的任务部分并行属于快速跟进。若前项结果影响已启动的工作，可能要重做。进度压缩仍须遵守工作方案的批准要求。",
     "whyWrongZh": [
-      "正确：并行重叠执行 = Fast-Tracking，核心代价是返工与协调风险上升。",
-      "错误：赶工是通过增加资源压缩工期，不是并行化。",
-      "错误：资源平滑是在浮动时间内平衡人员负荷，不改变关键路径。",
-      "错误：并未缩减范围，只是提前并行开展。"
+      "让原先先后进行的任务部分并行属于快速跟进。若前项结果影响已启动的工作，可能要重做。进度压缩仍须遵守工作方案的批准要求。",
+      "赶工一般增加资源以缩短工期，题干没有增加人手。",
+      "资源平衡着重解决资源冲突，题干是重叠本来串行的工作。",
+      "范围和测试均没有减少。"
     ],
     "topicId": "2A4"
   },
@@ -10403,16 +10404,16 @@
     "stemEn": "A major bank's annual regulatory capital compliance audit must cover a fixed set of statutory provisions and deliver a single formal comprehensive report in a prescribed regulatory template. Which approach is generally MORE appropriate than agile auditing here?",
     "options": [
       {
-        "zh": "非正式口头敏捷站会（不留书面报告）",
-        "en": "Informal verbal agile stand-ups without formal written reports"
+        "zh": "按短周期选取重点条文，余项留待下一年度核对",
+        "en": "Review selected clauses in sprints and defer the rest to next year"
       },
       {
-        "zh": "传统结构化/瀑布式审计方法（Traditional Auditing），按既定合规范围系统完整地执行并交付正式报告",
-        "en": "Traditional structured/waterfall auditing to systematically cover fixed statutory requirements and deliver the formal report"
+        "zh": "按固定阶段核对全部条文并交付完整正式报告",
+        "en": "A phased review of all provisions with one formal report"
       },
       {
-        "zh": "仅针对高管感兴趣的单个章节开展随机抽查",
-        "en": "Ad-hoc spot checks on a single section of executive interest"
+        "zh": "以每月向监管机构发出的例外摘要替代正式报告",
+        "en": "Issue monthly exception summaries in place of a formal report"
       },
       {
         "zh": "完全由业务部门自我申报替代独立审计",
@@ -10420,11 +10421,11 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "没有“放之四海而皆准”的唯一方法！面对范围高度固定、法规要求明确且需要一次性提交标准合规报告的业务，**传统结构化审计**在完整性、可追溯性与合规验收上更具优势。",
+    "explanationZh": "标准稳定、须覆盖全部条文并一次交付的工作适合结构化的方法。敏捷也可符合准则，不能把敏捷等同于省略证据或正式沟通。",
     "whyWrongZh": [
-      "错误：监管合规验收需要完整严谨的书面正式报告与充分底稿。",
-      "正确：准确匹配“稳定、法规固定、正式整套报告”与传统审计方法的适用条件。",
-      "错误：仅抽查单个章节无法满足法定全条款覆盖要求。",
+      "遗漏本年度法定覆盖的条文。",
+      "标准稳定、须覆盖全部条文并一次交付的工作适合结构化的方法。敏捷也可符合准则，不能把敏捷等同于省略证据或正式沟通。",
+      "这不符合指定的一次完整正式交付要求。",
       "错误：自我申报不能替代独立确认审计。"
     ],
     "topicId": "2A4"
@@ -10436,29 +10437,29 @@
     "stemEn": "In agile auditing, what is the primary purpose of holding a 'Sprint Retrospective' at the end of each sprint?",
     "options": [
       {
-        "zh": "对表现不佳的被审计单位员工宣布人事解雇",
-        "en": "Announcing terminations of underperforming auditee personnel"
+        "zh": "向业务负责人展示本轮已完成的成果并收集意见",
+        "en": "Demonstrate the completed work and gather stakeholder feedback"
       },
       {
-        "zh": "向外部监管机构公开发布审计工作底稿",
-        "en": "Publishing audit workpapers to external regulators"
+        "zh": "确定下轮冲刺目标并为选定工作估算所需工时",
+        "en": "Set the next sprint goal and estimate effort for the chosen work"
       },
       {
-        "zh": "审计团队复盘本周期合作效率、障碍与改进点，以持续优化下一轮冲刺的审计执行方式",
-        "en": "Reflecting on what worked well, bottlenecks, and improvements to continuously enhance how the audit team executes the next sprint"
+        "zh": "检讨协作和障碍，选定下轮的工作改进措施",
+        "en": "Review team practices and choose improvements for the next sprint"
       },
       {
-        "zh": "决定取消下一轮冲刺的工作底稿复核环节",
-        "en": "Deciding to skip workpaper reviews in the next sprint"
+        "zh": "每天核对进展并协调当日的分工及待解决事项",
+        "en": "Check daily progress and coordinate the day’s responsibilities"
       }
     ],
     "answer": 2,
     "explanationZh": "冲刺回顾会（Retrospective）面向审计团队内部流程改进（How we work），与冲刺评审会（Sprint Review，面向利益相关者展示本轮发现/成果）形成互补，推动审计质量与效率持续迭代。",
     "whyWrongZh": [
-      "错误：人事解雇属于管理层 HR 职权。",
-      "错误：工作底稿保密，绝不公开对外发布。",
+      "这是冲刺评审的重点，回顾会主要改善团队工作方式。",
+      "这更接近下一轮冲刺规划。",
       "正确：内部复盘协作与瓶颈、持续改进工作方式正是 Retrospective 的本质。",
-      "错误：底稿复核是 GIAS 强制要求，不可取消。"
+      "每日协调有其用途，但回顾会着眼整个冲刺的经验。"
     ],
     "topicId": "2A4"
   },
@@ -10473,23 +10474,23 @@
         "en": "Immediately cut the remaining 60% of test procedures to stay under budget"
       },
       {
-        "zh": "要求审计团队不要再如实填报实际工时，以便报表看起来符合预算",
-        "en": "Instruct the team to stop recording actual hours accurately so the budget looks met"
+        "zh": "按当前消耗比例推算超支，马上要求全组按同一比例减少余下抽样数量",
+        "en": "Extrapolate the overrun and reduce every remaining sample by the same percentage"
       },
       {
         "zh": "等到全部审计结束后再向 CAE 汇报严重超支",
         "en": "Wait until the entire audit finishes before mentioning the overrun to the CAE"
       },
       {
-        "zh": "立即查明超支根因（如范围蔓延、客户资料延迟或测试效率低下），评估对风险覆盖的影响，并与 CAE 及相关方协商调整方案、工期或资源",
-        "en": "Promptly investigate the root cause of the overrun (e.g., scope creep, delayed PBCs, or inefficiencies), assess risk impact, and agree with the CAE on adjustments to scope, schedule, or resources"
+        "zh": "查明工时差异原因，评估对风险覆盖的影响，再提出工期或资源调整方案",
+        "en": "Investigate the variance, assess coverage and discuss schedule or resource adjustments"
       }
     ],
     "answer": 3,
     "explanationZh": "工时偏差预警是项目管理的核心控制点。发现严重超支时，应立刻剖析根本原因（客户拖延、新人熟练度、未审批范围蔓延或发现重大异常需深挖），再据此向 CAE 申请资源调整、优化测试方法或修订排期，绝不能以牺牲质量或伪造工时来“凑预算”。",
     "whyWrongZh": [
       "错误：盲目砍掉剩余 60% 测试会导致审计证据严重不足，违反职业审慎。",
-      "错误：隐瞒或伪造工时记录违反诚信准则（Standard 1.1）并扭曲未来预算基准。",
+      "实际工时消耗未必线性，未查原因便同幅削减可能损害高风险测试。",
       "错误：拖延至结束后才上报会彻底丧失纠偏窗口。",
       "正确：先找根因、评估风险影响、再与 CAE 协商调整方案，是专业项目管理的标准动作。"
     ],
@@ -10506,8 +10507,8 @@
         "en": "Branch A: audited last year with zero findings; stable staff and systems for five years"
       },
       {
-        "zh": "乙分公司：过去六个月刚完成新 ERP 计费系统切换，且财务主管与半数会计团队离职更换了新人",
-        "en": "Branch B: migrated to a new ERP billing system six months ago and experienced turnover of the finance manager and half the accounting team"
+        "zh": "乙分公司刚切换计费系统，财务主管与一半会计人员也在半年内更换",
+        "en": "Branch B recently replaced its billing system, finance lead and half of its accounting staff"
       },
       {
         "zh": "丙分公司：销售额仅占全公司 2%，采用总部集中统一结算模式",
@@ -10543,8 +10544,8 @@
         "en": "Single headquarters server room failure halting all sites simultaneously"
       },
       {
-        "zh": "各分支机构执行公司内控政策口径不一、总部监督可视度弱以及局部违规行为难以及时暴露",
-        "en": "Inconsistent application of corporate policies across units, weaker headquarters oversight visibility, and concealed local noncompliance"
+        "zh": "各地执行政策不一，总部难以及时发现违规",
+        "en": "Local policy inconsistencies and limited head office visibility"
       },
       {
         "zh": "一线管理者缺乏针对当地市场需求的灵活自主权",
@@ -10580,8 +10581,8 @@
         "en": "Inability to communicate quickly with customers"
       },
       {
-        "zh": "管理幅度过宽导致实质监督复核流于形式，以及职责分离难以有效落实",
-        "en": "Overly wide span of control undermining meaningful supervisory review and hindering effective segregation of duties"
+        "zh": "管理幅度过大，难以进行实质督导复核",
+        "en": "A wide span of control that can dilute supervision and review"
       }
     ],
     "answer": 3,
@@ -10601,29 +10602,29 @@
     "stemEn": "An insurance company transitioned its entire claims processing team to permanent remote work. During engagement risk assessment, which risk increases MOST significantly due to the remote model?",
     "options": [
       {
-        "zh": "端点设备物理失窃与不安全家庭网络风险、敏感客户病历屏幕泄露、影子 IT 使用以及现场监督弱化",
-        "en": "Endpoint theft and insecure home networks, exposure of sensitive customer records, shadow IT usage, and reduced direct supervision"
+        "zh": "家庭网络和屏幕私隐缺乏监督，客户资料外泄",
+        "en": "Exposure of client records on home networks or visible screens"
       },
       {
-        "zh": "公司总部办公大楼电梯超载与物业水电费超支风险",
-        "en": "Headquarters elevator overcrowding and rising office utility bills"
+        "zh": "核心系统对医疗费率的自动换算出现舍入误差",
+        "en": "Rounding errors in the claims system’s medical tariff conversion"
       },
       {
-        "zh": "员工在总部食堂排队过长导致的工作延误",
-        "en": "Delays from overcrowding in the headquarters cafeteria"
+        "zh": "承保部门定价模型沿用过时的疾病发生率",
+        "en": "Obsolete illness frequencies used in underwriting pricing models"
       },
       {
-        "zh": "固定资产折旧会计准则发生根本性变更的风险",
-        "en": "Fundamental changes in fixed-asset depreciation accounting standards"
+        "zh": "理赔准备金因年度精算假设调整出现大额波动",
+        "en": "Volatile claims reserves from changes in actuarial assumptions"
       }
     ],
     "answer": 0,
     "explanationZh": "远程/混合办公打破了传统办公楼物理边界，显著抬升端点安全、VPN/家用网络攻击面、隐私肩窥或居家纸质打印泄露、员工私用未授权云工具（Shadow IT）以及团队文化稀释与监督难度。",
     "whyWrongZh": [
       "正确：全面涵盖远程办公带来的网络安全、数据隐私、影子 IT 与监督弱化四大核心风险。",
-      "错误：全员远程办公反而减少总部大楼物理负荷与水电支出。",
-      "错误：显然与远程办公风险相反。",
-      "错误：远程办公不会改变固定资产折旧会计准则。"
+      "地点改变本身不改变系统的换算逻辑。",
+      "承保模型更新与理赔人员转为居家工作的联系有限。",
+      "远程办公的直接风险是分散终端和资料处理环境，精算假设另有驱动因素。"
     ],
     "topicId": "2A5"
   },
@@ -10634,29 +10635,29 @@
     "stemEn": "What is the primary purpose of preparing a Risk and Control Matrix (RCM) during engagement risk assessment?",
     "options": [
       {
-        "zh": "替代最终审计报告直接对外披露给证券交易所",
-        "en": "To replace the final audit report for public stock exchange filings"
+        "zh": "将上年度发现按责任人汇总，以决定本期绩效奖金的分配",
+        "en": "Group prior findings by owner to determine performance awards"
       },
       {
-        "zh": "将业务目标、识别出的关键风险、对应关键控制设计及剩余风险系统映射，从而识别控制缺口并聚焦测试工作方案",
-        "en": "To systematically map engagement objectives, key risks, corresponding key controls, and residual risk in order to pinpoint control gaps and focus the work program"
+        "zh": "对应业务目标、主要风险与控制，找出缺口及测试重点",
+        "en": "Relate objectives and risks to controls to identify gaps and plan testing"
       },
       {
-        "zh": "统计审计团队每位成员的差旅报销明细",
-        "en": "To track travel expense claims for each audit team member"
+        "zh": "列出参与人员及预计工时，据此监控每项测试的成本差异",
+        "en": "List staff and hours to track the cost variance for each procedure"
       },
       {
-        "zh": "确保无论风险高低，对部门内所有非关键控制全部实施相同样本量的测试",
-        "en": "To ensure equal test sample sizes for every non-key control regardless of risk"
+        "zh": "按风险登记册顺序安排所有控制使用相同样本量测试",
+        "en": "Use the register’s order to test all controls with equal sample sizes"
       }
     ],
     "answer": 1,
     "explanationZh": "RCM 是连接 Standard 13.2（业务风险评估）与 Standard 13.6（业务工作方案）的核心桥梁：通过把目标→风险→控制→测试程序一一对应，既能一眼发现“有风险无控制”的设计缺口，又能确保有限的测试资源全部集中在关键控制上。",
     "whyWrongZh": [
-      "错误：RCM 是内部规划工作底稿，不替代最终审计报告。",
+      "控制矩阵用来分析目标、风险与应对关系，不能直接决定奖金。",
       "正确：系统映射目标/风险/控制、识别缺口并驱动工作方案是 RCM 的根本价值。",
-      "错误：与差旅报销无关。",
-      "错误：RCM 恰恰用于区分关键控制与非关键控制，避免在低风险控制上浪费资源。"
+      "这是预算和进度监控的用途。",
+      "不同风险和控制的测试重点及样本量可以不同。"
     ],
     "topicId": "2A5"
   },
@@ -10667,29 +10668,29 @@
     "stemEn": "While assessing a financial institution's marketing and client-service unit, an auditor learns staff are widely pasting client portfolios into unapproved public generative AI tools (Shadow AI) with no corporate AI policy. This primarily illustrates which planning risk consideration?",
     "options": [
       {
-        "zh": "历史固定资产折旧差异",
-        "en": "Historical fixed-asset depreciation variance"
+        "zh": "资讯平台订阅费波动引起的预算不足风险",
+        "en": "Insufficient budget due to fluctuating subscription charges"
       },
       {
-        "zh": "组织传统层级僵化风险",
-        "en": "Traditional hierarchical bureaucracy risk"
+        "zh": "数据中心设备容量不足造成的服务中断风险",
+        "en": "Service interruption from insufficient data center capacity"
       },
       {
-        "zh": "新兴技术风险（Emerging Risk）引发的客户隐私泄露、知识产权流失、模型幻觉误导与合规处罚风险",
-        "en": "An emerging technology risk creating customer privacy breaches, IP leakage, AI hallucination errors, and regulatory exposure"
+        "zh": "新技术带来的私隐泄露、内容失实及违规风险",
+        "en": "Emerging risks to privacy, content accuracy and compliance"
       },
       {
-        "zh": "可忽略不计的低风险，因为工具是免费的没有增加公司预算支出",
-        "en": "A negligible risk because the tools are free and add no budget cost"
+        "zh": "公司自行训练模型时的开发成本分摊风险",
+        "en": "Cost allocation risk in the development of in-house models"
       }
     ],
     "answer": 2,
     "explanationZh": "影子 AI（Shadow AI）是 2025 CIA 考纲高度重视的**新兴风险（Emerging Risk）**典型案例：未受控的外部大模型使用会带来客户 PII 泄密、虚假合规承诺（幻觉）与严厉监管罚款。",
     "whyWrongZh": [
-      "错误：与固定资产折旧无关。",
-      "错误：题干问题在于缺乏新兴技术治理与隐私控制，而非层级僵化。",
+      "工具没有订阅费也不代表能安全处理敏感资料。",
+      "员工正使用外部工具，未见自建数据中心的容量问题。",
       "正确：准确界定了新兴风险的性质及其引发的隐私、准确性和合规多重敞口。",
-      "错误：免费工具往往以用户数据训练模型，隐藏的隐私和合规损失风险极高。"
+      "题干是未受管控的外部工具使用，没有内部研发成本分摊。"
     ],
     "topicId": "2A5"
   },
@@ -10700,28 +10701,28 @@
     "stemEn": "During risk assessment of a business unit, interviews reveal that although written policies look strong, the division GM publicly mocks compliance as 'blocking business' and ties 100% of bonuses and promotions solely to quarterly revenue. How should this affect the risk assessment?",
     "options": [
       {
-        "zh": "无需调整风险评级，因为书面制度本身设计完整",
-        "en": "No adjustment needed since written policies are well designed"
+        "zh": "沿用原控制评级，只在发现实际错报后调整测试范围",
+        "en": "Retain existing control ratings and change testing only if a misstatement is detected"
       },
       {
-        "zh": "降低该业务的审计范围，避免与强势总经理发生摩擦",
-        "en": "Reduce audit scope to avoid friction with the assertive GM"
+        "zh": "把风险归入人力资源审计，在本次业务中仅核查奖金计算",
+        "en": "Refer the matter to the HR audit and focus this review on accuracy of bonus calculations"
       },
       {
-        "zh": "仅记录在个人笔记中，不必体现在业务风险评估矩阵中",
-        "en": "Keep it in personal notes without reflecting it in the engagement risk assessment"
+        "zh": "提高合规培训频率的评估权重，按出席率验证文化是否健康",
+        "en": "Place more weight on training attendance as the measure of a sound compliance culture"
       },
       {
-        "zh": "显著调高该业务的控制环境、管理层凌驾控制及收入舞弊的风险评级，并在工作方案中增加针对性实质性测试与职业怀疑力度",
-        "en": "Significantly elevate risk ratings for control environment, management override, and revenue fraud, and expand substantive testing with heightened professional skepticism"
+        "zh": "提高对凌驾控制和收入舞弊的关注，安排针对性测试",
+        "en": "Increase attention to override and revenue fraud and target the tests accordingly"
       }
     ],
     "answer": 3,
     "explanationZh": "考纲 2A5(g) 明确要求在业务风险评估中识别**组织文化、群体行为和高层基调（Tone at the Top）**对控制环境的影响。不良亚文化叠加极端短期单一激励会大幅抬升凌驾控制与虚增收入风险，必须直接反映在风险评级和测试策略上。",
     "whyWrongZh": [
-      "错误：忽视软控制和不良高层基调而轻信纸面制度，是审计失败的常见根源。",
-      "错误：因害怕管理层强势而缩减范围严重违反独立性与职业勇气（Standard 1.1）。",
-      "错误：文化与基调因素必须正式纳入业务风险评估以驱动测试方案。",
+      "管理层态度和奖励机制本身已是需要纳入规划的风险因素。",
+      "该行为牵涉管理层凌驾和收入操纵，不只是奖金计算。",
+      "出席指标不能直接验证日常奖惩传递的行为信号。",
       "正确：调高控制环境、凌驾与舞弊风险评级并强化实质测试，完全符合风险导向审计原则。"
     ],
     "topicId": "2A5"
@@ -10733,29 +10734,29 @@
     "stemEn": "During risk prioritization, Processes X and Y both have 'Critical' inherent risk. Process X relies on automated preventive controls (preliminary residual risk: Medium), while Process Y relies on ad-hoc manual spot checks (residual risk: Critical). How should the auditor plan testing?",
     "options": [
       {
-        "zh": "两项均须高度关注：对流程 Y 重点指明控制设计缺陷并开展实质性暴露测试；对流程 X 也必须测试其关键自动控制及底层 ITGC 的运行有效性，不能未经测试就轻信剩余风险为中",
-        "en": "Both require strong attention: highlight design gaps and test actual exposure in Y, and test operating effectiveness of X's key automated controls and underlying ITGCs rather than assuming Medium residual risk without testing"
+        "zh": "优先查明 Y 的暴露，同时检视支撑 X 评级的控制证据是否仍可靠",
+        "en": "Prioritize Y’s exposure and check whether the control evidence for X still supports reliance"
       },
       {
-        "zh": "完全跳过流程 X，因为初步判断其剩余风险只是“中”",
-        "en": "Skip Process X entirely because its preliminary residual risk appears Medium"
+        "zh": "只检查 Y 的例外，将 X 现有中风险评级直接沿用至下一个审计周期",
+        "en": "Review exceptions in Y and carry X’s moderate rating forward to the next review without reassessment"
       },
       {
-        "zh": "只测试流程 X，因为自动化控制比手工控制更容易取证",
-        "en": "Test only Process X because automated controls are easier to audit"
+        "zh": "优先测试 X 的系统控制，以较易取得的电子证据替代对 Y 的现场检查",
+        "en": "Use readily available testing evidence from X instead of fieldwork on Y"
       },
       {
-        "zh": "两者都无需测试，直接出具口头满意结论",
-        "en": "Skip testing both and issue a verbal satisfactory conclusion"
+        "zh": "按固有风险相同的原则，对两流程分配相同工时并采用统一抽样方法",
+        "en": "Allocate equal hours and use the same sampling plan because inherent risks are equal"
       }
     ],
     "answer": 0,
-    "explanationZh": "这是规划阶段极其重要的专业判断：流程 Y 存在明显设计缺口（直接评估高剩余暴露）；而流程 X 之所以看起来剩余风险降至“中”，完全**押宝在关键自动控制有效运行**上——若该控制实际失效，风险会瞬间反弹回“极高”，因此必须测试其运行有效性与 ITGC！",
+    "explanationZh": "Y 的剩余风险高，应查实际暴露及控制不稳定的原因。X 的评级有赖自动控制，先评估已有验证是否及时、充分、相关，必要时补测自动控制和相关 IT 一般控制。不能仅凭不稳定就断定 Y 是设计缺陷。",
     "whyWrongZh": [
-      "正确：既直击 Y 的设计缺陷与敞口，又独立验证 X 赖以降低极高固有风险的关键控制，完美体现风险导向思维。",
-      "错误：规划阶段对剩余风险的判断是初步假设，高固有风险领域绝不能未经测试就轻信控制有效。",
-      "错误：忽略剩余风险极高的流程 Y 会漏掉最直接的重大风险。",
-      "错误：完全缺乏审计证据支持。"
+      "Y 的剩余风险高，应查实际暴露及控制不稳定的原因。X 的评级有赖自动控制，先评估已有验证是否及时、充分、相关，必要时补测自动控制和相关 IT 一般控制。不能仅凭不稳定就断定 Y 是设计缺陷。",
+      "X 的风险下降取决于控制状况，应核实现有证据是否仍能支持。",
+      "两个流程的证据不能互相代替，更不能因为容易取证而忽略高剩余风险。",
+      "控制特点和剩余风险明显不同，测试方法和投入应有所区别。"
     ],
     "topicId": "2A5"
   },
@@ -10766,29 +10767,29 @@
     "stemEn": "A company outsources its previously in-house payroll system to a cloud payroll provider. During engagement risk assessment, which new risks should internal audit specifically add?",
     "options": [
       {
-        "zh": "自有薪酬服务器机房的空调折旧风险",
-        "en": "Depreciation of in-house payroll server room air conditioners"
+        "zh": "内部薪酬服务器的物理维护、备件库存和旧设备折旧年限",
+        "en": "Local payroll server upkeep, spare parts inventories and asset depreciation"
       },
       {
-        "zh": "数据传输接口完整性、员工隐私跨境/存储合规、服务商 SOC 1 控制有效性、互补性用户实体控制（CUECs）及供应商断供退出风险",
-        "en": "Data interface integrity, employee privacy compliance, provider SOC 1 control effectiveness, complementary user entity controls (CUECs), and vendor continuity/exit risk"
+        "zh": "薪酬接口完整性、隐私、服务商与用户控制及服务中断风险",
+        "en": "Interface integrity, privacy, provider and user controls, and service continuity"
       },
       {
-        "zh": "内部软件开发人员编写薪酬代码的效率风险",
-        "en": "Coding productivity of in-house payroll programmers"
+        "zh": "自建程序的开发时数、内部代码交接及本地机房值班安排",
+        "en": "Internal coding hours, developer handover and staffing of the local server room"
       },
       {
-        "zh": "公司前台访客登记本的纸张耗材成本",
-        "en": "Paper supply cost for front-desk visitor logs"
+        "zh": "薪酬等级设计、绩效评分的一致性及各地区的晋升政策",
+        "en": "Pay grade design, consistency of appraisals and local promotion policies"
       }
     ],
     "answer": 1,
     "explanationZh": "流程外包变更（Process & System Change）会将风险重心从内部运维转向**数据接口传输、第三方安全隐私、服务商内部控制鉴证（SOC 1 Type II）、本企业自身必须配套执行的互补控制（CUECs）以及供应商连续性/退出方案**。",
     "whyWrongZh": [
-      "错误：系统已外包至云端，原自有服务器机房不再是核心风险点。",
+      "系统已整体外包，这些主要是原先自有设备的风险。",
       "正确：精准识别了外包变更带来的全部关键新增第三方与接口风险。",
-      "错误：外包后公司不再自行开发维护薪酬核心代码。",
-      "错误：与薪酬外包风险毫无关联。"
+      "自建环境的工作并非本次外包新增的重点。",
+      "这些人力资源政策可能仍重要，但不因托管平台改变而成为新增暴露。"
     ],
     "topicId": "2A5"
   },
@@ -10807,8 +10808,8 @@
         "en": "To transfer risk assessment accountability to the compliance department"
       },
       {
-        "zh": "了解历史顽疾与未决整改问题、把握监管关注焦点、减少重复询问，并结合最新变化形成全面客观的独立风险判断",
-        "en": "To understand recurring issues and open actions, capture regulatory focus, avoid redundant inquiries, and build a comprehensive independent risk view incorporating new changes"
+        "zh": "识别积存问题和监管关注，结合现状独立评估风险",
+        "en": "Use unresolved issues and regulatory priorities to inform a current risk assessment"
       },
       {
         "zh": "确保今年的审计结论与去年的结论完全一致",
@@ -10832,28 +10833,28 @@
     "stemEn": "How does an engagement-level detailed risk assessment (Standard 13.2) primarily differ from the organization-wide risk assessment used to build the annual internal audit plan (Standard 9.4)?",
     "options": [
       {
-        "zh": "年度计划评估不需要考虑舞弊风险，而单次业务才考虑",
-        "en": "Annual plan risk assessments ignore fraud risk while engagement assessments consider it"
+        "zh": "前者只看已经发生的营运损失，后者才考虑对战略目标的潜在威胁",
+        "en": "Only the engagement considers potential threats to strategy. Annual planning uses actual losses."
       },
       {
-        "zh": "单次业务风险评估完全不需要考虑组织的战略目标",
-        "en": "Engagement risk assessments do not consider organizational strategy"
+        "zh": "前者确定各流程的测试样本，后者主要决定年度审计项目的先后顺序",
+        "en": "The annual review sets sample sizes. The engagement assessment orders projects in the annual plan."
       },
       {
-        "zh": "年度计划评估由外部审计师完成，单次业务由管理层完成",
-        "en": "External auditors do the annual plan assessment while management does the engagement assessment"
+        "zh": "前者可由管理层的风险清单直接取代，后者才需要审计师独立作出判断",
+        "en": "Management’s register can replace annual assessment, with auditor judgment needed only for engagements."
       },
       {
-        "zh": "年度计划风险评估在宏观层面决定“审计哪些可审计实体及先后顺序”；单次业务风险评估在微观流程层面深入剖析具体子活动的目标、细颗粒度风险与关键控制，以精准设计测试程序",
-        "en": "The annual plan assessment operates at a macro level to select and prioritize auditable entities; the engagement risk assessment drills into process-level objectives, granular risks, and key controls to design specific test procedures"
+        "zh": "前者确定全组织审计重点与先后，后者按具体业务的风险及控制设计测试程序",
+        "en": "One sets audit priorities across the organization. The other focuses tests on the activity’s risks and controls."
       }
     ],
     "answer": 3,
     "explanationZh": "两者属于“宏观选项目 vs. 微观定测试”的两级漏斗关系：Standard 9.4 在审计总体（Audit Universe）层面选出年度重点审计项目；Standard 13.2 则在选定的具体项目内部拆解子流程、识别具体风险点与关键控制，直接生成 RCM 与工作方案。",
     "whyWrongZh": [
-      "错误：Standard 9.4 明确要求年度审计计划风险评估同样必须考虑舞弊风险、IT 治理与合规道德。",
-      "错误：单次业务必须始终与组织整体战略和业务单元目标对齐。",
-      "错误：两者均由内部审计职能独立主导完成。",
+      "全局风险评估也要考虑战略及潜在影响。",
+      "把年度计划的用途和单项业务的评估层次调转了。",
+      "可利用管理层的资料，但首席审计执行官仍对审计计划及其风险依据负责。",
       "正确：清晰准确区分了宏观计划级与微观业务级风险评估的颗粒度与用途。"
     ],
     "topicId": "2A5"
@@ -10865,29 +10866,29 @@
     "stemEn": "A traditional hierarchical procurement department requires six sequential paper sign-offs averaging 45 days. During planning, the auditor learns business units routinely bypass procurement by splitting purchases onto corporate credit cards. Which root risk combination should the auditor identify?",
     "options": [
       {
-        "zh": "传统官僚层级导致的流程极度低效（控制过度），诱发了业务部门“规避控制（Control Bypass / Maverick Spend）”及由此衍生的高舞弊、高合规与采购议价流失风险",
-        "en": "Excessive hierarchical bureaucracy (over-controlling) causing operational bottlenecks that drive control bypass (maverick spend), elevating fraud, compliance, and pricing leakage risks"
+        "zh": "审批过度引发拆单绕行，增加合规、舞弊及采购议价风险",
+        "en": "Excessive approvals drive split orders, increasing fraud, compliance and pricing risks"
       },
       {
-        "zh": "采购部审批层级仍然太少，应增加至十级审批",
-        "en": "Procurement has too few approval layers and should expand to ten"
+        "zh": "主要是信用卡额度超过个人授权，降低单笔上限即可解决拆单问题",
+        "en": "Card limits exceed personal authority, so lower limits should end the split orders"
       },
       {
-        "zh": "仅需关注信用卡手续费高低，无需关注采购审批流程设计",
-        "en": "Focus only on credit card transaction fees without reviewing procurement approval design"
+        "zh": "信用卡交易费率过高，使业务部门改用小额订单以减少每笔费用",
+        "en": "High card fees cause teams to make smaller purchases to cut the fee per order"
       },
       {
-        "zh": "这说明分权架构失控，应当进一步收紧纸质盖章审批",
-        "en": "This reflects decentralized chaos requiring even stricter paper sign-offs"
+        "zh": "合同审核人员之间缺乏分工，应增加审批层数避免信用卡未经授权使用",
+        "en": "Insufficient segregation in contract review calls for more sign-offs to discourage unauthorized card use"
       }
     ],
     "answer": 0,
     "explanationZh": "这是极为经典的实务洞见：传统高耸层级架构下的**过度控制与流程僵化**，往往直接逼出员工的**绕过控制行为（Workarounds / Maverick Spend）**，反而制造出更大的舞弊与合规黑洞！因此风险评估既要关注绕过控制的直接风险，更要诊断过度审批这一制度根因。",
     "whyWrongZh": [
       "正确：精准洞察了“官僚过度控制 → 员工规避绕道（Maverick Spend）→ 舞弊与合规风险飙升”的因果链。",
-      "错误：继续增加层级只会加剧绕过控制和运营瘫痪。",
-      "错误：忽略了绕过采购部带来的无竞价、虚构交易与违规采购核心风险。",
-      "错误：问题根源恰恰是集权层级审批过长，而非分权。"
+      "限额降低未处理审批缓慢的动因，也未必能阻止拆单。",
+      "题干指出审批耗时，未提供费率或节省费用的证据。",
+      "现有层层审批已经导致绕行，增加层级可能适得其反。"
     ],
     "topicId": "2A5"
   },
@@ -10898,20 +10899,20 @@
     "stemEn": "To test for fictitious or overstated sales revenue (occurrence assertion), which directional test procedure is MOST appropriate in the work program?",
     "options": [
       {
-        "zh": "逆查（Vouching）：从销售收入明细账记录中抽取样本，倒查至对应的客户采购订单、物流发运单和客户签收单",
-        "en": "Vouching: select entries from the sales revenue ledger and trace back to customer orders, shipping documents, and signed delivery receipts"
+        "zh": "从销售明细账抽样，倒查客户订单、发运及签收凭证",
+        "en": "Select recorded sales and vouch to customer orders, shipping records and receipts"
       },
       {
         "zh": "顺查（Tracing）：从仓库发运单中抽取样本，顺查至销售明细账是否入账",
         "en": "Tracing: select shipping documents from the warehouse and trace forward to the sales ledger"
       },
       {
-        "zh": "仅检查销售部门的组织架构图和岗位说明书",
-        "en": "Inspect only the sales department org chart and job descriptions"
+        "zh": "将年内销售总账金额与销售明细账累计总额核对",
+        "en": "Reconcile the sales control account to total sales in the subsidiary ledger"
       },
       {
-        "zh": "向供应商发函确认年末应付账款余额",
-        "en": "Send balance confirmations to vendors for year-end accounts payable"
+        "zh": "检查发票的连续编号，查找作废、缺号及跨月开票记录",
+        "en": "Review invoice sequences for voids, gaps and entries that span months"
       }
     ],
     "answer": 0,
@@ -10919,8 +10920,8 @@
     "whyWrongZh": [
       "正确：从账簿倒查至原始发货与签收单据（Vouching）精准验证销售收入的真实发生，专抓虚增高估。",
       "错误：从发货单顺查至账簿（Tracing）验证的是完整性（有无已发货却漏记收入），抓不到没发货却凭空记账的虚增收入。",
-      "错误：组织架构图和岗位说明无法证明具体销售交易真实发生。",
-      "错误：应付账款供应商函证与销售收入真实性无关。"
+      "两本账可以同时包含一笔虚假销售，对账相符未能证明交易真实发生。",
+      "缺号有助识别完整性问题，不能直接证实账上销售确有发货。"
     ],
     "topicId": "2A6"
   },
@@ -10935,16 +10936,16 @@
         "en": "Vouch entries from the sales ledger back to sales invoices"
       },
       {
-        "zh": "从预先连续编号的仓库发运单（Shipping Documents）抽取样本，顺查至对应的销售发票和应收账款明细账（Tracing）",
-        "en": "Select a sample from prenumbered shipping documents and trace them forward to sales invoices and the accounts receivable ledger (tracing)"
+        "zh": "从连续编号发运单顺查至发票及应收明细账",
+        "en": "Trace dispatch records to invoices and receivables"
       },
       {
-        "zh": "向公司开户银行函证年末现金存款余额",
-        "en": "Confirm year-end cash balances with the company's banks"
+        "zh": "核对银行存款流水与客户入账回款记录",
+        "en": "Match bank deposits to recorded customer receipts"
       },
       {
-        "zh": "复核研发部门的专利申请文件",
-        "en": "Review R&D patent applications"
+        "zh": "从应收明细记录查回订单及信用审批记录",
+        "en": "Vouch receivables to orders and credit approvals"
       }
     ],
     "answer": 1,
@@ -10952,8 +10953,8 @@
     "whyWrongZh": [
       "错误：从已经入账的记录倒查永远发现不了根本没入账的漏记发货。",
       "正确：从连续编号发运单顺查至发票和账簿（Tracing）精准验证完整性。",
-      "错误：银行余额函证无法直接验证发货是否完整开票。",
-      "错误：与销售发货开票完整性无关。"
+      "收款核对未涵盖尚未回款的发货。",
+      "只从已记录项目出发会遗漏根本没入账的发运。"
     ],
     "topicId": "2A6"
   },
@@ -10964,29 +10965,29 @@
     "stemEn": "A junior auditor performs a walk-through of a single transaction for a monthly reconciliation control, sees no issues, and concludes the control operated effectively all year. What flaw should the supervisor point out?",
     "options": [
       {
-        "zh": "穿行测试完全不能用于任何审计阶段",
-        "en": "Walk-throughs should never be used in auditing"
+        "zh": "穿行只能描述交易流程，不可用于判断控制是否实际部署",
+        "en": "A walkthrough describes process flow but cannot establish implementation"
       },
       {
-        "zh": "审计师应将这 1 笔交易的穿行测试改为口头询问管理层",
-        "en": "The auditor should replace the walk-through with verbal inquiry only"
+        "zh": "应以控制负责人对全年一致性的书面确认代替穿行记录",
+        "en": "Replace the walkthrough with a representation of consistency signed by the control owner"
       },
       {
-        "zh": "穿行测试仅能评价控制设计与是否投入实施，1 笔交易远远不足以证明控制在整个审计期间持续一贯地运行有效，须追加跨期间抽样测试",
-        "en": "A walk-through evaluates design and implementation, but one transaction is insufficient to conclude operating effectiveness across the year; multi-period sampling is required"
+        "zh": "单笔穿行未能证明每月均有效运行，应补取跨期证据",
+        "en": "One walkthrough cannot establish year-round performance. Obtain evidence over the period."
       },
       {
-        "zh": "无需任何补充测试，1 笔穿行测试在任何情况下都足以支持运行有效性结论",
-        "en": "No further testing is needed because one walk-through always proves operating effectiveness"
+        "zh": "如政策全年不变，穿行一次便足以证明每月对账的质量",
+        "en": "If policy is unchanged, a single walkthrough establishes quality each month"
       }
     ],
     "answer": 2,
     "explanationZh": "穿行测试（Walk-through）是评估控制**设计充分性**和验证控制**是否已部署（Implemented）**的极佳程序，但验证**运行有效性（Operating Effectiveness）**必须在整个审计期间抽取具备代表性的样本（或全量数据分析）以证实其一贯执行。",
     "whyWrongZh": [
-      "错误：穿行测试是规划阶段评价控制设计的标准高效工具。",
-      "错误：口头询问的证据可靠性远低于穿行测试。",
+      "穿行可帮助了解实际操作和某项控制是否已投入使用。",
+      "管理层声明能提供信息，但不能单独证实全年实际执行情况。",
       "正确：清晰指出了穿行测试（评设计）与跨期抽样测试（测运行有效）的本质界限。",
-      "错误：仅凭 1 笔样本就断定全年运行有效严重违反证据充分性准则（Standard 14.1）。"
+      "书面政策不变不代表逐月对账和复核均按要求执行。"
     ],
     "topicId": "2A6"
   },
@@ -11001,25 +11002,25 @@
         "en": "The work program must be approved by the audited department's general manager before execution"
       },
       {
-        "zh": "工作方案只需在最终审计报告发出后补签归档即可",
-        "en": "The work program only needs retroactive sign-off after the final audit report is issued"
+        "zh": "初稿可先实施，待取得足够证据后才交首席审计执行官审批",
+        "en": "Fieldwork can start on the draft with CAE approval once evidence is sufficient"
       },
       {
-        "zh": "审计外勤一旦启动，工作方案就绝对禁止作出任何修改",
-        "en": "Once fieldwork starts, the work program may never be adjusted"
+        "zh": "初稿获批后只需把影响最终评级的重大变更再次送审",
+        "en": "After initial approval, resubmit only major changes affecting the final rating"
       },
       {
-        "zh": "工作方案必须在实施前由首席审计执行官或其指定督导人审批，实施过程中的重大调整也应及时获得审批",
-        "en": "The work program must be approved by the CAE or designated supervisor before implementation, and any significant adjustments must be approved promptly"
+        "zh": "首席审计执行官须在实施前审批，之后有变更须及时审批",
+        "en": "The CAE reviews and approves it before use and promptly upon subsequent changes"
       }
     ],
     "answer": 3,
-    "explanationZh": "Standard 13.6 与 12.3 要求工作方案在**外勤执行前**由 CAE 或经授权的审计督导人审核批准，且在审计推进过程中因新发现需要调整程序时，也必须及时审批并留痕（绝非交给被审计部门审批）。",
+    "explanationZh": "准则 13.6 将工作方案的审阅和批准责任交给首席审计执行官。须在实施前完成，后续任何变动亦须及时审批，不能只限重大变更。",
     "whyWrongZh": [
       "错误：让被审计部门审批测试方案会彻底丧失审计独立性。",
-      "错误：事后补签失去了事前质量把关与风险聚焦的意义。",
-      "错误：工作方案应保持动态适应，发现新风险时经审批可及时修订。",
-      "正确：事前审批 + 变更及时审批，精准符合 GIAS 要求。"
+      "开始实施前已经需要审阅和批准。",
+      "13.6 规定有变更时及时审批，未设这个重大性门槛。",
+      "准则 13.6 将工作方案的审阅和批准责任交给首席审计执行官。须在实施前完成，后续任何变动亦须及时审批，不能只限重大变更。"
     ],
     "topicId": "2A6"
   },
@@ -11030,20 +11031,20 @@
     "stemEn": "When designing work program procedures to test whether terminated employees' system accounts are revoked within 24 hours, which testing method is MOST comprehensive and efficient?",
     "options": [
       {
-        "zh": "提取全年 HR 离职员工全量名单与核心系统活跃用户清单及注销时间戳日志，利用数据分析工具（CAATs）执行 100% 交叉比对",
-        "en": "Extract the full annual HR termination list and active system user/deactivation logs and perform 100% automated cross-matching using data analytics (CAATs)"
+        "zh": "按全年离职清单比对各账户状态及实际停用时间",
+        "en": "Match all HR departures to account status and actual deactivation timestamps"
       },
       {
         "zh": "口头询问 IT 运维经理是否按时注销了离职员工账号",
         "en": "Ask the IT operations manager verbally whether accounts are disabled on time"
       },
       {
-        "zh": "仅随机抽取 3 名上月离职员工查看其工牌是否归还",
-        "en": "Check only whether 3 recently terminated staff returned their physical badges"
+        "zh": "在系统现有用户中抽查上月离职者的工单是否已经关闭",
+        "en": "Sample current users for last month’s departures and check ticket closure"
       },
       {
-        "zh": "检查 IT 部门的招聘面试流程记录",
-        "en": "Review IT department recruiting interview notes"
+        "zh": "比较每个月离职人数与注销工单总数是否相等",
+        "en": "Compare monthly departure counts against the number of closed accounts"
       }
     ],
     "answer": 0,
@@ -11051,8 +11052,8 @@
     "whyWrongZh": [
       "正确：100% 跨系统自动化交叉比对是测试离职账号注销控制的黄金标准。",
       "错误：口头询问无法提供客观可靠证据。",
-      "错误：归还实体工牌不等于逻辑系统账号被注销，且 3 人样本太小。",
-      "错误：与离职账号注销控制毫无关系。"
+      "从当前用户出发会漏掉已逾期才关闭的账户，工单关闭也未必表示实际停权。",
+      "总数相等也可隐藏不同用户之间的错配和超过时限的停权。"
     ],
     "topicId": "2A6"
   },
@@ -11063,62 +11064,62 @@
     "stemEn": "An auditor wants to test a fully automated ERP edit check designed to reject purchase orders over $50,000 without a secondary approval code. Given effective ITGCs (especially change management), what is the most direct and efficient test?",
     "options": [
       {
-        "zh": "手工抽查 250 份去年打印的纸质采购申请单",
-        "en": "Manually inspect 250 printed paper purchase requests from last year"
+        "zh": "从已成功过账的订单中抽样，查验纸质申请是否有二级签字",
+        "en": "Sample posted orders to check second signatures on paper forms"
       },
       {
-        "zh": "在受控测试环境（或隔离测试账户）中使用测试数据法（Test Data）：分别输入合法订单与无审批码的超额订单，验证系统是否准确放行与拦截（测试一次原则）",
-        "en": "Use the test data technique in a controlled test environment: input valid and unauthorized over-limit orders to verify accurate acceptance and rejection (test-of-one logic supported by ITGCs)"
+        "zh": "在相同配置的受控环境中用边界及例外数据测试放行和拦截",
+        "en": "Test allowed and blocked boundary cases in a controlled, matching configuration"
       },
       {
         "zh": "仅访谈 ERP 实施顾问了解该功能的设计说明书",
         "en": "Only interview the ERP consultant about the design specification"
       },
       {
-        "zh": "对比公司今年和去年的办公水电费账单",
-        "en": "Compare this year's and last year's office utility bills"
+        "zh": "比较上线前后每月超过五万美元订单的总额及平均金额",
+        "en": "Compare total and average monthly purchases above the threshold before and after launch"
       }
     ],
     "answer": 1,
-    "explanationZh": "自动化控制对每笔交易执行相同代码逻辑：只要底层 ITGC（变更管理与访问控制）有效、确保代码全年未被篡改，使用**测试数据法（Test Data）**输入正反两类边界交易验证系统逻辑（配合核查生产配置），通常少量测试即可高度确信其运行有效性。",
+    "explanationZh": "以超过五万美元、刚好五万美元、有或没有二级审批的组合验证逻辑。还要核实测试配置与生产环境一致，按期间内变更及 IT 一般控制决定能否依赖测试结果。",
     "whyWrongZh": [
-      "错误：手工抽查 250 份纸质单效率低下且无法测试系统对非法输入的自动拦截能力。",
-      "正确：正反测试数据法（Test Data）结合有效 ITGC 是测试自动应用控制最直接高效的方法。",
+      "已过账订单不能证明规则会拦截欠缺审批码的超额输入。",
+      "以超过五万美元、刚好五万美元、有或没有二级审批的组合验证逻辑。还要核实测试配置与生产环境一致，按期间内变更及 IT 一般控制决定能否依赖测试结果。",
       "错误：查阅设计说明只反映设计意图，无法验证系统实际运行结果。",
-      "错误：与采购订单系统编辑控制完全无关。"
+      "总额变化不会直接表明系统实行了指定拦截逻辑。"
     ],
     "topicId": "2A6"
   },
   {
     "id": "2A6-07",
     "difficulty": 3,
-    "stemZh": "在规划网络安全审计的工作方案时，内部审计团队希望在公司对外暴露的网上银行网站上开展主动**渗透测试（Penetration Testing）**。在将其写入工作方案并执行之前，最关键的前提条件是什么？",
-    "stemEn": "While designing a cybersecurity audit work program, internal audit wants to conduct active penetration testing on the company's public-facing online banking portal. What is the MOST critical prerequisite before execution?",
+    "stemZh": "银行拟委托独立专业人员评估线上服务的安全保障，涉及生产系统。为保护客户及服务连续性，审计团队在活动开始前最应确认哪项治理安排？",
+    "stemEn": "A bank plans to use independent specialists for a security assessment affecting a live service. Which governance arrangement is MOST important before work begins to protect customers and service continuity?",
     "options": [
       {
-        "zh": "为保持突袭效果，完全不通知任何高管或 IT 安全团队直接发起高强度攻击测试",
-        "en": "Launch high-intensity attack testing without notifying any executive or IT security staff to preserve surprise"
+        "zh": "把年度审计计划的批准视作所有生产活动授权，细节待完成后补录",
+        "en": "Treat approval of the annual plan as authority for all live work and finalize details afterwards"
       },
       {
-        "zh": "让没有网络安全背景的财务审计新人自行下载开源黑客工具测试",
-        "en": "Have junior financial auditors download open-source hacking tools to run the test"
+        "zh": "根据服务商过往资历授予其自行决定工作范围和容许中断的权限",
+        "en": "Allow the provider to determine scope and tolerable interruptions based on previous experience"
       },
       {
-        "zh": "取得高级管理层与系统所有者的书面正式授权（交战规则 Rules of Engagement），界定测试边界与时间窗口、配备具备专业资质的测试人员，并制定防止生产宕机及敏感数据受损的应急预案",
-        "en": "Obtain formal written authorization (Rules of Engagement) from senior management/system owners defining scope and timing, use qualified specialists, and establish safeguards against production outages or data exposure"
+        "zh": "取得正式书面授权，界定范围与责任，并确认服务保障及应急安排",
+        "en": "Written authority, agreed scope and responsibilities, and documented continuity safeguards"
       },
       {
-        "zh": "将渗透测试发现的高危零日漏洞立即公开发布到外部技术博客",
-        "en": "Immediately publish discovered zero-day vulnerabilities on a public tech blog"
+        "zh": "以服务商签署保密协议与赔偿条款作为启动工作的唯一必要条件",
+        "en": "Start once the specialist signs confidentiality and indemnity terms"
       }
     ],
     "answer": 2,
-    "explanationZh": "主动渗透测试如果未经明确书面授权（Rules of Engagement）或操作不当，极易引发生产系统瘫痪、触发误报警、甚至触犯计算机犯罪法律。必须具备严格授权范围、专业胜任能力（Standard 3.1）和应急回滚机制。",
+    "explanationZh": "涉及生产服务须在授权和明确边界内由胜任人员执行，并有保障、停止及事故应对安排。审计授权不代表所有活动都已获系统责任方批准。",
     "whyWrongZh": [
-      "错误：未经授权的渗透攻击可能造成生产中断并触犯法律，极其危险。",
-      "错误：缺乏专业胜任能力违反 Standard 3.1，且极易误伤生产环境。",
-      "正确：书面授权（交战规则）、专业资质与防宕机安全保障是渗透测试的三大必备前提。",
-      "错误：公开发布未修复高危漏洞严重违反保密原则并直接招致黑客攻击。"
+      "年度计划的授权未必涵盖特定活动、边界和业务影响，须事前确认。",
+      "业务风险承受程度不能由外部服务商单方面决定。",
+      "涉及生产服务须在授权和明确边界内由胜任人员执行，并有保障、停止及事故应对安排。审计授权不代表所有活动都已获系统责任方批准。",
+      "合约条款不能替代具体的授权、范围与服务保障。"
     ],
     "topicId": "2A6"
   },
@@ -11141,8 +11142,8 @@
         "en": "External auditor independence"
       },
       {
-        "zh": "控制与流程的效率评估（Testing Efficiency of Controls and Processes）",
-        "en": "Testing the efficiency of controls and processes"
+        "zh": "控制与流程的效率评估",
+        "en": "Process efficiency assessment"
       }
     ],
     "answer": 3,
@@ -11158,33 +11159,33 @@
   {
     "id": "2A6-09",
     "difficulty": 2,
-    "stemZh": "在会计与财务业务工作方案中，为了验证公司是否将次年 1 月初才发出的货物提前确认在了当年 12 月 31 日的销售收入中（提前确认收入粉饰年报），审计师应设计哪项核心程序？",
-    "stemEn": "To test whether goods shipped in early January were prematurely recorded as December 31 revenue to inflate annual earnings, which core procedure should the work program include?",
+    "stemZh": "销售合约明确规定货物发运时控制权才移交。为查明一月初发运的货物有否在十二月末提前确认收入，审计师应设计哪项程序？",
+    "stemEn": "The sales contracts provide for transfer of control upon dispatch. Which procedure would BEST detect early January shipments recorded as revenue in December?",
     "options": [
       {
-        "zh": "销售截止性测试（Sales Cutoff Testing）：核对资产负债表日（12月31日）前后数日的发运单日期与销售入账日期是否归属同一正确会计期间",
-        "en": "Sales cutoff testing: compare shipping dates and revenue recording dates for transactions several days before and after December 31 to verify proper period allocation"
+        "zh": "核对年末前后发运凭证与收入入账期间",
+        "en": "Compare dispatch dates around year-end with sales posting periods"
       },
       {
-        "zh": "重新计算 6 月份单月的员工社保扣缴额",
-        "en": "Recalculate employee social security withholdings for June"
+        "zh": "核对十二月销售发票编号和明细账合计数",
+        "en": "Reconcile December invoice sequences and sales ledger totals"
       },
       {
-        "zh": "检查公司会议室的消防灭火器有效期",
-        "en": "Inspect fire extinguisher expiration dates in conference rooms"
+        "zh": "向客户函证一月末结欠款项及信用额度",
+        "en": "Confirm balances and credit limits at the end of January"
       },
       {
-        "zh": "审查 IT 部门服务器机房的门禁刷卡记录",
-        "en": "Review IT server room badge logs"
+        "zh": "复算十二月末应收账款的坏账准备金额",
+        "en": "Recalculate the allowance for doubtful debts at year-end"
       }
     ],
     "answer": 0,
-    "explanationZh": "截止性测试（Cutoff Testing）专门聚焦会计期末（如 12 月 31 日）前后数日的交易，比对实际风险报酬转移/发运日期与账面入账日期，是捕捉提前确认收入或推迟确认费用的必杀技。",
+    "explanationZh": "销售截止测试比较控制权转移和入账期间。题设明确发运时转移，若约定交付或验收时才转移，就应核实相应证明，不能一律按发运日处理。",
     "whyWrongZh": [
-      "正确：期末前后数日的销售截止性测试直接精准打击提前确认收入。",
-      "错误：6 月份薪酬计算与年末销售收入跨期无关。",
-      "错误：消防检查与收入确认期间无关。",
-      "错误：机房门禁与货物发运入账期间无关。"
+      "销售截止测试比较控制权转移和入账期间。题设明确发运时转移，若约定交付或验收时才转移，就应核实相应证明，不能一律按发运日处理。",
+      "发票与账簿可能同时提前记录，不能证明控制权已转移。",
+      "一月底可能已发货且余额一致，仍不能判断十二月底的截止是否正确。",
+      "坏账准备针对可收回性，不直接查明收入所属期间。"
     ],
     "topicId": "2A6"
   },
@@ -11199,16 +11200,16 @@
         "en": "Every test step cross-references a specific engagement objective and RCM risk ID"
       },
       {
-        "zh": "工作方案中有一半测试步骤针对的是低风险常规行政杂务，而 RCM 中评为极高风险的“核心收入确认控制”却没有任何对应测试程序",
-        "en": "Half of the procedures test low-risk administrative items while a 'Critical' risk in the RCM (core revenue recognition) has no linked test procedures"
+        "zh": "大量程序集中于低风险杂务，高风险收入确认却无对应测试",
+        "en": "Routine low-risk tasks dominate and no test covers high-risk revenue recognition"
       },
       {
         "zh": "工作方案明确写明了抽样方法、样本总体定义与评价标准",
         "en": "The program clearly states sampling methods, population definitions, and evaluation criteria"
       },
       {
-        "zh": "工作方案在外勤开始前经过了审计经理的复核与电子签批",
-        "en": "The program was reviewed and approved by the audit manager before fieldwork began"
+        "zh": "首席审计执行官在工作方案实施前完成审阅及批准",
+        "en": "The CAE reviewed and approved the work program before implementation"
       }
     ],
     "answer": 1,
@@ -11217,7 +11218,7 @@
       "错误：与目标和风险双向索引是高质量工作方案的典范。",
       "正确：高风险漏测而低风险过测是工作方案不充分的最典型缺陷。",
       "错误：写明抽样方法、总体与标准是清晰可执行方案的标志。",
-      "错误：事前复核签批符合 Standard 13.6 要求。"
+      "这是符合准则的审批安排。"
     ],
     "topicId": "2A6"
   },
@@ -11273,17 +11274,17 @@
         "en": "MUS requires the population to be strictly normally distributed"
       },
       {
-        "zh": "MUS 按账面金额比例抽样，对零余额、负余额及严重低估的账户抽取概率极低甚至为零，因此不适合单独用于测试低估（Understatement）",
-        "en": "Because MUS samples proportional to recorded dollar value, zero, negative, and heavily understated balances have little or zero chance of selection, making it unsuitable alone for testing understatement"
+        "zh": "零、负或低估余额难以按金额抽中，须另查低估风险",
+        "en": "Zero, negative and understated balances may need separate procedures"
       }
     ],
     "answer": 3,
-    "explanationZh": "MUS（又称概率与规模成比例抽样 PPS）的天然特性是“金额越大越容易被抽中”，因此极擅长查资产/收入**高估（Overstatement）**，但对于**零余额、负余额或严重低估**的账户几乎抽不到，必须另行设计专门程序（如检查贷方余额或零余额异常清单）。",
+    "explanationZh": "传统货币单位抽样令正数账面金额越大的项目越易入样。未入账、零和负余额不能用普通正数金额累计方法适当选取，严重低估项目机会也偏低，需另选总体或程序。",
     "whyWrongZh": [
       "错误：按金额加权优先抽取大额项目恰恰是 MUS 的核心优势。",
       "错误：MUS 主要用于财务余额的实质性测试。",
       "错误：MUS 不要求总体金额呈正态分布，反而适用于错报稀少的偏态总体。",
-      "正确：精准指出了 MUS 对零/负余额与低估风险失效的核心局限。"
+      "传统货币单位抽样令正数账面金额越大的项目越易入样。未入账、零和负余额不能用普通正数金额累计方法适当选取，严重低估项目机会也偏低，需另选总体或程序。"
     ],
     "topicId": "2A6"
   },
@@ -11331,12 +11332,12 @@
         "en": "Have financial auditors rely on the chief actuary's verbal assurances and issue an unqualified report"
       },
       {
-        "zh": "通过联合外包（Co-sourcing）聘请具备资质且独立客观的外部精算专家参与团队，或与董事会协商调整范围/资源预算",
-        "en": "Obtain qualified, independent external actuarial specialists via co-sourcing, or consult the board to adjust scope/resource budgets"
+        "zh": "与独立合资格精算师联合执行，评估其胜任能力、客观性与工作质量",
+        "en": "Bring in an independent actuary through co-sourcing, assess competence and objectivity, and review the work"
       },
       {
-        "zh": "让两名初级审计师周末在网上自学精算基础后独立完成全部模型验证",
-        "en": "Have two junior auditors self-study basic actuarial concepts over a weekend and validate the models alone"
+        "zh": "安排熟悉保险财务报表的经理按过往对账经验完成精算模型的技术验证",
+        "en": "Assign a manager experienced in insurance reporting to validate the model using reconciliation experience"
       },
       {
         "zh": "直接聘请负责构建该精算模型的外部同一家咨询团队来对该模型出具独立确认意见",
@@ -11348,7 +11349,7 @@
     "whyWrongZh": [
       "错误：盲信被审计方总精算师口头保证违反职业怀疑（Standard 4.3）且缺乏充分证据。",
       "正确：聘请独立有资质的外部专家（联合外包）或向董事会沟通资源限制，完全符合 GIAS。",
-      "错误：周末突击自学远不足以胜任高度专业化的精算模型审计，违反胜任能力准则。",
+      "核对财务数据的经验不能代替模型假设和精算方法的专业评价。",
       "错误：让开发该模型的同一咨询方来审计自己构建的模型存在严重的自我复核与独立性受损。"
     ],
     "topicId": "2A7"
@@ -11356,33 +11357,33 @@
   {
     "id": "2A7-03",
     "difficulty": 2,
-    "stemZh": "内部审计部计划借调一名信息技术部的资深网络架构师作为“客座审计师（Guest Auditor）”参与下月的数据中心安全审计。在最终批准人选之前，审计经理必须重点核查哪项先决条件？",
-    "stemEn": "Internal audit plans to borrow a senior network architect from IT as a 'guest auditor' for next month's data center security audit. Which prerequisite MUST the audit manager verify before approving this assignment?",
+    "stemZh": "资深网络架构师拟借调至内部审计，参加数据中心的确认业务。技术水平已获认可。为判断能否客观执行工作，经理最应先核实什么？",
+    "stemEn": "A qualified network architect is proposed as a guest auditor for data center assurance. Technical competence has been established. Which check is MOST relevant to objectivity?",
     "options": [
       {
-        "zh": "该架构师是否认识外部审计师合伙人",
-        "en": "Whether the architect knows the external audit partner"
+        "zh": "是否曾为集团另一家设施提供过技术培训",
+        "en": "Whether the architect has taught technical courses at a different group facility"
       },
       {
-        "zh": "该架构师过去是否从未休过年假",
-        "en": "Whether the architect has avoided taking annual leave"
+        "zh": "借调期间能否完全按时参与团队的现场工作",
+        "en": "Whether the architect is available for all scheduled fieldwork"
       },
       {
-        "zh": "该架构师过去 12 个月内未参与被审数据中心的设计、运维或管理（无客观性受损），且将接受审计督导并遵守保密协议",
-        "en": "That the architect had no operational/design responsibility over the audited data center within the past 12 months (no objectivity impairment), and will work under audit supervision and confidentiality rules"
+        "zh": "过去十二个月是否负责过受审活动或另有利益冲突",
+        "en": "Prior responsibility for the activity in the last 12 months and other conflicts"
       },
       {
-        "zh": "该架构师必须永久转岗并放弃原 IT 部门职级",
-        "en": "That the architect permanently transfers out of IT"
+        "zh": "上一次岗位轮调是否早于本次年度审计计划的批准日",
+        "en": "Whether the last rotation predated approval of the annual audit plan"
       }
     ],
     "answer": 2,
     "explanationZh": "客座审计师（Guest Auditor）是弥补短期专业人力缺口的极佳方式，但前提是其对本次被审计领域**不存在客观性受损**（例如安排零售网络团队的架构师去审另一独立事业部或核心财务应用，绝不能审自己管辖的数据中心），并须置于审计督导与保密约束之下。",
     "whyWrongZh": [
-      "错误：与是否认识外部审计合伙人无关。",
-      "错误：与休假记录无关。",
+      "向另一设施提供培训没有表明其负责受审领域。",
+      "可用时间关乎资源是否充分，未判断自我复核等威胁。",
       "正确：核查 12 个月客观性冷静期、避免自我复核并落实审计督导与保密是启用客座审计师的核心风控。",
-      "错误：客座审计师本质上是临时借调，无需永久转岗。"
+      "计划批准日期不是准则 2.2 评估过去职责的基准。"
     ],
     "topicId": "2A7"
   },
@@ -11401,12 +11402,12 @@
         "en": "Accountability rests with the audited company's CIO"
       },
       {
-        "zh": "无人承担最终责任，因为业务属于混合执行",
-        "en": "No single party holds ultimate accountability in a hybrid engagement"
+        "zh": "技术报告由外部人员签署，责任由双方平均分摊",
+        "en": "Accountability is split equally because the specialist signs a report"
       },
       {
-        "zh": "首席审计执行官（CAE）及内部审计职能始终对整体业务质量、结论及准则遵循承担最终问责",
-        "en": "The CAE and the internal audit function always retain ultimate accountability for engagement quality, conclusions, and GIAS conformance"
+        "zh": "首席审计执行官仍对整体质量、审计结论及遵循准则负责",
+        "en": "The CAE retains accountability for engagement quality, conclusions and conformance"
       }
     ],
     "answer": 3,
@@ -11414,7 +11415,7 @@
     "whyWrongZh": [
       "错误：问责不能因聘请外部专家而转移。",
       "错误：CIO 是被审计对象，不承担内部审计结论责任。",
-      "错误：必须有明确的最终责任主体即 CAE。",
+      "提供者须对其服务负责，但内审的整体问责不会因此平分。",
       "正确：CAE 始终对外部/联合外包参与的内部审计服务承担最终质量与合规问责。"
     ],
     "topicId": "2A7"
@@ -11426,29 +11427,29 @@
     "stemEn": "Before engaging an external valuation specialist to assist with an audit of financial derivative fair values, which key factors must the audit manager evaluate?",
     "options": [
       {
-        "zh": "专业资质与行业经验（胜任能力）、与公司及管理层是否存在商业或经济利益冲突（独立与客观性）、工作范围与保密条款",
-        "en": "Professional credentials and experience (competency), potential conflicts of interest with the company/management (independence/objectivity), scope of work, and confidentiality terms"
+        "zh": "专业经验、利益冲突、服务范围及保密安排",
+        "en": "Qualifications, experience, conflicts, scope and confidentiality"
       },
       {
-        "zh": "仅比较报价高低，直接选择市场上报价最低的机构",
-        "en": "Comparing price quotes only and picking the cheapest bidder"
+        "zh": "报价、计费方式、交付期限及服务团队的可用工时",
+        "en": "Fees, billing terms, deadlines and staff availability"
       },
       {
-        "zh": "只要该专家由被审计金融交易部门的负责人强烈推荐即可直接录用",
-        "en": "Accepting the specialist solely because the head of the audited trading desk recommended them"
+        "zh": "业务部门的推荐、过往满意度、续聘次数与熟悉程度",
+        "en": "Business referrals, satisfaction scores and number of repeat appointments"
       },
       {
-        "zh": "仅查验该专家公司的办公楼规模和宣传手册",
-        "en": "Reviewing only the specialist firm's office size and marketing brochures"
+        "zh": "机构业务规模、其他客户的市值及业界排名",
+        "en": "The firm’s size, clients’ market value and industry rankings"
       }
     ],
     "answer": 0,
     "explanationZh": "评估外部专家的核心维度是：**胜任能力（资质/经验/声誉）+ 独立客观性（与被审计对象无利益冲突或咨询关联）+ 清晰契约范围与信息保密约束**。",
     "whyWrongZh": [
       "正确：全面涵盖胜任能力、独立客观性、范围与保密四大准入要素。",
-      "错误：唯低价论容易雇佣缺乏胜任能力或草率敷衍的机构，损害审计质量。",
-      "错误：被审计部门负责人推荐的人选往往存在熟悉或利益关联风险，必须独立审查。",
-      "错误：办公楼规模和宣传册不能替代专业资质与独立性尽调。"
+      "预算和时间要评估，但没有覆盖专业能力与独立判断。",
+      "熟悉和推荐不能代替独立评价能力与利益冲突。",
+      "机构规模不代表负责该项估值的人有合适经验和客观性。"
     ],
     "topicId": "2A7"
   },
@@ -11459,29 +11460,29 @@
     "stemEn": "Planning an audit of 1.2 million online return transactions, the team discovers standard spreadsheet software cannot handle the file size and audit lacks specialized analytics software. What is the most appropriate technological resource action?",
     "options": [
       {
-        "zh": "放弃审查所有在线数据，改为随机打印 5 张退货单看一眼了事",
-        "en": "Abandon data analysis and print only 5 random return slips"
+        "zh": "以电子表格能载入的第一批数据作为总体，按既定样本量测试并推算全年",
+        "en": "Use the rows that fit in the spreadsheet as the population and project sample results for the year"
       },
       {
-        "zh": "评估获取合适技术资源（如申请数据库只读查询环境、Python/SQL 分析工具或向 IT/数据团队安全协同提取预处理），若技术短缺构成实质范围限制则向 CAE 上报",
-        "en": "Assess obtaining suitable tech tools (e.g., read-only SQL/database access, Python/analytics tools, or secure data extraction with IT), and escalate to the CAE if tech gaps cause a scope limitation"
+        "zh": "与首席审计执行官讨论取得安全分析环境，核验数据完整性并评估剩余限制",
+        "en": "Discuss secure analysis capacity with the CAE, verify completeness and assess residual limitations"
       },
       {
-        "zh": "把 120 万条含客户敏感信息的退货数据拆分上传到审计师个人免费网盘用第三方小工具处理",
-        "en": "Split and upload the 1.2M customer records to personal free cloud tools for processing"
+        "zh": "把数据分割后转入个人云端，以加密共享链接限制其他人访问",
+        "en": "Split the data into personal cloud files protected by restricted sharing links"
       },
       {
-        "zh": "要求退货业务主管自行筛选并只发来“他认为没问题”的 20 条样本",
-        "en": "Ask the returns supervisor to hand-pick 20 transactions they deem normal"
+        "zh": "按原计划采用业务主管挑选的代表交易，无须另取清单核实总体完整性",
+        "en": "Use representative transactions selected by the business lead without reconciling to a complete extract"
       }
     ],
     "answer": 1,
     "explanationZh": "依据 Standard 10.3 和 13.5，规划阶段应识别技术资源缺口并主动寻求合规安全的技术解决方案（如 SQL/Python、受控分析环境或经审批采购工具）；若技术限制导致无法实现目标，则应向上汇报并评估范围影响。",
     "whyWrongZh": [
-      "错误：在 120 万笔交易中只看 5 张单据严重违反证据充分性。",
+      "前段资料不一定代表全年，未经判断截断总体会形成偏差。",
       "正确：既积极争取合规技术工具，又按程序上报无法克服的资源限制。",
-      "错误：上传敏感客户数据至个人网盘严重违反信息保护准则（Standard 5.2）。",
-      "错误：让被审计方自行挑选样本严重破坏审计独立性与样本无偏性。"
+      "未获批准的平台即使限制链接亦会引起私隐和权限风险。",
+      "受审方筛选可产生偏差，仍须核实完整性与选择基础。"
     ],
     "topicId": "2A7"
   },
@@ -11496,25 +11497,25 @@
         "en": "Conduct remote interviews, omit the access issue, and conclude 'lab safety controls are effective'"
       },
       {
-        "zh": "让审计师自掏腰包购买机票前往现场审计",
-        "en": "Ask auditors to pay for international flights out of pocket"
+        "zh": "请实验室主管提供书面确认，作为已独立核实样品和现场安保的依据",
+        "en": "Obtain a representation from the lab manager as proof of independent verification"
       },
       {
-        "zh": "向首席审计执行官汇报预算限制导致实质性范围限制，由 CAE 与高级管理层及董事会沟通该资源限制的风险后果，协商追加预算、推迟业务或在缩小后的范围内如实披露限制",
-        "en": "Escalate to the CAE that the budget denial creates a material scope limitation so the CAE can communicate risk consequences to senior management and the board to seek funding, defer, or narrow scope with full disclosure"
+        "zh": "向首席审计执行官说明证据缺口，讨论资源替代方案并按程序处理范围限制",
+        "en": "Discuss the evidence gap and alternative resources with the CAE and address the scope limitation"
       },
       {
-        "zh": "直接向当地媒体投诉公司削减审计差旅费",
-        "en": "Complain to local media about the travel budget cut"
+        "zh": "先删去实物及安保测试，沿用原业务目标，待下年度计划才补回现场程序",
+        "en": "Drop the physical tests, retain the original objectives and revisit the work next year"
       }
     ],
     "answer": 2,
-    "explanationZh": "预算限制导致无法执行实现目标所必需的关键程序（实物与现场安全核查），本质上已转化为**资源驱动的范围限制**。必须逐级上报 CAE 与董事会说明风险后果，争取资源或调整/推迟并在报告透明披露，绝不可假装已完成确认。",
+    "explanationZh": "按 13.5，资源不足先与首席审计执行官讨论。若已影响确认业务范围须与管理层寻求解决，未解决时按 13.3 由首席审计执行官向董事会升级。最终沟通还须解释范围限制。",
     "whyWrongZh": [
       "错误：缺乏证据却隐瞒限制出具满意结论严重违反诚信与职业审慎。",
-      "错误：要求员工自费公干不合理且损害专业治理。",
-      "正确：逐级上报并向董事会清晰沟通风险影响、协商解决或披露范围限制，完全符合 GIAS。",
-      "错误：对外向媒体投诉违反保密原则。"
+      "声明可作补充，不能代替已确认必要的独立现场证据。",
+      "按 13.5，资源不足先与首席审计执行官讨论。若已影响确认业务范围须与管理层寻求解决，未解决时按 13.3 由首席审计执行官向董事会升级。最终沟通还须解释范围限制。",
+      "无法支持原有目标时不能擅自删除程序并维持原定保证。"
     ],
     "topicId": "2A7"
   },
@@ -11525,28 +11526,28 @@
     "stemEn": "When staffing a large integrated audit, besides checking skills and objectivity, the audit manager pairs a newly hired auditor with a senior auditor on key tests and schedules mid-fieldwork workpaper reviews. This primarily demonstrates:",
     "options": [
       {
-        "zh": "违反最小权限访问控制原则",
-        "en": "Violation of least-privilege access control"
+        "zh": "按职位设置资料访问权",
+        "en": "Role-based information access"
       },
       {
-        "zh": "人为增加多余工时浪费预算",
-        "en": "Artificially inflating hours to waste budget"
+        "zh": "用额外工时压缩关键路径",
+        "en": "Schedule compression using extra labor"
       },
       {
-        "zh": "削弱团队的组织独立性",
-        "en": "Weakening organizational independence"
+        "zh": "按地域轮换审计资源",
+        "en": "Geographical rotation of audit staff"
       },
       {
-        "zh": "结合团队成员熟练程度合理匹配人力配置、督导力度与在岗培养（Standard 13.5 & 12.3）",
-        "en": "Calibrating staffing, supervision intensity, and on-the-job development to team proficiency (Standard 13.5 & 12.3)"
+        "zh": "按经验调整督导和在岗培养",
+        "en": "Supervision tailored to experience"
       }
     ],
     "answer": 3,
     "explanationZh": "人力资源规划不仅是“凑够人数”，还要根据审计师的经验层级科学搭配梯队，并通过强化督导与辅导既保障当期审计质量，又促进团队长期胜任能力发展。",
     "whyWrongZh": [
-      "错误：合理结对督导与最小权限违规无关。",
-      "错误：对新人实施适当督导是防止返工与保障质量的必要投资。",
-      "错误：与组织独立性无关。",
+      "重点是增设督导和复核，未涉及访问设置。",
+      "没有资料显示安排是为了赶工。",
+      "资深与新人的配搭没有涉及地区轮调。",
       "正确：精准契合资源配置、督导力度匹配与人才培养要求。"
     ],
     "topicId": "2A7"
@@ -11558,16 +11559,16 @@
     "stemEn": "Which statement best reflects the concept of 'collective competency' when staffing an internal audit engagement?",
     "options": [
       {
-        "zh": "不要求每一位成员单独精通业务涉及的全部领域，但整个指派团队（含必要外部专家）作为一个整体必须共同具备实现业务目标所需的全部知识与技能",
-        "en": "Every individual auditor need not master every discipline alone, but the assigned team as a whole (including any specialists) must collectively possess all knowledge and skills required to achieve engagement objectives"
+        "zh": "团队整体须具备实现业务目标所需的能力，成员各自应胜任获指派的职责",
+        "en": "The team must cover all necessary skills and individuals must be competent for their assigned tasks"
       },
       {
-        "zh": "只要团队中人数超过 10 人，即便无人懂 IT 也可开展网络安全审计",
-        "en": "Having more than 10 auditors automatically qualifies a team to audit cybersecurity even if none know IT"
+        "zh": "按团队总人数与平均年资判断，只要资历足够就能弥补技术专长不足",
+        "en": "Aggregate staff numbers and average experience can make up for absent technical expertise"
       },
       {
-        "zh": "每名初级审计师在入职第一天都必须同时持有 CIA、CPA、CISA 和律师执照",
-        "en": "Every junior auditor must hold CIA, CPA, CISA, and a law license on day one"
+        "zh": "只有每位成员都能独立完成全套程序时，才可视为具备集体胜任能力",
+        "en": "Each member must be able to perform the entire engagement program without assistance"
       },
       {
         "zh": "集体胜任能力仅适用于年度审计计划阶段，不适用于具体单项业务",
@@ -11578,8 +11579,8 @@
     "explanationZh": "现代业务跨学科特征显著（财务+IT+法规+行业运营），GIAS 强调的是**团队整体/集体具备（Collectively Possess）**所需技能，通过合理组队或外聘补短板达成胜任要求。",
     "whyWrongZh": [
       "正确：准确界定了集体胜任能力的核心内涵。",
-      "错误：人数多不代表具备所需专业技能，缺乏 IT 专长不能胜任网安审计。",
-      "错误：要求个人全能持有全部执照既不现实也非准则要求。",
+      "人手和年资无法弥补关键技能缺口。",
+      "能力可以互补，个人需能胜任获分配的职责。",
       "错误：具体单项业务规划阶段（Standard 13.5）必须确保该业务团队集体胜任。"
     ],
     "topicId": "2A7"
@@ -11632,12 +11633,12 @@
         "en": "Unilaterally cancel two later high-risk audits in the annual plan to absorb the hours"
       },
       {
-        "zh": "向 CAE 书面汇报重新估算的资源需求与原因，申请追加预算工时、引入数据分析工具提效，或经批准相应调整本次业务的优先级与范围",
-        "en": "Report the revised resource estimate and causes to the CAE to request additional hours, deploy analytics tools, or obtain approval to adjust priority/scope"
+        "zh": "向首席审计执行官说明新增 140 工时的依据，讨论增配资源、分析工具或调整范围",
+        "en": "Explain the extra 140 hours to the CAE and discuss resources, tools or a scope change"
       },
       {
-        "zh": "要求被审计子公司财务人员代为编制审计工作底稿以节省工时",
-        "en": "Ask the subsidiary's finance staff to prepare the audit workpapers to save hours"
+        "zh": "把数据整理和抽取样本全交子公司负责，以其管理报告直接代替原定的审计测试",
+        "en": "Use the subsidiary’s samples and management reports in place of the planned procedures"
       }
     ],
     "answer": 2,
@@ -11646,7 +11647,7 @@
       "错误：到点硬停工会导致证据不足，严重损害审计质量。",
       "错误：调整年度审计计划的重大变更须经 CAE 及董事会审批，项目负责人无权擅自取消。",
       "正确：及时透明上报、借助工具提效或经审批调整资源/范围是规范的业务资源管理。",
-      "错误：让被审计单位代编测试底稿严重违背独立性与证据可靠性。"
+      "可借助管理层准备数据，不能在未经验证的情况下以其报告取代审计证据。"
     ],
     "topicId": "2A7"
   },
@@ -11657,28 +11658,28 @@
     "stemEn": "When planning technological resources for a cross-border anti-money laundering (AML) compliance audit, beyond software licensing cost, which frequently overlooked companion element MUST be planned?",
     "options": [
       {
-        "zh": "软件操作界面颜色是否符合审计师个人审美",
-        "en": "Whether the software UI color matches auditor preferences"
+        "zh": "授权账户的命名方式及各地报告的页眉格式",
+        "en": "Account naming rules and regional report templates"
       },
       {
-        "zh": "确保所有数据分析结果全部打印成纸质装订册",
-        "en": "Printing every line of raw analytics output into paper binders"
+        "zh": "采购合约到期时间、付款币种和年度折扣安排",
+        "en": "Contract expiry, payment currency and volume discounts"
       },
       {
-        "zh": "允许外部软件供应商无限期保留公司的客户反洗钱交易明细",
-        "en": "Allowing the software vendor to retain customer AML transaction logs indefinitely"
+        "zh": "与服务商统一安排长期保留各地完整交易记录",
+        "en": "Long-term vendor retention of all countries’ transaction histories"
       },
       {
-        "zh": "审计团队使用该工具的操作培训、IT 安全与数据隐私合规审批（含跨境数据传输限制）以及数据源提取接口支持",
-        "en": "Auditor training on the tool, IT security and data privacy approvals (including cross-border transfer rules), and reliable data extraction support"
+        "zh": "工具培训、数据接口及安全和跨境私隐审批",
+        "en": "Training, data interfaces, security approval and cross-border privacy checks"
       }
     ],
     "answer": 3,
     "explanationZh": "依据 Standard 10.3 & 13.5，技术资源绝不是“买个软件就完事”，必须同步落实：（1）人员操作胜任培训；（2）与 IT/信息安全部门协同完成安全审查与跨境隐私合规审批；（3）稳定准确的数据提取与完整性核对支持。",
     "whyWrongZh": [
-      "错误：界面审美无关审计质量与合规。",
-      "错误：海量交易数据全量打印既浪费又不安全。",
-      "错误：允许第三方无限留存高度敏感 AML 数据严重违反隐私与保密准则。",
+      "行政格式不能保障跨境数据处理合规和工具可用性。",
+      "这些仍主要属于采购事项，没有解决实际使用和合规条件。",
+      "不应不分地区和用途长期保留全部客户敏感资料。",
       "正确：工具培训 + IT 安全/隐私合规协同 + 数据提取支持是技术资源落地成败的关键。"
     ],
     "topicId": "2A7"
