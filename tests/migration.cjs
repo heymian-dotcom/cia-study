@@ -71,13 +71,13 @@ withSite(async (browser, site)=>{
   await page.waitForFunction(()=>CIA.state.qStats['1A3-10'].attempts===1);
   assert.deepEqual(await page.evaluate(()=>CIA.state.bookmarks),before.st.bookmarks);
   console.log('OK v6 → current, stable questions and cards, old metrics not fabricated, review, backup/import');
+  // Check the real upgrade experience, including the app's own readiness
+  // signal. A manual update here can mask a missing startup check.
+  await page.waitForSelector('#offline-state[data-status="ready"]',{timeout:30000});
   const keys=await page.evaluate(async()=>{
     const reg=await navigator.serviceWorker.ready;
-    await reg.update();
-    const sw=reg.installing || reg.waiting || reg.active;
-    while(!['activated','redundant'].includes(sw.state)){
-      await new Promise(resolve=>sw.addEventListener('statechange',resolve,{once:true}));
-    }
+    if(!reg.active||reg.active.state!=='activated'||navigator.serviceWorker.controller!==reg.active)
+      throw Error('Offline worker is not controlling the updated app');
     return caches.keys();
   });
   assert.ok(keys.some(k=>k.startsWith('cia-study-pwa-v7-')),keys.join());

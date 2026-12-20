@@ -64,6 +64,8 @@ withSite(async (browser,site)=>{
   await p.waitForFunction(()=>localStorage.cia_pwa_cached_v7==='1');
   await p.waitForSelector('#offline-state[data-status="ready"]');
   assert.equal(await p.locator('#offline-state').getAttribute('data-revision'),version);
+  const build=/const UI_BUILD = '([^']+)'/.exec(source)[1];
+  assert.equal(await p.locator('meta[name="cia-build"]').getAttribute('content'),build);
   assert.equal(await p.locator('#toast.show').count(),0);
   for(const width of [320,390,768,1366]){
     await p.setViewportSize({width,height:844});
@@ -100,6 +102,9 @@ withSite(async (browser,site)=>{
     await p.waitForSelector('#offline-state[data-status=ready]');
     assert.equal(await p.evaluate(async name=>(await (await caches.open(name)).keys()).length,app),cached.length);
     assert.equal(await p.evaluate(()=>CIA.state.qStats['1A4-Sc1'].attempts),1);
+    // A manual repair also checks for a new release. Finish that check
+    // before simulating a different remote version.
+    await p.waitForSelector('#offline-state[data-status="ready"]:not([aria-busy])');
     console.log('OK incomplete cache detected, failed repair kept progress, only verified replacement installed');
     for(const kind of ['block','corrupt']){
       site.revision='bad-'+kind;

@@ -11,11 +11,18 @@ const digest=body=>createHash('sha256').update(body).digest();
 const check=process.argv.includes('--check');
 // First contact with Pages can predate installation of a service worker. Give
 // scripts/styles content-specific URLs and check them on that first visit too.
-const html=before.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)="\.\/)([^"?]+\.(?:css|js))(?:\?v=[a-f0-9]+)?"(?: integrity="[^"]*")?/g,
+const tagged=before.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)="\.\/)([^"?]+\.(?:css|js))(?:\?v=[a-f0-9]+)?"(?: integrity="[^"]*")?/g,
   (tag,prefix,name)=>{
     const sum=digest(read(name));
     return prefix+name+'?v='+sum.toString('hex').slice(0,16)+'" integrity="sha256-'+sum.toString('base64')+'"';
   });
+// Include inline HTML, layout and storage code in the version reported to an
+// open page. The stamp itself is normalized to avoid a circular digest.
+const stamp=/<meta name="cia-build" content="[^"]+" \/>/;
+if(!stamp.test(tagged))throw Error('Missing HTML build stamp');
+const mark=id=>'<meta name="cia-build" content="'+id+'" />';
+const build=digest(tagged.replace(stamp,mark('development'))).toString('hex').slice(0,16);
+const html=tagged.replace(stamp,mark(build));
 if(html!==before){
   if(check)throw Error('Stale asset URLs or integrity. Run node scripts/release.cjs');
   fs.writeFileSync(path.join(root,'index.html'),html);
@@ -27,6 +34,7 @@ const files=[...assets].sort();
 const integrity=Object.fromEntries(files.map(name=>[name,'sha256-'+createHash('sha256').update(read(name)).digest('base64')]));
 const worker=read('sw.js').toString('utf8');
 const template=worker
+  .replace(/^const UI_BUILD = .*;$/m, "const UI_BUILD = '"+build+"';")
   .replace(/^const ASSETS = .*;$/m, 'const ASSETS = '+ JSON.stringify(integrity)+';')
   .replace(/^const REVISION = .*;$/m, "const REVISION = 'development';");
 const hash=createHash('sha256').update(template);
