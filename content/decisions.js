@@ -287,10 +287,13 @@ window.CIA_DECISIONS = {
   ],
   "2B4": [
     ["责任分配矩阵","01 12 B4 C2 LA02 LB02 LC01 LT02","","RACI 中负责执行的人可准备报表，负最终问责的人核准结果。需要事前征询意见和事后告知也要分开。","In a RACI matrix, the responsible person may prepare a report while the accountable owner signs off. Distinguish consultation before action from notification afterward."],
-    ["流程图与穿行","02 10 A1 B3 C1 Sa1 Sa2 Sa3 LA01 LB01 LC02 LT03 Pa1 Pa2 Pa3","14.1","流程图写明退货经主管批准。用一宗真实退货穿行时发现系统容许跳过审批，须查例外路径的使用情况。","A flowchart shows supervisor approval. If a real return can bypass it, investigate how often and under what circumstances that path is used."],
-    ["数据取得与整理","03 09 11 T1 A4 A5 B5 C3 LB05 LC03 Pd1 Pd2","14.1","合并订单表与付款表后总额上升，先查一张订单是否对应多笔付款。汇总到同一层级再比较。","Totals rise after joining orders to payments. Check for multiple payments per order and aggregate both datasets to the same level before comparing."],
-    ["分析目的与方法","04 05 08 A2 A3 B1 B2 B6 C4 C5 LA03 LA04 LB04 LC04 LT01","","找出上月积压原因属诊断。估计下月积压属预测。在预算限制下选出最佳排班属规范性分析。","Explaining last month's backlog is diagnostic. Estimating next month's is predictive. Choosing the best staffing plan within budget is prescriptive."],
-    ["结构化及文本分析","06 07 A6 Sc1 LA05 LB03 LC05 LT04 Pc1 Pc2 Pc3","14.1","投诉编码适合按类统计，文字内容可揭示新问题。关键词可能出现在否定句中，要抽读原文验证。","Complaint codes support counts by category. Free text can reveal emerging issues. Check a sample for negation before trusting keyword matches."]
+    ["流程图与穿行","02 10 A1 C1 LB01 LC02 LT03","14.1","流程图写明退货经主管批准。用一宗真实退货穿行时发现系统容许跳过审批，须查例外路径的使用情况。","A flowchart shows supervisor approval. If a real return can bypass it, investigate how often and under what circumstances that path is used."],
+    ["数据取得与整理","09 A5 C3 Pd1 Pd2","14.1","合并订单表与付款表后总额上升，先查一张订单是否对应多笔付款。汇总到同一层级再比较。","Totals rise after joining orders to payments. Check for multiple payments per order and aggregate both datasets to the same level before comparing."],
+    ["分析目的与方法","04 05 08 A2 A3 B1 B2 B6 C4 C5 LA03 LA04 LB04 LC04 LT01","14.1","找出上月积压原因属诊断。估计下月积压属预测。在预算限制下选出最佳排班属规范分析。","Explaining last month's backlog is diagnostic. Estimating next month's is predictive. Choosing the best staffing plan within budget is prescriptive."],
+    ["结构化及文本分析","06 07 A6 Sc1 LB03 Pc1 Pc2","14.1","投诉编码适合按类统计，文字内容可揭示新问题。关键词可能出现在否定句中，要抽读原文验证。","Complaint codes support counts by category. Free text can reveal emerging issues. Check a sample for negation before trusting keyword matches."],
+    ["流程边界、分支与汇合","B3 Sa1 Sa2 Sa3 LA01 Pa1 Pa2 Pa3","14.1","退回补件后重新送审，流程图要保留回路。若规定法务和财务都完成复核才可送审，两条并行路径必须在送审前汇合。","A request for missing documents may send a case back for review. If legal and finance must both clear a case, show the parallel paths joining before the next step."],
+    ["连接键、重复与漏配","03 11 T1 A4 B5 LB05 LC03","14.1","同一客户有两张发票及三笔收款。只按客户编号连接将产生六行，每张发票被算三次。先核实每一行代表什么，再按正确层级调节。","Two invoices and three receipts for one customer produce six rows when joined solely on the customer ID. Identify what each row represents and reconcile at the intended level."],
+    ["文本判读与分类验证","LA05 LC05 LT04 Pc3","14.1","含有「未获授权」也可能是客户在否认曾经发生这类事。抽查已标记及未标记的原文，检验误报和漏报，再比较各类投诉。","The phrase “without authority” may occur in a denial. Read independently selected examples from both flagged and unflagged messages before relying on complaint categories."]
   ],
   "2B5": [
     ["存货周转与减值","01 A6 LA08 LB01 LC01 LT01 LT10","","销货成本不变，存货减值使平均存货下降，周转率也会升高。另查销量和库龄才可判断是否卖得更快。","With cost of sales held constant, a write-down can reduce average inventory and raise turnover. Check unit sales and ageing before inferring faster movement."],
