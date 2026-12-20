@@ -47,7 +47,9 @@ function render(reset=true){
     case 'settings':html=settingsPage();break;
     case 'sources':html=sourcePage();break;
     case 'library':
-      if(params.get('type')==='terms'){libType='terms';libSection='all';libSearch='';}
+      if(['terms','guide','standards','lessons','frameworks'].includes(params.get('type'))){
+        libType=params.get('type');libSection='all';libSearch=params.get('q')||'';libLimit=45;
+      }
       html=libraryPage(params);break;
     case 'lesson':html=lessonPage(params.get('id'));break;
     case 'report':html=reportPage(params.get('id'));break;
@@ -169,7 +171,8 @@ function act(kind,arg,el){
     case 'packet-confirm':changePacket();break;
     case 'shared':launch([a],Q[a].part,'shared',{order:b});break;
     case 'copy':{
-      const box=$('#share-text');
+      const box=(modal.open&&$('#question-text',modal))||$('#share-text');
+      if(!box)break;
       const fallback=()=>{const wrap=box.closest('details');if(wrap)wrap.open=true;box.focus();box.select();try{say(document.execCommand('copy')?'已复制':'已选取，请手动复制');}catch{say('已选取，请手动复制');}};
       if(navigator.clipboard?.writeText)navigator.clipboard.writeText(box.value).then(()=>say('已复制')).catch(fallback);
       else fallback();break;

@@ -137,3 +137,40 @@ test('generated HK and CN pages preserve all IDs, answer keys, unique choices an
     assert.equal(q.whyWrongZh.filter(Boolean).length,4,q.id);
   }
 });
+
+test('every part covers all topics, each numbered Standard has at least five eligible practice cases',()=>{
+  const groups=Object.fromEntries(Object.keys(data.gias.standards).map(k=>[k,new Set()]));
+  for(const id of E.P[0].bank){
+    const q=E.Q[id];assert.ok(!q.form);
+    for(const tag of (q.ref||'').match(/\b\d{1,2}\.\d+\b/g)||[])if(groups[tag])groups[tag].add(id);
+  }
+  assert.equal(Object.keys(groups).length,52);
+  for(const [k,v] of Object.entries(groups))assert.ok(v.size>=5,k);
+  assert.ok(E.P[0].bank.length>=850);
+  for(const t of Object.values(E.T)){
+    assert.ok(t.bank.filter(x=>x.includes('-T')).length>=2,t.id);
+    for(const form of E.forms)assert.ok(E.paperIds(t.part,form).some(id=>E.Q[id].topicId===t.id),form+' '+t.id);
+  }
+});
+test('answer order, distractor explanations and uniqueness survive all supported renderings',()=>{
+  const names=['zh-cn.html','index.html'];
+  let prior=null;
+  for(const name of names){
+    const bundle=fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+    const d=JSON.parse(zlib.gunzipSync(Buffer.from(bundle.match(/id="dataset">([^<]+)<\/script>/)[1],'base64')));
+    const styles={zh:new Set(),en:new Set(),guide:new Set()},forms=[];
+    for(const q of d.questions){
+      const guide=q.guide||[],texts=[guide[0]||q.stemZh,...q.options.map((o,i)=>guide[i+1]||o.zh)];
+      assert.equal(new Set(texts.slice(1)).size,4,q.id);
+      assert.equal(new Set(q.options.map(o=>o.en)).size,4,q.id);
+      assert.equal(q.explanationZh,q.whyWrongZh[q.answer],q.id);
+      for(const [key,val]of Object.entries({zh:q.stemZh,en:q.stemEn,guide:texts[0]})){
+        const s=val.normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+        assert.ok(!styles[key].has(s),key+' '+q.id);styles[key].add(s);
+      }
+      forms.push([q.id,q.answer,...texts]);
+    }
+    if(prior)assert.deepEqual(forms,prior);
+    prior=forms;
+  }
+});

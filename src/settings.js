@@ -31,8 +31,8 @@ function sourcePage(){
     <p>本程序独立制作，与 The Institute of Internal Auditors（IIA）没有隶属或认可关系。练习成绩不能保证合格。正式语言、考试版本、时间与规则请核对你的预约确认及官方通知。</p>
     <h3>官方资料</h3>
     <ul class="simple-list">${[['cia','CIA 考试结构'],['syllabus','三科考试大纲'],['sample','公开样题与答案'],['guide','考生手册'],['demo','电脑考试操作示范'],['gias','全球内部审计准则原文'],['topical','专题要求及适用范围']].map(([k,s])=>'<li>'+outside(official[k],s)+'</li>').join('')}</ul>
-    <div class="actions">${parts.map(x=>outside('https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-'+x.part+'-syllabus-cht.pdf','Part '+x.part+' 繁体大纲','btn small')).join('')}</div>
-    <p class="muted">教材和解析为中文研习摘要。繁体版由简体内容转换，常用译名与官方大纲可能有别。${link('library?type=terms','中英词汇对照')}</p></section>
+    <div class="actions">${parts.map(x=>outside(syllabusPage(x.part),'Part '+x.part+' 繁体大纲','btn small')).join('')}</div>
+    <p class="muted">教材和解析为中文研习摘要。繁体版由简体内容转换，模考可选「大纲繁中」，按繁体大纲调整部分专业词汇。${link('library?type=guide','中英词汇对照')}</p></section>
     <section class="panel block">${panelHead('温习方法')}${methodText()}
       <div class="prose"><h3>学习研究</h3><p>研究支持在学习过程中主动提取知识和分散练习，具体排期是本程序的实践选择。</p>
       <ul class="simple-list">
@@ -49,7 +49,7 @@ function settingsPage(){
     ${panelHead('练习与显示')}
     <div class="setting"><b>主要科目</b>${menuParts()}</div>
     <div class="setting"><b>练习语言</b>${group('set-lang',langNames,s.lang,'seg','练习语言')}</div>
-    <div class="setting"><b>模考语言</b>${group('exam-lang',{zh:'中文',en:'English'},s.examLang,'seg','模考语言')}</div>
+    <div class="setting"><b>模考语言</b>${group('exam-lang',examLanguages,s.examLang,'seg','模考语言')}</div>
     <div class="setting"><b>介面与中文题目</b>${group('script',{hk:'繁體',cn:'简体'},script,'seg','字形')}</div>
     <div class="setting"><b>文字大小</b>${group('scale',{normal:'标准',large:'大',xl:'特大'},s.scale||'normal','seg','文字大小')}</div>
     <div class="setting"><b>外观</b>${group('theme',{auto:'跟随系统',light:'浅色',dark:'深色'},s.theme,'seg','外观')}</div>

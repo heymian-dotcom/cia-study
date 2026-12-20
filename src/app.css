@@ -534,3 +534,24 @@ html:has(dialog[open]){overflow:hidden}
 .packet-letters small{font-variant-numeric:tabular-nums;font-size:.76rem}
 .packet-letters b{font-size:1rem}
 .packet-stem{white-space:pre-wrap;line-height:1.85;padding:.25rem 0 1rem}
+
+/* Compare terms in context. Keep the source page and practice link separate. */
+.vocab-head,.vocab-row,.vocab-links,.vocab-words{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vocab-head{justify-content:space-between;margin-bottom:10px}
+.vocab-row{justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}
+.vocab-list{margin-bottom:14px}
+.vocab-words{align-items:baseline;gap:3px 10px}
+.vocab-words b{font-size:1rem;color:var(--ink);font-weight:630}
+.vocab-words b[lang]{color:var(--accent)}
+.vocab-row [lang=en],.vocab-words span,.guide-note{font-size:.92rem;color:var(--sub);line-height:1.5}
+.vocab-links{gap:6px 13px}
+.vocab-links .text-btn{font-size:.9rem;white-space:nowrap}
+.vocab,.vocab-row .grow{min-width:0;overflow-wrap:anywhere}
+.vocab .vocab-row{padding:10px 0}
+.vocab .vocab-row:last-child{border:0}
+.feedback .vocab p,.vocab .muted{font-size:.9rem}
+@media(max-width:600px){
+  .vocab-row{gap:3px}
+  .vocab-row .grow{flex:1 1 100%}
+  .vocab-links{width:100%;justify-content:space-between}
+}

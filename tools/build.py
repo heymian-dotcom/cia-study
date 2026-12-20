@@ -3,12 +3,13 @@ from pathlib import Path
 from functools import lru_cache
 import argparse, base64, gzip, hashlib, json, re, shutil, subprocess
 from opencc import OpenCC
+from terminology import glossary,extend
 
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'src'
 BANK=ROOT/'data'
 FILES=['index.html','zh-hk.html','zh-cn.html','manifest.webmanifest','sw.js','icon-192.png','icon-512.png','apple-touch-icon.png']
-JS=['common','markdown','storage','sync','home','practice','whatsapp','run','exam','plan','library','settings','app']
+JS=['common','markdown','storage','sync','terms','home','practice','whatsapp','run','exam','plan','library','settings','app']
 def read(file):
     return file.read_text(encoding='utf8')
 def write(file,txt):
@@ -79,7 +80,7 @@ def convert(t):
     return cc.convert(t)
 def hk(s):
     return re.sub(r'[\u3400-\u9fff]+',lambda m:convert(m[0]),s)
-def page(script,bank):
+def page(script,bank,source,guide):
     dark=read(SRC/'dark.css').strip()
     css=read(SRC/'app.css').replace('@@DARK@@',
         ':root[data-theme="dark"]{'+dark+'}\n@media(prefers-color-scheme:dark){:root[data-theme="auto"]{'+dark+'}}')
@@ -89,6 +90,7 @@ def page(script,bank):
     if script=='hk':
         template=hk(template)
         bank=hk(bank)
+    bank=stringify(extend(json.loads(bank),source,guide,hk))
     template=template.replace("{hk:'繁体',cn:'简体'}","{hk:'繁體',cn:'简体'}").replace("{hk:'繁體',cn:'簡體'}","{hk:'繁體',cn:'简体'}")
     subprocess.run(['node','--check'],input=template.split('<script>')[1].split('</script>')[0],text=True,check=True)
     payload=base64.b64encode(gzip.compress(bank.encode(),compresslevel=9,mtime=0)).decode()
@@ -106,8 +108,9 @@ def build():
     if a.bank:write(a.bank,bank)
     dest=a.out.resolve()
     dest.mkdir(parents=True,exist_ok=True)
-    traditional=page('hk',bank)
-    simple=page('cn',bank)
+    guide=glossary(rows(BANK/'glossary.psv'),d['lessons'],hk)
+    traditional=page('hk',bank,d,guide)
+    simple=page('cn',bank,d,guide)
     for name,txt in [('index.html',traditional),('zh-hk.html',traditional),('zh-cn.html',simple)]:
         write(dest/name,txt)
     if a.standalone:

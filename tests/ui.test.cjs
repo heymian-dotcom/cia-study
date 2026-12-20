@@ -161,7 +161,7 @@ test('all filters, study plan editor and script-independent preferences',t=>{
 });
 test('WhatsApp preview shares only item and order, link reproduces exact choices and rejects a fabricated key',t=>{
   const f=fixture(t,{route:'settings'});
-  f.click('share');const preview=f.$('#share-text').value;
+  f.click('share');const preview=f.$('#question-text').value;
   assert.match(preview,/order=/);assert.ok(!preview.includes('token='));
   assert.ok(f.$('a[href^="https://wa.me/"]'));
   const url=preview.split('\n').at(-1),hash=new URL(url).hash;
@@ -239,3 +239,52 @@ test('targeted drills from standards only use matching training questions, no de
   b.answer(false);assert.equal(b.all('[data-act=std-pop][data-arg="1.2"]').length,0);
 });
 
+
+test('both script editions search the Traditional syllabus, local terms and English, with direct sources',t=>{
+  for(const name of ['index.html','zh-cn.html']){
+    const f=fixture(t,{name,route:'library?type=guide'});
+    const {click,input,nav,all,$,w,run}=f;
+    assert.equal(w.payload.glossary.length,128);
+    assert.equal(new Set(w.payload.glossary.flatMap(g=>g.ids)).size,62);
+    for(const [term,result,source] of [
+      ['風險胃納','Risk appetite','1-syllabus-cht.pdf#page=8'],
+      ['风险偏好','Risk appetite','1-syllabus-cht.pdf#page=8'],
+      ['Chief Audit Executive','稽核長','1-syllabus-cht.pdf#page=1'],
+      ['專案工作程式','Engagement work program','2-syllabus-cht.pdf#page=4'],
+      ['QAIP','品質確信與改進計畫','3-syllabus-cht.pdf#page=4']
+    ]){
+      input('#lib-search',term);
+      assert.ok($('.vocab-row').textContent.includes(result));
+      assert.ok($('.vocab-row a').href.endsWith(source));
+    }
+    input('#lib-search','稽核長');click('lib-tab','lessons');
+    assert.ok(all('a.lesson-entry').some(a=>a.hash.endsWith('id=1A2')));
+    click('lib-tab','standards');assert.ok(all('.standard-entry').length>1);
+    click('lib-tab','terms');assert.match($('#lib-results').textContent,/稽核長/);
+    nav('library?type=guide&q='+encodeURIComponent('走穿測試'));
+    click('topic','2B1');assert.equal(run().ids.length,7);
+    assert.ok(run().ids.every(x=>x.startsWith('2B1-')&&!f.item(x).form));
+    assert.ok(!$('.vocab'));f.answer();assert.ok($('#feedback .vocab'));
+  }
+});
+test('Traditional syllabus wording changes display only and persists across resume and scoring',t=>{
+  const f=fixture(t,{route:'exam?part=1'});
+  f.click('exam-lang','guide');assert.ok(f.$('.guide-note'));
+  f.click('begin-exam','1_paper_A');f.click('launch-exam','1_paper_A');
+  const ids=f.run().ids,i=ids.findIndex(id=>f.item(id).guide?.[0]?.includes('稽核長'));
+  assert.ok(i>=0);
+  f.click('navigator');f.click('number',i);
+  const x=f.run(),q=f.item(ids[i]);
+  assert.equal(x.lang,'guide');
+  assert.equal(f.$('.stem').textContent,q.guide[0]);
+  assert.ok(!f.$('.trans,.vocab,.feedback,.right-choice'));
+  const g=fixture(t,{store:f.saved(),draft:x,route:'run'});
+  assert.equal(g.$('.stem').textContent,q.guide[0]);
+  g.all('.choice .choice-body').forEach((c,j)=>{
+    const k=Number(x.orders[i][j]);
+    assert.equal(c.textContent,q.guide[k+1]||q.options[k].zh);
+  });
+  g.answer();g.click('submit');g.click('end');
+  assert.equal(g.saved().runs[x.id].lang,'guide');
+  assert.equal(g.saved().runs[x.id].answers[i],q.answer);
+});

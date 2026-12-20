@@ -14,7 +14,7 @@ function createRecords(E) {
   function settings(raw) {
     const x=raw||{};
     return {part:x.part===0?0:part(x.part),examPart:part(x.examPart),lang:choice(['zh','en','both'],x.lang,'both'),
-      examLang:choice(['zh','en'],x.examLang,'zh'),theme:choice(['auto','light','dark'],x.theme,'auto'),
+      examLang:choice(['zh','en','guide'],x.examLang,'zh'),theme:choice(['auto','light','dark'],x.theme,'auto'),
       scale:choice(['normal','large','xl'],x.scale,'normal'),updated:stamp(x.updated)};
   }
   function plan(x,day) {
@@ -64,7 +64,7 @@ function createRecords(E) {
       at.push(stamp(x.at?.[i]));
       seen.push(x.seen?.[i]!==false);
     }
-    return {id:x.id,part:x.part,mode:x.mode,form,lang:choice(timed(x)?['zh','en']:['zh','en','both'],x.lang,'zh'),
+    return {id:x.id,part:x.part,mode:x.mode,form,lang:choice(timed(x)?['zh','en','guide']:['zh','en','both'],x.lang,'zh'),
       start,updated:Math.max(stamp(x.updated),start,finish),finish:finish?clamp(finish,start,deadline||Infinity):0,
       deadline,duration,ids:[...x.ids],orders:[...x.orders],answers:[...x.answers],flags,guesses,errors:err,
       times,at,visited,index:count(x.index,n-1),seen};

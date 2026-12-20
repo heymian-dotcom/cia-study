@@ -13,7 +13,8 @@ function exam(){
     <section class="exam-header panel">
     <div class="flex between wrap">
     <div><p class="eyebrow">Part ${k} · ${sub.titleEn}</p><h2>${sub.titleZh}</h2></div>
-    <div class="actions"><span class="smalltxt">考试语言</span>${group('exam-lang',{zh:'中文',en:'English'},cut,'seg','考试语言')}</div></div>
+    <div class="actions"><span class="smalltxt">考试语言</span>${group('exam-lang',examLanguages,cut,'seg','考试语言')}</div></div>
+    ${cut==='guide'?'<p class="guide-note">题目和选项会套用繁体大纲的常见译名，例如「稽核長」。译名供练习，实际试卷用字可能有别。</p>':''}
     <div class="exam-blueprint">
       <div class="row-stats">${valuePair(sub.questions,'道单选题')}${valuePair(sub.minutes,'分钟')}${valuePair('72 秒','平均每题')}</div>
       <div><div class="stacked-bar">${sub.sections.map(s=>`<i style="width:${s.weight}%">${s.weight}%</i>`).join('')}</div>
@@ -51,7 +52,7 @@ function confirmExam(arg){
   const count=short?sub.questions/5:sub.questions,min=count*72/60;
   if(!sub||!['quick','full','paper'].includes(mode))return;
   const used=mode==='paper'&&state.used[k+form];
-  pop('准备开始 · '+partLabel(k),`<p><b>${modeNames[mode]} ${form||''}</b> · ${langNames[state.settings.examLang]} · ${count} 题 · ${min} 分钟</p>
+  pop('准备开始 · '+partLabel(k),`<p><b>${modeNames[mode]} ${form||''}</b> · ${examLanguages[state.settings.examLang]} · ${count} 题 · ${min} 分钟</p>
     <ul class="simple-list"><li>按下开始后连续计时。离开、休息或刷新不会暂停。</li>
     <li>每题只选一个答案，可标记和修改，交卷后才会显示正确答案。</li>
     <li>答错不倒扣，时间到会按当前作答交卷。建议作答一半时检查时间。</li></ul>

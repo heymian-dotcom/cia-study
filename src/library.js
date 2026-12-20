@@ -54,6 +54,7 @@ function lessonSummary(id,full=false){
     <div class="key-lesson"><h3>判断要点</h3>${listing(d.keyPoints.map(k=>k.zh))}
       <details ${state.settings.lang==='en'?'open':''}><summary>English · Key points</summary>
       <div lang="en">${listing(d.keyPoints.map(k=>k.en))}</div></details></div>
+    ${studyTerms(id)}
     ${full?renderMd(d.content):''}
     <details ${full?'open':''}><summary>作答提示</summary>${listing(d.examTips)}</details>
     <details><summary>大纲涵盖范围</summary>${listing(t.scope)}</details>
@@ -76,16 +77,17 @@ function libraryPage(params){
     <div class="actions lib-search">
     <label class="search-box">${icon('search',19)}<input type="search" id="lib-search" value="${esc(libSearch)}" placeholder="搜寻考点、准则编号、中英文词汇" aria-label="搜寻教材"></label>
     <select id="lib-section" aria-label="章节">${options({all:'三科全部章节',...Object.fromEntries(Object.values(S).map(x=>[x.id,x.id+' '+x.titleZh]))},libSection)}</select></div>
-    ${group('lib-tab',{lessons:'62 个考点',standards:'GIAS 准则',terms:'中英词汇',frameworks:'框架'},libType,'tabs wraps','教材类别')}
+    ${group('lib-tab',{lessons:'62 个考点',standards:'GIAS 准则',terms:'中英词汇',guide:'大纲译名',frameworks:'框架'},libType,'tabs wraps','教材类别')}
     <div class="panel" id="lib-results">${libraryResults()}</div>`;
 }
 function libraryResults(){
-  const key=libSearch.trim().toLowerCase(),find=(...s)=>!key||s.join(' ').toLowerCase().includes(key);
+  const key=normal(libSearch),entries=guideMatches(key),{hits,find}=aliasSearch(key,entries);
+  const guideList=entries.filter(g=>libSection==='all'||g.ids.some(id=>T[id].sec===libSection));
   const matches=t=>libSection==='all'||libSection===t.sec;
   let results=[];
   if(libType==='lessons'){
     for(const s of Object.values(S)){
-      const list=s.topics.filter(t=>matches(t)&&find(t.id,t.titleZh,t.titleEn,s.titleZh,DATA.lessons[t.id].content,t.scope.join(' ')));
+      const list=s.topics.filter(t=>matches(t)&&(hits.has(t.id)||find(t.id,t.titleZh,t.titleEn,s.titleZh,DATA.lessons[t.id].content,t.scope.join(' '),DATA.lessons[t.id].standardsRef)));
       if(!list.length)continue;
       results.push(`<section class="lib-section"><h3>${sectionLabel(s)}　${pill('占 '+s.weight+'%')}</h3>
         <div class="list">${list.map(t=>{
@@ -109,17 +111,17 @@ function libraryResults(){
         ${vs.map(v=>`<details><summary>${v.id}　${v.titleZh} · ${v.titleEn}</summary>${standardText(v,true)}</details>`).join('')}</section>`);
     }
   }
+  if(libType==='guide'&&guideList.length){
+    return `<div class="vocab-head"><h3>常用译名与繁体大纲</h3>${pill(guideList.length+' 组')}</div>
+      <p class="muted">每组对应英文用词和 IIA 繁体大纲原页。部分词汇按语境有不同译法。练习按钮会开启同一考点的题目。</p>
+      ${guideItems(guideList.slice(0,libLimit),true)}
+      ${libLimit<guideList.length?btn('lib-more','显示更多译名','','btn full'):''}`;
+  }
   if(libType==='terms'){
-    const aliases=[
-      ['内部审计','內部稽核','Internal audit'],['首席审计执行官','稽核長','Chief audit executive (CAE)'],
-      ['确认服务','確信服務','Assurance services'],['咨询服务','諮詢服務','Advisory services'],
-      ['内部审计章程','內部稽核規程','Internal audit charter'],['内部审计授权','內部稽核權責','Internal audit mandate'],
-      ['高级管理层','管理高層','Senior management'],['审计业务','稽核專案','Engagement'],
-      ['职业审慎','應有專業注意','Due professional care'],['风险偏好','風險胃納','Risk appetite']];
-    const local=aliases.filter(v=>find(...v));
-    if(local.length)results.push(`<details open><summary>常用译名与繁体大纲用词</summary><div class="tbl"><table><thead><tr><th>常用译名</th><th>繁体用词</th><th>English</th></tr></thead><tbody>${local.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div></details>`);
+    const local=guideList.slice(0,5);
+    if(key&&local.length)results.push(`<details open><summary>译名对照</summary>${guideItems(local,true)}</details>`);
     for(const v of terms){
-      if(!matches(T[v.topicId])||!find(v.frontZh,v.frontEn,v.backZh,v.backEn))continue;
+      if(!matches(T[v.topicId])||!(find(v.frontZh,v.frontEn,v.backZh,v.backEn)||hits.has(v.topicId)))continue;
       results.push(`<details><summary>${esc(v.frontZh)} · ${esc(v.frontEn)}</summary><p>${esc(v.backZh)}</p><p class="muted" lang="en">${esc(v.backEn)}</p>
         <div class="actions">${link('lesson?id='+v.topicId,'查看教材')}${btn('topic','相关练习',v.topicId,'btn small')}</div></details>`);
     }

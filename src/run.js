@@ -126,20 +126,21 @@ function toggleRun(key){
   if(key==='guesses'&&!draft[key][i]&&draft.errors[i]==='guess')delete draft.errors[i];
   commitDraft();redrawQuestion(false);
 }
-function phrase(zh,en,lang){
+function phrase(zh,en,lang,traditional){
+  if(lang==='guide')return `<span lang="zh-Hant">${esc(traditional||zh)}</span>`;
   return (lang!=='en'?`<span>${esc(zh)}</span>`:'')+(lang!=='zh'?`<span lang="en" class="${lang==='both'?'trans':''}">${esc(en)}</span>`:'');
 }
 function choicesHTML(r,i,read=false,lang=r.lang) {
   const id=r.ids[i],q=Q[id],selected=r.answers[i],decision=picked(selected);
   const revealed=read||!timed(r)&&decision;
-  const field=`<div class="stem">${phrase(q.stemZh,q.stemEn,lang)}</div>`;
+  const field=`<div class="stem">${phrase(q.stemZh,q.stemEn,lang,q.guide?.[0])}</div>`;
   return field+`<div class="choices" role="group" aria-label="选一个最佳答案">${[...r.orders[i]].map((num,j)=>{
     const idx=+num,o=q.options[idx],sel=selected===idx;
     const path=revealed?(q.answer===idx?'right-choice':sel?'wrong-choice':'dim-choice'):sel?'picked':'';
     const label=revealed?(q.answer===idx?'正确答案':sel?'你的答案':''):sel?'已选':'';
     const tag=revealed?'div':'button';
     return `<${tag} class="choice ${path}" ${revealed?'':`data-act="answer" data-arg="${j}" type="button" aria-pressed="${sel}"`}>
-      <span class="choice-key">${ABC[j]}</span><span class="choice-body">${phrase(o.zh,o.en,lang)}</span>
+      <span class="choice-key">${ABC[j]}</span><span class="choice-body">${phrase(o.zh,o.en,lang,q.guide?.[idx+1])}</span>
       <span class="choice-status" aria-label="${label}">${label?icon(path==='wrong-choice'?'close':'check',19):''}</span>
       </${tag}>`;
   }).join('')}</div>`;
@@ -170,6 +171,7 @@ function correction(r,i,editable=false,allowShare=true){
     <details><summary>逐项排除 ${others.map(k=>optionLetter(r,i,k)).join('、')}</summary>
     ${others.map(k=>`<p><b>${optionLetter(r,i,k)}　</b>${esc(why(k))}</p>`).join('')}</details>
     ${errors}
+    ${studyTerms(q.topicId,q)}
     <div class="ref-line"><span>${q.topicId} · ${esc(T[q.topicId].titleZh)}</span>
       <div class="actions">${btn('learn-pop',icon('book',16)+'看考点',q.topicId,'text-btn')}
         ${stds.map(n=>btn('std-pop','GIAS '+n,n,'text-btn')).join('')}${frameworkBtn(q)}

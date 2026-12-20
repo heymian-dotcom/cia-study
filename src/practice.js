@@ -118,7 +118,7 @@ function shareQuestion(id='',order=''){
   if(web)lines.push('','自己先选 A、B、C 或 D，再打开核对。',location.href.split(/[?#]/)[0]+'#/practice?q='+q.id+'&order='+order);
   state.opened[pick]=Date.now();save();refresh();
   pop('WhatsApp 一题',`<p>${web?'题目链接会按这里的选项次序打开。私人网站需要原有访问权限。':'离线文件只复制题干和选项，可在此页核对。'}</p>
-    <textarea id="share-text" aria-label="分享内容" rows="9" readonly>${esc(lines.join('\n'))}</textarea>
+    <textarea id="question-text" aria-label="分享内容" rows="9" readonly>${esc(lines.join('\n'))}</textarea>
     <p class="muted">只包含本题，不附答案或个人进度。你自行选择联络人并发送，WhatsApp 内的回复不会自动评分。</p>
     <div class="actions">${outside('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),icon('chat',18)+'打开 WhatsApp','btn primary')}${btn('copy','复制内容')}${btn('shared','在这里作答',q.id+'_'+order,'text-btn')}</div>`);
 }
