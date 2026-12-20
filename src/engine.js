@@ -1,7 +1,7 @@
 // The study engine has no network or DOM dependencies. All date keys are local dates.
 function createEngine(data, random = Math.random) {
   const ROUND = 7;
-  const P = {}, S = {}, T = {}, Q = {};
+  const P = {}, S = {}, T = {}, Q = {}, C = {};
   const parts = data.syllabus.parts;
   for (const p of parts) {
     P[p.part] = p;
@@ -19,12 +19,17 @@ function createEngine(data, random = Math.random) {
     if (!t || Q[q.id]) throw new Error('Invalid question ' + q.id);
     q.part = t.part; q.sec = t.sec;
     Q[q.id] = q;
+    // A decision is narrower than a whole lesson, and can recur across forms.
+    q.tag=q.topicId+'/'+(q.concept||q.topicId);
+    const group=C[q.tag]||={part:t.part,sec:t.sec,topicId:q.topicId,concept:q.concept,bank:[]};
     P[t.part].ids.push(q.id);
     if (q.form) continue;
+    group.bank.push(q.id);
     P[t.part].bank.push(q.id); S[t.sec].bank.push(q.id); t.bank.push(q.id);
   }
   P[0]={part:0,titleZh:'三科联练',titleEn:'All three parts',sections:parts.flatMap(p=>p.sections),
     topics:parts.flatMap(p=>p.topics),ids:parts.flatMap(p=>p.ids),bank:parts.flatMap(p=>p.bank)};
+  for(const p of Object.values(P))p.tags=Object.keys(C).filter(tag=>!p.part||C[tag].part===p.part);
   const forms = [...new Set(data.questions.filter(q=>q.form).map(q=>q.form))].sort();
   const own = (o,k) => o != null && Object.prototype.hasOwnProperty.call(o,k);
   const date = (ts = Date.now()) => {
@@ -112,7 +117,7 @@ function createEngine(data, random = Math.random) {
   }
   function stat() {
     return {tries:0, correct:0, first:0, firstOK:0, delayed:0, delayedOK:0, weak:0, due:0,
-      covered:0, latestOK:0, stable:0, seconds:0, timedCount:0, bankSeen:0, uncovered:0};
+      covered:0, latestOK:0, stable:0, seconds:0, timedCount:0, bankSeen:0, uncovered:0, decisions:0};
   }
   function blankItem(){
     return {tries:0, correct:0, first:null, delayed:0, delayedOK:0, streak:0, lastDay:'',
@@ -134,7 +139,7 @@ function createEngine(data, random = Math.random) {
       item.lastMiss=ts;
     } else if(!item.due || item.due<=day) {
       if(delayed) item.streak++;
-      item.level=!item.trouble && !item.due ? 2 : Math.min(item.level+1,intervals.length-1);
+      item.level=!item.trouble && !item.due ? 2 : clamp(item.level+1,delayed?2:1,intervals.length-1);
       item.due=add(day,intervals[item.level]);
       if(item.streak>=2) item.trouble=false;
     }
@@ -177,6 +182,8 @@ function createEngine(data, random = Math.random) {
   }
   function analyze(state, today=date()) {
     const items={}, seen={...state.opened}, bySec={}, byPart={},byTopic={},activity={},mock=[],runs=[], misses={};
+    const byConcept={},pending={},checks=[];
+    for(const id of Object.keys(C))byConcept[id]=stat();
     for(const [id,t] of Object.entries(T)) byTopic[id]=stat();
     for(const [id,s] of Object.entries(S)) bySec[id]=stat();
     for(const p of parts) byPart[p.part]=stat();
@@ -186,6 +193,9 @@ function createEngine(data, random = Math.random) {
       for(const id of new Set([...Object.keys(base.qStats),...Object.keys(base.wrongSrs)])) {
         if(!own(Q,id))continue;
         items[id]=baselineItem(base.qStats[id],base.wrongSrs[id]);seen[id]=true;
+        const x=items[id],tag=Q[id].tag;
+        if(x.trouble&&x.lastDay&&(!pending[tag]||x.lastAt>pending[tag].ts))
+          pending[tag]={id,day:x.lastDay,ts:x.lastAt,run:''};
       }
     }
     const events=[];
@@ -203,23 +213,43 @@ function createEngine(data, random = Math.random) {
       const day=date(ts),id=r.ids[i],q=Q[id],pick=r.answers[i],blank=!picked(pick);
       const x=items[id] ||= blankItem(),ok=pick===q.answer,guess=!!r.guesses[i] && ok;
       seen[id]=true;
-      const delay=record(x,{day,ts,runId:r.id,pick,ok,guess,error:r.errors[i],blank,exposed:r.seen[i]});
+      const known=r.seen[i]||!!x.tries||x.omitted;
+      const prev=pending[q.tag];
+      // A transfer check needs a new, independently answered scenario on a
+      // later calendar day. Never validate a mistake with another item in that
+      // same run, an earlier exposure, or the same question in a new order.
+      if(prev&&!known&&!blank&&prev.id!==id&&prev.day<day&&prev.run!==r.id){
+        checks.push({from:prev.id,id,day,run:r.id,ok:ok&&!guess});
+        delete pending[q.tag];
+      }
+      if(!ok||guess)pending[q.tag]={id,day,ts,run:r.id};
+      const delay=record(x,{day,ts,runId:r.id,pick,ok,guess,error:r.errors[i],blank,exposed:known});
       const a=activity[day] ||= {};
       const act=a[q.part] ||= {n:0,ok:0,sec:0,delayed:0,delayedOK:0,first:0,firstOK:0};
       if(!blank){
         act.n++; if(ok)act.ok++;
         if(delay){act.delayed++;if(ok&&!guess)act.delayedOK++;}
-        if(!r.seen[i]){act.first++;if(ok)act.firstOK++;}
+        if(!known){act.first++;if(ok)act.firstOK++;}
       }
       act.sec+=r.times[i]||0;
       if(r.times[i]>0)for(const d of [byPart[q.part],bySec[q.sec],byTopic[q.topicId]]){
         d.seconds+=r.times[i];d.timedCount++;
       }
     }
+    // Keep every unresolved mistake. Successful examples of the same
+    // decision share one active reminder, using the most established item.
+    // All responses keep their own accuracy and spaced-retrieval history.
+    const reminders={};
+    for(const [id,x] of Object.entries(items)){
+      const tag=Q[id].tag,held=reminders[tag];
+      if(!held||x.trouble||(!held.trouble&&(x.level>held.level||
+        (x.level===held.level&&x.lastAt>held.lastAt))))reminders[tag]=x;
+    }
     for(const [id,x] of Object.entries(items)){
       const q=Q[id];
+      if(!x.trouble&&reminders[q.tag]!==x){x.grouped=true;x.due='';}
       if(x.trouble){const tags=misses[q.part] ||= {};tags[x.mistake]=(tags[x.mistake]||0)+1;}
-      for(const d of [byPart[q.part],bySec[q.sec],byTopic[q.topicId]]){
+      for(const d of [byPart[q.part],bySec[q.sec],byTopic[q.topicId],byConcept[q.tag]]){
         d.tries+=x.tries;d.correct+=x.correct;
         if(x.first!==null){d.first++;if(x.first)d.firstOK++;}
         d.delayed+=x.delayed;d.delayedOK+=x.delayedOK;
@@ -229,13 +259,16 @@ function createEngine(data, random = Math.random) {
         if(x.streak>=2&&!x.trouble)d.stable++;
       }
     }
+    for(const [tag,c] of Object.entries(C))if(byConcept[tag].covered){
+      byPart[c.part].decisions++;bySec[c.sec].decisions++;byTopic[c.topicId].decisions++;
+    }
     for(const t of Object.values(T))if(!byTopic[t.id].covered){
       byPart[t.part].uncovered++;bySec[t.sec].uncovered++;
     }
     for(const p of parts)for(const k of Object.keys(byPart[0]))byPart[0][k]+=byPart[p.part][k];
     misses[0]={};
     for(const p of parts)for(const [key,n] of Object.entries(misses[p.part]||{}))misses[0][key]=(misses[0][key]||0)+n;
-    return {items,seen,bySec,byPart,byTopic,activity,mock:mock.reverse(),runs:runs.reverse(),misses,today};
+    return {items,seen,bySec,byPart,byTopic,byConcept,pending,checks,activity,mock:mock.reverse(),runs:runs.reverse(),misses,today};
   }
   function reviewOrder(m,part,filter='due'){
     const xs=m.items;
@@ -259,44 +292,114 @@ function createEngine(data, random = Math.random) {
     for(let i=0;i<list.length;i++){x-=weights[i];if(x<=0)return list[i];}
     return list.at(-1);
   }
-  function variants(m,ids,skip=[],limit=ROUND){
+  const vocab=new Map();
+  function context(id){
+    if(!vocab.has(id)){
+      const q=Q[id];
+      const ref=(q.ref||'').match(/\b\d{1,2}\.\d+\b/g)||[];
+      const words=(q.stemEn.toLowerCase().match(/[a-z]{5,}/g)||[]).filter(w=>
+        !/^(which|should|would|audit|auditor|auditors|internal|chief|executive|following|first|engagement|statement|function|what|based|before|after)$/.test(w));
+      vocab.set(id,{ref,words:new Set(words)});
+    }
+    return vocab.get(id);
+  }
+  // Decide the exact concept first. Within it, prefer another applied question
+  // with an explicit shared reference or related context. Ties are randomized.
+  function variantScore(from,to){
+    const a=context(from),b=context(to);
+    const words=Array.from(a.words).filter(w=>b.words.has(w)).length;
+    return 5*Number(b.ref.some(k=>a.ref.includes(k)))+2*Number(Q[to].difficulty>=2)+Math.min(words,4);
+  }
+  function variants(m,ids,skip=[],limit=ROUND,exact=true){
     if(limit<=0)return [];
-    const used=new Set([...ids,...skip]), result=[];
+    const used=new Set([...ids,...skip]),tags=new Set(),result=[];
     for(const id of ids){
-      const choices=shuffle(T[Q[id].topicId].bank.filter(q=>!used.has(q)&&!m.seen[q]));
-      const other=choices.find(k=>Q[k].difficulty>=2)||choices[0];
-      if(other){result.push(other);used.add(other);}
+      const q=Q[id];if(!q||tags.has(q.tag))continue;
+      const pool=exact?C[q.tag].bank:T[q.topicId].bank;
+      const choices=shuffle(pool.filter(k=>!used.has(k)&&!m.seen[k]&&!tags.has(Q[k].tag)));
+      const other=choices.sort((a,b)=>Number(Q[b].tag===q.tag)-Number(Q[a].tag===q.tag)||
+        variantScore(id,b)-variantScore(id,a))[0];
+      if(other){result.push(other);used.add(other);tags.add(Q[other].tag);tags.add(q.tag);}
       if(result.length>=limit)break;
     }
     return result;
   }
+  function pendingChecks(m,part){
+    return Object.values(m.pending).filter(x=>(!part||partOf(x.id)===part)&&x.day<m.today&&
+      C[Q[x.id].tag].bank.some(k=>!m.seen[k])).sort((a,b)=>a.ts-b.ts).map(x=>x.id);
+  }
+  function transferStats(m,part){
+    const cutoff=add(m.today,-27);
+    const rows=m.checks.filter(v=>(!part||partOf(v.id)===part)&&v.day>=cutoff&&v.day<=m.today);
+    return {ok:rows.filter(v=>v.ok).length,n:rows.length,rows,available:pendingChecks(m,part)};
+  }
   function dailySet(m,part,previous=[],count=ROUND){
-    const p=P[part], skip=new Set(previous);
-    const last=m.runs.find(r=>r.part===part&&!timed(r) && r.finish);
-    if(!previous.length && last && date(last.finish)===m.today) for(const id of last.ids)skip.add(id);
-    const due=reviewOrder(m,part).filter(id=>!skip.has(id));
-    const out=due.slice(0,Math.min(due.length>14?4:3,count));
-    // Test transfer with a different item on a recent mistake, even when the
-    // original is being held back for a later spaced attempt.
-    const recent=reviewOrder(m,part,'trouble').sort((a,b)=>m.items[b].lastMiss-m.items[a].lastMiss);
-    out.push(...variants(m,recent,[...skip,...out],Math.min(2,Math.max(0,count-out.length))));
-    const fresh=p.bank.filter(id=>!m.seen[id]&&!skip.has(id)&&!out.includes(id));
-    const topics=new Set(out.map(id=>Q[id].topicId));
-    const weights=Object.fromEntries(p.sections.map(sec=>[sec.id,priority(m,sec)/sec.bank.length]));
-    while(out.length<count && fresh.length){
-      const prev=Q[out.at(-1)];
-      const w=fresh.map(id=>{
-        const q=Q[id],s=m.byTopic[q.topicId];
-        return weights[q.sec]*(s.covered?1:3)*(topics.has(q.topicId) ? .09 : 1)
-          *(q.sec===prev?.sec ? .4 : 1)*(q.kind==='case'?1.5:1);
-      });
-      const pick=weightedPick(fresh,w);out.push(pick);topics.add(Q[pick].topicId);fresh.splice(fresh.indexOf(pick),1);
+    if(!count)return [];
+    const p=P[part],s=m.byPart[part],skip=new Set(previous);
+    const last=m.runs.find(r=>r.part===part&&!timed(r)&&r.finish);
+    if(!previous.length&&last&&date(last.finish)===m.today)for(const id of last.ids)skip.add(id);
+    const today=new Set(),out=[],topics=new Set(),tags=new Set();
+    for(const [id,x] of Object.entries(m.items))if(x.lastDay===m.today)today.add(Q[id].tag);
+    const put=id=>{
+      if(!id||out.length>=count||skip.has(id)||out.includes(id))return;
+      out.push(id);topics.add(Q[id].topicId);tags.add(Q[id].tag);
+    };
+    const due=reviewOrder(m,part).filter(id=>!skip.has(id)&&!today.has(Q[id].tag));
+    const fresh=p.bank.filter(id=>!m.seen[id]&&!skip.has(id));
+    const serial=Math.floor(m.byPart[0].tries/ROUND)+part;
+    const baseline=allocate(part,p.questions);
+    const breadth=s.decisions<p.tags.length || p.sections.some(sec=>m.bySec[sec.id].covered<baseline[sec.id]);
+    // Do not let an overdue queue consume every slot of a two-question slice.
+    // Rotate spare slots after a first pass through all decisions and sections.
+    const reserve=breadth?Math.max(1,Math.round(count*.42)):
+      count>=5?(due.length>2*count?1:2):Number(serial%3===0);
+    const newSlots=Math.min(fresh.length,Math.max(reserve,count-due.length));
+    const wantCheck=newSlots>0&&(!s.uncovered||newSlots>1)&&
+      (newSlots>1||!breadth||serial%4===0);
+    if(wantCheck){
+      const pending=pendingChecks(m,part).filter(id=>!today.has(Q[id].tag));
+      variants(m,pending,[...skip],Math.min(newSlots,1+Number(count>=6&&newSlots>=3))).forEach(put);
     }
-    const oldest=shuffle(p.bank.filter(id=>!skip.has(id))).sort((a,b)=>
-      (m.items[a]?.lastAt||0)-(m.items[b]?.lastAt||0));
-    return [...new Set([...out,...due,...oldest])].slice(0,count);
+    const nextFresh=()=>{
+      let possible=fresh.filter(id=>!out.includes(id)&&!tags.has(Q[id].tag)&&!today.has(Q[id].tag));
+      if(!possible.length)return;
+      const focus=predicate=>{const subset=possible.filter(id=>predicate(Q[id]));if(subset.length)possible=subset;};
+      focus(q=>!m.byTopic[q.topicId].covered&&!topics.has(q.topicId));
+      focus(q=>!m.byConcept[q.tag].covered);
+      focus(q=>!topics.has(q.topicId));
+      focus(q=>m.bySec[q.sec].covered<baseline[q.sec]);
+      const sizes={},weights={};
+      for(const id of possible){const k=Q[id].sec;sizes[k]=(sizes[k]||0)+1;}
+      for(const k of Object.keys(sizes)){
+        const sec=S[k],gap=(s.covered+count)*sec.weight/100-m.bySec[k].covered;
+        weights[k]=priority(m,sec)*(1+.16*clamp(gap,-5,10))/sizes[k];
+      }
+      return weightedPick(possible,possible.map(id=>weights[Q[id].sec]*(Q[id].kind==='case'?1.18:1)));
+    };
+    while(out.length<newSlots){const pick=nextFresh();if(!pick)break;put(pick);}
+    // Keep the original and the new scenario out of the same group. Bring
+    // back difficult questions, while giving older confident answers a turn.
+    const reserveKnown=due.length&&((count>=5)||(serial%3===1&&count>=2));
+    if(reserveKnown)put(due.find(id=>!m.items[id].trouble&&!tags.has(Q[id].tag)&&!topics.has(Q[id].topicId)));
+    for(const id of due)if(!tags.has(Q[id].tag)&&!topics.has(Q[id].topicId))put(id);
+    for(const id of due)if(!tags.has(Q[id].tag))put(id);
+    while(out.length<count){const pick=nextFresh();if(!pick)break;put(pick);}
+    if(out.length<count){
+      const oldest=shuffle(p.bank).sort((a,b)=>(m.items[a]?.lastAt||0)-(m.items[b]?.lastAt||0));
+      for(const id of oldest)if(!today.has(Q[id].tag)&&!tags.has(Q[id].tag))put(id);
+      for(const id of [...due,...oldest])put(id);
+    }
+    return shuffle(out);
   }
 
+  function sessionTime(s,minutes){
+    // Round only the display, not the cost of every group. 14 × 107 s fits 25 min.
+    const answer=s.timedCount>=7?clamp(s.seconds/s.timedCount,35,120):72;
+    const seconds=(answer+35)*ROUND;
+    const rounds=Math.floor(minutes*60/seconds);
+    return {roundMins:Math.ceil(seconds/60),rounds,
+      limit:rounds?rounds*ROUND:Math.max(1,Math.floor(minutes*60/(answer+35)))};
+  }
   // The plan uses actual available days, never a fixed time percentage of the
   // syllabus. Short sessions and full-length rehearsals are separate commitments.
   function studyPlan(state,m,part) {
@@ -315,17 +418,13 @@ function createEngine(data, random = Math.random) {
     const independent=exams.filter(r=>r.seen.every(s=>!s));
     const recent=independent.filter(r=>span(date(r.finish),today)<=45).slice(0,2).map(r=>({r,...report(r)}));
     const s=m.byPart[part],skipped=s.uncovered,coverage=p.topics.length-skipped;
-    const pace=s.timedCount>=7?clamp(s.seconds/s.timedCount,35,120):72;
-    // ~35 seconds per answer for feedback in addition to personal reading time.
-    const roundMins=Math.ceil((pace+35)*ROUND/60);
-    const rounds=Math.max(1,Math.floor(plan.minutes/roundMins));
-    const limit=roundMins>plan.minutes?Math.max(1,Math.floor(60*plan.minutes/(pace+35))):rounds*ROUND;
+    const {roundMins,rounds,limit}=sessionTime(s,plan.minutes);
     const act=m.activity[today]?.[part]?.n||0;
     const due=reviewOrder(m,part);
+    const target=allocate(part,p.questions);
     const need=Object.fromEntries(p.sections.map(sec=>{
-      const per=sec.weight*p.questions/100;
-      const a=m.bySec[sec.id];
-      return [sec.id, Math.max(a.uncovered,Math.ceil(per)-a.covered,0)];
+      const a=m.bySec[sec.id],scope=p.tags.filter(tag=>C[tag].sec===sec.id).length;
+      return [sec.id,Math.max(scope-a.decisions,target[sec.id]-a.covered,0)];
     }));
     const prior=priorities(m,part);
     // Backward scheduling leaves time after each full test to review mistakes.
@@ -435,9 +534,7 @@ function createEngine(data, random = Math.random) {
       if(plan.days.includes(weekday(day))&&active.some(x=>x.end>day))dates.push(day);
     }
     const s=m.byPart[0],due=reviewOrder(m,0).filter(id=>left.includes(Q[id].part));
-    const roundMins=Math.ceil(((s.timedCount>=7?clamp(s.seconds/s.timedCount,35,120):72)+35)*ROUND/60);
-    const rounds=Math.max(1,Math.floor(plan.minutes/roundMins));
-    const limit=roundMins>plan.minutes?Math.max(1,Math.floor(plan.minutes*ROUND/roundMins)):rounds*ROUND;
+    const {roundMins,rounds,limit}=sessionTime(s,plan.minutes);
     const act=Object.values(m.activity[today]||{}).reduce((n,v)=>n+v.n,0);
     const rehearsals=[],reserved=[];
     const requests=active.flatMap(x=>Array.from({length:Math.max(0,2-x.recent.length)},(_,i)=>
@@ -496,9 +593,9 @@ function createEngine(data, random = Math.random) {
     return itemLabel(s,order);
   }
 
-  return {parts,P,S,T,Q,forms,date,validDay,add,span,weekday,shuffle,pct,ratio,clamp,clocks,ROUND,stat,
+  return {parts,P,S,T,Q,C,forms,date,validDay,add,span,weekday,shuffle,pct,ratio,clamp,clocks,ROUND,stat,
     modes,choiceOrder,own,positive,picked,timed,defaultPlan,initial,makeRun,remaining,allocate,
-    paperIds,mockSet,report,analyze,reviewOrder,priority,priorities,variants,dailySet,studyPlan,
+    paperIds,mockSet,report,analyze,reviewOrder,sessionTime,priority,priorities,variants,pendingChecks,transferStats,dailySet,studyPlan,
     focusParts,jointPlan,splitStudy,sessionSet,newPaperCount,itemLabel,cleanWhy,intervals};
 }
 if (typeof module !== 'undefined') module.exports = createEngine;

@@ -66,7 +66,7 @@ function scheduleInfo(){
     <p>按目前练习速度，一组约 ${plan.roundMins} 分钟。${plan.limit<7?'一天可先做 '+plan.limit+' 题，再从断点继续。':'普通学习日约 '+plan.rounds+' 组。'}</p>
     ${shortage?hint((plan.short?.missing>0?'到 Part '+plan.short.part+' 的预计期限，':'')+'至少还差 '+shortage+' 题次。建议增加每次时长或每周温习日。','warn'):''}
     ${missing?hint('仍有 '+missing+' 场独立模考未能排入。请另留完整时段，或调整日程。','warn'):''}
-    <details><summary>估算方法</summary><p>以实际学习日扣除模考日，按答题均时及每题约 35 秒检讨估算容量。资料未足时用每题 72 秒。当前最低量按各章至少一轮考纲配额、未覆盖考点和已排期的复习题估算。未包含未来新增的错题及多轮复习，达到最低量不代表已准备好。</p></details>
+    <details><summary>估算方法</summary><p>以实际学习日扣除模考日，按答题均时及每题约 35 秒检讨估算容量。资料未足时用每题 72 秒。当前最低量按各章至少一轮考纲配额、未答过的判断细项及已排期的复习题估算。未包含未来新增的错题及多轮复习，达到最低量不代表已准备好。</p></details>
   </section>
   <section class="panel">
     ${panelHead('独立模考日',pill(appointments.length+' 场'))}
@@ -108,6 +108,22 @@ function evidenceCard(k){
     <div class="actions">${link('exam?part='+k,'限时模考','btn small')}${btn('daily','练 7 题',k,'text-btn')}</div>
   </article>`;
 }
+function transferPanel(){
+  const tr=E.transferStats(m,part),last=tr.rows.slice(-5).reverse();
+  return `<section class="panel block">
+    ${panelHead('换情境再答',pill('近 28 天'))}
+    <div class="row-stats">
+      ${valuePair(stats.decisions+' / '+p.tags.length,'累计触及细项')}
+      ${valuePair(tr.n?tr.ok+' / '+tr.n:'—','有把握答对')}
+      ${valuePair(tr.available.length,'可换新题验证')}
+    </div>
+    <p>答错、估中或漏答后，隔天起用同一细项的另一道新题检查理解。只计另一组首次遇到的新题，估中不计入有把握答对。</p>
+    ${last.length?`<div class="list">${last.map(x=>link('report?id='+x.run,
+      `<div class="grow"><b>${esc(Q[x.id].concept)}</b><small>${shortDay(x.day)}　${x.from} → ${x.id}</small></div>${pill(x.ok?'有把握答对':'需要再试',x.ok?'green':'orange')}`,'list-row')).join('')}</div>`:
+      '<p class="muted">尚未有符合条件的新题记录。即日重做原题不计入。</p>'}
+    <div class="actions">${tr.available.length?btn('pending','换情境做 '+Math.min(tr.available.length,ROUND)+' 题',part,'btn primary'):btn('daily','做一组 7 题',part,'btn small')}${link('review','看错因')}</div>
+  </section>`;
+}
 function progressPage(){
   const days=Array.from({length:14},(_,i)=>add(m.today,i-13));
   const ns=days.map(d=>part?m.activity[d]?.[part]?.n||0:Object.values(m.activity[d]||{}).reduce((s,x)=>s+x.n,0));
@@ -116,6 +132,7 @@ function progressPage(){
     ${panelHead('过去 14 天',pill(ns.filter(Boolean).length+' 天有练习','green'))}
     <div class="activity">${days.map((d,i)=>`<div><b>${ns[i]||''}</b><div class="activity-bar"><i style="height:${ns[i]/top*100}%"></i></div><small>${i===13?'今':+d.slice(-2)}</small></div>`).join('')}</div>
     <p>共作答 ${ns.reduce((a,b)=>a+b,0)} 次。累计已练 ${stats.bankSeen} / ${p.bank.length} 道训练题。${state.baseline?'历史版本未逐次保存日期，活动图只计新版。':''}</p></section>
+    ${transferPanel()}
     <section class="block">
       ${panelHead('考前检查',btn('method','指标说明','','text-btn'))}
       ${hint('以下是练习目标，用来找出下一步要补的地方。IIA 没有公布原始答对率与量表分数的转换，不能据此估计合格机会。')}

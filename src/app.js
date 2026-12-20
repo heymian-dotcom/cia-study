@@ -108,7 +108,10 @@ function act(kind,arg,el){
     }
     case 'topic':selectedTopic(arg);break;
     case 'single':launch([arg],Q[arg].part,'mistakes');break;
-    case 'transfer':transfer(E.reviewOrder(m,+arg,'trouble'),+arg);break;
+    case 'transfer':transfer([...new Set([...E.pendingChecks(m,+arg),...E.reviewOrder(m,+arg,'trouble')])],+arg);break;
+    case 'variant-one':transfer([arg],Q[arg].part);break;
+    case 'pending':transfer(E.pendingChecks(m,+arg),+arg);break;
+    case 'related':closePop();launch(b.split(',').filter(id=>own(Q,id)&&!Q[id].form&&!m.seen[id]),+a,'topic');break;
     case 'do-due':launch(E.reviewOrder(m,+arg).slice(0,7),+arg,'recall');break;
     case 'review-filter':filter=arg;reason='all';reviewCount=30;render(false);break;
     case 'review-more':reviewCount+=30;render(false);break;

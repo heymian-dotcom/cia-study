@@ -288,3 +288,17 @@ test('Traditional syllabus wording changes display only and persists across resu
   assert.equal(g.saved().runs[x.id].lang,'guide');
   assert.equal(g.saved().runs[x.id].answers[i],q.answer);
 });
+
+test('delayed new scenarios are accessible from the plan and count separately from repeating the original',t=>{
+  const {run,item,answer,click,nav,$,advance}=fixture(t,{route:'practice?mode=daily'});
+  const original=run().ids[0],q=item(original);
+  assert.ok(!$('.ref-line'));answer(false);
+  assert.ok($('.ref-line').textContent.includes(q.concept));
+  click('leave');click('end');nav('plan?tab=progress');
+  assert.equal($('[data-act="pending"]'),null);
+  advance(86400);nav('plan?tab=progress');click('pending');
+  const r=run();assert.equal(r.mode,'transfer');assert.equal(r.ids.length,1);
+  assert.notEqual(r.ids[0],original);assert.equal(item(r.ids[0]).concept,q.concept);
+  answer();click('next');assert.match($('.result').textContent,/換情境再答/);
+  nav('plan?tab=progress');assert.ok($('#content').textContent.includes(original+' → '+r.ids[0]));
+});

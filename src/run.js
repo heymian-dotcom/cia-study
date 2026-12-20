@@ -172,7 +172,7 @@ function correction(r,i,editable=false,allowShare=true){
     ${others.map(k=>`<p><b>${optionLetter(r,i,k)}　</b>${esc(why(k))}</p>`).join('')}</details>
     ${errors}
     ${studyTerms(q.topicId,q)}
-    <div class="ref-line"><span>${q.topicId} · ${esc(T[q.topicId].titleZh)}</span>
+    <div class="ref-line"><span>${q.topicId} · ${esc(q.concept)}</span>
       <div class="actions">${btn('learn-pop',icon('book',16)+'看考点',q.topicId,'text-btn')}
         ${stds.map(n=>btn('std-pop','GIAS '+n,n,'text-btn')).join('')}${frameworkBtn(q)}
         ${btn('note',icon('note',16)+(note?'改笔记':'记笔记'),id,'text-btn')}

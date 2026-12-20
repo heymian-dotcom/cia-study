@@ -91,6 +91,8 @@ function reportPage(id){
   const fact=exam?elapsed?'时间到，已交卷':'已交卷':'已完成';
   const fresh=a.n===a.unseen,desc=exam?(r.mode==='quick'?'短测':fresh?'全卷初见':'包含见过的题'):'第 '+dayText(date(r.finish))+' 组';
   const cand=E.variants(m,focus,r.ids);
+  const checks=m.checks.filter(x=>x.run===r.id);
+  const skill=focus.find(k=>Q[k].topicId===weak);
   const due=focus.map(id=>m.items[id]?.due).filter(Boolean).sort()[0];
   return `${title(exam?'模考报告':'本组小结',partLabel(r.part)+' · '+label+'　'+shortDay(date(r.finish))+' '+timeText(r.finish),
     link(exam?'exam?part='+r.part:'home',exam?'返回模考':'返回今日','btn small'))}
@@ -101,11 +103,12 @@ function reportPage(id){
       <div class="result-bar">${meter(a.ok,a.n)}</div>
       <p>初见题 ${a.unseen?`答对 ${a.freshOK}/${a.unseen}（${pct(a.freshOK,a.unseen)}）`:'暂无'}　·　见过的题 ${a.n>a.unseen?`答对 ${a.ok-a.freshOK}/${a.n-a.unseen}`:'无'}
       ${exam?'　·　超过 90 秒 '+a.slow+' 题':''}</p>
+      ${checks.length?`<p>隔日换情境再答 · 有把握答对 ${checks.filter(x=>x.ok).length}/${checks.length}　${link('plan?tab=progress','看学习报告')}</p>`:''}
       ${exam?hint('答对率仅作练习反馈。IIA 的 600 合格分是量表分数，无法用本卷百分比直接换算。'):''}
     </section>
     <section class="panel next-study block">
       ${panelHead(weak?'先补这个考点':'下一步',weak?pill(weak):'')}
-      <h3>${weak?esc(T[weak].titleZh):exam?'检查不确定的判断':'保持间隔，再练新情境'}</h3>
+      <h3>${skill?esc(Q[skill].concept):exam?'检查不确定的判断':'保持间隔，再练新情境'}</h3>
       <p>${focus.length?`本组有 ${focus.length} 题需要再看。${due?'最早复习时间为 '+(due<=m.today?'今天':dayText(due))+'。':''}${cand.length?'可先用不同情境检查理解。':'可先检查错因，隔日再答。'}`:'即使全对，也要隔日再答才可确认记得。'}</p>
       <div class="actions">
       ${focus.length?btn('check-report','检讨 '+focus.length+' 题',id+'_weak','btn primary'):''}

@@ -1,17 +1,18 @@
 let filter='trouble',reason='all',scope='all',reviewCount=30;
 function practice(){
+  const checks=E.transferStats(m,part),available=checks.available.length;
   return `${title('刷题','每组 7 题 · 逐题反馈',menuParts())}${resumeBand()}
     <div class="duo">
     <section class="panel feature practice-start">
       <span class="stamp">${icon('spark',25)}</span>
       <h2>${part?p.titleZh:'三科交错'} · 7 题</h2>
-      <p>${part?'先处理到期题，再按考纲比重和薄弱点抽新题。':splitText(plan.split)+'。按考期与答题表现分配。'}</p>
+      <p>${part?'到期重练与新题交错，按考纲比重先补未练范围。':splitText(plan.split)+'。按考期与答题表现分配。'}</p>
       <div class="actions">${btn('daily',icon('play',17)+'开始练习',part,'btn primary')}${link('whatsapp',icon('chat',18)+'WhatsApp 7 题','btn')}</div>
     </section>
     <section class="panel feature">
       <span class="stamp warm">${icon('review',25)}</span><h2>换个情境再试</h2>
-      <p>${stats.weak?'针对答错、估中或漏答的概念，优先抽你未见过的同考点题目。':'答题时可以标记「没把握」。即使答对，也会安排新题再试。'}</p>
-      <div class="actions">${btn('transfer','同考点新题',part,'btn',stats.weak?'':'disabled')}${link('review','错题记录')}</div>
+      <p>${available?'有 '+available+' 个之前答错、估中或漏答的细项，可用没见过的同考点题再试。':stats.weak?'先检查错因，隔天再用同考点新题检验理解。':'答题时可以标记「没把握」。即使答对，也会安排复习。'}</p>
+      <div class="actions">${btn('transfer','同考点新题',part,'btn',stats.weak||available?'':'disabled')}${link('review','错题记录')}</div>
     </section></div>
     <section class="panel block">${panelHead('自选练习',pill('训练题库 '+p.bank.length+' 题'))}
       <form data-form="practice" class="form-stack">
@@ -83,17 +84,19 @@ function reviewRow(id){
   const q=Q[id],x=m.items[id],note=state.notes[id]?.value;
   const st=x?.trouble?pill(typeNames[x.mistake]||'待巩固','orange'):x?.streak>=2?pill('已巩固','green'):'';
   return `<article class="list-row review-row"><div class="grow">
-    <div class="actions">${st}<span class="smalltxt">${id} · ${esc(T[q.topicId].titleZh)}</span></div>
+    <div class="actions">${st}<span class="smalltxt">${id} · ${esc(q.concept)}</span></div>
     <p>${esc(state.settings.lang==='en'?q.stemEn:q.stemZh)}</p>
     ${note?`<p class="muted clip2">笔记　${esc(note)}</p>`:''}
-    <div class="smalltxt">${x?`答对 ${x.correct}/${x.tries} · ${x.due?x.due<=m.today?'已到期':'下次 '+shortDay(x.due):'待练'}`:'尚未作答'}</div>
-    </div><div class="actions">${btn('single','重练',id,'btn small')}${btn('explain','看解析',id,'text-btn')}${markBtn(id)}</div></article>`;
+    <div class="smalltxt">${x?`答对 ${x.correct}/${x.tries} · ${x.due?x.due<=m.today?'已到期':'下次 '+shortDay(x.due):x.grouped?'同考点合并提醒':'待练'}`:'尚未作答'}</div>
+    </div><div class="actions">${btn('single','重练',id,'btn small')}${btn('variant-one','换情境',id,'text-btn')}${btn('explain','看解析',id,'text-btn')}${markBtn(id)}</div></article>`;
 }
 function transfer(ids,k,skip=[]){
   const available=E.variants(m,ids,skip);
   if(!available.length){
-    pop('这个考点的新题已练完',`<p>暂时没有未见过的同考点训练题。独立模拟卷会保留至正式开卷。</p>
-      <div class="actions">${btn('daily','改做混合练习',k,'btn primary')}${btn('close','返回')}</div>`);return;
+    const other=E.variants(m,ids,skip,ROUND,false);
+    pop('这个细项的新题已练完',`<p>暂时没有未见过的同考点训练题。独立模拟卷会保留至正式开卷。</p>
+      ${other.length?'<p>同一课题还有其他细项可以练习，不会当作这次错题的验证。</p>':''}
+      <div class="actions">${other.length?btn('related','同课题练习 '+other.length+' 题',k+'_'+other.join(','),'btn primary'):btn('daily','改做混合练习',k,'btn primary')}${btn('close','返回')}</div>`);return;
   }
   launch(available,k,'transfer');
 }

@@ -174,3 +174,77 @@ test('answer order, distractor explanations and uniqueness survive all supported
     prior=forms;
   }
 });
+
+test('every question can lead to precise unseen scenarios without exposing a paper',()=>{
+  const m=E.analyze(state(),day);
+  assert.equal(E.P[0].tags.length,246);
+  for(const q of Object.values(E.Q)){
+    assert.ok(q.concept);assert.ok(E.C[q.tag].bank.length>=3);
+    const [first]=E.variants(m,[q.id]);assert.notEqual(first,q.id);
+    assert.equal(q.tag,E.Q[first].tag);assert.equal(E.Q[first].form,undefined);
+    const [second]=E.variants(m,[q.id],[first]);
+    assert.ok(second&&second!==first&&second!==q.id);assert.equal(q.tag,E.Q[second].tag);
+    assert.equal(E.variants(m,[q.id],E.C[q.tag].bank).length,0);
+    const alt=E.variants(m,[q.id],E.C[q.tag].bank,1,false)[0];
+    if(alt){assert.equal(E.Q[alt].topicId,q.topicId);assert.notEqual(E.Q[alt].tag,q.tag);}
+  }
+});
+function answerSet(s,dayOffset,ids,results,opts={}){
+  const d=E.add(day,dayOffset),before=E.analyze(s,d);
+  const r=E.makeRun(ids,0,'daily',{now:ts(dayOffset)+Object.keys(s.runs).length*19000,seen:before.seen,...opts});
+  r.answers=ids.map((id,i)=>(E.Q[id].answer+(results[i]===false?1:0))%4);
+  r.ids.forEach((_,i)=>{r.at[i]=r.start+(i+1)*100;r.visited[i]=true;r.times[i]=72;if(results[i]==='guess')r.guesses[i]=true;});
+  r.updated=r.finish=r.at.at(-1);s.runs[r.id]=r;
+  return E.analyze(s,d);
+}
+test('same-day, repeated, previewed and adjacent scenarios cannot inflate delayed transfer',()=>{
+  const s=state(),group=Object.values(E.C).find(c=>c.bank.length>=7);
+  const [a,b,c,d,e,f,g]=group.bank;
+  let m=answerSet(s,0,[a,b],[false,true]);m=answerSet(s,0,[c],[true]);
+  assert.equal(E.transferStats(m,0).n,0);assert.equal(E.transferStats(m,0).available.length,0);
+  m=answerSet(s,1,[a],[true]);assert.equal(E.transferStats(m,0).n,0);
+  assert.deepEqual(E.pendingChecks(m,group.part),[a]);
+  s.opened[d]=ts(0);m=answerSet(s,1,[d],[true]);
+  assert.equal(m.checks.length,0);
+  m=answerSet(s,2,[e,f],['guess',true]);assert.equal(m.checks.length,1);
+  assert.equal(m.checks[0].from,a);assert.equal(m.checks[0].ok,false);
+  m=answerSet(s,3,[g],[true]);assert.equal(m.checks.length,2);
+  assert.equal(E.transferStats(m,0).ok,1);assert.equal(m.checks[1].from,e);
+  assert.equal(E.pendingChecks(m,group.part).length,0);
+  assert.equal(E.transferStats(E.analyze(s,E.add(day,31)),group.part).n,0);
+});
+test('consolidate confident reminders by concept but retain individual unresolved errors',()=>{
+  const s=state(),[a,b,c]=E.C[E.Q[question].tag].bank;
+  let m=answerSet(s,0,[a,b],[true,true]);
+  assert.equal([a,b].filter(x=>m.items[x].grouped).length,1);
+  assert.equal(E.reviewOrder(E.analyze(s,E.add(day,3)),0).length,1);
+  m=answerSet(s,4,[a,c],[false,false]);
+  assert.deepEqual(new Set(E.reviewOrder(m,0)),new Set([a,c]));
+  assert.equal(m.byPart[0].weak,2);assert.equal(m.byPart[0].decisions,1);
+  assert.equal(m.byPart[0].covered,3);
+});
+test('a 25-minute joint budget fits two rounds and a 5-minute budget remains a partial round',()=>{
+  assert.deepEqual(E.sessionTime(E.stat(),25),{roundMins:13,rounds:2,limit:14});
+  assert.equal(E.sessionTime(E.stat(),5).limit,2);
+  const s=state(),m=E.analyze(s,day);assert.equal(E.jointPlan(s,m).limit,14);
+  assert.equal(E.studyPlan(s,m,1).limit,14);
+});
+test('16 weeks of frequent misses still cover all decisions without repeating any within a daily round',()=>{
+  const local=require('../src/engine.js')(structuredClone(data),(()=>{let n=251;return ()=>((n=n*16807%2147483647)-1)/2147483646;})());
+  const s=state();let m,round=0;
+  for(let i=0;i<112;i++){
+    const d=local.add(day,i);if(!s.plans[0].days.includes(local.weekday(d)))continue;
+    for(let j=0;j<2;j++){
+      m=local.analyze(s,d);
+      const ids=local.sessionSet(s,m,0);
+      assert.equal(new Set(ids.map(id=>local.Q[id].tag)).size,7);
+      assert.ok(ids.every(id=>!local.Q[id].form&&m.items[id]?.lastDay!==d));
+      assert.ok(ids.some(id=>!m.seen[id]),'daily queue jammed with overdue items');
+      m=answerSet(s,i,ids,ids.map((id,k)=>(round*7+k)%5>1));round++;
+    }
+    if(round===40)assert.equal(m.byPart[0].uncovered,0);
+  }
+  assert.equal(m.byPart[0].decisions,246);
+  for(const p of local.parts)for(const sec of p.sections)assert.ok(m.bySec[sec.id].covered>=local.allocate(p.part,p.questions)[sec.id]);
+  assert.ok(m.checks.length&&m.byPart[0].delayed);
+});
