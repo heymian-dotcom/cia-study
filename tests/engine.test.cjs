@@ -97,6 +97,20 @@ test('Coverage, stable IDs, translations and distinct items',()=>{
   assert.throws(()=>Exam.parseBank(['2A1-T1|partial']));
 });
 
+test('Both languages avoid isolated full stops and supply four distinct explanations',()=>{
+  for(const q of all) {
+    for(const [lang,mark] of [['zh','。'],['en','.']]) {
+      const options=q.options.map(o=>o[lang]);
+      const count=options.filter(s=>s.endsWith(mark)).length;
+      assert.ok(count===0||count===4,q.id+' has inconsistent punctuation in '+lang);
+      assert.equal(options.filter(s=>s.trim()===s).length,4,q.id+' option whitespace');
+      if(lang==='en')assert.doesNotMatch([q.stemEn,...options].join(' '),/\p{Script=Han}/u,q.id);
+    }
+    assert.equal(new Set(q.whyWrongZh.map(normalize)).size,4,q.id+' duplicates feedback');
+    assert.equal(q.explanationZh,q.whyWrongZh[q.answer],q.id);
+  }
+});
+
 test('Every permutation preserves bilingual choices, correct key and option feedback',()=>{
   assert.equal(orders.length,24);
   for (const q of all) {
