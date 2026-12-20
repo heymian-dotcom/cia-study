@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const Exam = require('../exam.js');
 const Objectives = require('../objectives.js');
 global.window={CIA_BANK:[]};
-for (const file of ['content/lessons','content/foundation','content/cases','content/applied','content/decisions','content/flashcards','content/standards','content/skills','bank/reinforcement',
+for (const file of ['content/lessons','content/foundation','content/cases','content/applied','content/explanations','content/decisions','content/flashcards','content/standards','content/skills','bank/reinforcement',
   'bank/diagnosis','bank/part1','bank/part2','bank/part3']) require('../'+file+'.js');
 const data=window.__CIA_DATA__;
 const sources=window.CIA_BANK;
@@ -18,6 +18,7 @@ const topics=sections.flatMap(s=>s.topics);
 const all=data.questions.concat(data.cases,data.applied,parsed);
 const keyed=rows=>Object.fromEntries(rows.map(q=>[q.id,q]));
 const map=keyed(all);
+for(const [id,items] of Object.entries(window.CIA_REASON_EN))map[id].whyWrongEn=items;
 for(const p of parts){
   p.questionIds=all.filter(q=>q.id[0]===String(p.part)&&!q.form).map(q=>q.id);
   p.topicIds=p.sections.flatMap(s=>s.topics.map(t=>t.id));
@@ -123,6 +124,7 @@ test('Every permutation preserves bilingual choices, correct key and option feed
       for(let i=0;i<4;i++){
         assert.equal(d.options[i],q.options[order[i]]);
         assert.equal(d.whyWrongZh[i],q.whyWrongZh[order[i]],q.id);
+        if(q.whyWrongEn)assert.equal(d.whyWrongEn[i],q.whyWrongEn[order[i]],q.id);
       }
       if(q.form) assert.equal(d.whyWrongZh[d.answer],q.explanationZh,q.id);
     }
@@ -889,4 +891,29 @@ test('An immediate drill keeps a new case for the next day, including a single r
   const next=Seven.analyze(C,'2027-01-05');
   assert.equal(Seven.reserve(C,next).size,0);
   assert.deepEqual(Seven.transfer(C,next,1,7,[b]),[c]);
+});
+
+test('English option explanations remain distinct, complete and aligned with their choices',()=>{
+  for(const [id,items] of Object.entries(window.CIA_REASON_EN)){
+    assert.ok(map[id]);
+    assert.equal(items.length,4,id);
+    assert.equal(new Set(items.map(normalize)).size,4,id);
+    for(const text of items){
+      assert.equal(text.trim(),text,id);
+      assert.ok(text.length>=17,id);
+      assert.match(text,/[.?!]$/,id);
+      assert.doesNotMatch(text,/\p{Script=Han}|\b(?:option|choice|answer) [A-D]\b/u,id);
+    }
+  }
+  for(const [id,key] of Object.entries({
+    '1B3-LT02':/CAE.*board/, '1B5-Sb2':/renewal/, '1C5-B2':/opportunity.*delays/,
+    '1D4-C1':/hotel.*invoice/, '2B2-Sc1':/timestamp.*order/, '2B7-C4':/reproducible/,
+    '2C2-06':/confidentiality/, '3B1-B1':/cross-brand/, '3B3-B4':/Standard 9.5/
+  })){
+    const q=map[id];
+    for(const order of orders){
+      const item=Exam.display(q,order);
+      assert.match(item.whyWrongEn[item.answer],key,id);
+    }
+  }
 });

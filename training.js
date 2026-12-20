@@ -808,11 +808,7 @@ window.installTraining = function(C) {
             </summary>
             <div class="body">
               <p class="muted" data-question-text>${C.inlineMd(C.state.settings.lang === 'en'?q.stemZh:q.stemEn)}</p>
-              ${q.options.map((o,j)=>`<div class="o ${j===q.answer?'right':j===chosen?'picked':''}">
-                <b data-question-text>${C.LETTERS[j]}. ${C.inlineMd(o.zh)} ${j===chosen?'（你的选择）':''}</b>
-                <span class="en">${C.inlineMd(o.en)}</span>
-                <div class="why">${C.inlineMd(q.whyWrongZh[j])}</div>
-              </div>`).join('')}
+              ${StudyWorkbook.compare(C,q,chosen)}
               ${Objectives.feedback(C,q)}
               <div class="row"><a class="btn sm" href="#/learn/${q.topicId}">${q.topicId} · 回看精讲</a>
                 <button class="btn sm" data-similar="${q.id}">换题练</button>

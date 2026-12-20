@@ -151,7 +151,7 @@ window.StudyWorkbook=(()=>{
       return `<div class="o ${right?'right':selected?'picked':''}">
         <b data-question-text>${C.LETTERS[i]}. ${C.inlineMd(opt.zh)}${right?'（最佳答案）':''}${selected?'（'+when+'）':''}</b>
         <span lang="en" class="en">${C.inlineMd(opt.en)}</span>
-        <div class="why">${C.inlineMd(q.whyWrongZh[i])}</div></div>`;
+        <div class="why">${Objectives.why(C,q,i)}</div></div>`;
     }).join('');
   }
   function summary(C,el,s,{retry,next,back,reason,bindReasons}){

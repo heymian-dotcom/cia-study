@@ -729,3 +729,13 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .review-tabs button{font-size:13px}
   .review-page .review-head,.notebook-search{padding:14px}
 }
+
+.reason-en,.skill-note .task-name{
+  display:block;color:var(--ink-2);font-weight:400;
+  margin-top:6px;font-size:calc(14px * var(--size));line-height:1.65
+}
+.why-list .reason-main{display:block;margin-top:4px}
+.quiz .skill-note p.task-name{font-size:calc(14px * var(--size));font-style:italic}
+.report .o{overflow-wrap:anywhere}
+.report .o .why .reason-en{margin-top:5px}
+[lang=en]{text-wrap:pretty}

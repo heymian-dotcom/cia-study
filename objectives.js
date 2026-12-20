@@ -182,6 +182,12 @@
     return keys?.length?`<div class="reading-links">${keys.map(key=>
       `<button type="button" class="ref-jump-chip" data-quick-ref="${C.esc(key)}">${C.esc(C.REF_INDEX.labels[key])}</button>`).join('')}</div>`:'';
   }
+  function why(C,q,i) {
+    const mode=C.state.settings.lang,en=q.whyWrongEn?.[i];
+    const chinese=mode!=='en'||!en?C.inlineMd(q.whyWrongZh[i]):'';
+    const english=mode!=='zh'&&en?`<span lang="en" class="${chinese?'reason-en':'reason-main'}">${C.inlineMd(en)}</span>`:'';
+    return chinese+english;
+  }
   function explain(C,q,chosen,{doubt=false,review=false}={}) {
     const correct=chosen===q.answer;
     const title=correct?(review?'答对了，选下次复习时间':doubt?'答对但没把握，已加入复习':'答对了'):
@@ -190,7 +196,7 @@
       const right=i===q.answer,selected=i===chosen;
       return `<li data-why="${i}" class="${right?'is-ans':selected?'picked':''}">
         <b>${C.LETTERS[i]}${right?' · 最佳答案':selected?' · 你的选择':''}</b>
-        ${C.inlineMd(q.whyWrongZh[i])}</li>`;
+        ${why(C,q,i)}</li>`;
     };
     const others=[0,1,2,3].filter(i=>i!==chosen&&i!==q.answer);
     return `<div class="explain">
@@ -207,7 +213,7 @@
     const mode=C.state.settings.lang;
     return `<div class="skill-note">
       <b>${C.esc(u?.id||q.topicId)} · ${C.esc(u?.zh||d.label)}</b>
-      ${u?`<p>${C.esc(u.tip)}</p>`:''}
+      ${u?`${mode==='zh'?'':`<p class="task-name" lang="en">${C.esc(u.en)}</p>`}<p>${C.esc(u.tip)}</p>`:''}
       ${readings?`<div class="ref-item"><span>本题参考</span>${readings}</div>`:''}
       <details class="skill-tip contrast-case">
         <summary>换个情境 · ${C.esc(d.label)}</summary>
@@ -321,7 +327,7 @@
     get('clear').onclick=()=>{get('status').value=get('section').value=get('search').value='';update();};
     update();
   }
-  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,explain,feedback,lesson,home,render};
+  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,why,explain,feedback,lesson,home,render};
   if(typeof module!=='undefined')module.exports=api;
   else root.Objectives=api;
 })(globalThis);

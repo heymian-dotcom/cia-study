@@ -102,6 +102,7 @@
       ...q, answer: order.indexOf(q.answer),
       options: order.map(i => q.options[i]),
       whyWrongZh: order.map(i => q.whyWrongZh[i]),
+      ...(q.whyWrongEn?{whyWrongEn:order.map(i=>q.whyWrongEn[i])}:{}),
     };
   }
   function remaining(s, now) {
