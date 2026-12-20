@@ -219,3 +219,29 @@ test('External assessment deadlines use the latest qualifying assessment and its
     assert.equal(answer.zh.replaceAll(' ',''),due+'年'+month+'月');
   }
 });
+
+test('Threshold calculations use the same period in the question and the feedback',()=>{
+  const q=items['1C5-01'];
+  for (const s of [q.stemZh,q.stemEn]) {
+    const nums=(s.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    assert.deepEqual(nums,[30,99.9,99.85,.05]);
+    const [days,target,floor,variation]=nums;
+    assert.equal(round(target-floor),variation);
+    for(const pct of [100-target,100-floor,variation]){
+      const minutes=round(days*24*60*pct/100,1);
+      assert.ok(q.explanationZh.includes(minutes+' 分钟'),String(minutes));
+    }
+  }
+  matches(q.id,/风险容忍度/,/risk tolerance/i);
+});
+
+test('A temporary management assignment does not shorten the subsequent safeguard period',()=>{
+  matches('1A8-05',/独立第三方/,/independent third party/i);
+  const q=items['1A8-05'];
+  assert.match(q.stemZh,/移交管理层八个月/);
+  assert.match(q.stemEn,/eight months after handover/);
+  assert.match(q.explanationZh,/移交八个月.*还有四个月/);
+  matches('1A7-04',/12个月.*独立第三方/,/independent third[ -]party.*12 months/i);
+  matches('1C3-04',/独立机构/,/independent firm/i);
+  assert.match(items['1C3-04'].explanationZh,/移交后十二个月/);
+});
