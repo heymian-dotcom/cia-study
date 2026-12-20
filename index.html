@@ -716,7 +716,8 @@ window.addEventListener('error',function(event){
 <script src="./exam.js?v=86d4fa3477403243" integrity="sha256-htT6NHdAMkPgWk3DexYwG9d4kEFwNABUFwGjmVrxmI8="></script>
 <script src="./progress.js?v=ebcffdfbc3a9afff" integrity="sha256-68/9+8Opr//aUKqGbn20LwDjre1H/3WmmpLDP5bQISI="></script>
 <script src="./notebook.js?v=8e24d591395fe2b8" integrity="sha256-jiTVkTlf4riA8oEoUan99X7TiL2kdJN399tohF6nrVg="></script>
-<script src="./objectives.js?v=7be6e5d55c224879" integrity="sha256-e+bl1VwiSHkf+YQfmSq6bOdxIRcxJqo5TSkOKXGKLsg="></script>
+<script src="./adaptive.js?v=052c9a725a528b8d" integrity="sha256-BSyaclpSi43CIquf00oRZ95AcpBzHnVoSU4oAoosg3s="></script>
+<script src="./objectives.js?v=68e8979dfdbf71e8" integrity="sha256-aOiXnf2/cejUhBJpJkau/ODrFCM1XDaLHizJaKStU94="></script>
 <script>window.CIA_BANK = [];</script>
 <script src="./bank/diagnosis.js?v=371ea55b77926cc5" integrity="sha256-Nx6lW3eSbMUz8spVe6k0e/j8Tv76HJqDys1UX+hBs9U="></script>
 <script src="./bank/reinforcement.js?v=6908b71ca5a6eebb" integrity="sha256-aQi3HKWm7rtY9GRYE6OYWqr6WR5V/oosU/ZlaQI5CSw="></script>
@@ -1186,7 +1187,7 @@ window.__CIA_BOOT__ = function () {
         addedAt: STATE.wrongSrs[qid]?.addedAt || now,
         updatedAt: now,
       };
-    } else if (STATE.wrongSrs[qid] && !fromReview) {
+    } else if (STATE.wrongSrs[qid] && !fromReview && STATE.wrongSrs[qid].due<=todayStr()) {
       // Answered right in regular practice -> bump SRS gently
       sm2Apply(STATE.wrongSrs, qid, 2, {uncertain:false}, { skipSave: true });
     }

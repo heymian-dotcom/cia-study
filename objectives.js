@@ -102,14 +102,17 @@
     const picked=[];
     const rows=new Map();
     for(const q of C.shuffle(questions)){
-      const key=q.objectiveId||q.topicId;
+      const key=(q.objectiveId||q.topicId)+'/'+q.decisionId;
+      const narrow=C.OBJECTIVES[q.objectiveId]?.base||[];
+      const match=C.DECISIONS[q.decisionId]?.base||[];
       if(!rows.has(key))rows.set(key,{
-        narrow:C.OBJECTIVES[q.objectiveId]?.base||[],
+        exact:narrow.filter(id=>C.Q_MAP[id].decisionId===q.decisionId),
+        narrow:narrow.length?narrow:match,match,
         broad:C.TOPIC_MAP[q.topicId].questionIds,
       });
     }
     for(const fresh of [true,false]){
-      for(const source of ['narrow','broad']){
+      for(const source of ['exact','narrow','match','broad']){
         const pools=[...rows.values()].map(r=>C.shuffle(r[source].filter(id=>{
           const stat=C.state.qStats[id];
           return !seen.has(id) && fresh===(!C.state.exposed[id] && !stat?.attempts);

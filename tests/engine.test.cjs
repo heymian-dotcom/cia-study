@@ -19,6 +19,7 @@ const all=data.questions.concat(data.cases,data.applied,parsed);
 const keyed=rows=>Object.fromEntries(rows.map(q=>[q.id,q]));
 const map=keyed(all);
 for(const p of parts){
+  p.questionIds=all.filter(q=>q.id[0]===String(p.part)&&!q.form).map(q=>q.id);
   p.topicIds=p.sections.flatMap(s=>s.topics.map(t=>t.id));
   for(const s of p.sections){
     s.part=p.part; s.questionIds=[];
@@ -41,7 +42,7 @@ const objectives=Objectives.index(topics,map,window.CIA_OBJECTIVES);
 const decisions=Objectives.classify(topics,map,window.CIA_DECISIONS);
 function context(){
   return {
-    OBJECTIVES:objectives,DECISIONS:decisions,
+    PARTS:parts,OBJECTIVES:objectives,DECISIONS:decisions,
     PART_MAP:Object.fromEntries(parts.map(p=>[p.part,p])),
     SECTION_MAP:keyed(sections),TOPIC_MAP:keyed(topics),Q_MAP:map,QUESTIONS:all,
     shuffle:a=>a.slice().reverse(),state:{qStats:{},exposed:{}}
@@ -691,4 +692,101 @@ test('247 independent contrast examples and reference drills link every standard
     C.state.exposed={};
   }
   assert.deepEqual(Objectives.related(C,'__proto__'),[]);
+});
+
+const Seven=require('../adaptive.js'),P=require('../progress.js');
+function observe(C,id,day,run,{ok=true,uncertain=false,shared=false,known=false}={}){
+  const q=C.Q_MAP[id],s=C.state.qStats[id]||={attempts:0,correct:0},at=Date.parse(day+'T12:00:00')+s.attempts;
+  const fresh=!known&&!s.attempts&&!C.state.exposed[id],ans=ok?q.answer:(q.answer+1)%4;
+  P.record(C.state,q,ans,{at,session:run,uncertain,fresh,shared,date:day,spent:42});
+  if(fresh)Object.assign(s,{firstAt:at,firstCorrect:ok,firstUnsure:uncertain});
+  if(!ok||uncertain)s.gapAt=at;
+  Object.assign(s,{attempts:s.attempts+1,correct:s.correct+Number(ok),uncertain,lastAt:at,lastCorrect:ok,lastAns:ans});
+  C.state.exposed[id]||=at;
+}
+
+test('First seven mix parts 3/2/2, alternate without repeats and rebalance nearer an exam',()=>{
+  const C=context();
+  C.state.plan={routes:{}};
+  const date='2027-01-01';
+  const m=Seven.analyze(C,date);
+  assert.deepEqual(Seven.split(C,m),{1:3,2:2,3:2});
+  const run=Seven.session(C,m);
+  assert.equal(new Set(run).size,7);
+  assert.ok(run.every((id,i)=>!map[id].form&&(!i||id[0]!==run[i-1][0])));
+  for(const id of run)observe(C,id,date,'D0first');
+  const next=Seven.session(C,Seven.analyze(C,date));
+  assert.equal(new Set([...run,...next].map(id=>map[id].decisionId)).size,14);
+  C.state.plan.routes[2]={exam:'2027-01-04'};
+  assert.ok(Seven.split(C,m)[2]>2);
+  C.state.plan.routes[3]={done:true};
+  assert.ok(!Seven.split(C,m)[3]);
+  C.state.plan.routes[1]={exam:'2026-12-31'};
+  assert.deepEqual(Seven.split(C,m),{2:7});
+  assert.ok(Seven.session(C,m).every(id=>map[id].part===2&&!map[id].form));
+  assert.ok(Seven.session(C,m,3).every(id=>map[id].part===3&&!map[id].form));
+});
+
+test('A mistake, a same-day correction, spaced recall and an independent transfer are different events',()=>{
+  const C=context(),[a,b,c,d,e,f]=decisions['1A2.1'].base;
+  observe(C,a,'2027-01-01','D01',{ok:false});
+  observe(C,b,'2027-01-01','D02');
+  observe(C,a,'2027-01-01','D03');
+  let m=Seven.analyze(C,'2027-01-02');
+  assert.equal(m.checks.length,0);
+  assert.deepEqual(m.waiting.map(x=>x.id),[a]);
+  const transfer=Seven.transfer(C,m);
+  assert.equal(transfer.length,1);
+  assert.equal(map[transfer[0]].decisionId,map[a].decisionId);
+  assert.ok(![a,b].includes(transfer[0])&&!map[transfer[0]].form);
+  observe(C,c,'2027-01-02','D01');
+  observe(C,d,'2027-01-02','D04',{shared:true});
+  observe(C,e,'2027-01-03','D05',{known:true});
+  observe(C,a,'2027-01-04','D06');
+  m=Seven.analyze(C,'2027-01-04');
+  assert.equal(m.checks.length,0);
+  assert.equal(m.parts[1].retained,1);
+  assert.equal(m.parts[1].stable,0);
+  observe(C,f,'2027-01-05','D07',{uncertain:true});
+  m=Seven.analyze(C,'2027-01-06');
+  assert.equal(m.checks.length,1);
+  assert.equal(m.checks[0].ok,false);
+  assert.equal(m.waiting[0].id,f);
+  const [newCase]=Seven.transfer(C,m);
+  observe(C,newCase,'2027-01-06','D08');
+  const verified=Seven.analyze(C,'2027-01-07');
+  assert.deepEqual(verified.checks.map(x=>x.ok),[false,true]);
+  assert.equal(verified.parts[1].verified,1);
+  assert.equal(verified.waiting.length,0);
+  assert.equal(Seven.analyze(C,'2027-02-06').parts[0].checks,0);
+});
+
+test('A 16-week run with errors can reach every topic, sub-item and decision without using a paper',()=>{
+  const C=context();
+  let seed=48271;
+  const random=()=>((seed=(seed*48271)%2147483647)/2147483647);
+  C.shuffle=l=>{
+    const a=l.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+    return a;
+  };
+  for(let i=0;i<96;i++){
+    const date=P.addDay('2027-01-01',i+Math.floor(i/6)),m=Seven.analyze(C,date),run=Seven.session(C,m);
+    assert.equal(run.length,7);
+    assert.equal(new Set(run.map(id=>map[id].decisionId)).size,7);
+    for(const id of run){
+      assert.ok(!map[id].form);
+      observe(C,id,date,'D0'+i,{ok:random()>=.30});
+    }
+  }
+  const end=Seven.analyze(C,'2027-04-24');
+  assert.equal(end.parts[0].topics,62);
+  assert.equal(end.parts[0].objectives,227);
+  assert.equal(end.parts[0].decisions,247);
+  assert.ok(end.parts[0].delayed>80);
+  assert.ok(end.checks.length>15);
+  for(const p of parts)for(const mode of ['A','B','C','T'])assert.equal(Exam.paper(C,p.part,mode).fresh.length,Exam.paperSize(p,mode));
+  for(const q of all)C.state.exposed[q.id]=1;
+  const known=Seven.session(C,Seven.analyze(C,'2027-05-01'));
+  assert.equal(new Set(known).size,7);
+  assert.ok(known.every(id=>!map[id].form));
 });
