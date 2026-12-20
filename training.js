@@ -941,6 +941,7 @@ window.installTraining = function(C) {
       } else if (Object.hasOwn(C.TOPIC_MAP,tid)) {
         const t=C.TOPIC_MAP[tid];
         setup.tab='practice'; setup.part=t.part; setup.section=t.sectionId; setup.topic=tid;
+        if(params.get('n')==='7')return startPractice(StudyWorkbook.choose(C,t.questionIds,7),`${tid} · 本节七题`);
         return startPractice(C.shuffle(t.questionIds),`${tid} ${t.titleZh}`);
       } else if (Object.hasOwn(C.SECTION_MAP,sid)) {
         const sec=C.SECTION_MAP[sid];

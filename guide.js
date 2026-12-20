@@ -154,12 +154,13 @@
   }
   const path=(part,tab='case',tid='')=>'#/learn/guide?part='+part+'&tab='+tab+(tid?'&topic='+tid:'');
   function links(t){
+    const en=window.CIA?.state.settings.lang==='en';
     return `<div class="row lab-links">
-      <a class="btn sm" href="${path(t.part,'case',t.id)}">易混考点对照</a>
-      ${StudyTerms.has(t.id)?`<a class="btn sm" href="${path(t.part,'terms',t.id)}">本节考纲用词</a>`:''}
+      <a class="btn sm" href="${path(t.part,'case',t.id)}">${en?'Compare concepts':'易混考点对照'}</a>
+      ${StudyTerms.has(t.id)?`<a class="btn sm" href="${path(t.part,'terms',t.id)}">${en?'Syllabus terms':'本节考纲用词'}</a>`:''}
       ${StudyTopical.topics.some(r=>r.anchors.some(id=>id.slice(0,3)===t.id))?
-        `<a class="btn sm" href="${StudyTopical.path(t.part)}">专题判断练习</a>`:''}
-      ${exercises.some(x=>x[0]===t.id)?`<a class="btn sm" href="${path(t.part,'calc',t.id)}">换数练习</a>`:''}
+        `<a class="btn sm" href="${StudyTopical.path(t.part)}">${en?'Topical practice':'专题判断练习'}</a>`:''}
+      ${exercises.some(x=>x[0]===t.id)?`<a class="btn sm" href="${path(t.part,'calc',t.id)}">${en?'Calculation practice':'换数练习'}</a>`:''}
     </div>`;
   }
   const memory={item:null, response:'', submitted:false, correct:0, total:0, active:-1, target:null};

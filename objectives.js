@@ -228,14 +228,17 @@
   }
 
   function lesson(C,t){
+    const {lang}=C.state.settings, en=lang==='en';
+    const english={weak:'Review',new:'New',working:'In progress',strong:'Two correct first attempts'};
     return `<div class="scope">
-      <div class="eyebrow">考纲细项 · 逐项练习</div>
+      <h2>${en?'Syllabus and practice':'考纲细项与练习'}</h2>
       <ul>${t.objectiveIds.map(id=>{
         const u=C.OBJECTIVES[id],r=measure(C,u);
-        return `<li><a href="${href(t.part,id)}"><b>${id} · ${C.esc(u.zh)}</b></a>
-          <span class="en">${C.esc(u.en)}</span>
-          <div class="row"><span class="faint">${statuses[r.status]} · 已练 ${r.count} / ${u.base.length} 题</span>
-          <a class="btn sm" href="${practice(t.part,id)}">练此项</a></div></li>`;
+        return `<li><a href="${href(t.part,id)}"><b>${id} · ${C.esc(en?u.en:u.zh)}</b></a>
+          ${lang==='bilingual'?`<span class="en" lang="en">${C.esc(u.en)}</span>`:''}
+          <div class="row"><span class="faint">${(en?english:statuses)[r.status]} · ${en?'Tried':'已练'} ${r.count} / ${u.base.length}</span>
+          <a class="btn sm" href="${practice(t.part,id)}">${en?'Practice 3':'练此项 3 题'}</a>
+          <a class="btn sm" href="${practice(t.part,id)}&n=7">${en?'Practice 7':'练此项 7 题'}</a></div></li>`;
       }).join('')}</ul>
     </div>`;
   }
