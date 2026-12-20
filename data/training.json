@@ -7363,19 +7363,19 @@
   {
     "id": "1D1-04",
     "difficulty": 1,
-    "stemZh": "根据 ACFE 职业舞弊分类树（Fraud Tree），关于资产侵占、腐败和财务报表舞弊这三大类舞弊的特征比较，以下哪项表述最为准确？",
-    "stemEn": "According to the ACFE Occupational Fraud Classification System (Fraud Tree), which of the following statements most accurately compares asset misappropriation, corruption, and financial statement fraud?",
+    "stemZh": "在 ACFE《2024 年职业舞弊调查报告》所分析的案件中，哪项最准确地比较资产侵占、腐败与财务报表舞弊的发生频率和每案损失中位数？",
+    "stemEn": "In the cases analyzed in ACFE’s Occupational Fraud 2024: A Report to the Nations, which statement best compares frequency and median loss across the three occupational fraud categories?",
     "options": [
       {
-        "zh": "财务报表舞弊的发生频率最高，且单案损失金额最大",
+        "zh": "财务报表舞弊最常见，每案损失中位数也最高",
         "en": "Financial statement fraud occurs most frequently and causes the largest median loss"
       },
       {
-        "zh": "资产侵占的发生频率最高，而财务报表舞弊的单案损失最大",
+        "zh": "资产侵占最常见，财务报表舞弊的每案损失中位数最高",
         "en": "Asset misappropriation occurs most frequently, while financial statement fraud causes the largest median loss"
       },
       {
-        "zh": "腐败的发生频率最低，但造成的单案财务损失远超财务报表舞弊",
+        "zh": "腐败案件最少，每案损失中位数远超财务报表舞弊",
         "en": "Corruption occurs least frequently but causes far greater median losses than financial statement fraud"
       },
       {
@@ -7384,11 +7384,11 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "在 ACFE 职业舞弊框架中，三大舞弊呈现鲜明的频率与损失反向关系：资产侵占（Asset Misappropriation）发生频率最高但单案损失中位数最低；腐败居中；财务报表舞弊发生频率最低但单案损失中位数最高。",
+    "explanationZh": "在这批调查案件中，资产侵占最常见，每案损失中位数最低。财务报表舞弊较少见但每案损失中位数最高。同一案件可涉及多个类别，统计规律也不表示每一宗案件都有相同的损失排序。",
     "whyWrongZh": [
-      "A 错：财务报表舞弊单案损失确实最大，但其发生频率在三类中是最低的。",
-      "B 对：资产侵占涉及面广、发生最为频繁且单案金额相对较小，而财务报表舞弊通常涉及高管凌驾控制，发生最少但单案破坏力最大。",
-      "C 错：发生频率最低且单案损失最大的是财务报表舞弊，腐败在频率和单案损失上均通常居于中间位置。",
+      "该类损失中位数最高，但在三类案件中较少见。",
+      "在这批调查案件中，资产侵占最常见，每案损失中位数最低。财务报表舞弊较少见但每案损失中位数最高。同一案件可涉及多个类别，统计规律也不表示每一宗案件都有相同的损失排序。",
+      "腐败在频率及损失中位数方面均处于两者之间。",
       "D 错：资产侵占恰好是发生频率最高的职业舞弊类别，而非最低。"
     ],
     "topicId": "1D1"
@@ -7503,16 +7503,16 @@
         "en": "Asset misappropriation via inventory theft"
       },
       {
-        "zh": "腐败中的未披露利益冲突",
-        "en": "Corruption via undisclosed conflict of interest"
+        "zh": "通过未披露利益冲突形成的腐败",
+        "en": "Corruption by undisclosed conflict of interest"
       },
       {
         "zh": "资产侵占中的销售退回截留",
         "en": "Asset misappropriation via sales return skimming"
       },
       {
-        "zh": "财务报表舞弊中的提前确认收入（渠道塞货）",
-        "en": "Financial statement fraud via premature revenue recognition (channel stuffing)"
+        "zh": "财务报表舞弊中的收入提前确认",
+        "en": "Financial statement fraud by early recognition"
       }
     ],
     "answer": 3,
@@ -7602,8 +7602,8 @@
         "en": "Internal auditors must possess the same fraud investigation expertise as dedicated forensic accountants and criminal investigators"
       },
       {
-        "zh": "内部审计师应具备足够的知识以评估舞弊风险及组织管理舞弊风险的方式，但不要求具备专职舞弊调查员的水平",
-        "en": "Internal auditors must have sufficient knowledge to evaluate fraud risks and how the organization manages them, without needing the expertise of a primary fraud investigator"
+        "zh": "应能评估舞弊风险及其管理方式，承担专门调查工作时还需相应的调查能力",
+        "en": "They need skills to evaluate fraud risk and its management, plus appropriate investigative competence for any investigations they accept."
       },
       {
         "zh": "除非内部审计章程明确指定开展专项舞弊调查，否则内部审计师无需在常规业务中了解舞弊风险",
@@ -7615,10 +7615,10 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "根据 GIAS 原则 3（准则 3.1）和原则 4（准则 4.2），内部审计师应当具备足够知识以识别和评估舞弊风险以及组织对舞弊风险的管理状况，但准则明确指出不期望其具备以发现和调查舞弊为主要职责的人员那样的专业水准。",
+    "explanationZh": "按 3.1，能力须与承担的职责相称。按 4.2 和 13.2，要考虑舞弊可能性和具体风险。一般审计要能评价风险，若承接专门调查，还须具备或取得相应的专业能力。",
     "whyWrongZh": [
       "A 错：GIAS 明确不要求普通内部审计师具备专职舞弊调查员或法务会计师同等深度的调查专长。",
-      "B 对：准确反映了 GIAS 对内部审计师舞弊知识边界的权威表述——能够评估舞弊风险及其管理，但不必成为专职侦查专家。",
+      "按 3.1，能力须与承担的职责相称。按 4.2 和 13.2，要考虑舞弊可能性和具体风险。一般审计要能评价风险，若承接专门调查，还须具备或取得相应的专业能力。",
       "C 错：无论是否承担调查职责，在所有确认业务规划和执行中都必须考虑舞弊风险（准则 4.2 与 13.2）。",
       "D 错：内部审计师需要了解各类舞弊风险（包括资产侵占、腐败与财务报表舞弊），不能局限于财务报表层面。"
     ],
@@ -7635,8 +7635,8 @@
         "en": "Accept the manager's verbal explanation based on prior positive working relationships to preserve rapport"
       },
       {
-        "zh": "立即假定该经理存在蓄意舞弊行为，并暂停常规审计程序转入突击审讯",
-        "en": "Immediately presume the manager is committing intentional fraud and suspend the audit for an unannounced interrogation"
+        "zh": "将统计表中的所有差异列作故意舞弊，由涉事经理提供证明自己清白的证据",
+        "en": "Treat the discrepancies as intentional fraud and ask the manager to prove the absence of wrongdoing"
       },
       {
         "zh": "将该数据差异记录为轻微计算误差，待业务结束会议时一并交由经理自行修正",
@@ -7644,14 +7644,14 @@
       },
       {
         "zh": "保持客观质疑的态度，获取独立、可靠的佐证信息以查明数据差异的真实原因",
-        "en": "Maintain an objective questioning mindset and obtain independent, reliable corroborating information to determine the true cause of the discrepancy"
+        "en": "Remain inquisitive and obtain independent, reliable evidence to establish the reason for the discrepancy"
       }
     ],
     "answer": 3,
     "explanationZh": "GIAS 准则 4.3 要求内部审计师保持职业怀疑（Professional Skepticism），即以质疑的思维方式批判性地评估信息的可靠性，既不盲从轻信，也不先入为主地定罪，而是通过独立佐证核实差异背后的真实原因。",
     "whyWrongZh": [
       "A 错：仅凭过往信任和口头解释便忽略数据矛盾，违背了职业怀疑与证据可靠性要求。",
-      "B 错：职业怀疑并非默认对方有罪，且未经充分核实和授权便展开审讯既缺乏依据又可能打草惊蛇。",
+      "证据矛盾需要核实，尚未证明主观故意。",
       "C 错：尚未查明原因就定性为轻微误差，可能掩盖潜在的舞弊或重大控制失效。",
       "D 对：客观质疑并寻求独立、可靠的佐证证据，完全符合 GIAS 准则 4.3 对职业怀疑的要求。"
     ],
@@ -7665,7 +7665,7 @@
     "options": [
       {
         "zh": "应有的职业审慎并不意味着万无一失，精心串通和蓄意隐瞒的舞弊可能无法通过合规的常规审计发现",
-        "en": "Due professional care does not imply infallibility; well-concealed collusive fraud may go undetected even during a conformant audit"
+        "en": "Reasonable care cannot guarantee discovery of every fraud. Collusion and deliberate concealment can defeat even a properly performed audit"
       },
       {
         "zh": "未能发现重大采购回扣直接证明内部审计职能违背了应有的职业审慎，必须重新签发不合格审计结论",
@@ -7701,12 +7701,12 @@
         "en": "Omit fraud risks from the risk assessment to conserve audit resources because the engagement focuses on operational efficiency"
       },
       {
-        "zh": "将本次常规运营业务全面转为专项舞弊调查，并要求所有仓库员工签署测谎同意书",
-        "en": "Convert the routine operational audit into a full fraud investigation and require warehouse staff to sign polygraph consent forms"
+        "zh": "将所有仓库异常均列为舞弊调查事项，待调查结束后才继续营运效率工作",
+        "en": "Classify all warehouse exceptions as fraud cases and defer efficiency testing until all investigations are complete"
       },
       {
-        "zh": "在业务风险评估中明确识别该物流中心可能发生的舞弊场景与控制薄弱点，并在工作方案中纳入针对性测试",
-        "en": "Explicitly identify potential fraud scenarios and control vulnerabilities at the logistics center during risk assessment and embed targeted tests in the work program"
+        "zh": "在风险评估时识别物流中心的具体舞弊情景和控制弱点，按其重要程度设计审计程序",
+        "en": "Consider specific fraud scenarios and control gaps at the center and plan tests in proportion to their significance"
       },
       {
         "zh": "直接沿用上一年度总部财务审计的舞弊风险清单，无需针对该物流中心的流程特点单独评估",
@@ -7717,7 +7717,7 @@
     "explanationZh": "GIAS 准则 4.2 和准则 13.2 要求内部审计师在规划每一项确认业务时，都必须评估重大错误、舞弊与不合规的可能性。即使业务主题是运营效率，也应结合物流中心的特点（如运费虚报、燃油盗窃、存货私卖）评估舞弊风险并设计相应程序。",
     "whyWrongZh": [
       "A 错：舞弊风险评估适用于所有确认业务，绝不能因为是常规运营审计就忽略舞弊风险。",
-      "B 错：没有合理舞弊怀疑前提（predication）不应将常规业务升级为舞弊调查，强迫测谎更缺乏专业与法律依据。",
+      "风险识别不同于正式调查，例外也可能出于差错。",
       "C 对：结合具体业务流程开展舞弊风险评估，并将高风险领域转化为工作方案中的针对性测试，完全符合准则 13.2 与 13.6。",
       "D 错：总部财务流程与区域物流中心的固有舞弊风险截然不同，直接照搬清单无法有效识别特定流程的舞弊暴露。"
     ],
@@ -7734,8 +7734,8 @@
         "en": "Distribute the detailed audit work program to all store managers two months in advance to help them prepare documentation"
       },
       {
-        "zh": "在工作方案中引入不可预测性，例如随机抽取中小门店、变更突击检查时点并结合全量交易数据分析",
-        "en": "Introduce unpredictability into the work program by randomly selecting smaller stores, varying unannounced timing, and applying full-population data analytics"
+        "zh": "在原有风险评估基础上改变突击检查时点，随机纳入中小门店，以全量数据分析寻找异常",
+        "en": "Vary surprise visits, include some smaller stores at random alongside risk-based selections and analyze all transactions for anomalies"
       },
       {
         "zh": "将审计范围缩减至销售额前五的门店，但把每家门店的传统手工抽样样本量提高一倍",
@@ -7775,8 +7775,8 @@
         "en": "Cash skimming before recording and accounts receivable lapping"
       },
       {
-        "zh": "设立空壳公司或篡改供应商银行信息并批准虚假付款",
-        "en": "Creating a shell vendor or altering vendor bank details and approving fictitious disbursements"
+        "zh": "设立虚假供应商并批准虚构的服务发票",
+        "en": "Set up a fictitious vendor and approve false service invoices"
       }
     ],
     "answer": 3,
@@ -7833,12 +7833,12 @@
         "en": "Manual journal entries typically far outnumber automated entries, creating the highest probability of sampling and arithmetic errors"
       },
       {
-        "zh": "根据 GIAS 要求，内部审计职能必须取代外部审计师对所有合并抵消分录出具鉴证意见",
-        "en": "GIAS requires the internal audit function to replace external auditors in issuing opinions on all consolidation adjustments"
+        "zh": "编制合并报表需要抵销内部交易，故所有抵销项目原则上均应视为虚构交易",
+        "en": "Consolidation eliminates intercompany transactions, so all eliminations should initially be treated as fictitious activity"
       },
       {
-        "zh": "手工分录和顶层调整能够绕过日常交易级自动化控制，是管理层凌驾控制实施财务报表舞弊的主要通道",
-        "en": "Manual entries and top-side adjustments bypass routine automated transaction controls and serve as a primary vehicle for management override in financial statement fraud"
+        "zh": "期末调整可能绕过日常交易控制，使管理层有机会直接操纵报表数字",
+        "en": "Period-end adjustments may bypass routine transaction controls, allowing management to manipulate the statements"
       },
       {
         "zh": "顶层调整通常由基层出纳与应付会计录入，属于员工资产侵占发生频率最高的薄弱环节",
@@ -7849,7 +7849,7 @@
     "explanationZh": "企业 ERP 中的日常业务通常受到严密的自动配置和交易级审批控制；但在期末结账和报表合并阶段，高级管理层可通过手工会计分录或顶层调整直接修改总账和报表数字，绕过前端控制，因此是管理层凌驾控制（Management Override）与财务报表舞弊的核心高危区。",
     "whyWrongZh": [
       "A 错：手工分录笔数通常远少于系统自动生成的海量业务分录，其高风险源于主观操控空间而非笔数庞大。",
-      "B 错：内部审计并不取代外部审计师出具财务报表鉴证意见，两者职责不同。",
+      "抵销是正常合并程序，重点在能否绕过控制以及调整的依据。",
       "C 对：手工分录与顶层调整绕开日常自动化内控，直接影响最终财务报表，是管理层凌驾控制的高频通道。",
       "D 错：顶层调整通常由高级财务管理人员在合并层面操作，主要关联财务报表舞弊而非基层员工的资产侵占。"
     ],
@@ -7862,29 +7862,29 @@
     "stemEn": "Ahead of a planned IPO, a manufacturer shifted regional sales managers to steep quarterly revenue-based commissions while authorizing them to directly approve large customer credit memos and bad-debt write-offs to speed up customer service. When planning the order-to-cash engagement, which pair of fraud risks should the internal auditor prioritize?",
     "options": [
       {
-        "zh": "供应商围标串标与应付账款重复付款",
-        "en": "Vendor bid rigging and duplicate accounts payable disbursements"
+        "zh": "以折扣向客户输送利益，以及在存货盘点时虚增在途数量",
+        "en": "Unauthorized customer discounts and overstated goods in transit"
       },
       {
-        "zh": "期末虚构销售或提前确认收入（并于次期用贷项通知单冲销），以及借虚假坏账核销掩盖截留客户回款",
-        "en": "Period-end fictitious or premature revenue (reversed via subsequent credit memos) and concealing stolen customer receipts through fraudulent bad-debt write-offs"
+        "zh": "期末虚增收入再用贷项冲销，以及以坏账核销掩盖回款短缺",
+        "en": "Inflated sales later reversed and collections hidden by write-offs"
       },
       {
-        "zh": "车间幽灵员工虚报工时与差旅报销私费公报",
-        "en": "Factory ghost employee timesheet padding and personal T&E expense reimbursement"
+        "zh": "将销售奖励支出资本化，以及延迟记录下一季度的佣金支出",
+        "en": "Capitalizing sales bonuses and recording commission expenses late"
       },
       {
-        "zh": "研发专利技术泄露与固定资产折旧年限高估",
-        "en": "R&D intellectual property leakage and overstatement of fixed-asset useful lives"
+        "zh": "利用客户信用评级扩大授信额度，同时压低应付账款余额",
+        "en": "Inflating customer credit limits and understating trade payables"
       }
     ],
     "answer": 1,
     "explanationZh": "上市前业绩压力叠加高额阶梯销售佣金制造了强烈的虚增收入动机，而将大额贷项通知单与坏账核销审批权授予销售经理则提供了绝佳机会：既可在季末虚增收入拿提成并在下季初开具贷项通知单冲回，又可通过核销坏账掩盖私吞的客户货款。",
     "whyWrongZh": [
-      "A 错：供应商围标与重复付款属于采购至付款循环的风险，与题干所述销售与收款循环无关。",
+      "题干没有折扣和盘点权限，比起贷项与核销所带来的风险，关联较弱。",
       "B 对：同时精准识别了激进销售激励诱发的收入舞弊，以及贷项通知单/坏账核销授权失控诱发的回款侵占掩盖风险。",
-      "C 错：幽灵员工与差旅报销属于薪酬和费用报销流程，并非题干销售与应收授权缺陷的直接后果。",
-      "D 错：专利泄露与固定资产折旧政策与销售提成及客户贷项通知单审批权无直接关联。"
+      "财务部门的费用入账权限没有交给销售经理。",
+      "应付账款和客户额度均不在题干给出的权限内。"
     ],
     "topicId": "1D2"
   },
@@ -7907,8 +7907,8 @@
         "en": "Upon receiving a vendor email requesting bank account changes, finance performs an independent callback using previously verified phone numbers before updating the system"
       },
       {
-        "zh": "一名资金专员拥有未受监控的系统管理权限，可单人修改供应商收款银行信息并发起境外电汇，且无独立回呼核验机制",
-        "en": "A single treasury specialist has unmonitored administrative privileges to alter vendor bank details and initiate foreign wire transfers without dual approval or independent callback verification"
+        "zh": "同一名资金专员可以修改供应商银行账户并发起境外转账，有关操作没有独立监察或回呼验证",
+        "en": "One treasury officer can change a vendor’s bank details and initiate an overseas wire without independent monitoring or callback verification"
       }
     ],
     "answer": 3,
@@ -7929,7 +7929,7 @@
     "options": [
       {
         "zh": "管理层承担建立和维护舞弊风险管理的首要责任，内部审计职能独立评估其设计与运行有效性",
-        "en": "Management holds primary responsibility for establishing and maintaining fraud risk management, while internal audit independently evaluates its design and effectiveness"
+        "en": "Management owns the fraud risk management process. Internal audit independently evaluates whether it is suitably designed and operates effectively."
       },
       {
         "zh": "内部审计职能承担设计和日常运营反舞弊控制的首要责任，管理层负责年度独立评估",
@@ -7961,29 +7961,29 @@
     "stemEn": "An internal auditor is evaluating the fraud risk management program of a rapidly growing technology company. The company has a written code of ethics and an anonymous hotline, but has never conducted a formal fraud risk assessment mapping specific fraud schemes to controls. Under COSO Principle 8 and the COSO/ACFE framework, what is the most significant deficiency to report?",
     "options": [
       {
-        "zh": "公司缺少针对所有员工的强制性年度个人信用与家庭资产审计制度",
-        "en": "The company lacks a mandatory annual audit of every employee's personal credit and household assets"
+        "zh": "公司没有将诚信培训参加率列入各级经理的年度业绩指标中",
+        "en": "The absence of annual performance targets for managers based on staff attendance at ethics training."
       },
       {
-        "zh": "公司设立了匿名举报热线却未将其全部移交外部执法机关直接接听管理",
-        "en": "The company operates an anonymous hotline without transferring hotline intake directly to external law enforcement"
+        "zh": "公司没有让举报热线供应商负责调查和裁定所有个案的最终结果",
+        "en": "The hotline provider is not responsible for investigating and adjudicating all reports received."
       },
       {
-        "zh": "缺乏定期的舞弊风险评估，导致组织无法针对性识别固有舞弊暴露并验证反舞弊控制是否覆盖关键风险",
-        "en": "The absence of a periodic fraud risk assessment prevents the organization from identifying inherent fraud exposures and verifying whether controls address key risks"
+        "zh": "欠缺系统的舞弊风险评估，难以识别具体情景与相关控制缺口",
+        "en": "Missing fraud risk assessments limit identification of specific schemes and gaps in the controls."
       },
       {
-        "zh": "公司尚未把所有反舞弊控制的设计审批权限移交给首席审计执行官统筹管理",
-        "en": "The company has not transferred approval authority for designing all anti-fraud controls to the chief audit executive"
+        "zh": "公司缺少统一的舞弊损失金额目标，无法把各业务部门作直接比较",
+        "en": "There is no single fraud loss target to compare all departments on the same financial basis."
       }
     ],
     "answer": 2,
     "explanationZh": "COSO 内部控制原则 8 与 COSO/ACFE 舞弊风险管理指南明确指出，定期开展全面的舞弊风险评估（识别潜在舞弊手法、评估固有风险及管理层凌驾风险并映射现有控制）是反舞弊体系的核心基石；仅靠道德准则和事后举报热线无法确保控制设计覆盖关键舞弊风险。",
     "whyWrongZh": [
-      "A 错：对全体员工开展年度个人资产审计既不现实也可能侵犯隐私法规，并非 COSO/ACFE 框架要求。",
-      "B 错：企业举报热线通常由独立第三方或合规/审计委员会受理，不应直接交由外部执法机关处理日常来电。",
+      "有否采用此项指标未见说明，参加率也不直接对应各类舞弊暴露。",
+      "接收举报和负责调查或纪律裁定可以分开，题干未显示热线安排有问题。",
       "C 对：缺少系统性舞弊风险评估使反舞弊控制失去风险导向依据，直接违背 COSO 原则 8 和舞弊风险管理框架。",
-      "D 错：反舞弊控制的设计审批属于管理层职责，移交 CAE 会破坏内部审计独立性。"
+      "统一目标不一定适合不同业务，亦不能替代主动识别具体风险。"
     ],
     "topicId": "1D3"
   },
@@ -8006,8 +8006,8 @@
         "en": "They relate solely to individual character flaws and do not appear at the governance or transaction level"
       },
       {
-        "zh": "它们是表明舞弊可能性升高的预警信号，提示审计师保持职业怀疑并开展进一步核实",
-        "en": "They are warning indicators of heightened fraud potential that prompt professional skepticism and further evaluation"
+        "zh": "它们是舞弊可能性上升的预警信号，提示审计师保持职业怀疑并查找独立的佐证",
+        "en": "They are warning signs of possible fraud that warrant professional skepticism and further verification of the facts."
       }
     ],
     "answer": 3,
@@ -8031,8 +8031,8 @@
         "en": "A buyer submits three payment requests with consecutive invoice numbers from a newly added consulting vendor"
       },
       {
-        "zh": "首席执行官实行高度集权专断管理，同时财务与法务高管频繁离职且全员考核过度捆绑激进短期利润目标",
-        "en": "An autocratic CEO exercises dominant control alongside frequent finance and legal executive turnover and overly aggressive short-term profit targets"
+        "zh": "管理权过度集中，财务与法务高管频繁离职，全公司追求激进短期利润。",
+        "en": "Highly concentrated power, frequent finance and legal leadership changes, and aggressive group profit targets."
       },
       {
         "zh": "某仓库月度盘点记录中频繁出现缺少审批签字的手工存货报废调整单",
@@ -8060,12 +8060,12 @@
     "stemEn": "While analyzing accounts payable data, an internal auditor notes that a newly established consulting vendor received four purchase orders on the same day, each for $9,850 (just below the $10,000 vice president approval threshold), and submitted invoices across several months with strictly consecutive numbers (#1001, #1002, #1003, #1004). This cluster of process-level red flags most strongly indicates:",
     "options": [
       {
-        "zh": "刻意拆分采购以规避高层审批限额，且该供应商可能是仅服务于本公司的空壳公司或串通实体",
-        "en": "Intentional purchase splitting to bypass approval limits and a potential shell company or collusive entity whose sole client is the organization"
+        "zh": "可能有人拆分采购以绕过高层审批，且供应商可能是空壳或串通实体",
+        "en": "Possible order splitting to avoid higher approval and use of a shell or colluding vendor"
       },
       {
-        "zh": "供应商财务软件发生日常编号故障以及采购系统自动四舍五入引发的无意计算误差",
-        "en": "Routine numbering glitches in the vendor's billing software combined with unintentional rounding errors in the purchasing system"
+        "zh": "供应商误把同一批服务重复开票，采购部门将其中多付的部分错误冲销",
+        "en": "The vendor accidentally billed the same services more than once and purchasing wrote off the excess"
       },
       {
         "zh": "客户应收账款回款被出纳截留并借由跨银行账户清算时间差进行支票浮差套现",
@@ -8080,7 +8080,7 @@
     "explanationZh": "同日向同一供应商下达多笔紧贴审批限额下方（$9,850 vs $10,000）的订单是典型的“拆分采购（Split Purchases）”红旗；而跨月发票号严格连续且属于无实物验收的“咨询服务”，强烈暗示该公司没有其他外部客户，极可能是内部人设立的空壳公司或串通供应商。",
     "whyWrongZh": [
       "A 对：贴限额拆分订单与跨月严格连续发票号叠加新设咨询实体，高度指向规避授权控制与空壳公司账单舞弊。",
-      "B 错：多项高度吻合的异常信号同时出现时，轻率归结为无意软件故障违背职业怀疑原则。",
+      "没有重复发票或冲销证据，四笔订单均略低于限额更值得追查。",
       "C 错：题干发生在采购与应付账款付款环节，与应收回款截留或银行支票浮差套现无关。",
       "D 错：该异常导致费用支出与现金流出，而非高管通过顶层分录虚增销售收入。"
     ],
@@ -8093,28 +8093,28 @@
     "stemEn": "An accounts receivable supervisor who recently purchased luxury vehicles and property well beyond apparent income has refused to take vacation for four consecutive years, citing workload, and strongly resists anyone else handling customer account reconciliations or billing complaints. This combination of behavioral and process red flags most strongly points to:",
     "options": [
       {
-        "zh": "一次性盗窃高价值仓库成品并伪造单笔报废单据",
-        "en": "A one-time theft of high-value warehouse finished goods concealed by a single forged scrap slip"
+        "zh": "利用一次性客户资料泄露出售客户个人信息",
+        "en": "A one-time sale of customer records obtained from the accounts receivable database"
       },
       {
-        "zh": "对外向政府官员行贿以帮助公司赢得大型公共采购合同",
-        "en": "Bribing a government official to help the company win a major public procurement contract"
+        "zh": "销售经理通过期末提前发货虚增季度收入",
+        "en": "Premature shipping by sales managers to inflate revenue at the quarter end"
       },
       {
-        "zh": "研发人员向竞争对手一次性出售核心产品设计图纸",
-        "en": "An R&D engineer selling proprietary product blueprints to a competitor in a one-time transaction"
+        "zh": "采购人员向供应商收取回扣后虚增采购价格",
+        "en": "Purchasing employees accepting kickbacks in exchange for inflated supplier prices"
       },
       {
-        "zh": "需要行为人持续亲自维持掩盖的应收账款循环挪用（Lapping）或持续收款侵占",
-        "en": "An ongoing accounts receivable lapping or cash skimming scheme requiring continuous personal concealment"
+        "zh": "需要持续掩盖的应收账款循环挪用或侵占收款",
+        "en": "Ongoing misappropriation or lapping of receivables requiring continuous concealment"
       }
     ],
     "answer": 3,
     "explanationZh": "生活水平远超收入、长期拒绝休假且垄断客户对账与投诉处理，是持续掩盖型舞弊最经典的个人行为红旗组合。因为应收账款循环挪用（Lapping）一旦行为人离岗休假、由他人接手对账或接听客户质疑电话，账目缺口就会迅速暴露。",
     "whyWrongZh": [
-      "A 错：一次性盗窃并伪造单笔报废后不需要长期寸步不离地垄断客户应收账款对账与投诉。",
-      "B 错：对外行贿赢单通常由业务或高管实施，且不表现为应收主管垄断客户对账和拒绝休假。",
-      "C 错：一次性窃密出售知识产权与应收账款岗位职责及持续盯防客户账目无直接关联。",
+      "一次性出售资料通常不需持续独占对账与投诉处理。",
+      "没有期末出货或退货的线索，红旗更指向收款处理。",
+      "采购与应收账款工作分属不同循环，现有迹象未直接指向回扣。",
       "D 对：应收账款循环挪用需要每天持续滚动拆补客户回款并拦截客户投诉，因此行为人不敢休假也不敢让他人插手。"
     ],
     "topicId": "1D3"
@@ -8130,12 +8130,12 @@
         "en": "Immediately confront the sales director to demand an explanation of the bank account link and seek an admission"
       },
       {
-        "zh": "立即将相关原始发票与初步怀疑发送邮件抄送给当地警方与公司全体管理层",
-        "en": "Immediately email the original invoices and suspicions to local police and all company managers"
+        "zh": "先将原始发票交给区域财务团队例行核对，请他们直接向开票方确认关联关系",
+        "en": "Ask the regional finance team to verify the invoices by contacting the issuer about the relationship"
       },
       {
-        "zh": "保持保密以免打草惊蛇，妥善保全已获取的相关记录并迅速向首席审计执行官（CAE）报告以决定后续应对",
-        "en": "Maintain confidentiality to avoid tipping off the suspect, safeguard the relevant records, and promptly notify the CAE to determine next steps"
+        "zh": "妥善保全记录，严格限制知情范围，按程序迅速向首席审计执行官报告",
+        "en": "Protect the records, limit disclosure and promptly inform the CAE under the fraud response protocol"
       },
       {
         "zh": "在年度常规审计报告最终发布前暂不做任何沟通，待三个月后随同其他一般性内控建议一并报告",
@@ -8146,7 +8146,7 @@
     "explanationZh": "发现严重舞弊红旗时，内部审计师必须严守保密原则（GIAS 原则 5），防止惊动嫌疑人导致毁灭证据或串供；首要正确做法是妥善保护已掌握的记录与线索，并立即向 CAE 汇报，由 CAE 统筹评估是否联系法律顾问、启动正式舞弊调查及向适当层级报告。",
     "whyWrongZh": [
       "A 错：未经授权和充分准备就贸然与嫌疑人对质极易打草惊蛇、导致证据被毁，还可能引发法律和人身风险。",
-      "B 错：擅自向外部警方及全员群发未经核实的舞弊怀疑严重违反保密义务，可能构成诽谤或泄露商业机密。",
+      "未经协调接触相关方可能使涉事人员获悉调查，亦会扩大知情范围。",
       "C 对：保密防泄密、保全线索并第一时间升级报告 CAE，完全符合 GIAS 原则 4、原则 5 与舞弊应对实务。",
       "D 错：延误三个月报告可能导致公司资金持续流失及关键证据灭失，违背及时沟通与应有的职业审慎要求。"
     ],
@@ -8192,8 +8192,8 @@
     "stemEn": "After assessing treasury anti-fraud controls, internal audit concludes that the lack of dual release and callback verification for large international wires creates an unacceptably high residual fraud risk exceeding organizational risk appetite. However, the COO declines to remediate, citing payment speed, and chooses to accept the risk. Under GIAS Standard 11.5 (Communicating the Acceptance of Risks), what should the CAE do?",
     "options": [
       {
-        "zh": "先与高级管理层就此不可接受的舞弊风险进行讨论；如果未能妥善解决，则将该事项升级报告至董事会",
-        "en": "First discuss the unacceptable fraud risk with senior management; if the matter is not resolved satisfactorily, escalate it to the board"
+        "zh": "先与高级管理层讨论超出风险偏好的风险，若事件未能解决则向董事会报告",
+        "en": "Discuss the acceptance of excessive risk with senior management and escalate the matter to the board if it remains unresolved"
       },
       {
         "zh": "尊重 COO 作为业务负责人的风险接受决定，仅在内部审计工作底稿中备注即可结案",
@@ -8204,8 +8204,8 @@
         "en": "Bypass senior management and directly instruct the IT department to enforce dual-approval rules to eliminate the risk immediately"
       },
       {
-        "zh": "在未经与高级管理层沟通的情况下，立即通知外部保险公司取消公司的舞弊责任保单",
-        "en": "Immediately notify the company's external insurer to cancel its fidelity insurance policy without discussing with senior management"
+        "zh": "把剩余风险列入下一轮风险评估，待发生实际资金损失以后再升级至董事会",
+        "en": "Add the risk to the next assessment and take it to the board only after the organization suffers a loss"
       }
     ],
     "answer": 0,
@@ -8214,7 +8214,7 @@
       "A 对：严格遵循 GIAS 准则 11.5 的规定顺序——先与高级管理层充分讨论，未获解决时再升级报告至董事会。",
       "B 错：面对超出组织风险偏好的重大舞弊剩余风险，CAE 不能仅做底稿备注就草草结案，而必须履行升级沟通职责。",
       "C 错：内部审计不具备向 IT 部门下达运营指令以实施控制的管理权，越权操作会损害客观性与独立性。",
-      "D 错：未与管理层沟通且擅自向外部保险机构披露内部控制重大缺陷，既违背准则 11.5 的流程也违背保密原则。"
+      "风险已超出偏好，毋须等待实际损失发生才按 11.5 处理。"
     ],
     "topicId": "1D3"
   },
@@ -8237,8 +8237,8 @@
         "en": "Higher capital expenditures for a new automated production line resulting in a proportionate rise in depreciation expense"
       },
       {
-        "zh": "季末最后一周销售额突然激增，但经营现金流持续为负、应收账款周转天数大幅拉长且次季首月退货率飙升",
-        "en": "A sharp revenue spike in the final week of the quarter paired with negative operating cash flows, surging DSO, and unusually high returns in the first month of the next quarter"
+        "zh": "季末最后一周销售突然激增，经营现金流仍为负，应收天数显著拉长且下季初退货率急增",
+        "en": "Sales surge in the last week of the quarter while operating cash flow stays negative, collection days lengthen and returns spike early next quarter"
       }
     ],
     "answer": 3,
@@ -8254,33 +8254,33 @@
   {
     "id": "1D4-01",
     "difficulty": 1,
-    "stemZh": "下列哪项控制被广泛认为是发现组织内部职业舞弊最有效的单一发现性控制？",
-    "stemEn": "Which of the following controls is widely recognized as the single most effective detective control for uncovering occupational fraud?",
+    "stemZh": "多名员工和供应商可能已察觉采购回扣，却担心向采购总监反映后遭报复。下列哪项安排最能直接提高这类舞弊被发现的机会？",
+    "stemEn": "Employees and suppliers may have observed procurement kickbacks but fear retaliation if they approach the procurement director. Which measure is MOST likely to improve detection of this scheme?",
     "options": [
       {
-        "zh": "匿名且具有反报复保护的举报热线",
-        "en": "An anonymous whistleblower hotline with anti-retaliation protection"
+        "zh": "设独立匿名举报渠道及反报复保障",
+        "en": "An independent anonymous reporting channel with anti-retaliation safeguards"
       },
       {
-        "zh": "年度外部财务报表审计",
-        "en": "Annual external financial statement audit"
+        "zh": "增加年度外部财报审计的测试样本",
+        "en": "A larger sample of transactions in the annual financial statement audit"
       },
       {
-        "zh": "员工入职前的背景调查",
-        "en": "Pre-employment background checks"
+        "zh": "入职前调查采购人员的工作经历",
+        "en": "Employment history checks for new purchasing employees"
       },
       {
-        "zh": "采购订单与发票的三单匹配",
-        "en": "Three-way matching of purchase orders, receiving reports, and invoices"
+        "zh": "自动核对订单、收货记录与发票",
+        "en": "Automated matching of orders, receipt records and invoices"
       }
     ],
     "answer": 0,
-    "explanationZh": "大量反舞弊统计（如 ACFE 报告）及 CIA 教材均明确指出，举报（Tips）是发现职业舞弊最常见、最有效的途径，配备匿名机制、独立受理渠道和反报复政策的举报热线是最有效的发现性控制。",
+    "explanationZh": "本题的障碍是害怕报复。绕过可能涉事的管理人员、独立受理并保护举报人能直接改善发声条件。调查中举报是常见线索，不能推论某一热线对所有舞弊都是最有效的控制。",
     "whyWrongZh": [
-      "正确：举报热线直接促成来自员工、供应商和客户的线索举报，是发现舞弊的第一大来源。",
-      "错误：外部审计主要针对财务报表是否存在重大错报，并非专门设计用于发现所有职业舞弊，发现率远低于举报。",
-      "错误：背景调查属于预防性控制（Preventive），而非发现性控制（Detective）。",
-      "错误：三单匹配主要针对采购付款环节的预防性/交易级控制，覆盖面远不如全组织举报热线。"
+      "本题的障碍是害怕报复。绕过可能涉事的管理人员、独立受理并保护举报人能直接改善发声条件。调查中举报是常见线索，不能推论某一热线对所有舞弊都是最有效的控制。",
+      "财报审计抽样未必能揭示私下回扣，更未解决不敢发声的问题。",
+      "招聘筛查主要预防将来风险，不能直接引出当前知情者掌握的资料。",
+      "文件即使互相吻合也可能存在回扣，且三方核对并未保护举报人。"
     ],
     "topicId": "1D4"
   },
@@ -8295,8 +8295,8 @@
         "en": "Issuing sales invoices and approving customer credit limits"
       },
       {
-        "zh": "收取客户支票款项与登记应收账款明细账",
-        "en": "Receiving customer check payments and posting to the accounts receivable subsidiary ledger"
+        "zh": "收取支票并登记客户明细账",
+        "en": "Receive customer checks and post them to receivables"
       },
       {
         "zh": "发货出库与核对客户订单价格",
@@ -8328,25 +8328,25 @@
         "en": "Requiring both accounting staff to sign an annual code of ethics acknowledgment"
       },
       {
-        "zh": "取消供应商主数据的变更审批流程以提升效率",
-        "en": "Eliminating approval workflows for vendor master file changes to improve efficiency"
+        "zh": "由负责录入供应商资料的会计核对由自己维护的付款银行账户清单",
+        "en": "Ask the accountant who maintains vendor accounts to review the bank details in that same register"
       },
       {
-        "zh": "由分公司总经理直接获取未拆封的银行对账单，并定期复核付款清单与银行调节表",
-        "en": "Having the branch general manager receive unopened bank statements directly and periodically review payment listings and bank reconciliations"
+        "zh": "总经理直接向银行取结单并复核付款记录和调节表",
+        "en": "Have the branch manager get statements directly from the bank and review payments and reconciliations"
       },
       {
-        "zh": "将所有单笔付款限额提高至最高水平以减少审批次数",
-        "en": "Raising single-payment authority limits to the maximum level to reduce approval volume"
+        "zh": "每月由会计提交账户汇总余额，总经理将总额与现金预算作比较",
+        "en": "Have accounting report monthly account totals for comparison with cash budgets by the branch manager"
       }
     ],
     "answer": 2,
     "explanationZh": "当小规模实体无法实现完全职责分离时，管理层的独立监督复核（如直接获取原始银行对账单、复核支票/电汇付款清单和银行余额调节表）是最经典、最有效的补偿性控制（Compensating Control）。",
     "whyWrongZh": [
       "错误：签署道德承诺书有助于营造文化，但无法替代对具体交易漏洞的实质性补偿控制。",
-      "错误：取消供应商主数据审批会进一步扩大舞弊机会，属于削弱控制。",
+      "由本人检查自己的更改，不能补偿独立监督的缺失。",
       "正确：独立的高层主管直接接触外部独立来源的银行对账单并复核调节表，能有效弥补基层人员职责合并的缺陷。",
-      "错误：提高付款限额会放大单笔舞弊损失，适得其反。"
+      "总额相符也可隐藏错误收款人和虚假付款，缺少对独立银行资料的复核。"
     ],
     "topicId": "1D4"
   },
@@ -8357,28 +8357,28 @@
     "stemEn": "While reviewing procurement data, an internal auditor notices that a department manager issued seven purchase orders of $9,800 each to the same new vendor within two weeks, while the manager's single-transaction approval limit is $10,000. This most likely indicates circumvention of which control?",
     "options": [
       {
-        "zh": "强制休假政策",
-        "en": "Mandatory vacation policy"
+        "zh": "供应商准入审核",
+        "en": "Vendor onboarding checks"
       },
       {
-        "zh": "数据加密控制",
-        "en": "Data encryption controls"
+        "zh": "发票重复检查",
+        "en": "Duplicate invoice checks"
       },
       {
-        "zh": "实物盘点控制",
-        "en": "Physical inventory counts"
+        "zh": "收货数量核对",
+        "en": "Receipt quantity checks"
       },
       {
-        "zh": "分级授权审批限额（拆分交易）",
-        "en": "Delegated authority levels (via split transactions)"
+        "zh": "分级审批限额",
+        "en": "Tiered approval limits"
       }
     ],
     "answer": 3,
     "explanationZh": "连续发出略低于审批门槛（$10,000）的订单属于典型的“拆分交易（Split Transactions）”红旗指标，目的是规避更高级别的授权审批控制（Authority Levels）。",
     "whyWrongZh": [
-      "错误：强制休假用于发现需要持续掩盖的在岗舞弊，与规避金额门槛无关。",
-      "错误：数据加密用于保护信息机密性，与采购审批限额无关。",
-      "错误：实物盘点用于验证账实相符，不能直接解释订单金额卡在限额之下的现象。",
+      "对象是同一供应商，金额规律更能说明规避单笔限额。",
+      "没有出现发票号码或重复入账资料，线索集中在下单金额。",
+      "订单拆分与发货数量是否吻合无直接联系。",
       "正确：多笔交易紧贴个人审批上限拆分下单，正是绕过分级授权审批控制的典型手法。"
     ],
     "topicId": "1D4"
@@ -8423,29 +8423,29 @@
     "stemEn": "A finance manager has not taken more than five consecutive days of vacation in eight years and insists on personally handling all accounts receivable reconciliations. Which control would best help detect a potential ongoing fraud scheme?",
     "options": [
       {
-        "zh": "提高该经理的绩效奖金比例",
-        "en": "Increasing the manager's performance bonus percentage"
+        "zh": "由主管每月确认所有客户对账已完成",
+        "en": "Have the manager certify that all accounts were reconciled each month"
       },
       {
-        "zh": "实施强制休假制度并安排其他人员临时接管其职责",
-        "en": "Enforcing a mandatory vacation policy with another employee temporarily assuming the duties"
+        "zh": "要求经理连续休假，其间由他人接管对账",
+        "en": "Require consecutive leave with another person taking over"
       },
       {
         "zh": "要求该经理每月口头汇报工作进展",
         "en": "Requiring the manager to give monthly verbal progress reports"
       },
       {
-        "zh": "将应收账款调节频率从每月改为每季度",
-        "en": "Changing accounts receivable reconciliations from monthly to quarterly"
+        "zh": "把对账改为每天由该经理本人执行",
+        "en": "Require the same manager to reconcile the accounts daily"
       }
     ],
     "answer": 1,
     "explanationZh": "持续掩盖型舞弊（如 Lapping）需要舞弊者时刻守在岗位上手动“拆东墙补西墙”。强制休假（Mandatory Vacation）配合由独立人员临时接管工作，会在舞弊者离岗期间打破掩盖链条，使异常暴露。",
     "whyWrongZh": [
-      "错误：提高奖金无助于发现已存在的舞弊，甚至可能增加压力/动机。",
+      "签署声明仍让主管独占整个对账过程。",
       "正确：强制休假加独立代岗是应对“从不休假”红旗和持续掩盖舞弊的标准发现性控制。",
       "错误：由疑似舞弊者本人进行口头汇报缺乏独立性，极易继续隐瞒。",
-      "错误：降低调节频率只会削弱发现性控制，延长舞弊潜伏期。"
+      "提高频率没有引入独立接手者，仍能延续掩盖行为。"
     ],
     "topicId": "1D4"
   },
@@ -8464,8 +8464,8 @@
         "en": "Tone at the top only affects senior executives and has no impact on front-line employee fraud"
       },
       {
-        "zh": "高层管理层的言行一致性、对违规行为的惩处力度及业绩考核导向，直接塑造组织文化和员工对舞弊的合理化程度",
-        "en": "Senior management's consistency between words and actions, enforcement of consequences for violations, and performance incentive design directly shape culture and employees' rationalization of fraud"
+        "zh": "高管的示范、奖惩与业绩导向影响员工是否会将舞弊合理化",
+        "en": "Leaders’ conduct, incentives and enforcement shape how staff rationalize wrongdoing"
       },
       {
         "zh": "高层基调属于发现性控制，用于在舞弊发生后追踪资金流向",
@@ -8501,8 +8501,8 @@
         "en": "Routing reports involving senior management directly to the audit committee chair"
       },
       {
-        "zh": "将所有举报线索首先统一发送给首席财务官（CFO）进行初步筛选后再决定是否上报",
-        "en": "Routing all hotline reports initially to the chief financial officer (CFO) for screening before escalation"
+        "zh": "所有举报先交财务总监筛选，再决定是否上报",
+        "en": "Give the CFO sole discretion to screen all reports before escalation"
       }
     ],
     "answer": 3,
@@ -8522,8 +8522,8 @@
     "stemEn": "In cash management, who should prepare the monthly bank reconciliation to achieve the strongest anti-fraud control?",
     "options": [
       {
-        "zh": "独立于现金收付、支票签发和现金总账/明细账登记的人员",
-        "en": "An individual independent of cash handling, check signing, and cash recordkeeping"
+        "zh": "不经手现金、签发支票或登记现金账目的员工",
+        "en": "A staff member uninvolved in cash handling, check signing or cash accounting"
       },
       {
         "zh": "负责签发支票并保管空白支票的出纳人员",
@@ -8555,62 +8555,62 @@
     "stemEn": "A company identifies a fraud risk of fictitious vendor billing schemes. Which combination of controls best provides both preventive and detective mitigation?",
     "options": [
       {
-        "zh": "要求所有员工每年参加一次网络安全培训，并加强办公室门禁管理",
-        "en": "Annual cybersecurity training for all employees and enhanced office physical access badges"
+        "zh": "要求新供应商开具公司登记文件，由同一名应付账款人员保管和更新档案",
+        "en": "Collect registration documents for new suppliers and have the same payables clerk maintain the records"
       },
       {
-        "zh": "将新增/修改供应商主数据权限与付款审批分离，并定期将供应商银行账号/地址与员工主数据进行自动化交叉比对",
-        "en": "Segregating vendor master file maintenance from payment approval, combined with automated matching of vendor bank accounts/addresses against employee master data"
+        "zh": "分离供应商建档与付款审批，定期比对供应商和员工的收款账户",
+        "en": "Separate vendor setup from payment approval and regularly match vendor accounts to staff accounts"
       },
       {
         "zh": "仅在年末由外部审计师对前十大供应商进行余额函证",
         "en": "Having external auditors confirm year-end balances only for the top ten vendors"
       },
       {
-        "zh": "取消应付账款岗位的电脑密码复杂度要求以减少操作延误",
-        "en": "Removing password complexity requirements for accounts payable staff to reduce processing delays"
+        "zh": "供应商启用前要求两人核验登记资料和银行证明，建档时由经理签字",
+        "en": "Have two staff confirm registration and bank details and request manager sign-off before activation"
       }
     ],
     "answer": 1,
     "explanationZh": "虚构供应商舞弊（Shell Company Scheme）通常通过内部人员私自建立空壳供应商并安排付款实现。分离供应商主数据维护与付款审批属于**预防性控制**；定期利用数据分析比对供应商与员工的银行账号、地址、电话属于精准的**发现性控制**。",
     "whyWrongZh": [
-      "错误：网络安全培训和物理门禁与防范内部人员建立虚构供应商无直接针对性。",
+      "有文件不代表供应商有实质业务，且未安排独立检查可疑关联。",
       "正确：职责分离（预防）+ 供应商与员工信息自动交叉比对（发现）形成完整的反虚构供应商防线。",
       "错误：仅对年末前十大供应商函证覆盖面太窄，虚构供应商通常金额分散且在年底前已付清余额为零。",
-      "错误：降低密码复杂度会增加账号盗用风险，削弱控制。"
+      "两项都偏向事前预防，缺少持续发现已入库虚假供应商的程序。"
     ],
     "topicId": "1D4"
   },
   {
     "id": "1D5-01",
     "difficulty": 1,
-    "stemZh": "根据《全球内部审计准则》，关于内部审计师在舞弊检测与调查方面的胜任能力要求，下列哪项表述最准确？",
-    "stemEn": "Under the Global Internal Audit Standards, which statement best describes the competency expectation for internal auditors regarding fraud?",
+    "stemZh": "一家企业要求内审团队协助处理复杂舞弊调查。团队能识别常见舞弊迹象，但没有专门调查经验。首席审计执行官如何落实胜任能力要求？",
+    "stemEn": "An organization asks internal audit to assist with a complex fraud investigation. The team can recognize warning signs but lacks specialist investigative experience. How should the CAE address competence?",
     "options": [
       {
-        "zh": "内部审计师必须持有注册舞弊审查师（CFE）资格并主导组织内所有舞弊调查",
-        "en": "Internal auditors must hold the CFE credential and lead all fraud investigations in the organization"
+        "zh": "先安排全体审计师取得同一种舞弊调查证书，再接受任何相关工作",
+        "en": "Require the entire audit team to obtain the same fraud examiner certification before accepting any role"
       },
       {
-        "zh": "内部审计师必须具备识别舞弊风险和迹象的充分知识，但不要求具备专职舞弊调查员的专业技能",
-        "en": "Internal auditors must have sufficient knowledge to evaluate fraud risks and identify indicators, but are not expected to have the expertise of a dedicated fraud investigator"
+        "zh": "明确团队能胜任的调查范围，取得所需的专业支持后才执行专门程序",
+        "en": "Define the work the team can perform and obtain missing expertise before taking on specialized procedures"
       },
       {
-        "zh": "内部审计师对舞弊风险不承担任何评估责任，该责任完全属于外部审计师",
-        "en": "Internal auditors have no responsibility to evaluate fraud risks, as this rests solely with external auditors"
+        "zh": "依据识别红旗的经验承接全部调查，将专业问题留到最终报告复核",
+        "en": "Accept the entire investigation based on experience spotting red flags and seek expert review at reporting"
       },
       {
-        "zh": "内部审计师只有在发现舞弊金额超过财务报表重要性水平时才需要具备舞弊识别能力",
-        "en": "Internal auditors only need fraud awareness when suspected amounts exceed financial statement materiality"
+        "zh": "请合规主管签署委托书，以其书面授权替代对团队调查能力的评估",
+        "en": "Obtain written authority from compliance in place of assessing the team’s investigative competence"
       }
     ],
     "answer": 1,
-    "explanationZh": "内部审计师必须具备足够的舞弊知识，在业务规划和执行中评估舞弊风险并识别红旗迹象，但准则明确不要求内部审计师具备以查处和调查舞弊为首要职责的专业人士的同等专长。",
+    "explanationZh": "识别风险与具备专门调查能力是两种要求。按 3.1，内审师只应承接已具备或能取得必要能力的工作，亦要确认调查在授权内。",
     "whyWrongZh": [
-      "错误：准则不强制要求 CFE 资格，也不要求内部审计主导所有舞弊调查。",
-      "正确：精准符合 IIA 对内部审计师舞弊胜任能力的边界定位。",
-      "错误：内部审计师必须在规划和执行业务时考虑重大错误、舞弊与不合规的可能性。",
-      "错误：无论金额是否超过财报重要性，内部审计师都须具备基本的舞弊风险识别知识。"
+      "不是所有任务都要求同一证书，重点在与所承担工作相符的能力。",
+      "识别风险与具备专门调查能力是两种要求。按 3.1，内审师只应承接已具备或能取得必要能力的工作，亦要确认调查在授权内。",
+      "调查程序执行不当或破坏证据可能无法事后补救。",
+      "授权和胜任能力都重要，获得许可不能消除技能缺口。"
     ],
     "topicId": "1D5"
   },
@@ -8625,12 +8625,12 @@
         "en": "Immediately confront the purchasing supervisor to demand an explanation and personal bank statements"
       },
       {
-        "zh": "在最终审计报告草稿中直接指控该主管犯有受贿罪，并抄送全体部门员工",
-        "en": "State in the draft audit report that the supervisor committed bribery and distribute it to all department staff"
+        "zh": "先将举报要点发给该部门全体主管，请他们共同判断这些线索是否可信",
+        "en": "Circulate the details to all purchasing supervisors for a joint assessment of the allegations"
       },
       {
-        "zh": "保密地记录相关事实并向首席审计执行官（CAE）报告，由其评估是否通知适当层级的管理层、法律顾问及专职调查人员",
-        "en": "Confidentially document the facts and notify the chief audit executive (CAE) to evaluate involving appropriate management, legal counsel, and fraud investigators"
+        "zh": "保密记录相关事实，按反舞弊程序及时报告首席审计执行官并协调后续处理",
+        "en": "Document the facts confidentially and promptly alert the CAE in line with the fraud response protocol"
       },
       {
         "zh": "忽略该迹象，因为常规运营审计的范围不包括舞弊问题",
@@ -8641,7 +8641,7 @@
     "explanationZh": "发现舞弊红旗后，内部审计师不应贸然质询嫌疑人（以免销毁证据或引发法律风险），也不得在报告中作法律定罪表述，而应保密保全已有证据并立即上报 CAE，协同高层、法律顾问和专业调查团队按程序处置。",
     "whyWrongZh": [
       "错误：过早与嫌疑人正面摊牌会导致证据被销毁、串供，且审计师无权强制调取员工个人银行流水。",
-      "错误：内部审计师不应作出“犯有受贿罪”等法律定性，且扩散报告极易引发诽谤诉讼并破坏保密原则。",
+      "扩大知情范围可能导致泄密和证据流失，且可能涉及有冲突的人员。",
       "正确：严格遵循保密、向上汇报和跨部门协同的舞弊应对规范。",
       "错误：无论业务初始范围如何，发现重大舞弊迹象绝不能视而不见。"
     ],
@@ -8650,33 +8650,33 @@
   {
     "id": "1D5-03",
     "difficulty": 2,
-    "stemZh": "在开展舞弊调查访谈时，调查团队最应当遵循以下哪种访谈顺序？",
-    "stemEn": "When conducting interviews during a fraud investigation, which sequence should the investigation team follow?",
+    "stemZh": "调查人员已保全关键文件，初步计划访谈，无紧急安全问题或法律要求改变次序。通常哪种安排最利于掌握事实并减少过早透露调查方向？",
+    "stemEn": "Key documents have been secured. No immediate safety or legal issue dictates interview order. Which sequence generally helps establish the facts without revealing the investigation’s focus too early?",
     "options": [
       {
         "zh": "首先访谈主要嫌疑人以尽快获得口供，再访谈其他证人验证",
         "en": "Interview the prime suspect first to obtain a quick confession, then interview witnesses to verify"
       },
       {
-        "zh": "按照员工工号或姓氏字母顺序随机安排访谈",
-        "en": "Schedule interviews in alphabetical or employee-ID order"
+        "zh": "先请部门主管独自收集所有相关人员的陈述，调查人员只复核疑点",
+        "en": "Have the department head gather all accounts before investigators address any gaps"
       },
       {
         "zh": "同时将嫌疑人与所有证人召集到一间会议室进行公开对质",
         "en": "Convene the suspect and all witnesses together in one room for an open confrontation"
       },
       {
-        "zh": "遵循“由外向内”原则，先访谈中立证人和外围知情人，最后在掌握充分证据后再访谈主要嫌疑人",
-        "en": "Follow an outside-in approach, interviewing neutral and peripheral witnesses first and the prime suspect last after gathering solid evidence"
+        "zh": "先听取中立证人陈述，核实资料后再访谈主要嫌疑人",
+        "en": "Interview neutral witnesses first and approach the subject after corroborating the facts"
       }
     ],
     "answer": 3,
-    "explanationZh": "由外向内（Outside-In）访谈策略能让调查团队在不打草惊蛇的前提下积累确凿事实，最后面对主要嫌疑人时既能准确识破谎言，又能有效防止证据销毁。",
+    "explanationZh": "一般可先了解正常流程、核实文件再接触主要对象，减少过早透露调查重点。顺序要因应证据、安全和法律意见调整。",
     "whyWrongZh": [
       "错误：先访谈嫌疑人极易打草惊蛇，让嫌疑人提前销毁记录或威胁证人。",
-      "错误：按字母顺序安排缺乏调查逻辑，可能过早暴露调查意图。",
+      "透过主管转述可能影响证人的独立表达，亦有泄密风险。",
       "错误：集体公开对质会破坏保密性、诱发串供，并可能引发法律和人格侵权纠纷。",
-      "正确：由外向内、最后访谈主要嫌疑人是反舞弊调查的标准实务。"
+      "一般可先了解正常流程、核实文件再接触主要对象，减少过早透露调查重点。顺序要因应证据、安全和法律意见调整。"
     ],
     "topicId": "1D5"
   },
@@ -8687,16 +8687,16 @@
     "stemEn": "What is the primary purpose of maintaining a chain of custody during a fraud investigation?",
     "options": [
       {
-        "zh": "确保证据自收集之日起完整无损、未被篡改，从而在潜在法律或纪律程序中具备可采性",
-        "en": "To prove that evidence has remained intact and unaltered since collection so it is admissible in legal or disciplinary proceedings"
+        "zh": "记录收集和每次移交，以证明证据来源及完整性",
+        "en": "Document handling and transfers to support authenticity and integrity"
       },
       {
-        "zh": "确保所有部门员工都能随时在线查阅调查进展",
-        "en": "To ensure all employees can access investigation files online at any time"
+        "zh": "证明所有调查访谈都已由法律顾问亲自主持",
+        "en": "Establish that counsel personally conducted all interviews"
       },
       {
-        "zh": "缩短内部审计工作底稿的归档期限",
-        "en": "To shorten the retention period for internal audit workpapers"
+        "zh": "保证原始记录所载的交易本来就真实且合规",
+        "en": "Confirm that the source transactions were genuine and authorized"
       },
       {
         "zh": "替代外部法律顾问对证据合法性的审查",
@@ -8704,11 +8704,11 @@
       }
     ],
     "answer": 0,
-    "explanationZh": "证据链记录了每一份关键纸质原件或电子取证镜像的收集人、时间、交接人及保管地点。一旦证据链断裂，辩方可在法庭质疑证据被调包或篡改，导致证据不可采（Inadmissible）。",
+    "explanationZh": "交接记录说明何人何时取得、保管与移交证据，有助证明资料来源和完整性。断链可削弱可信性，是否可采须依适用法律具体判断。",
     "whyWrongZh": [
-      "正确：准确阐述了证据链保全对完整性和法庭可采性的决定作用。",
-      "错误：调查证据必须严格保密并限制访问，绝不能向全体员工公开。",
-      "错误：证据链关乎证据效力，与缩短归档期无关（涉案证据通常需延长保存）。",
+      "交接记录说明何人何时取得、保管与移交证据，有助证明资料来源和完整性。断链可削弱可信性，是否可采须依适用法律具体判断。",
+      "证据保管记录不能说明法律顾问是否主持了会面。",
+      "即使完整保全伪造文件，该文件也不会因此成为真实交易。",
       "错误：证据链是配合法律审查的基础工作，不能替代法律顾问。"
     ],
     "topicId": "1D5"
@@ -8716,8 +8716,8 @@
   {
     "id": "1D5-05",
     "difficulty": 2,
-    "stemZh": "内部审计师怀疑某分公司存在虚拟员工领薪舞弊，决定采用一种抽样方法：在设定可容忍偏差率后，只要样本中发现哪怕 1 例虚拟员工，即刻终止抽样并转入全面调查。该抽样方法称为？",
-    "stemEn": "Suspecting ghost-employee payroll fraud at a branch, an internal auditor selects a sampling method designed to stop and trigger a full investigation if even a single instance of a fictitious employee is found in the sample. This method is called:",
+    "stemZh": "审计师预计幽灵员工极少，希望在其实际比例达到指定水平时，有预设的高概率抽中至少一例。若发现一例就转入深入调查。这是哪种抽样？",
+    "stemEn": "An auditor expects ghost employees to be rare. A sample is designed to have a specified high probability of finding at least one if their prevalence reaches a given rate. A single hit will trigger investigation. Which method fits?",
     "options": [
       {
         "zh": "货币单位抽样（Monetary Unit Sampling）",
@@ -8737,10 +8737,10 @@
       }
     ],
     "answer": 1,
-    "explanationZh": "发现抽样（Discovery Sampling）是属性抽样的特例，假设预期偏差率为 0%，目的是在给定置信水平下确保如果总体存在特定比例的舞弊/关键错误，样本中至少能发现 1 例；一旦发现 1 例即立即停止抽样并展开全面核查。",
+    "explanationZh": "发现抽样是属性抽样的一种，用于低发生率但重要的异常。目标是按设定的把握程度发现至少一例，而非估计平均金额。没有检出并不能证明总体没有异常。",
     "whyWrongZh": [
       "错误：货币单位抽样主要用于测试账户余额高估，按金额大小加权抽取。",
-      "正确：发现抽样专门用于检测舞弊或极其严重、不可容忍的关键合规违规。",
+      "发现抽样是属性抽样的一种，用于低发生率但重要的异常。目标是按设定的把握程度发现至少一例，而非估计平均金额。没有检出并不能证明总体没有异常。",
       "错误：分层变量抽样用于估计总体货币金额，而非“发现一例即停止”的舞弊探测。",
       "错误：均值估计抽样属于经典变量抽样，用于估算总体总额。"
     ],
@@ -8761,8 +8761,8 @@
         "en": "Standardized employee meal allowances fixed at $300 per month"
       },
       {
-        "zh": "涵盖数千笔不同规模供应商的年度应付账款发票金额",
-        "en": "Annual accounts payable invoice amounts spanning thousands of transactions across varying magnitudes"
+        "zh": "大量自然形成、跨多个数量级的发票金额",
+        "en": "Natural invoice amounts spanning several orders of magnitude"
       },
       {
         "zh": "某地区客户的 5 位邮政编码列表",
@@ -8798,8 +8798,8 @@
         "en": "Accusatory hypothetical questions to test whether the interviewee gets nervous"
       },
       {
-        "zh": "中立的开放式问题（Open-Ended Questions），鼓励受访者以自己的语言完整叙述流程与事实",
-        "en": "Neutral open-ended questions that encourage the interviewee to describe processes and facts in their own words"
+        "zh": "中立的开放式问题，让对方用自己的话叙述经过",
+        "en": "Neutral open questions that let the interviewee describe events freely"
       }
     ],
     "answer": 3,
@@ -8819,8 +8819,8 @@
     "stemEn": "A large enterprise has an independent Corporate Investigations department solely responsible for conducting fraud investigations. How should the internal audit function best coordinate with this department?",
     "options": [
       {
-        "zh": "定期复核调查部的舞弊风险评估、既往调查趋势与举报热线统计，以识别系统性控制弱点并更新内部审计计划",
-        "en": "Periodically review the department's fraud risk assessments, prior investigation trends, and hotline complaint data to identify systemic control weaknesses and inform the audit plan"
+        "zh": "在获准范围内分析案件趋势和热线记录，以更新风险评估和审计计划",
+        "en": "Review authorized investigation trends and hotline data to update risk assessments and audit plans"
       },
       {
         "zh": "完全避免与调查部接触，以防止损害内部审计的独立性",
@@ -8852,37 +8852,37 @@
     "stemEn": "After a major inventory theft investigation concludes and the perpetrator is terminated, what is the internal auditor's most valuable post-investigation contribution?",
     "options": [
       {
-        "zh": "代表公司向媒体发布新闻稿详细披露涉案员工姓名",
-        "en": "Issuing a press release to the media disclosing the perpetrator's full name"
+        "zh": "把解雇和追偿记录作为处理完成的证明并关闭全部控制事项",
+        "en": "Use termination and recovery records to close all control issues"
       },
       {
-        "zh": "分析舞弊得逞的控制缺陷与根本原因，评估类似控制弱点是否在其他分支机构存在，并推动管理层落实控制改进",
-        "en": "Analyzing the control breakdowns and root causes that enabled the fraud, assessing whether similar vulnerabilities exist elsewhere, and driving remediation"
+        "zh": "查找控制根因和跨分支风险，跟进管理层的改善行动",
+        "en": "Examine root causes, check other branches and follow up on remedial action"
       },
       {
         "zh": "直接接管仓库日常发料审批工作以确保不再发生失窃",
         "en": "Taking over daily warehouse dispatch approvals to ensure theft does not recur"
       },
       {
-        "zh": "销毁所有调查工作底稿以保护公司声誉",
-        "en": "Destroying all investigation workpapers to protect corporate reputation"
+        "zh": "要求各分支主管签署未发现同类案件的声明后便结束跟进",
+        "en": "Close follow-up once branch managers attest to no similar cases"
       }
     ],
     "answer": 1,
     "explanationZh": "解雇舞弊者只是治标；内部审计的核心价值在于追溯控制失效的根本原因（Root Cause），横向排查组织内其他地点是否存在同类漏洞，并建议改进内部控制以防再犯。",
     "whyWrongZh": [
-      "错误：公关发布属于管理层/公关与法务职责，披露员工姓名还可能引发隐私和诽谤诉讼。",
+      "纪律处分解决个人责任，未必消除促成失窃的控制缺口。",
       "正确：针对根本原因与横向扩散风险提出控制改进，最体现内部审计的洞察与防微杜渐价值。",
       "错误：接管仓库日常审批属于第一道线管理职责，会严重损害内部审计独立性。",
-      "错误：销毁底稿违反文档留存政策及法律证据保全义务。"
+      "没有报告同类案件未必代表没有同类弱点。"
     ],
     "topicId": "1D5"
   },
   {
     "id": "1D5-10",
     "difficulty": 2,
-    "stemZh": "在电子取证（Digital Forensics）过程中，调查人员怀疑某涉案员工电脑中存有伪造合同的电子证据。为保证证据完整性，应当首先采取哪项措施？",
-    "stemEn": "During a digital forensics examination, investigators suspect forged contracts reside on a suspect's laptop. To preserve evidentiary integrity, what should be done FIRST?",
+    "stemZh": "调查人员获授权取证，涉嫌存有伪造合同的电脑已按程序关机封存并记录交接。为了保持原始磁盘证据的完整性，分析前应如何处理？",
+    "stemEn": "Investigators have authority to examine a computer for falsified contracts. It was powered down, secured and logged under the evidence protocol. How should the drive be handled before analysis?",
     "options": [
       {
         "zh": "直接用该电脑打开可疑 Word 文件并另存一份到 U 盘",
@@ -8893,12 +8893,12 @@
         "en": "Ask the employee to back up their work files before turning the laptop in to IT"
       },
       {
-        "zh": "通过专业取证工具制作硬盘的只读比特级镜像（Forensic Image）并生成哈希校验值，仅在副本上开展分析",
-        "en": "Create a bit-stream read-only forensic image of the drive with cryptographic hashes and conduct all analysis on the copy"
+        "zh": "以写保护方式制作磁盘取证镜像并校验完整性，再分析工作副本",
+        "en": "Use a write blocker to make a forensic disk image, verify integrity and analyze a working copy"
       },
       {
-        "zh": "让常规桌面运维人员重装操作系统并恢复上周备份",
-        "en": "Have help-desk staff reinstall the operating system and restore last week's backup"
+        "zh": "先用常规备份恢复工具导出最新用户目录作为原始证据",
+        "en": "Treat the latest user folder restored by routine backup tools as the original evidence"
       }
     ],
     "answer": 2,
@@ -8907,7 +8907,7 @@
       "错误：直接开机打开文件会更改文件元数据和最后访问时间，破坏证据完整性。",
       "错误：通知嫌疑人自行备份等于给了其删除或加密销毁证据的机会。",
       "正确：只读比特级镜像 + 哈希校验是确保电子证据满足证据链与法庭可采性的标准做法。",
-      "错误：重装系统会彻底覆盖并毁灭关键未分配空间和已删除文件的残留痕迹。"
+      "常规备份可能不完整，也未必反映扣存时的磁盘状态。"
     ],
     "topicId": "1D5"
   },
