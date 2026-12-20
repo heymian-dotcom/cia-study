@@ -434,9 +434,12 @@ window.CIA_DECISIONS = {
   ],
   "3C3": [
     ["指标诱因及偏差","01 08 A2 B4 LC01 LT06","12.2","只奖励每人完成的项目数，可能鼓励选择短小项目。加入重大风险覆盖和复核质量，能发现这种偏差。","Rewarding engagement counts alone may favor short assignments. Add significant-risk coverage and review quality to expose that bias."],
-    ["效率与绩效计算","02 07 A3 B2 B3 C2 C4 LA04 LB02 LC02 LT01 LT04 LT05","12.2","本期按时完成 18 项，原定到期 20 项，按原定口径为 90%。若将两项延误从分母删去，会隐去进度问题。","Eighteen of 20 engagements due were timely, giving 90% on the original basis. Removing two late engagements from the denominator hides the delay."],
-    ["成效、质量及能力衡量","05 06 10 T1 A1 A4 A5 B1 C1 C3 Sa1 Sa2 Sc1 Sc2 LA01 LA02 LA03 LB03 LC03 LT02 Pc1 Pc2 Pc3","12.2","培训人次增加表示投入增加。若要验证能力提升，可比较相似项目的复核缺陷，并控制项目复杂度差异。","Higher training attendance measures input. Compare review defects on similar engagements, accounting for complexity, to assess improvement in capability."],
-    ["对照目标及报告改善","03 04 09 B5 LB01 LB04 LC04 LT03 Pa1","8.3 12.2","绩效目标由 CAE 制定并考虑董事会与高管意见，董事会至少每年批准。若指标长期偏低，还须拟定改进措施。","The CAE develops objectives with board and senior management input. The board approves them at least annually. Repeated shortfalls call for improvement actions."]
+    ["效率与绩效计算","02 07 A3 B2 B3 C2 LC02 LT01","12.2","本期按时完成 18 项，原定到期 20 项，按原定口径为 90%。若将两项延误从分母删去，会隐去进度问题。","Eighteen of 20 engagements due were timely, giving 90% on the original basis. Removing two late engagements from the denominator hides the delay."],
+    ["成效、质量与人员能力","06 10 T1 A1 LA01 LA02 LB03 LC03","12.2","培训人次增加表示投入增加。若要评价能力提升，可安排人员独立完成同类分析任务，按相同标准复核选数、验证和解释。","Attendance measures training activity. For evidence of capability, compare independently performed assignments against common criteria for data selection, verification and interpretation."],
+    ["对照目标及报告改善","03 04 09 B5 LB01 LB04 LC04 LT03 Pa1","8.3 12.2","绩效目标由 CAE 制定并考虑董事会与高管意见，董事会至少每年批准。若指标长期偏低，还须拟定改进措施。","The CAE develops objectives with board and senior management input. The board approves them at least annually. Repeated shortfalls call for improvement actions."],
+    ["定性反馈与量化结果的互证","05 A5 B1 C3 Sc1 Sc2 LA03 Pc1 Pc2 Pc3","12.2","八成报告如期发出，董事却说错过决策时间。访谈找出哪些决定未赶上，再核实当时的会议和送达日期，补充原有指标。","Four in five reports met their due dates but directors say advice came late. Ask which decisions were affected, then verify meeting and delivery dates to complement the rate."],
+    ["分母、可比性与统计口径","C1 C4 LA04 LB02 LT04 LT05","12.2","原计划有20项，获准取消两项。若完成15项，原计划完成率75%，修订计划完成率约83.3%。向董事会说明所用分母及变动原因。","Of 20 planned reviews, two were formally canceled and 15 completed. Completion is 75% of the original plan or 83.3% of the revised plan. Explain the denominator and why it changed."],
+    ["交付时间与实际决策需要","A4 Sa1 Sa2 LT02","12.2 11.2","报告符合三十天目标，但投资委员会第十五天已作不可逆决定。可另量度关键风险在决定前已获通报的比例，同时保留质量复核。","A report meets a 30-day target but the investment committee made its decision on day 15. Track the proportion of key risks communicated before decisions and retain quality checks."]
   ],
   "3D1": [
     ["沟通特质与质量把关","01 10 11 LC01","11.2","报告数据准确，若迟至续约后才传达重大违约情况，仍欠及时性。复核应同时考虑内容和决策时点。","Accurate breach information delivered only after a renewal decision may still be untimely. Review both content and the decision deadline."],
