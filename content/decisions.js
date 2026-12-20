@@ -122,9 +122,10 @@ window.CIA_DECISIONS = {
     ["质询、盲从与备选方案","06 A4 Sc1 LA04 LC03 Pc2","9.1 GOV_CODES","主席先表明偏好，会议随后一致通过。保留每人会前独立意见并讨论分歧，能让决策者看见原先被忽略的风险。","A chair states a preference and the committee votes unanimously. Collect independent views before the meeting and discuss differences to surface overlooked risks."]
   ],
   "1C3": [
-    ["合规义务与政策实践","01 06 07 08 09 T1 A2 A3 A4 B1 B4 C1 C3 C4 LA02 LA03 LA04 LB04 LC01 LT01 LT02","1.2 1.3","礼品符合当地法律，但超出公司政策。仍有内部合规问题，报告时要说清违反的是哪项要求。","A gift may be lawful locally yet exceed company policy. Identify the internal compliance breach and its specific criterion."],
+    ["合规义务与政策实践","01 06 08 09 T1 A2 A4 B1 B4 C1 C4 LA02 LB04 LC01 LT02","1.2 1.3","礼品符合当地法律，但超出公司政策。仍有内部合规问题，报告时要说清违反的是哪项要求。","A gift may be lawful locally yet exceed company policy. Identify the internal compliance breach and its specific criterion."],
     ["举报与调查","02 05 B2 C2 LA01 LB01 LB02 LC02 LT03","1.2 5.2","匿名线索欠细节，先按程序评估可信度并保护资料。涉及高层时，另核对独立上报渠道。","For a vague anonymous allegation, assess credibility under established procedures and protect the information. Check independent escalation channels when executives are implicated."],
-    ["合规管理与独立评价","03 04 10 A1 B3 LB03 LC03 LC04","THREE_LINES 7.1","合规团队可以拟订监测程序。若要求内审日常执行该程序，又独立评价其成效，便有角色冲突。","Compliance can design a monitoring process. Asking internal audit to operate it daily and then independently assess its effectiveness creates a role conflict."]
+    ["合规管理与独立评价","03 04 10 A1 B3 LA03 LB03 LC03","THREE_LINES 7.1","合规团队可以拟订监测程序。若要求内审日常执行该程序，又独立评价其成效，便有角色冲突。","Compliance can design a monitoring process. Asking internal audit to operate it daily and then independently assess its effectiveness creates a role conflict."],
+    ["操守制度在实际决策中的运用","07 A3 C3 LA04 LC04 LT01","1.2 9.1","比较两个地区对礼物的处理，应先配对情境相似的申请。职位、金额和送礼人关系相同却决定不同，再查例外依据及审批。","To compare decisions about gifts across regions, match cases by role, value and relationship to the giver. Investigate the basis and approval for different treatment."]
   ],
   "1C4": [
     ["固有与剩余暴露","01 04 09 T1 A2 C2 LA01 LA04 LB05 LC01 LT02 LT03","GLOSSARY","假设现行控制完全不存在，估计的是固有风险。扣除实际有效措施后的暴露才是剩余风险，拟议措施要另列。","Estimate inherent risk without existing controls. Assess residual exposure after measures actually in effect, keeping proposed measures separate."],
