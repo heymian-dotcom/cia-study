@@ -299,3 +299,19 @@ test('Part 1 · distinguish peer rates from the entity’s own order mix in both
   }
   assert.equal(q.options[q.answer].en,String(values[0]));
 });
+
+test('Part 2 · one shared loss, two files, and adequate existing evaluation criteria',()=>{
+  const q=items['2B8-A4'];
+  for(const s of [q.stemZh,q.stemEn]) assert.deepEqual(s.replaceAll(',','').match(/[0-9]+/g).map(Number),[60000,45000,15000]);
+  for (const lang of ['zh','en']) {
+    const values=Array.from({length:4},(_,i)=>parseInt(q.options[(q.answer+i)%4][lang].replaceAll(',',''),10));
+    const a=60000, b=45000, overlap=15000;
+    assert.deepEqual(values,[a+b-overlap,a+b,a+b-2*overlap,Math.max(a,b)]);
+  }
+  const benchmark=items['2A2-C3'];
+  for(const s of [benchmark.stemZh,benchmark.stemEn]){
+    const [limit,actual,peer]=s.match(/[0-9.]+%/g).map(parseFloat);
+    assert.ok(actual<=limit && actual>peer && actual>(limit+peer)/2);
+  }
+  matches(benchmark.id,/已达到既定目标/,/target met/i);
+});
