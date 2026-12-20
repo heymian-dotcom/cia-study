@@ -101,9 +101,11 @@ window.CIA_DECISIONS = {
     ["事后发现问题如何评价职业审慎","01 06 A3 C4 LA04","4.2 4.3","事后查出雇员和客户串通，应检查当时识别的风险、发出的警示和采取的程序。结果本身不足以判断当时有否尽责。","When collusion between staff and customers emerges later, review the risks, warning signs and procedures at the time. The outcome alone does not establish whether due care was exercised."]
   ],
   "1B6": [
-    ["授权披露及访问控制","02 03 05 06 07 T1 A4 B2 B3 B4 C1 Sb1 LA02 LA03 LC01 LT01 Pd1 Pd2","5.2","获准查阅整个系统，不表示可把含个人资料的截图传给外部顾问。先核实用途、授权和安全渠道。","System access does not grant permission to send screenshots containing personal data to an adviser. Check purpose, authorization and secure transmission."],
-    ["信息用途与私利","01 10 A1 A3 B1 C2 Sb2 LA01 LB02 LC02 LT02 LT03 LT04 LT05 LT06","5.1","即使从未向他人透露未公布的收购消息，利用它交易牟利仍属不当使用资料。","Trading for personal gain on an unannounced acquisition misuses information even if the auditor never tells anyone else."],
-    ["底稿、保留与保全","04 08 09 A2 C3 LB01 LB03 LC03 LT07 Pb1","5.2 14.6","底稿达到例行销毁期限，但收到有效诉讼保全通知。先暂停相关销毁，并按法律及组织要求保护记录。","Working papers reach their routine disposal date during a valid litigation hold. Suspend disposal of affected records and protect them under the applicable rules."]
+    ["资料调取及授权披露","02 03 07 A4 B4 C1 LA02 Pb1","5.2","收到监管调取函，先确认适用权限、资料范围和期限。对工作簿另制副本时要核对隐藏内容，并记录实际交付版本。","For a regulatory demand, verify the authority, scope and deadline. If a separate copy is prepared, check hidden material and log the version actually released."],
+    ["信息用途与私利","01 A1 B1 Sb2 LA01 LB02 LC02 LT03 LT04 LT05 LT06","5.1","即使从未向他人透露未公布的收购消息，利用它交易牟利仍属不当使用资料。","Trading for personal gain on an unannounced acquisition misuses information even if the auditor never tells anyone else."],
+    ["底稿、保留与保全","04 08 09 A2 C3 LB01 LB03 LC03 LT07","5.2 14.6","底稿达到例行销毁期限，但收到有效诉讼保全通知。先暂停相关销毁，并按法律及组织要求保护记录。","Working papers reach their routine disposal date during a valid litigation hold. Suspend disposal of affected records and protect them under the applicable rules."],
+    ["去识别与保留必要资料","10 T1 A3 C2 LA03 LT02 Pd1 Pd2","5.2 5.1","某区只有一位兼职员工。即使报表只有部门和工时，没有姓名，也可能识别个人。合并组别后须检查能否从合计倒推。","One branch has a single part-time worker. A table of department and hours can identify that person even without names. Combine groups and check whether totals reveal the missing values."],
+    ["限制访问与防止意外泄露","05 06 B2 B3 Sb1 LC01 LT01","5.2","发现分享链接仍向离任顾问开放，应及时撤销不再需要的权限，并按适用的事故程序检查使用情况及处理后果。","An old share link still lets a former consultant open sensitive files. Revoke unnecessary access promptly and follow applicable incident procedures to assess and address any exposure."]
   ],
   "1C1": [
     ["董事会监督与问责","01 07 08 T1 A1 A3 A4 B1 B2 B3 C1 C2 C4 LA02 LA03 LA04 LB01 LB02 LB03 LC01 LT01","GOV_CODES 9.1","董事会要求解释为何接受集中采购风险，属于监督。若亲自决定每日向哪家供应商下单，就介入了日常管理。","Asking why a sourcing concentration risk was accepted is oversight. Choosing each day's supplier moves into operational management."],
