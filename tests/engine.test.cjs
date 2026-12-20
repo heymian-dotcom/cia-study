@@ -597,3 +597,24 @@ test('A confident answer can close two gaps without double counting',()=>{
   assert.equal(result([45,28,7],1).gap,0);
   assert.equal(Exam.targets(p,{mode:'quick'}),null);
 });
+
+test('Reviewed keys answer the question in both languages, including after option edits',()=>{
+  // Assert what makes these the best answers, independently of their option indices.
+  for (const [id,zh,en,why] of [
+    ['2A1-A1',/目标.*相关性/,/request.*approved objectives/i,/风险.*批准/],
+    ['2A2-C5',/精度不足/,/precision/i,/时间戳/],
+    ['3A1-A1',/方法要求.*复核/,/methodology.*review/i,/监督.*质量/],
+    ['3C3-C3',/核实.*决策改变/,/corroborated.*decisions changed/i,/实际风险判断/]
+  ]){
+    const q=map[id];
+    for(const order of orders){
+      const choices=order.map(i=>q.options[i]);
+      assert.equal(choices.filter(o=>zh.test(o.zh)).length,1,id);
+      assert.equal(choices.filter(o=>en.test(o.en)).length,1,id);
+      const displayKey=order.indexOf(q.answer);
+      assert.match(choices[displayKey].zh,zh,id);
+      assert.match(choices[displayKey].en,en,id);
+      assert.match(q.whyWrongZh[order[displayKey]],why,id);
+    }
+  }
+});
