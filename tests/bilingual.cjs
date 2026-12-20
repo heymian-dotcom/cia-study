@@ -8,6 +8,36 @@ withSite(async(browser,site)=>{
   const click=sel=>page.locator(sel).click();
   await page.goto((process.env.CIA_URL||site.base)+'#/practice?mode=setup');
   await page.waitForSelector('#daily-seven');
+  // Exercise the same HTML rendering used for review, including every paper,
+  // without putting a question into the learner's session or changing progress.
+  const checked=await page.evaluate(()=>{
+    const root=document.createElement('div'), source=document.createElement('span');
+    const questions=CIA.QUESTIONS.filter(q=>q.whyWrongEn);
+    const text=value=>{source.innerHTML=CIA.inlineMd(value);return source.textContent;};
+    const before=JSON.stringify(CIA.state);
+    for(const lang of ['zh','en','bilingual']){
+      const context={state:{settings:{lang}},inlineMd:CIA.inlineMd,LETTERS:CIA.LETTERS};
+      for(const [i,q] of questions.entries()){
+        const order=[2,0,3,1].map(k=>(k+i)%4);
+        const shown=Exam.display(q,order),chosen=i%5-1;
+        root.innerHTML=Objectives.explain(context,shown,chosen);
+        const rows=root.querySelectorAll('[data-why]');
+        if(rows.length!==4 || new Set([...rows].map(li=>li.dataset.why)).size!==4)throw Error(q.id);
+        for(const li of rows){
+          const j=Number(li.dataset.why),k=order[j],why=li.querySelector('[lang=en]');
+          if(li.classList.contains('is-ans')!==(k===q.answer))throw Error('key '+q.id);
+          if(li.classList.contains('picked')!==(j===chosen&&k!==q.answer))throw Error('pick '+q.id);
+          if(lang==='zh'?!!why:(!why||why.textContent!==text(q.whyWrongEn[k])))throw Error('en '+q.id);
+          li.querySelector('b').remove();why?.remove();
+          if(li.textContent.trim()!==(lang==='en'?'':text(q.whyWrongZh[k]).trim()))throw Error('zh '+q.id);
+        }
+      }
+    }
+    if(JSON.stringify(CIA.state)!==before)throw Error('render mutated progress');
+    return questions.length;
+  });
+  assert.ok(checked>=785);
+  console.log('OK rendered all four rationales per question in three language modes for '+checked+' questions');
   await page.evaluate(()=>CIA.startPractice(['1B3-LT02','1B5-Sb2','2B2-Sc1'],'双语解析'));
   for(let i=0;i<3;i++){
     assert.equal(await page.locator('[data-why],.reason-en').count(),0);
