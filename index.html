@@ -710,7 +710,7 @@ window.addEventListener('error',function(event){
 <script src="./content/standards.js?v=1f3ae2259eae83aa" integrity="sha256-HzriJZ6ug6pMkrajdSiKblqxesDmS8vNljTSnU/VZkc="></script>
 <script src="./content/skills.js?v=cfaab512381efebe" integrity="sha256-z6q1Ejge/r79VdM137Id6TIt5hK6zbhA4+pIGdPgmRk="></script>
 <script src="./vendor/opencc.js?v=95b04abf136d9c28" integrity="sha256-lbBKvxNtnCgmN3O7fTV+rIC3lU0QHv0jxNCcc309N54="></script>
-<script src="./language.js?v=48cf7fcaf766ef54" integrity="sha256-SM9/yvdm71RNe/qMn9zt4KcdiwY06x/4PykGtmMPhQg="></script>
+<script src="./language.js?v=8d433adb8021767f" integrity="sha256-jUM624Ahdn9281fYbVe7qUWjcphRL4nXqmDkl+cGRzY="></script>
 <script src="./terms.js?v=305e6375cc95d6f5" integrity="sha256-MF5jdcyV1vVS2FwQtSG+aJJnelY3irM5osMKZoa3c/k="></script>
 <script src="./exam.js?v=038cfd8a8195926c" integrity="sha256-A4z9ioGVkmzLcfKJraFbo/vRfpjllcxo/xzSPWB1wfY="></script>
 <script src="./objectives.js?v=86ba35b0fbae29cf" integrity="sha256-hro1sPuuKc9Z+tzpeR1EBJ78cRGt+sMkFrYNkbY6Lh4="></script>
@@ -725,7 +725,7 @@ window.addEventListener('error',function(event){
 <script src="./guide.js?v=e6682b9015f22165" integrity="sha256-5mgrkBXyIWX767mP+ZLLxic8bGvS671CUYfYaypLdik="></script>
 <script src="./coach.js?v=361e9cc5a01c6aaf" integrity="sha256-Nh6cxaAcaq/hVnnlMgqdhOmBmXVGkdNPl3565Rno5pw="></script>
 <script src="./calculator.js?v=a7e24fddbb88c9a5" integrity="sha256-p+JP3buIyaVioFeZgKiO6TampzytV9MsXEpLyw2vDnA="></script>
-<script src="./training.js?v=474d08cb8ca87dde" integrity="sha256-R00Iy4yofd6a8Aha/N58VB+YPZq7vxRVdfSqw5lOXzc="></script>
+<script src="./training.js?v=18249fa0c40387f0" integrity="sha256-GCSfoMQDh/BPxEz5XwT2uqxXyxGVoVtqajnjrTlHHRI="></script>
 <script>
 window.__CIA_BOOT__ = function () {
 /* ============================================================================
@@ -3175,7 +3175,7 @@ window.installTraining(window.CIA);
               <a class="btn sm ghost" style="margin-left:auto" href="#/learn/${q.topicId}">回顾精讲</a>
             </div>
 
-            ${lang !== 'en' ? `<div class="qstem">${C.inlineMd(q.stemZh)}</div>` : ''}
+            ${lang !== 'en' ? `<div class="qstem" data-question-text>${C.inlineMd(q.stemZh)}</div>` : ''}
             ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
 
             ${PracticeCalculator.markup()}
@@ -3192,7 +3192,7 @@ window.installTraining(window.CIA);
                   <button class="${cls}" data-ropt="${idx}" ${answered ? 'disabled' : ''}>
                     <span class="L">${C.LETTERS[idx]}</span>
                     <span class="ot">
-                      ${lang !== 'en' ? `<span>${C.inlineMd(opt.zh)}</span>` : ''}
+                      ${lang !== 'en' ? `<span data-question-text>${C.inlineMd(opt.zh)}</span>` : ''}
                       ${lang !== 'zh' ? `<span class="${lang === 'en' ? '' : 'en'}">${C.inlineMd(opt.en)}</span>` : ''}
                     </span>
                   </button>
@@ -3319,7 +3319,7 @@ window.installTraining(window.CIA);
                 <summary>
                   <span class="tag p${q.part}">${q.topicId}</span>
                   <span class="s">
-                    <b>${C.inlineMd(q.stemZh)}</b>
+                    <b data-question-text>${C.inlineMd(q.stemZh)}</b>
                     <div class="en" style="margin-top:2px">${C.inlineMd(q.stemEn)}</div>
                   </span>
                   <span class="row" style="flex:none">
@@ -3330,7 +3330,7 @@ window.installTraining(window.CIA);
                   <p class="muted">${last?.lastAns === -1 ? '上次未答' : last?.lastCorrect && last.uncertain ? '上次答对但没把握' : last?.lastAns>=0 ? (last.lastCorrect?'上次答对':'上次答错') : '收藏题'} · 下方字母按本页顺序显示</p>
                   ${q.options.map((o, idx) => `
                     <div class="o ${idx===q.answer?'right':last?.lastAns===idx?'picked':''}">
-                      <b>${C.LETTERS[idx]}. ${C.inlineMd(o.zh)} ${idx===q.answer?'（正解）':''}${last?.lastAns===idx?'（上次选择）':''}</b>
+                      <b data-question-text>${C.LETTERS[idx]}. ${C.inlineMd(o.zh)} ${idx===q.answer?'（正解）':''}${last?.lastAns===idx?'（上次选择）':''}</b>
                       <span class="en">${C.inlineMd(o.en)}</span>
                       <div class="why">${C.inlineMd(q.whyWrongZh[idx])}</div>
                     </div>

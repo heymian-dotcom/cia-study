@@ -320,7 +320,7 @@ async function recovery(browser,base){
 }
 withSite(async(browser,site)=>{
   const base=app||site.base;
-  for(const task of [layouts,checklist,glossary,topical,practice,timed,recovery,sprint,agenda]) {
+  for(const task of [layouts,wording,checklist,glossary,topical,practice,timed,recovery,sprint,agenda]) {
     if(!process.env.SUITE || process.env.SUITE===task.name) await task(browser,base);
     assert.deepEqual(errors,[]);
   }
@@ -618,4 +618,35 @@ async function agenda(browser,base){
   assert.ok(await p.evaluate(id=>!CIA.state.qStats[id]?.attempts && !CIA.Q_MAP[id].form,id));
   await ctx.close();
   console.log('OK 10-item review batch, daily target, shortcuts, unfinished work and lesson assignment');
+}
+
+async function wording(browser,base) {
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width:320,height:680},locale:'zh-HK'});
+  const p=await pageIn(ctx,base,'practice?part=1&mode=coverage&item=1A1a');
+  const id=await p.locator('.qmeta .mono').innerText();
+  const english=await p.locator('.opt .ot .en').allTextContents();
+  const expected=await p.evaluate(id=>{
+    const q=CIA.Q_MAP[id];
+    return Object.fromEntries(['cn','hk','outline'].map(k=>[k,StudyLanguage.text(q.stemZh,k).replaceAll('*','')]));
+  },id);
+  for(const key of ['outline','cn','hk','outline']){
+    await p.locator('#mob-lang').click();
+    const button=p.locator('[data-script="'+key+'"]');
+    await button.click();
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    await p.locator('#lang-close').click();
+    assert.equal(await p.locator('.qstem').textContent(),expected[key]);
+    assert.deepEqual(await p.locator('.opt .ot .en').allTextContents(),english);
+    assert.equal(await p.locator('.opt').count(),4);
+    assert.equal(await p.locator('.why-list,.skill-note').count(),0);
+    assert.equal(await p.evaluate(()=>localStorage.getItem('cia_script')),key);
+    await fit(p,'locale '+key);
+  }
+  await option(p,id);
+  assert.ok((await state(p)).qStats[id].firstCorrect);
+  await p.reload();
+  assert.equal(await p.evaluate(()=>StudyLanguage.script),'outline');
+  assert.equal((await state(p)).qStats[id].attempts,1);
+  await ctx.close();
+  console.log('OK switching HK, syllabus Traditional and Simplified, option order, progress and persistence');
 }

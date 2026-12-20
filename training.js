@@ -220,11 +220,11 @@ window.installTraining = function(C) {
                   <details class="wq" open>
                     <summary>
                       <span class="tag p${q.part}">${q.topicId}</span>
-                      <span class="s"><b>${C.inlineMd(C.state.settings.lang==='en'?q.stemEn:q.stemZh)}</b></span>
+                      <span class="s"><b data-question-text>${C.inlineMd(C.state.settings.lang==='en'?q.stemEn:q.stemZh)}</b></span>
                       <span class="badge ${correct?'amber':'bad'}">${correct?'猜对':'选 '+C.LETTERS[chosen]} / 答 ${C.LETTERS[q.answer]}</span>
                     </summary>
                     <div class="body">
-                      <div class="o right">${C.LETTERS[q.answer]}. ${C.inlineMd(q.options[q.answer].zh)}<span class="en">${C.inlineMd(q.options[q.answer].en)}</span></div>
+                      <div class="o right" data-question-text>${C.LETTERS[q.answer]}. ${C.inlineMd(q.options[q.answer].zh)}<span class="en">${C.inlineMd(q.options[q.answer].en)}</span></div>
                       <p style="margin:8px 0 0">${C.inlineMd(q.explanationZh)}</p>
                       ${correct?'':`<p><b>${C.LETTERS[chosen]}.</b> ${C.inlineMd(q.whyWrongZh[chosen])}</p>`}
                       ${Objectives.feedback(C,q)}
@@ -287,7 +287,7 @@ window.installTraining = function(C) {
             </span>
           </div>
 
-          ${lang !== 'en' ? `<div class="qstem">${C.inlineMd(q.stemZh)}</div>` : ''}
+          ${lang !== 'en' ? `<div class="qstem" data-question-text>${C.inlineMd(q.stemZh)}</div>` : ''}
           ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
 
           ${PracticeCalculator.markup()}
@@ -305,7 +305,7 @@ window.installTraining = function(C) {
                 <button class="${cls}" data-opt="${idx}" ${answered ? 'disabled' : ''}>
                   <span class="L">${C.LETTERS[idx]}</span>
                   <span class="ot">
-                    ${lang !== 'en' ? `<span>${C.inlineMd(opt.zh)}</span>` : ''}
+                    ${lang !== 'en' ? `<span data-question-text>${C.inlineMd(opt.zh)}</span>` : ''}
                     ${lang !== 'zh' ? `<span class="${lang === 'en' ? '' : 'en'}">${C.inlineMd(opt.en)}</span>` : ''}
                   </span>
                 </button>
@@ -630,13 +630,13 @@ window.installTraining = function(C) {
             <button class="chip ${s.flags[i]?'on':''}" aria-pressed="${!!s.flags[i]}" id="m-flag">${s.flags[i]?'已标记':'标记复核'}</button>
           </div>
         </div>
-        ${lang !== 'en' ? `<div class="qstem">${C.inlineMd(q.stemZh)}</div>` : ''}
+        ${lang !== 'en' ? `<div class="qstem" data-question-text>${C.inlineMd(q.stemZh)}</div>` : ''}
         ${lang !== 'zh' ? `<div class="${lang === 'en' ? 'qstem' : 'qstem-alt'}">${C.inlineMd(q.stemEn)}</div>` : ''}
         ${PracticeCalculator.markup()}
         <div class="opts">${q.options.map((opt,idx) => `
           <button class="opt ${s.answers[i] === order[idx] ? 'sel' : ''}" data-mopt="${idx}" aria-pressed="${s.answers[i] === order[idx]}">
             <span class="L">${C.LETTERS[idx]}</span>
-            <span class="ot">${lang !== 'en' ? `<span>${C.inlineMd(opt.zh)}</span>` : ''}
+            <span class="ot">${lang !== 'en' ? `<span data-question-text>${C.inlineMd(opt.zh)}</span>` : ''}
             ${lang !== 'zh' ? `<span class="${lang === 'en' ? '' : 'en'}">${C.inlineMd(opt.en)}</span>` : ''}</span>
           </button>`).join('')}
         </div>
@@ -851,13 +851,13 @@ window.installTraining = function(C) {
         ${visible.map(({q,chosen,i,correct,sec,doubt,flag},pos) => `
           <details class="wq" data-report-q="${q.id}" ${(s.returnTo ? s.returnTo===q.id : !pos)?'open':''}>
             <summary><span class="s"><small>#${i+1} · ${q.topicId} · ${sec} 秒 ${flag?' · 标记':''}</small>
-              <b>${C.inlineMd(C.state.settings.lang === 'en'?q.stemEn:q.stemZh)}</b></span>
+              <b data-question-text>${C.inlineMd(C.state.settings.lang === 'en'?q.stemEn:q.stemZh)}</b></span>
               <span class="badge ${!correct?'bad':doubt?'amber':'ok'}">${chosen<0?'未答':correct?(doubt?'猜对':'答对'):`选 ${C.LETTERS[chosen]}`} · 答案 ${C.LETTERS[q.answer]}</span>
             </summary>
             <div class="body">
-              <p class="muted">${C.inlineMd(C.state.settings.lang === 'en'?q.stemZh:q.stemEn)}</p>
+              <p class="muted" data-question-text>${C.inlineMd(C.state.settings.lang === 'en'?q.stemZh:q.stemEn)}</p>
               ${q.options.map((o,j)=>`<div class="o ${j===q.answer?'right':j===chosen?'picked':''}">
-                <b>${C.LETTERS[j]}. ${C.inlineMd(o.zh)} ${j===chosen?'（你的选择）':''}</b>
+                <b data-question-text>${C.LETTERS[j]}. ${C.inlineMd(o.zh)} ${j===chosen?'（你的选择）':''}</b>
                 <span class="en">${C.inlineMd(o.en)}</span>
                 <div class="why">${C.inlineMd(q.whyWrongZh[j])}</div>
               </div>`).join('')}

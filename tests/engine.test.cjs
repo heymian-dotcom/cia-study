@@ -637,3 +637,28 @@ test('Short or generic feedback is flagged for editorial review, including distr
     }
   }
 });
+
+test('The optional outline display preserves all four choices and distinct stems in every language',()=>{
+  global.OpenCC=window.OpenCC=require('../vendor/opencc.js');
+  require('../language.js');
+  const {text}=window.StudyLanguage;
+  const outline=s=>text(s,'outline');
+  assert.equal(outline('内部审计如何评价风险偏好？'),'內部稽核如何評價風險胃納？');
+  assert.equal(outline('已确认业务未遵循'),'已確認專案未遵循');
+  assert.equal(outline('提供确认业务'),'提供確信專案');
+  assert.equal(outline('确认服务合法'),'確認服務合法');
+  assert.match(outline('收入确认审计'),/^收入認列/);
+  assert.equal(outline('风险承受能力'),'風險承受能力');
+  assert.equal(outline('接受业务目标'),'接受業務目標');
+  assert.equal(outline('确认审计范围已满足'),'確認稽核範圍已滿足');
+  assert.equal(outline('提供确认服务与咨询服务'),'提供確信服務與諮詢服務');
+  for(const mode of ['cn','hk','outline','en']) {
+    const seen=new Map();
+    for(const q of all){
+      const stem=normalize(mode==='en'?q.stemEn:text(q.stemZh,mode));
+      assert.ok(!seen.has(stem),mode+' '+q.id+' / '+seen.get(stem));
+      seen.set(stem,q.id);
+      assert.equal(new Set(q.options.map(o=>normalize(mode==='en'?o.en:text(o.zh,mode)))).size,4,mode+' '+q.id);
+    }
+  }
+});
