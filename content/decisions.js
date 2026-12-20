@@ -189,10 +189,11 @@ window.CIA_DECISIONS = {
     ["核实异常交易与潜在关联","03 05 A1 B2 LA01 LC03 LT01","4.3 13.2","两家供应商登记同一电话，可能由同一代理人办手续。核实实益拥有人、审批人员及实际交易，才可判断是否存在隐瞒的关系。","Two vendors share a phone number, possibly through a registration agent. Check beneficial owners, authorizations and actual transactions before inferring a concealed link."]
   ],
   "1D4": [
-    ["举报与高层示范","01 07 08 A2 C2 Sa1 Sa2 LA04 LC01 Pa1 Pa2 Pa3","1.2 COSO_IC","增加举报渠道有助发现问题。若主管公开惩罚善意举报人，要同时处理报复风险和制度可信度。","More reporting routes can improve detection. A manager punishing good-faith reporters also creates retaliation risk and undermines trust in the process."],
-    ["授权及识别拆单","04 A1 A3 B3 Sc1 Sc2 LA01 LB03 LC02 LT01 LT03","COSO_IC","逐单检查都低于授权限额时，按申请人、供应商、日期和采购用途汇总，查有无同一需求被拆分。","When all orders fall below approval limits, group them by requester, vendor, date and purpose to identify possible splits of one purchase."],
-    ["不相容授权与岗位分离","02 09 10 B4 C3 LB01 LB04 LC03","COSO_IC","建立供应商与批准付款已分开，若两人共用管理员账号，仍可绕过分工。还须查实际权限和使用日志。","Vendor creation and payment approval are assigned separately. A shared administrator account could bypass that split. Check effective permissions and usage logs."],
-    ["独立检查与反凌驾","03 05 06 T1 A4 B1 B2 C1 LA02 LA03 LB02 LC04 LT02","COSO_IC ACFE_FRAUD","两份报表来自同一可被修改的系统，即使相符也难识别凌驾。引入直接取得的银行记录独立核对。","Two reports from the same editable system may agree despite override. Reconcile them against bank records obtained directly."]
+    ["高管行为与奖惩","07 A2 C2 Sa1 Sa2 LA04 Pa1 Pa2 Pa3","1.2 COSO_IC","增加举报渠道有助发现问题。若主管公开惩罚善意举报人，要同时处理报复风险和制度可信度。","More reporting routes can improve detection. A manager punishing good-faith reporters also creates retaliation risk and undermines trust in the process."],
+    ["分级审批与权限边界","04 A1 A3 B3 Sc1 Sc2 LA01 LC02 LT01 LT03","COSO_IC","逐单检查都低于授权限额时，按申请人、供应商、日期和采购用途汇总，查有无同一需求被拆分。","When all orders fall below approval limits, group them by requester, vendor, date and purpose to identify possible splits of one purchase."],
+    ["不相容授权与岗位分离","02 09 10 B4 C3 LB01 LB03 LB04 LC03","COSO_IC","建立供应商与批准付款已分开，若两人共用管理员账号，仍可绕过分工。还须查实际权限和使用日志。","Vendor creation and payment approval are assigned separately. A shared administrator account could bypass that split. Check effective permissions and usage logs."],
+    ["独立检查与反凌驾","03 05 06 T1 A4 B1 B2 C1 LA02 LA03 LB02 LC04 LT02","COSO_IC ACFE_FRAUD","两份报表来自同一可被修改的系统，即使相符也难识别凌驾。引入直接取得的银行记录独立核对。","Two reports from the same editable system may agree despite override. Reconcile them against bank records obtained directly."],
+    ["保护举报人及独立受理","01 08 LC01","1.2 COSO_IC","即使热线允许匿名通话，若系统仍向被举报人的部门转发原始录音，也可能暴露身份。将身份资料与个案分开，按需要授权查阅。","A hotline may allow anonymous calls yet disclose a voice recording to the department under investigation. Restrict access to identifying information and use an independent intake route."]
   ],
   "1D5": [
     ["调查授权及协作","01 02 08 09 A2 B3 C2 Sa1 Se1 LB03 LC01 LT02 Pa1 Pa2 Pe1 Pe3","6.1 3.1","发现舞弊迹象先查授权和程序。调查若由法务负责，内审可在授权范围内保护资料并提供专业协助。","Check the mandate and procedures when fraud indicators emerge. If legal leads the investigation, audit can preserve information and assist within its authority."],
