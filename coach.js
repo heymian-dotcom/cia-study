@@ -108,8 +108,8 @@ window.StudyCoach = (() => {
       <div class="row">${p.sections.map(sec=>`<a class="btn sm" href="#/practice?mode=drill&part=${p.part}&target=${sec.topics.map(t=>t.id).join(',')}">${sec.id} · ${C.esc(sec.titleZh)}</a>`).join('')}</div>
     </details>`;
   }
-  function home(C,el,daysLeft) {
-    const st = C.state, part = focus(C), p = C.PART_MAP[part];
+  function home(C,el,daysLeft,part=focus(C)) {
+    const st = C.state, p = C.PART_MAP[part];
     const ranks=Exam.priorities(C,part);
     const weak=ranks.filter(r=>r.open || r.needsTransfer);
     const done=ranks.filter(r=>!r.needsBase).length;
@@ -156,18 +156,12 @@ window.StudyCoach = (() => {
     }
     const firstStats=p.questionIds.map(id=>st.qStats[id]).filter(s=>s?.firstAt && !s.firstSeen);
     const firstOK=firstStats.filter(s=>s.firstCorrect && !s.firstUnsure).length;
-    const remaining=C.diffDays(C.todayStr(),st.plan.examDate);
     const open=weak.filter(r=>r.open).length;
-    const otherScope=+st.plan.scope && +st.plan.scope!==part;
-    const preset=!st.meta.planAt && C.diffDays(st.plan.startDate,st.plan.examDate)===84;
     el.innerHTML=`
-      <div class="row between coach-heading">
-        <div class="seg">${C.PARTS.map(x=>`<button class="${part===x.part?'on':''}" data-focus="${x.part}" aria-pressed="${part===x.part}">Part ${x.part}</button>`).join('')}</div>
-        <a class="target-date" href="#/plan">${remaining<0?'更新目标日期':`${otherScope?'Part '+st.plan.scope+' ':''}${preset?'预设':''}目标日 · ${C.esc(st.plan.examDate)}（${daysLeft} 天）`} ${C.IC.arrowR}</a>
-      </div>
+      <div class="seg evidence-picker" role="group" aria-label="自测科目">${C.PARTS.map(x=>`<button class="${part===x.part?'on':''}" data-focus="${x.part}" aria-pressed="${part===x.part}">Part ${x.part}</button>`).join('')}</div>
       <section class="hero guide">
         <div class="eyebrow">PART ${part} &nbsp; / &nbsp; ${C.esc(p.titleZh)} &nbsp; · &nbsp; 今日建议</div>
-        <h1>${C.esc(title)}</h1>
+        <h3>${C.esc(title)}</h3>
         <p>${C.esc(sub)}</p>
         <div class="row">
           <a class="btn light" href="${href}" ${href.startsWith('https')?'target="_blank" rel="noopener noreferrer"':''}>${C.IC.quiz} ${label}</a>
@@ -202,8 +196,7 @@ window.StudyCoach = (() => {
       </section>
       ${reasonPanel(C,part)}`;
     el.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{
-      st.settings.focusPart=Number(b.dataset.focus);
-      C.touchSettings(); C.saveState(); C.rerender({preserveScroll:true});
+      home(C,el,daysLeft,+b.dataset.focus);
     });
   }
   return {home, focus, method, history, trialPanel, pct, reasons, reasonItems, reasonPanel};

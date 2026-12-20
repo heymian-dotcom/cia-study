@@ -118,6 +118,7 @@ window.installTraining = function(C) {
   }
 
   function renderSetup(el) {
+    C.updateNavBadges();
     const pool = filterQuestions(setup);
     const secs = setup.part ? C.PART_MAP[setup.part].sections : C.SECTIONS;
     const tops = setup.section
@@ -1002,7 +1003,7 @@ window.installTraining = function(C) {
       const mode = params.get('mode');
       const tid = params.get('topic'), sid = params.get('section');
       const reportId = params.get('report');
-      const scope=params.get('part')==='0'||!params.has('part')?0:part;
+      const scope=params.get('part')==='0'?0:!params.has('part')?C.state.settings.focusPart:part;
       if(live())shelvePractice();
       activeSession = null;
       C.replaceHash('#/practice');
@@ -1105,6 +1106,7 @@ window.installTraining = function(C) {
   Object.assign(C,{
     renderPractice, startPractice, hasActiveExam, clearExamTimer, restoreExam, resumeOnReload, shelvePractice,
     hasActivePracticeOrMock: () => !!activeSession,
+    trainingTab:()=>activeSession?.kind==='mock'?'mock':activeSession?'practice':setup.tab,
     practiceReturnLink() {
       const s=activeSession;
       if (!s || hasActiveExam()) return '';

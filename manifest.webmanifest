@@ -1,13 +1,13 @@
 {
   "name": "CIA 备考通 · 三科双语学习",
   "short_name": "CIA 备考通",
-  "description": "按 CIA 2025 考纲备考。中英对照、考点诊断、独立限时模拟卷、错题和闪卡间隔复习、学习计划及离线使用。",
+  "description": "按 CIA 2025 考纲备考。中英对照、考点诊断、独立限时模拟卷、七题练习和错题间隔复习、学习计划及离线使用。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#faf8f4",
-  "theme_color": "#196b62",
+  "background_color": "#f3f7f6",
+  "theme_color": "#085f59",
   "lang": "zh-CN",
   "icons": [
     {

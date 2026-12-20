@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#faf8f4" />
+<meta name="theme-color" content="#f3f7f6" />
 <title>CIA 备考通 · 三科双语学习与模拟考试</title>
-<meta name="description" content="国际注册内部审计师 (CIA) 2025新大纲中英双语全科学习程序：精讲、题库、计时模考、错题间隔重复、闪卡记忆与学习计划。" />
+<meta name="description" content="国际注册内部审计师 (CIA) 三科备考。中英对照，七题练习、考纲精讲、九套独立模考、间隔复习及个别学习计划。" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -652,46 +652,36 @@ window.addEventListener('error',function(event){
 },true);
 </script>
 <link rel="stylesheet" href="./exam.css?v=308b7f89ffad27e3" integrity="sha256-MIt/if+tJ+MfvVKILJX5kgnT7J9lTj88Ht9CUHsE6UM=">
+<link rel="stylesheet" href="./study.css?v=d7afe22c8c6cf6f6" integrity="sha256-16/iLIxs9vaec5VsnD/cWPpqmK1ADXJbAFJBYce6ZCs=">
 </head>
 <body>
-<div class="mob-top" id="mob-top">
-  <div class="brand">
-    <div class="brand-mark">CIA</div>
-    <div><b>CIA 备考通</b><small>2025 新大纲</small></div>
+<a class="skip-nav" href="#view">跳到主要内容</a>
+<header class="site-head" id="mob-top">
+  <div class="top-inner">
+    <a href="#/home" class="study-brand" aria-label="CIA 备考通 · 今日练习">CIA 备考通</a>
+    <nav id="side-nav" aria-label="主导航"></nav>
+    <div class="head-tools">
+      <a class="book-link" href="#/learn" aria-label="教材与考纲">教材</a>
+      <button class="desk-control" id="btn-gias" title="全球内部审计准则速查">准则</button>
+      <button class="mob-control" id="mob-gias" title="全球内部审计准则速查">准则</button>
+      <button class="desk-control" id="btn-lang" title="语言与繁简">双语</button>
+      <button class="mob-control" id="mob-lang" title="语言与繁简">双语</button>
+      <button class="desk-control" id="btn-theme" title="切换明暗主题">主题</button>
+      <button class="mob-control" id="mob-theme" title="切换明暗主题">主题</button>
+      <button class="desk-control" id="btn-sync" title="跨设备同步"><span class="sync-dot" id="side-sync-dot"></span><span id="side-sync-lbl">同步</span></button>
+      <button class="mob-control" id="mob-sync" title="跨设备同步"><span class="sync-dot" id="mob-sync-dot"></span>同步</button>
+      <button class="prefs-link" aria-label="学习设置" title="学习设置"></button>
+    </div>
   </div>
-  <div class="row" style="gap:4px">
-    <button class="btn sm ghost" id="mob-sync" title="iPhone / iPad 多设备云同步"><span class="sync-dot" id="mob-sync-dot"></span><span>同步</span></button>
-    <button class="btn sm ghost" id="mob-gias" title="GIAS 2024 准则速查">准则</button>
-    <button class="btn sm ghost" id="mob-lang" title="切换中英显示">双语</button>
-    <button class="btn sm ghost" id="mob-theme" title="切换明暗主题">主题</button>
-  </div>
-</div>
-
+</header>
 <div class="app">
-  <aside class="side" aria-label="主导航">
-    <div class="brand">
-      <div class="brand-mark">CIA</div>
-      <div><b>CIA 备考通</b><small>2025 GIAS 新大纲</small></div>
-    </div>
-    <nav class="nav" id="side-nav"></nav>
-    <div class="side-foot">
-      <div id="side-meta" class="faint" style="margin-bottom:8px"></div>
-      <div class="side-tools">
-        <button class="btn sm" id="btn-gias" title="2024 全球内部审计准则速查">GIAS 速查</button>
-        <button class="btn sm" id="btn-lang" title="切换题干/术语语言显示">中英</button>
-        <button class="btn sm" id="btn-theme" title="切换浅色/深色主题">深色</button>
-      </div>
-      <button class="btn sm sync-btn" id="btn-sync" title="配置或立即执行 iPhone/iPad 多设备云同步"><span class="sync-dot" id="side-sync-dot"></span><span id="side-sync-lbl">云同步 · 未开启</span></button>
-    </div>
-  </aside>
-
   <main class="main">
     <div id="storage-status" role="alert" hidden></div>
-    <div class="wrap" id="view">
+    <div class="wrap" id="view" tabindex="-1">
       <div class="card" style="text-align:center;padding:42px 24px;margin-top:24px">
         <div class="brand-mark" style="margin:0 auto 14px">CIA</div>
         <h2 style="margin-bottom:6px">正在加载 CIA 2025 全科考纲与题库…</h2>
-        <p class="faint" style="margin:0;font-size:13.5px">Part 1–3 · 62 节双语精讲 · 分科诊断与限时模拟 · 460 张术语闪卡</p>
+        <p class="faint" style="margin:0;font-size:13.5px">Part 1–3 · 62 节双语精讲 · 分科诊断与九套限时模拟</p>
         <p class="faint" style="margin:16px auto 0;max-width:460px;font-size:12.5px;line-height:1.6">若画面一直停在此处，说明当前预览器（如 iPhone/iPad「档案」快速查看）禁用了脚本。请部署为网页后用 Safari 打开并「添加到主屏幕」，或使用电脑浏览器打开。</p>
       </div>
     </div>
@@ -729,9 +719,10 @@ window.addEventListener('error',function(event){
 <script src="./planner.js?v=23fde56b50897e82" integrity="sha256-I/3la1CJfoKpQiTbtJDxk8Blc+OODEXOPdmhvP05kKo="></script>
 <script src="./topical.js?v=8b2bf411e8b80c88" integrity="sha256-iyv0Eei4DIjIH/KEW6CJOyjls39FzHGlgpl0H9m75uk="></script>
 <script src="./guide.js?v=e6682b9015f22165" integrity="sha256-5mgrkBXyIWX767mP+ZLLxic8bGvS671CUYfYaypLdik="></script>
-<script src="./coach.js?v=bf6664ecd4e57893" integrity="sha256-v2Zk7NTleJPHHxWvdyS3qeolhW6S2viiPJ7kjY+V6ZU="></script>
+<script src="./coach.js?v=e4d1866b6f25b3ad" integrity="sha256-5NGGa28ls63ZL/GvfFr9sh/N4C2CNzen9tEjXAJyEqI="></script>
+<script src="./board.js?v=51137df0efe75ff8" integrity="sha256-URN98O/nX/jK8Qz7rInEIGn4GcHPxpFGvm/xaqAHycw="></script>
 <script src="./calculator.js?v=a7e24fddbb88c9a5" integrity="sha256-p+JP3buIyaVioFeZgKiO6TampzytV9MsXEpLyw2vDnA="></script>
-<script src="./training.js?v=9ed55ecd71642c0b" integrity="sha256-ntVezXFkLAve+6OfnojHVTfG51+h8aZCMKv9d/nOatE="></script>
+<script src="./training.js?v=d90902bb50b48cdc" integrity="sha256-2QkCu1C0jNzsb+kudE4uT+JhbeDHLHEe7RvUdH4NZxc="></script>
 <script>
 window.__CIA_BOOT__ = function () {
 /* ============================================================================
@@ -1435,12 +1426,13 @@ window.__CIA_BOOT__ = function () {
     }
     document.documentElement.setAttribute('data-theme', t);
     const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', t === 'dark' ? '#13161c' : '#faf8f4');
+    if (tc) tc.setAttribute('content', t === 'dark' ? '#101c22' : '#f3f7f6');
+    document.documentElement.dataset.size=STATE.settings.scale||'normal';
     const label = t === 'dark' ? '浅色' : '深色';
     const b1 = document.getElementById('btn-theme');
     const b2 = document.getElementById('mob-theme');
-    if (b1) b1.textContent = label;
-    if (b2) b2.textContent = label;
+    if(b1)StudyBoard.theme(b1,t,label);
+    if(b2)StudyBoard.theme(b2,t,label);
   }
   function toggleTheme() {
     const cur = document.documentElement.getAttribute('data-theme');
@@ -2734,178 +2726,7 @@ window.__CIA_BOOT__ = function () {
   // ---------- Plan schedule helper (shared between Home & Plan) ----------
   function buildSchedule() { return StudyPlan(C); }
 
-  // ---------- SVG Readiness Ring ----------
-  function ringSvg(score, colorVar) {
-    const pct = score / 100;
-    const r = 25, circ = 2 * Math.PI * r;
-    const dash = (pct * circ).toFixed(1);
-    return `
-      <svg class="ring" viewBox="0 0 64 64" aria-label="练习覆盖率 ${score}%">
-        <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--bg-2)" stroke-width="6"/>
-        <circle cx="32" cy="32" r="${r}" fill="none" stroke="${colorVar}" stroke-width="6"
-          stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90 32 32)"/>
-        <text x="32" y="35" text-anchor="middle" font-size="13" font-weight="750" fill="var(--ink)" font-family="var(--mono)">${score}%</text>
-      </svg>`;
-  }
-
-  // ---------- HOME VIEW ----------
-  function renderHome(el) {
-    const st = C.state;
-    const today = C.todayStr(0);
-    const daysLeft = C.diffDays(today, st.plan.examDate || C.todayStr(84));
-    const dueWrong = C.getDueWrongIds();
-    const dueCards = C.getDueCardIds();
-    const todayAct = st.activity[today] || { q: 0, cards: 0, lessons: 0 };
-    const streak = C.getStreak();
-    const sched = buildSchedule();
-    const todayPlan = sched.days.find(d => d.date === today) || sched.days.find(d => d.date > today);
-    const nextUnread = C.TOPICS.find(t => t.part===StudyCoach.focus(C) && !st.lessonsDone[t.id]);
-
-    const totalLessonsDone = Object.keys(st.lessonsDone).filter(k => C.TOPIC_MAP[k]).length;
-    const totalAttempted = Object.keys(st.qStats).filter(k => C.Q_MAP[k] && st.qStats[k].attempts > 0).length;
-    const totalCorrectLast = Object.keys(st.qStats).filter(k => C.Q_MAP[k] && st.qStats[k].lastCorrect).length;
-    const overallAcc = totalAttempted ? Math.round((totalCorrectLast / totalAttempted) * 100) : null;
-
-    // Today's checklist tasks
-    const tasks = [];
-    if (dueWrong.length > 0) {
-      tasks.push({
-        icon: C.IC.repeat, amber: true, done: false,
-        title: `复习 ${dueWrong.length} 道到期错题 (SM-2 间隔重复)`,
-        sub: '趁遗忘临界点巩固最薄弱的考点',
-        action: '#/review', btn: '立即复习',
-      });
-    }
-    if (dueCards.length > 0) {
-      tasks.push({
-        icon: C.IC.cards, amber: true, done: false,
-        title: `背诵 ${dueCards.length} 张到期术语闪卡`,
-        sub: '保持 GIAS 准则与英文专业术语敏感度',
-        action: '#/cards', btn: '开始背诵',
-      });
-    }
-    if (todayPlan && todayPlan.items.length) {
-      const next = todayPlan.items.find(x=>!x.done) || todayPlan.items[0];
-      tasks.push({
-        icon:next.kind==='topic'?C.IC.book:C.IC.quiz, amber:false, done:!!next.done,
-        title:`${todayPlan.date===today?'计划':'下次 · '+todayPlan.date} · ${next.label}`,
-        sub:todayPlan.items.filter(x=>x!==next).slice(0,3).map(x=>x.label).join(' · ') ||
-          (next.kind==='mock'?'已完成的试卷可重新打开报告':'完成后按最新进度安排后续练习'),
-        action:next.href, btn:next.done?'回看':'开始',
-      });
-    } else if (nextUnread) {
-      tasks.push({
-        icon: C.IC.book, amber: false, done: false,
-        title: `继续精讲：${nextUnread.id} ${nextUnread.titleZh}`,
-        sub: nextUnread.titleEn,
-        action: `#/learn/${nextUnread.id}`, btn: '开始学习',
-      });
-    }
-    if(sched.pending.length && st.plan.examDate>today) {
-      const first=sched.pending.find(it=>it.part===StudyCoach.focus(C)) || sched.pending[0];
-      tasks.push({icon:C.IC.book,amber:false,done:false,title:'补回之前的进度 · '+first.label,
-        sub:'之前还有 '+sched.pending.filter(it=>it.kind==='topic').length+' 节未读、'+sched.pending.reduce((n,it)=>n+(it.left||0),0)+' 道配套题待练',
-        action:first.href,btn:'接着学'});
-    }
-    const qGoal = st.settings.dailyGoalQ || 15;
-    const qGoalDone = (todayAct.q || 0) >= qGoal;
-    tasks.push({
-      icon: C.IC.quiz, amber: false, done: qGoalDone,
-      title: `每日刷题目标：${todayAct.q || 0} / ${qGoal} 题`,
-      sub: qGoalDone ? '今日刷题目标已达成！' : '保持题感，熟悉 IIA 场景题措辞',
-      action: '#/practice?mode=daily&part=' + StudyCoach.focus(C), btn: qGoalDone ? '加练一组' : '去刷题',
-    });
-
-    const pColors = { 1: 'var(--p1)', 2: 'var(--p2)', 3: 'var(--p3)' };
-
-    el.innerHTML = `
-      <div class="fade-in stack" style="--gap:18px">
-        <div id="coach"></div>
-        <section class="grid g4">
-          <div class="card flat stat">
-            <div class="k">连续学习打卡</div>
-            <div class="v">${streak}<small>天</small></div>
-          </div>
-          <div class="card flat stat">
-            <div class="k">考纲精讲进度</div>
-            <div class="v">${totalLessonsDone}<small>/ ${C.TOPICS.length}</small></div>
-          </div>
-          <div class="card flat stat">
-            <div class="k">已练题数 / 末次正确率</div>
-            <div class="v">${totalAttempted}<small>${overallAcc !== null ? ` · ${overallAcc}%` : ' 题'}</small></div>
-          </div>
-          <div class="card flat stat">
-            <div class="k">待复习 (错题 / 闪卡)</div>
-            <div class="v">${dueWrong.length}<small>/ ${dueCards.length}</small></div>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="row between" style="margin-bottom:12px">
-            <div>
-              <h2>今日学习清单</h2>
-              <div class="faint" style="font-size:13px">根据学习计划和到期复习记录生成</div>
-            </div>
-            <a class="btn sm ghost" href="#/plan">查看完整计划 ${C.IC.arrowR}</a>
-          </div>
-          <div>
-            ${tasks.map(tk => `
-              <div class="task ${tk.done ? 'done' : ''}">
-                <div class="ic ${tk.amber ? 'amber' : ''}">${tk.done ? C.IC.check : tk.icon}</div>
-                <div class="t">
-                  <b>${esc(tk.title)}</b>
-                  <span>${esc(tk.sub)}</span>
-                </div>
-                <a class="btn sm ${tk.amber ? 'primary' : ''}" href="${tk.action}">${tk.btn}</a>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <section>
-          <div class="row between" style="margin-bottom:12px">
-            <h2>三科备考总览 <span class="faint" style="font-size:13px;font-weight:400">圆环为基础题覆盖率</span></h2>
-            <a class="btn sm ghost" href="#/plan?tab=stats">详细统计 ${C.IC.arrowR}</a>
-          </div>
-          <div class="grid g3">
-            ${C.PARTS.map(p => {
-              const ps = C.getPartStats(p.part);
-              const lPct = Math.round((ps.lessonsDone / ps.lessonsTotal) * 100);
-              const qPct = Math.round((ps.attempted / ps.qTotal) * 100);
-              return `
-                <div class="card part-card">
-                  <div class="row between" style="align-items:flex-start;flex-wrap:nowrap">
-                    <div style="min-width:0">
-                      <span class="tag p${p.part}">PART ${p.part}</span>
-                      <h3>${esc(p.titleZh)}</h3>
-                      <div class="meta">${esc(p.titleEn)}</div>
-                      <div class="meta" style="margin-top:3px">${p.questions}题 · ${p.minutes}分钟 · ${p.sections.length}大模块</div>
-                    </div>
-                    ${ringSvg(qPct, pColors[p.part])}
-                  </div>
-                  <div class="prog">
-                    <div>
-                      <div class="row"><span>知识点精讲</span><span class="mono">${ps.lessonsDone}/${ps.lessonsTotal} (${lPct}%)</span></div>
-                      <div class="bar thin" style="margin-top:4px"><i style="width:${lPct}%;background:${pColors[p.part]}"></i></div>
-                    </div>
-                    <div>
-                      <div class="row"><span>基础题 · 末次正确率</span><span class="mono">${ps.attempted}/${ps.qTotal}${ps.acc !== null ? ` · ${Math.round(ps.acc * 100)}%` : ''}</span></div>
-                      <div class="bar thin" style="margin-top:4px"><i style="width:${qPct}%;background:${pColors[p.part]}"></i></div>
-                    </div>
-                  </div>
-                  <div class="row" style="margin-top:16px">
-                    <a class="btn sm" style="flex:1" href="#/learn?part=${p.part}">大纲精讲</a>
-                    <a class="btn sm primary" style="flex:1" href="#/practice?part=${p.part}">刷题/模考</a>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </section>
-      </div>
-    `;
-    StudyCoach.home(C, document.getElementById('coach'), daysLeft);
-  }
+  function renderHome(el){StudyBoard.home(C,el);}
 
   // ---------- LEARN: SYLLABUS INDEX ----------
   let learnState = { part: 1, search: '', filter: 'all' };
@@ -3492,6 +3313,7 @@ window.installTraining(window.CIA);
   }
 
   function renderCards(el, params) {
+    if(params.get('tab')==='glossary'){fcState.tab='glossary';C.replaceHash('#/cards');}
     if (params.get('topic')) {
       const tid = params.get('topic');
       if (C.replaceHash) C.replaceHash('#/cards');
@@ -4122,31 +3944,8 @@ window.installTraining(window.CIA);
   // =========================================================================
   // 4. NAVIGATION & ROUTER BOOTSTRAP
   // =========================================================================
-  const NAV_ITEMS = [
-    { key: 'home', href: '#/home', label: '学习中心', icon: C.IC.home },
-    { key: 'learn', href: '#/learn', label: '大纲精讲', icon: C.IC.book },
-    { key: 'practice', href: '#/practice', label: '题库模考', icon: C.IC.quiz },
-    { key: 'review', href: '#/review', label: '错题复习', icon: C.IC.repeat, badge: () => C.getDueWrongIds().length },
-    { key: 'cards', href: '#/cards', label: '闪卡记忆', icon: C.IC.cards, badge: () => C.getDueCardIds().length },
-    { key: 'plan', href: '#/plan', label: '计划统计', icon: C.IC.plan },
-  ];
-
-  function renderNav(activeKey) {
-    const side = document.getElementById('side-nav');
-    side.innerHTML = NAV_ITEMS.map(it => {
-      const b = it.badge ? it.badge() : 0;
-      return `<a href="${it.href}" class="${activeKey === it.key ? 'active' : ''}">${it.icon}<span>${it.label}</span>${b > 0 ? `<span class="badge amber">${b}</span>` : ''}</a>`;
-    }).join('');
-
-    const tab = document.getElementById('tabbar');
-    tab.style.gridTemplateColumns = `repeat(${NAV_ITEMS.length}, 1fr)`;
-    tab.innerHTML = NAV_ITEMS.map(it =>
-      `<a href="${it.href}" class="${activeKey === it.key ? 'active' : ''}">${it.icon}<span>${it.label.slice(0, 2)}</span></a>`
-    ).join('');
-
-    const meta = document.getElementById('side-meta');
-    if (meta) meta.textContent = `${C.TOPICS.length} 考点 · ${C.QUESTIONS.length} 题 · ${C.CARDS.length} 卡`;
-  }
+  const ROUTES=['home','learn','practice','review','cards','plan'];
+  function renderNav(activeKey){StudyBoard.nav(C,activeKey);}
 
   let currentRouteKey = 'home';
   let currentHash = (location.hash && location.hash.startsWith('#/')) ? location.hash : '#/home';
@@ -4174,7 +3973,7 @@ window.installTraining(window.CIA);
 
     document.body.classList.toggle('in-exam', !!C.hasActiveExam());
     if(currentRouteKey==='practice'&&key!=='practice')C.shelvePractice();
-    currentRouteKey = NAV_ITEMS.some(n => n.key === key) ? key : 'home';
+    currentRouteKey = ROUTES.includes(key) ? key : 'home';
     renderNav(currentRouteKey);
     if (!preserveScroll) {
       try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
@@ -4187,9 +3986,12 @@ window.installTraining(window.CIA);
       else if (segs[1]) C.renderLesson(view, segs[1]);
       else C.renderLearnIndex(view, params);
     }
-    else if (currentRouteKey === 'practice') C.renderPractice(view, params);
+    else if (currentRouteKey === 'practice') { C.renderPractice(view, params);renderNav(currentRouteKey); }
     else if (currentRouteKey === 'review') {
       const duePart = Number(params.get('due'));
+      if(params.has('part')&&[0,1,2,3].includes(+params.get('part'))){
+        revState.part=+params.get('part');revState.tab='due';C.replaceHash('#/review');
+      }
       if ([1,2,3].includes(duePart)) {
         revState.tab='due'; revState.part=duePart;
         C.replaceHash('#/review');
@@ -4261,7 +4063,9 @@ window.installTraining(window.CIA);
     window.CIA.go(a.getAttribute('href'));
   });
 
-  // Wire global header/sidebar controls
+  StudyBoard.shell(C);
+  document.querySelector('.skip-nav').onclick=e=>{e.preventDefault();document.getElementById('view').focus();};
+  // Wire global header controls
   document.getElementById('btn-theme').onclick = C.toggleTheme;
   document.getElementById('mob-theme').onclick = C.toggleTheme;
   document.getElementById('btn-lang').onclick = C.cycleLang;
