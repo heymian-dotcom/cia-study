@@ -17,9 +17,9 @@ function launch(ids,k,mode='daily',opts={}){
   if(draft.form){
     const key=k+draft.form;
     if(state.used[key])draft.seen.fill(true);
-    state.used[key]=Date.now();
+    state.used[key] ||= draft.start;
   }
-  state.opened[ids[0]]=Date.now();
+  state.opened[ids[0]] ||= draft.start;
   examPad='';navFilter='all';nextRun=null;entered=0;
   saveDraft();save();go('run',true);
 }
@@ -48,7 +48,7 @@ function finishRun(show=true,timeout=false){
   r.updated=Date.now();
   if(isMock||hasAnswers)state.runs[r.id]=r;
   for(let i=0;i<r.ids.length;i++){
-    if(r.visited[i]||isMock)state.opened[r.ids[i]]=r.finish;
+    if(r.visited[i]||isMock)state.opened[r.ids[i]] ||= r.finish;
   }
   const saved=save();draft=null;examPad='';entered=0;
   if(saved)saveDraft();
@@ -116,7 +116,9 @@ function moveTo(i){
     return timed(r)?showNavigator():say('请先完成本题');
   }
   if(i<0||(!timed(r)&&i>r.index&&!picked(r.answers[r.index])))return;
-  runElapsed();r.index=i;r.visited[i]=true;state.opened[r.ids[i]]=Date.now();
+  runElapsed();r.index=i;
+  if(!r.visited[i]&&state.opened[r.ids[i]])r.seen[i]=true;
+  r.visited[i]=true;state.opened[r.ids[i]] ||= Date.now();
   closePop();commitDraft();redrawQuestion(true);
 }
 function toggleRun(key){
@@ -182,7 +184,7 @@ function correction(r,i,editable=false,allowShare=true){
 }
 function showExplanation(id){
   if(!own(Q,id)||Q[id].form&&!m.items[id])return;
-  state.opened[id]=Date.now();save();refresh();
+  state.opened[id] ||= Date.now();save();refresh();
   const r=E.makeRun([id],Q[id].part,'custom',{lang:state.settings.lang});
   r.answers[0]=m.items[id]?.lastPick??null;
   pop('题目解析 · '+id,choicesHTML(r,0,true)+correction(r,0,false,false),'wide');

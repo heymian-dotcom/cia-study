@@ -80,7 +80,7 @@ function createEngine(data, random = Math.random) {
       duration:limit,deadline:limit ? now+limit*1000 : 0,finish:0,updated:now,
       ids:[...ids], orders:ids.map(()=>shuffle([0,1,2,3]).join('')),
       answers:ids.map(()=>null),flags:{},guesses:{},errors:{},times:ids.map(()=>0),
-      at:ids.map(()=>0), visited:{0:true}, index:0, seen:ids.map(id=>!!options.seen?.[id])};
+      at:ids.map(()=>0), visited:{0:true}, index:0, seen:ids.map(id=>mode==='packet'||mode==='shared'||!!options.seen?.[id])};
   }
   function remaining(r,now=Date.now()) {
     return clamp(Math.ceil((r.deadline-now)/1000),0,r.duration);
@@ -198,12 +198,23 @@ function createEngine(data, random = Math.random) {
           pending[tag]={id,day:x.lastDay,ts:x.lastAt,run:''};
       }
     }
-    const events=[];
-    for(const r of Object.values(state.runs).sort((a,b)=>a.start-b.start)){
-      if(timed(r)&&!r.finish)continue;
+    // Offline devices can each believe the same exam is new. Rebuild
+    // exposure in a deterministic order after a merge, without overwriting
+    // the immutable order, answers or flags in the original saved records.
+    const events=[],byRun={},prior=new Set(Object.keys(items));
+    const earlier=(ts,r)=>!!ts&&ts<r.start;
+    for(const source of Object.values(state.runs).sort((a,b)=>a.start-b.start||a.id.localeCompare(b.id))){
+      if(timed(source)&&!source.finish)continue;
+      const shared=source.mode==='packet'||source.mode==='shared';
+      const used=source.form&&earlier(state.used[source.part+source.form],source);
+      const r={...source,seen:source.ids.map((id,i)=>!!(source.seen[i]||shared||used||
+        prior.has(id)||earlier(state.opened[id],source)))};
+      byRun[r.id]=r;
       runs.push(r); if(timed(r))mock.push(r);
       r.ids.forEach((id,i)=>{
-        if(r.visited[i])seen[id]=true;
+        if(r.visited[i]||picked(r.answers[i])||timed(r)){
+          seen[id]=true;prior.add(id);
+        }
         if(!picked(r.answers[i])&&(!timed(r)||!r.finish))return;
         events.push([timed(r)?r.finish:r.at[i]||r.start,r,i]);
       });
@@ -268,7 +279,7 @@ function createEngine(data, random = Math.random) {
     for(const p of parts)for(const k of Object.keys(byPart[0]))byPart[0][k]+=byPart[p.part][k];
     misses[0]={};
     for(const p of parts)for(const [key,n] of Object.entries(misses[p.part]||{}))misses[0][key]=(misses[0][key]||0)+n;
-    return {items,seen,bySec,byPart,byTopic,byConcept,pending,checks,activity,mock:mock.reverse(),runs:runs.reverse(),misses,today};
+    return {items,seen,bySec,byPart,byTopic,byConcept,pending,checks,activity,mock:mock.reverse(),runs:runs.reverse(),byRun,misses,today};
   }
   function reviewOrder(m,part,filter='due'){
     const xs=m.items;
@@ -413,7 +424,7 @@ function createEngine(data, random = Math.random) {
   function timetable(state,m,active,dates,plan,limit,act){
     const actual=parts.map(p=>state.plans[p.part]).filter(x=>x.exam&&!x.done).map(x=>x.exam);
     const requests=[],reserved=[],past=m.mock.filter(r=>r.mode!=='quick').map(r=>({d:date(r.finish),part:r.part,id:r.id}));
-    const supplies={};
+    const supplies={},limited=[];
     for(const x of active){
       const k=x.part;
       let n=2;
@@ -427,8 +438,18 @@ function createEngine(data, random = Math.random) {
         return !state.used[k+f]&&ids.length===P[k].questions&&ids.every(id=>!m.seen[id]);
       });
       if(newPaperCount(m,k)===P[k].questions)supplies[k].push('pool');
-      for(let i=0;i<n;i++){
-        const lead=n===2&&i===0?33:14;
+      // Never respond to exhaustion of unseen items by rebooking a
+      // repeated exam every five days. Keep up to two pacing sessions,
+      // and allow one spare fresh paper after a weak first performance.
+      const nearby=m.mock.filter(r=>r.part===k&&r.mode!=='quick'&&
+        date(r.finish)<=m.today&&span(date(r.finish),x.end)<45);
+      const freshUsed=nearby.filter(r=>r.seen.every(s=>!s)).length;
+      const room=Math.min(supplies[k].length,Math.max(0,3-freshUsed));
+      const slots=Math.min(n,Math.max(2-nearby.length,room));
+      if(room<n)limited.push({part:k,stillNeeded:n-room});
+      for(let i=0;i<slots;i++){
+        const retry=nearby.length>0&&n===2;
+        const lead=retry?(slots===2&&i===0?22:8):slots===2&&i===0?33:14;
         requests.push({part:k,end:x.end,target:add(x.end,-lead)});
       }
     }
@@ -459,7 +480,7 @@ function createEngine(data, random = Math.random) {
       return {d,n:rest?0:Math.max(0,(light?Math.min(ROUND,limit):limit)-(d===m.today?act:0))};
     });
     const available=capacity.reduce((n,v)=>n+v.n,0);
-    return {reserved,rehearsals,capacity,available,post,doneToday,missed:requests.length-reserved.length};
+    return {reserved,rehearsals,capacity,available,post,doneToday,limited,missed:requests.length-reserved.length};
   }
   // The minimum counts current commitments. A separate estimate reserves
   // two successful later reviews per new decision without forecasting scores.
@@ -492,7 +513,8 @@ function createEngine(data, random = Math.random) {
       :daysLeft<=14||(!skipped&&s.decisions===p.tags.length)?'examPrep'
       :coverage<p.topics.length/3?'diagnose':skipped?'breadth':'deepen';
     const studiedToday=dates.includes(today)&&!plan.done;
-    const todayGoal=rehearsals.includes(today)||doneToday?.part===part?p.questions:studiedToday&&stage!=='light'?limit:Math.min(ROUND,limit);
+    const todayGoal=rehearsals.includes(today)||doneToday?.part===part?p.questions:
+      !studiedToday||doneToday?0:stage==='light'?Math.min(ROUND,limit):limit;
     const week=[];
     let step=0;
     for(let i=0;i<7;i++){
@@ -501,7 +523,7 @@ function createEngine(data, random = Math.random) {
       const load=candidates.filter(([,x])=>i===0?x.due<=today:x.due===d).length;
       const target=prior[step%prior.length];
       const type=plan.done||delta<0?'after':!delta?(plan.exam?'exam':'end'):
-        !i&&doneToday?.part===part?'completed':!dates.includes(d)?'rest':
+        !i&&doneToday?.part===part?'completed':!dates.includes(d)||!i&&doneToday?'rest':
         exam!==-1?'mock':post[d]?'post':delta<=3?'light':
         load>=ROUND?'due':i===0?'daily':'domain';
       if(['domain','daily'].includes(type))step++;
@@ -583,11 +605,12 @@ function createEngine(data, random = Math.random) {
       capacity.filter(v=>v.d<x.end).reduce((n,v)=>n+v.n,0)})).sort((a,b)=>b.missing-a.missing)[0];
     const prior=active.map(x=>x.prior[0]).sort((a,b)=>priority(m,b)-priority(m,a));
     const focus=active.slice().sort((a,b)=>a.end.localeCompare(b.end)||split[b.part]-split[a.part])[0];
-    const stage=!focus?'ended':focus.stage;
+    const examNow=per.some(x=>x.plan.exam===today&&!x.plan.done);
+    const stage=examNow?'exam':!focus?'ended':focus.stage;
     const coverage=P[0].topics.length-s.uncovered,skipped=s.uncovered;
     const studiedToday=dates.includes(today);
     const todaySlot=reserved.find(v=>v.d===today)||doneToday;
-    const todayGoal=todaySlot?P[todaySlot.part].questions:studiedToday&&daysLeft>3?limit:Math.min(limit,ROUND);
+    const todayGoal=todaySlot?P[todaySlot.part].questions:!studiedToday?0:daysLeft>3?limit:Math.min(limit,ROUND);
     const week=[];
     const events=per.filter(x=>x.plan.exam&&!x.plan.done);
     for(let i=0;i<7;i++){

@@ -46,7 +46,8 @@ test('scope adapts to deadlines, completed parts, short days and blocked calenda
   assert.ok(E.sessionSet(s,m,0).every(id=>E.Q[id].part===3));
   const p=E.studyPlan(s,m,0);
   assert.ok(p.limit<7);assert.ok(p.missed);assert.ok(p.short.missing>0);
-  s.plans[3].done=true;assert.equal(E.studyPlan(s,m,0).stage,'ended');
+  s.plans[3].done=true;assert.equal(E.studyPlan(s,m,0).stage,'exam');
+  assert.equal(E.studyPlan(s,E.analyze(s,E.add(day,1)),0).stage,'ended');
 });
 test('mixed and single timed blueprints, no repeated ID in any test or leaked assessment item',()=>{
   const s=state(),m=E.analyze(s,day);
@@ -293,3 +294,91 @@ test('failed rehearsals need fresh evidence, a submitted mock links to next stud
     assert.equal(at(19).reserved.length,0);assert.ok(at(19).evidence[2].met&&at(19).evidence[3].met);
   }
 });
+
+test('offline completions of the same paper give credit for one first attempt in either merge direction',()=>{
+  const one=state(),two=state();
+  const exam=(s,d)=>{
+    const ids=E.mockSet(3,'paper',E.analyze(s,E.add(day,d)),'C');
+    const r=E.makeRun(ids,3,'paper',{now:ts(d),form:'C'});
+    r.finish=r.updated=r.deadline;r.answers=ids.map(id=>E.Q[id].answer);
+    s.used['3C']=r.start;s.runs[r.id]=r;
+    for(const id of ids)s.opened[id]=r.finish;
+    return r;
+  };
+  const first=exam(one,0),second=exam(two,7);
+  for(const s of [R.merge(one,two),R.merge(two,one)]){
+    const merged=R.read(JSON.parse(JSON.stringify(s))),m=E.analyze(merged,E.add(day,9));
+    assert.equal(m.mock.length,2);
+    assert.equal(m.byPart[3].tries,200);
+    assert.equal(m.byPart[3].first,100);
+    assert.equal(merged.used['3C'],first.start);
+    assert.equal(merged.opened[first.ids[0]],first.finish);
+    assert.equal(E.report(m.byRun[first.id]).all.unseen,100);
+    assert.equal(E.report(m.byRun[second.id]).all.unseen,0);
+    assert.equal(E.report(m.byRun[second.id]).all.ok,100);
+    const p=E.studyPlan(merged,m,3);
+    assert.equal(p.independent.length,1);
+    assert.equal(p.evidence[2].met,false);
+    assert.ok(!p.ready);
+    assert.ok(!merged.runs[second.id].seen.some(Boolean));
+  }
+});
+test('one prior preview invalidates an otherwise unseen training mock across devices',()=>{
+  const a=state(),b=state(),ids=E.mockSet(1,'full',E.analyze(b,day));
+  const r=E.makeRun(ids,1,'full',{now:ts(3)});
+  r.answers=ids.map(id=>E.Q[id].answer);r.finish=r.updated=r.deadline;
+  b.runs[r.id]=r;
+  a.opened[ids[7]]=ts(0);
+  const merged=R.merge(a,b),m=E.analyze(merged,E.add(day,4));
+  assert.equal(m.byPart[1].first,124);
+  assert.equal(E.report(m.byRun[r.id]).all.unseen,124);
+  assert.equal(E.studyPlan(merged,m,1).independent.length,0);
+  const p=E.makeRun([ids[0]],1,'shared',{now:ts(3)});
+  p.seen=[false];assert.deepEqual(R.run(p).seen,[true]);
+  p.part='1';assert.throws(()=>R.run(p));
+});
+test('a stale draft saved later cannot undo completion, and legacy single-subject progress opens in joint mode',()=>{
+  const a=state(),b=state();record(a,1,answer);
+  const r=Object.values(a.runs)[0];
+  b.runs[r.id]={...r,finish:0,updated:ts(3)};
+  for(const combo of [R.merge(a,b),R.merge(b,a)])assert.equal(combo.runs[r.id].finish,r.finish);
+  const legacy=R.read({qStats:{},settings:{focusPart:2},plan:{scope:2,examDate:E.add(day,21)}},day);
+  assert.equal(legacy.settings.part,0);assert.equal(legacy.settings.examPart,2);
+  assert.equal(legacy.plans[2].exam,E.add(day,21));
+});
+
+
+test('a poor performance cannot keep booking full mocks indefinitely, and rest and exam days have zero assigned drills',()=>{
+  const s=state();
+  s.plans[1].exam=E.add(day,38);s.plans[2].done=true;s.plans[3].done=true;
+  const exams=[];
+  for(let i=0;i<=38;i++){
+    const d=E.add(day,i),m=E.analyze(s,d),p=E.jointPlan(s,m),k=p.reserved.find(v=>v.d===d);
+    if(i===38){assert.equal(p.week[0].type,'exam');assert.equal(p.stage,'exam');}
+    if(E.weekday(d)===7||i===38)assert.equal(p.todayGoal,0);
+    if(!k)continue;
+    assert.ok(E.forms.includes(k.supply));
+    const ids=E.paperIds(1,k.supply);
+    const r=E.makeRun(ids,1,'paper',{now:ts(i),form:k.supply,seen:m.seen});
+    r.answers=ids.map(id=>(E.Q[id].answer+1)%4);r.finish=r.deadline;
+    s.runs[r.id]=r;s.used[1+k.supply]=r.start;exams.push(k);
+  }
+  assert.deepEqual(exams.map(x=>x.supply),['A','B','C']);
+  assert.ok(E.span(exams[0].d,exams[1].d)>=7&&E.span(exams[1].d,exams[2].d)>=7);
+  const z=E.studyPlan(s,E.analyze(s,E.add(day,36)),1);
+  assert.equal(z.recent.length,2);assert.equal(z.reserved.length,0);assert.equal(z.missed,0);
+  assert.ok(z.limited.length);assert.equal(z.ready,false);
+});
+test('shown exercises of a paused run count as exposures, untouched ones remain new',()=>{
+  const s=state(),m=E.analyze(s,day),ids=E.sessionSet(s,m,0);
+  const early=E.makeRun(ids,0,'daily',{now:ts(0)});
+  early.answers[0]=E.Q[ids[0]].answer;
+  early.visited[1]=true;s.runs[early.id]=early;
+  const later=E.makeRun(ids,0,'custom',{now:ts(1)});
+  later.finish=ts(1)+100;later.answers=ids.map(id=>E.Q[id].answer);
+  s.runs[later.id]=later;
+  const after=E.analyze(s,E.add(day,1));
+  assert.deepEqual(after.byRun[later.id].seen,[true,true,false,false,false,false,false]);
+  assert.equal(after.byPart[0].first,6);
+});
+

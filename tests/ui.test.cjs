@@ -310,3 +310,52 @@ test('full calendar tab renders six distinct mocks, excludes them from in-day go
   assert.ok($('.weekly-list').textContent.includes('模擬卷'));
   click('daily',0);assert.equal(run().ids.length,7);
 });
+
+test('each of the nine sealed papers can be completed from the timer to feedback across display languages',t=>{
+  const u=fixture(t),seen=new Set();
+  for(const k of [1,2,3])for(const [f,lang] of [['A','zh'],['B','en'],['C','guide']]){
+    u.nav('exam?part='+k);
+    assert.equal(u.all('.sealed').length,3);
+    const arg=k+'_paper_'+f;
+    u.click('exam-lang',lang);u.click('begin-exam',arg);u.click('launch-exam',arg);
+    const r=u.run(),n=k===1?125:100;
+    assert.equal(r.lang,lang);assert.equal(r.duration,k===1?9000:7200);
+    assert.ok(r.seen.every(x=>!x));
+    for(let i=0;i<n;i++){
+      const id=r.ids[i],q=u.item(id);
+      assert.ok(!seen.has(id));seen.add(id);
+      assert.equal(q.form,f);
+      assert.equal(q.part,k);
+      assert.equal(u.$('.stem').textContent,lang==='guide'?q.guide?.[0]||q.stemZh:lang==='en'?q.stemEn:q.stemZh);
+      const expected=r.orders[i].indexOf(String(q.answer));
+      const select=i%19?(expected):(expected+1)%4;
+      u.advance(30);u.click('answer',select);
+      assert.equal(u.all('button.choice[aria-pressed=true]').length,1);
+      assert.ok(!u.$('#feedback,.right-choice,.wrong-choice'));
+      if(i===0)u.click('flag');
+      u.click('next');
+    }
+    assert.equal(u.all('.num.answered').length,n);
+    u.click('nav-filter','flag');assert.equal(u.all('.num').length,1);
+    u.click('number',0);
+    u.answer(true);u.click('submit');u.click('end');
+    const done=u.saved().runs[r.id],correct=n-Math.floor((n-1)/19);
+    assert.equal(done.answers.filter((v,i)=>v===u.item(r.ids[i]).answer).length,correct);
+    assert.equal(done.times.reduce((s,a)=>s+a,0),n*30+20);
+    assert.equal(u.run(),null);
+    assert.ok(u.$('.result-score').textContent.includes(correct+' / '+n));
+    assert.ok(u.$('.result').textContent.includes('全卷初見'));
+    assert.equal(u.all('.pace-row').length,5);
+    u.click('check-report',r.id+'_weak');u.nav('check?id='+r.id);
+    assert.ok(u.$('.wrong-choice,.you-chose'));assert.ok(u.$('.right-choice'));
+    assert.equal(u.$('[data-act=share]'),null);
+    u.click('check-filter','flag');assert.equal(u.all('.wrong-choice').length,0);
+  }
+  assert.equal(seen.size,975);
+  assert.equal(Object.keys(u.saved().runs).length,9);
+  u.nav('plan?tab=progress');
+  assert.equal(u.all('.evidence').length,3);
+  assert.equal(u.all('.evidence .list-row').length,6);
+  u.nav('home');assert.ok(u.$('.hero a[href*="report?id="]'));
+});
+

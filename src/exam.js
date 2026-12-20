@@ -81,7 +81,7 @@ function troubleIds(r){
   return r.ids.filter((id,i)=>(picked(r.answers[i])||timed(r))&&(r.answers[i]!==Q[id].answer||r.guesses[i]));
 }
 function reportPage(id){
-  const r=own(state.runs,id)&&state.runs[id];
+  const r=own(m.byRun,id)&&m.byRun[id];
   if(!r?.finish)return missing();
   const rpt=E.report(r),a=rpt.all,exam=timed(r);
   const focus=troubleIds(r),weak=Object.entries(rpt.topic).filter(([,x])=>x.n>x.ok||x.unsure).sort(([,a],[,b])=>(b.n-b.ok+b.unsure)-(a.n-a.ok+a.unsure))[0]?.[0];

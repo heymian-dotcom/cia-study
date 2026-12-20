@@ -13,7 +13,7 @@ function createRecords(E) {
   const bad=()=>{throw new Error('资料格式不完整，请选用 CIA 备考通导出的 JSON 备份。');};
   function settings(raw) {
     const x=raw||{};
-    return {part:x.part===0?0:part(x.part),examPart:part(x.examPart),lang:choice(['zh','en','both'],x.lang,'both'),
+    return {part:[0,1,2,3].includes(x.part)?x.part:0,examPart:part(x.examPart),lang:choice(['zh','en','both'],x.lang,'both'),
       examLang:choice(['zh','en','guide'],x.examLang,'zh'),theme:choice(['auto','light','dark'],x.theme,'auto'),
       scale:choice(['normal','large','xl'],x.scale,'normal'),updated:stamp(x.updated)};
   }
@@ -34,7 +34,7 @@ function createRecords(E) {
   }
   function run(x) {
     if(!obj(x)||!token(x.id)||!stamp(x.start)||!E.modes.includes(x.mode)||
-       !Array.isArray(x.ids)||!x.ids.length||!own(P,x.part)||!Array.isArray(x.orders)||
+       !Array.isArray(x.ids)||!x.ids.length||!Number.isInteger(x.part)||!own(P,x.part)||!Array.isArray(x.orders)||
        !Array.isArray(x.answers)||x.ids.length!==x.orders.length||x.ids.length!==x.answers.length||
        new Set(x.ids).size!==x.ids.length||x.ids.length>500||
        x.ids.some(id=>typeof id!=='string'||!own(Q,id)||x.part!==0&&Q[id].part!==x.part)||
@@ -42,6 +42,8 @@ function createRecords(E) {
     const n=x.ids.length, start=x.start, duration=timed(x)?n*72:0;
     const finish=stamp(x.finish), deadline=duration?start+duration*1000:0;
     const form=x.mode==='paper'?x.form:'';
+    if(x.mode==='packet'&&(n!==E.ROUND||x.ids.some(id=>Q[id].form)))bad();
+    if(x.mode==='shared'&&(n!==1||Q[x.ids[0]].form))bad();
     if(timed(x)) {
       if(!x.part)bad();
       if(n!==(x.mode==='quick'?P[x.part].questions/5:P[x.part].questions))bad();
@@ -62,7 +64,7 @@ function createRecords(E) {
       const sec=x.times?.[i];
       times.push(Number.isFinite(sec)?clamp(sec,0,24*3600):0);
       at.push(stamp(x.at?.[i]));
-      seen.push(x.seen?.[i]!==false);
+      seen.push(x.mode==='packet'||x.mode==='shared'||x.seen?.[i]!==false);
     }
     return {id:x.id,part:x.part,mode:x.mode,form,lang:choice(timed(x)?['zh','en','guide']:['zh','en','both'],x.lang,'zh'),
       start,updated:Math.max(stamp(x.updated),start,finish),finish:finish?clamp(finish,start,deadline||Infinity):0,
@@ -104,7 +106,7 @@ function createRecords(E) {
     if(!obj(x)||![x.qStats,x.wrongSrs,x.lessonsDone,x.bookmarks].some(obj))bad();
     const t=E.initial(day),f=part(x.settings?.focusPart||x.plan?.scope);
     t.baseline=base(x);t.updated=t.baseline.updated;
-    t.settings=settings({...x.settings,part:x.plan?.scope==='all'?0:f,updated:stamp(x.meta?.settingsAt)});
+    t.settings=settings({...x.settings,part:0,examPart:f,updated:stamp(x.meta?.settingsAt)});
     if(x.plan&&Number(x.plan.scope)===f){
       t.plans[f]=plan({start:x.plan.startDate,exam:x.plan.examDate,minutes:Math.round(Number(x.plan.hoursPerDay)*60),
         days:[1,2,3,4,5,6,7].slice(0,count(x.plan.daysPerWeek,7)),updated:stamp(x.meta?.planAt)},day);
@@ -134,8 +136,11 @@ function createRecords(E) {
       t[name][id]={at:v.at,value:name==='notes'?tidy(v.value):!!v.value};
     }
     for(const [id,ts] of entries(x.opened))if(own(Q,id)&&stamp(ts))t.opened[id]=ts;
-    for(const [id,ts] of entries(x.used))if(/^[123][A-Z]$/.test(id)&&stamp(ts))t.used[id]=ts;
-    for(const v of Object.values(t.runs))if(v.form)t.used[v.part+v.form] ||= v.start;
+    for(const [id,ts] of entries(x.used))if(/^[123][A-Z]$/.test(id)&&E.forms.includes(id[1])&&stamp(ts))t.used[id]=ts;
+    for(const v of Object.values(t.runs))if(v.form){
+      const key=v.part+v.form;
+      t.used[key]=Math.min(t.used[key]||Infinity,v.start);
+    }
     return t;
   }
   function merge(a,b) {
@@ -148,7 +153,14 @@ function createRecords(E) {
       const o=t[name]={...a[name]};
       const dt=v=>typeof v==='number'?v:v?.at && typeof v.at==='number'?v.at:v?.updated||0;
       for(const [k,v] of Object.entries(b[name])){
-        if(!o[k]||dt(v)>dt(o[k])||name==='runs'&&v.finish&&!o[k].finish)o[k]=v;
+        // First exposure cannot become later after a merge. A completed
+        // attempt cannot be overwritten by a newer edit of a stale draft.
+        if(name==='opened'||name==='used'){o[k]=Math.min(o[k]||Infinity,v);continue;}
+        if(name==='runs'&&o[k]&&!!o[k].finish!==!!v.finish){
+          if(v.finish)o[k]=v;
+          continue;
+        }
+        if(!o[k]||dt(v)>dt(o[k]))o[k]=v;
       }
     }
     if(b.baseline){

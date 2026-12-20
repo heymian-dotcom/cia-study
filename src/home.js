@@ -85,31 +85,43 @@ function sectionBars(k,extra=false){
 }
 function todaySchedule(){
   const d=plan.week[0],rest=d.type==='rest',slot=d.type==='mock',k=d.part||part;
-  const done=plan.act>=plan.todayGoal;
-  const task=rest?'自由练习':slot?'全卷演练':d.type==='exam'?'今天考试':done?'今日目标已完成':stageNames[plan.stage];
-  const detail=slot?`Part ${k} · ${P[k].minutes} 分钟`:rest?'今天休息，可随时加练':plan.act+' 题已答 · '+plan.plan.minutes+' 分钟预算';
+  const done=plan.todayGoal>0&&plan.act>=plan.todayGoal;
+  const task=d.type==='completed'?'模考已交卷':d.type==='exam'?'今天考试':rest?'休息日':
+    slot?'全卷演练':done?'今日目标已完成':d.type==='post'?'复盘模考':stageNames[plan.stage];
+  const detail=slot?`Part ${k} · ${P[k].minutes} 分钟`:d.type==='completed'?`Part ${k} · 今日不加练`:
+    d.type==='exam'?`Part ${k} · 按预约时间应考`:rest?'不设目标，可以自由练习':plan.act+' 题已答 · '+plan.plan.minutes+' 分钟预算';
+  const indicator=plan.todayGoal?ring(plan.act,plan.todayGoal):
+    `<span class="stamp">${icon(d.type==='exam'?'exam':'plan',25)}</span>`;
   return `<section class="panel today-panel">${panelHead('今日进度',link('plan','学习计划'))}
-    <div class="goal-overview">${ring(plan.act,plan.todayGoal)}<div><b>${task}</b><span>${detail}</span></div></div>
+    <div class="goal-overview">${indicator}<div><b>${task}</b><span>${detail}</span></div></div>
     ${progressWeek()}</section>`;
 }
 function home(){
-  const open=!!draft,goal=plan.act>=plan.todayGoal;
+  const open=!!draft,goal=plan.todayGoal>0&&plan.act>=plan.todayGoal;
   const t=plan.week[0],mk=t.type==='mock',k=t.part||part;
-  const reason=plan.due.length?`有 ${plan.due.length} 题到期，穿插新情境检验记忆`:
-    part?`按考纲比重选题，优先练未覆盖的考点`:splitText(plan.split);
-  const headline=open?'继续上次的练习':mk?'今天，模拟实战':goal?'再来一组 7 题':'今天，先做 7 题';
+  const examDay=t.type==='exam',reflect=t.reportId&&['completed','post'].includes(t.type);
+  const nextPaper=plan.reserved.find(v=>v.d===m.today);
+  const label=nextPaper&&(E.forms.includes(nextPaper.supply)?'卷 '+nextPaper.supply:nextPaper.supply==='pool'?'训练全卷':'重练');
+  const reason=plan.due.length?`有 ${plan.due.length} 题到期，交错温习薄弱判断与新情境`:
+    part?'按考纲比重选题，优先练未覆盖的考点':splitText(plan.split);
+  const headline=open?'继续上次的练习':examDay?'今天，专心应考':mk?'今天，模拟实战':
+    reflect?'先检讨模考表现':goal?'再来一组 7 题':t.type==='rest'?'自由练习 7 题':'今天，先做 7 题';
   const minutes=plan.roundMins;
-  const caption=open?resumeLabel():mk?`Part ${k} · ${P[k].questions} 题 · ${P[k].minutes} 分钟`:reason;
+  const caption=open?resumeLabel():examDay?`Part ${k} · 确认时间、地点及证件，今天不另排题量。`:
+    mk?`Part ${k} · ${label} · ${P[k].questions} 题 · ${P[k].minutes} 分钟`:
+    reflect?`Part ${k} · 先看错漏和标记，再决定要补哪一章。`:reason;
   const primary=open?btn('resume',icon('play',18)+'继续作答','','btn lime'):
+    examDay?link('sources',icon('book',17)+'查看考生手册','btn lime'):
+    reflect?link('report?id='+t.reportId,icon('chart',17)+'看模考报告','btn lime'):
     mk?link('exam?part='+k,icon('exam',18)+'选择试卷','btn lime'):btn('daily',icon('play',18)+'开始 7 题',part,'btn lime');
   const head=dayText(m.today)+'　星期'+weekNames[weekday(m.today)];
   return `${title('今日练习',head,menuParts())}
     <div class="home-grid">
     <section class="hero">${illustration()}<div class="hero-inner">
-    <div class="hero-overline">${icon('stack',17)} ${partLabel(open?draft.part:part)} <i></i> ${open?'进度已保留':mk?'限时模考':'约 '+minutes+' 分钟'}</div>
+    <div class="hero-overline">${icon('stack',17)} ${partLabel(open?draft.part:part)} <i></i> ${open?'可继续作答':examDay?'考试日':reflect?'模考复盘':mk?'限时模考':'约 '+minutes+' 分钟'}</div>
     <h2>${headline}</h2><p>${caption}</p>
     <div class="actions">${primary}${link('practice','自选练习','on-dark')}</div></div></section>${todaySchedule()}</div>
-    ${plan.stage==='ended'||(!part&&plan.missed)?`<div class="notice">${icon('plan')}<span>${plan.stage==='ended'?'计划已到期，请更新考期或学习周期。':'目前日程未能容纳全部独立模考。'}</span>${link('plan','调整计划')}</div>`:''}
+    ${plan.stage==='ended'||(!part&&!examDay&&plan.missed)?`<div class="notice">${icon('plan')}<span>${plan.stage==='ended'?'计划已到期，请更新考期或学习周期。':'目前日程未能容纳全部独立模考。'}</span>${link('plan','调整计划')}</div>`:''}
     <div class="shortcut-row">
       ${link('review',`<span class="stamp warm">${icon('review',22)}</span><div><b>错题巩固</b><small>${stats.weak} 题待巩固 · ${stats.due} 题到期</small></div>`,'shortcut')}
       ${link('exam'+(part?'?part='+part:''),`<span class="stamp lilac">${icon('clock',22)}</span><div><b>限时短测</b><small>${part?P[part].questions/5+' 题 · '+P[part].minutes/5+' 分钟':'20 或 25 题 · 交卷看解析'}</small></div>`,'shortcut')}

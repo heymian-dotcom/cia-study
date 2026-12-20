@@ -77,9 +77,10 @@ function scheduleInfo(){
     ${appointments.length?`<p class="muted">模考日另需合共 ${Math.floor(time/60)} 小时${time%60?' '+time%60+' 分钟':''}，不会塞进日常温习时间。</p>
     <div class="list">${appointments.map(a=>link('exam?part='+a.part,`<b>${dayText(a.d)}</b><span>Part ${a.part} · ${a.supply==='repeat'?'重练':a.supply==='pool'?'训练卷':'卷 '+a.supply} · ${P[a.part].minutes} 分钟</span>`,'list-row between')).join('')}</div>`:
     '<p>暂无已排期模考。可以在模考页自行选择时间。</p>'}
-    ${repeat?hint('可用新卷不足。重练可练节奏，不计入初见全卷。','warn'):''}
+    ${repeat?hint('重练可练节奏，不计入初见全卷。','warn'):''}
+    ${plan.limited.length?hint(plan.limited.map(v=>'Part '+v.part).join('、')+' 的余下新卷安排不足以满足两次初见目标。先补弱章，再用未做过的练习检查理解。不要用重做的分数代替。','warn'):''}
     ${pool?'<p class="muted">训练卷按当前题库估算，开卷前会再核对初见题数量。</p>':''}
-    <details><summary>模考安排规则</summary><p>以到期前约 33 天和 14 天为起点，按可用日调整。避开已填报的考试日及前一天。同一科至少相隔 5 天，不同科至少隔一天。交卷后根据分章表现、漏答及初见记录重新安排。</p></details>
+    <details><summary>模考安排规则</summary><p>以到期前约 33 天和 14 天为起点，按可用日调整。避开已填报的考试日及前一天。同一科至少相隔 5 天，不同科至少隔一天。交卷后根据分章表现、漏答及初见记录重新安排。需要补练时，尽量留到考前约 22 天及 8 天，用新情境再检查。每科考前 45 天最多自动安排三场初见全卷。</p></details>
   </section>`;
 }
 function planPage(tab='schedule'){
@@ -105,14 +106,14 @@ function evidenceCard(k){
     ['接触全部考点',v.coverage+' / '+P[k].topics.length+' 个考点已答过题目'],
     ['隔日到期再答',`近 28 天答对且有把握 ${r.score}/${r.total}，目标至少 ${r.min} 题次，答对率达 80%`],
     ['两次初见全卷',`近 45 天最近两次各达 80% 且无漏答，已达标 ${v.evidence[2].score}/2`],
-    ['每章都有表现',v.weakSections.length?'仍有章节低于 70%　'+v.weakSections.map(s=>s.id).join('、'):'两次初见全卷各章均达 70%'+(fresh.length<2?'（全卷资料未足）':'')]
+    ['每章都有表现',v.weakSections.length?'仍有章节低于 70%　'+v.weakSections.map(s=>s.id).join('、'):fresh.length<2?'需有两次初见全卷，各章均达 70%。目前 '+fresh.length+' 次。':'两次初见全卷各章均达 70%']
   ];
   return `<article class="panel evidence tone-${k}"><div class="flex between wrap"><span class="part-no">Part ${k}</span>${pill(v.ready?'达到本应用练习目标':v.evidence.filter(e=>e.met).length+' / 4 项达到目标',v.ready?'green':'')}</div>
     <h3>${P[k].titleZh}</h3>
     <div class="row-stats">${valuePair(pct(a.firstOK,a.first),'初答 '+a.first+' 题')+valuePair(pct(r.score,r.total),'隔日再答')+valuePair(a.stable,'已巩固')}</div>
     <div class="checks">${v.evidence.map((e,i)=>`<div class="check-item ${e.met?'met':''}"><i>${e.met?icon('check',16):''}</i><div><b>${desc[i][0]}</b><small>${desc[i][1]}</small></div></div>`).join('')}</div>
     ${fresh.length?`<div class="list">${fresh.map(x=>link('report?id='+x.r.id,`<span>${shortDay(date(x.r.finish))} · ${modeNames[x.r.mode]} ${x.r.form}</span><b>${x.all.ok}/${x.all.n}</b>`,'list-row between')).join('')}</div>`:''}
-    <div class="actions">${link('exam?part='+k,'限时模考','btn small')}${btn('daily','练 7 题',k,'text-btn')}</div>
+    <div class="actions">${v.weakSections.length?btn('topic','补强 '+v.weakSections[0].id,v.weakSections[0].id,'btn small primary'):btn('daily','练 7 题',k,'btn small')}${link('exam?part='+k,'限时模考','text-btn')}</div>
   </article>`;
 }
 function transferPanel(){
@@ -169,7 +170,7 @@ function calendarPage(){
           ${v.n&&!part?`<small>${splitText(v.focus)}</small>`:''}
           ${events.map(x=>x.exam?`<div class="week-exam">${dayText(x.d)}　${x.text}</div>`:link(x.page,dayText(x.d)+'　'+x.text,'week-link')).join('')}
         </div>
-        ${!i&&v.n?btn('daily','开始 7 题',part,'btn small'):''}
+        ${!i&&v.n&&!['mock','completed','exam'].includes(plan.week[0].type)?btn('daily',plan.studiedToday?'开始 7 题':'自选 7 题',part,'btn small'):''}
       </article>`;
     }).join('')}</div>
   </section>`;
