@@ -323,9 +323,12 @@ window.CIA_DECISIONS = {
     ["重现数据分析结果","09 C1 LA04 LB03","14.6","服务台上周有十张逾期工单，今天重跑只见四张。保留当日可重建的状态、时间及筛选规则，才能分辨是结案还是查询条件改变。","A rerun shows four overdue tickets instead of ten. Reconstruct the prior data state, timestamp and filtering rules to distinguish subsequent closures from a change in the query."]
   ],
   "2B8": [
-    ["汇总发现与共同风险","01 04 09 T1 A2 A4 C1 LA01 LA04 LB02 LC01 LT02","14.5","三个分行各一宗小额错误，若都由同一系统设定引起，需考虑未测试分行的共同暴露。","Three small branch errors caused by the same system setting may signal shared exposure at untested locations."],
-    ["目标和结论界限","02 03 06 08 10 11 A1 A3 B2 B3 B4 C3 C4 LA02 LA03 LB01 LB03 LB04 LC02 LT01","14.5 13.3","只核对付款时限，即使没有例外，结论也只能涵盖已评价的时限目标。金额准确性要有独立证据。","Clean timeliness tests support a conclusion about timing. Accuracy of payment amounts requires separate evidence."],
-    ["专业判断与评级","05 07 12 B1 C2 LC03 LC04","14.3 14.5","一项高风险发现未必可以由十项低风险发现平均抵销。结合目标、风险关联及评级方法形成综合判断。","Averaging one high-risk finding with ten minor findings can hide significance. Consider objectives, connected risks and the rating methodology."]
+    ["汇总发现与共同风险","01 09 T1 A2 C1 LA01 LT02","14.5","三个分行各一宗小额错误，若都由同一系统设定引起，需考虑未测试分行的共同暴露。","Three small branch errors caused by the same system setting may signal shared exposure at untested locations."],
+    ["目标和结论界限","02 06 11 A1 B2 B3 LA02 LB04","14.5 13.3","只核对付款时限，即使没有例外，结论也只能涵盖已评价的时限目标。金额准确性要有独立证据。","Clean timeliness tests support a conclusion about timing. Accuracy of payment amounts requires separate evidence."],
+    ["专业判断与评级","05 07 12 B1 C2 LC03 LC04","14.3 14.5","一项高风险发现未必可以由十项低风险发现平均抵销。结合目标、风险关联及评级方法形成综合判断。","Averaging one high-risk finding with ten minor findings can hide significance. Consider objectives, connected risks and the rating methodology."],
+    ["结论、测试与行动的区别","03 LA03 LB03 LT01","14.5","「查了八十笔」说明程序，「下月加人」属于行动。结论要回答例外审批能否及时阻止越权付款。","“Eighty items tested” describes a procedure. “Recruit next month” is an action. A conclusion addresses whether exception approval prevents unauthorized payments in time."],
+    ["分清目标、设计和运行期间","08 10 A3 B4 C3 C4 LB01 LC02","14.5 15.1","退货能在两天内退款，不代表能识别坏货。分别评价时效和验货。如果中途改造，区分前后两个期间的证据。","Refunds arrive within two days, yet damaged items are missed. Evaluate speed and inspection separately. For a midyear redesign distinguish evidence before and after the change."],
+    ["控制缺口叠加与金额重叠","04 A4 LA04 LB02 LC01","14.5","录入和复核同时失灵可能加重风险，但两份估计若都包含同一次赔偿，汇总财务损失只能计一次。","Failed entry checks and failed review may amplify exposure. If both estimates include the same compensation payment, count that loss only once."]
   ],
   "2C1": [
     ["最终责任与专家督导","01 09 A5 C2 LA02 LC01 LT03","12.3","外聘专家可以负责部分测试。即使由资深经理督导该工作，内审业务的最终责任仍在 CAE。","An external specialist may perform tests under an experienced manager's supervision. Ultimate responsibility for the engagement remains with the CAE."],
