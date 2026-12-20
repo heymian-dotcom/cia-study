@@ -382,3 +382,34 @@ test('shown exercises of a paused run count as exposures, untouched ones remain 
   assert.equal(after.byPart[0].first,6);
 });
 
+
+test('diagnostic practice isolates a single decision and prioritizes a new case after an overnight mistake',()=>{
+  const s=state();let m=E.analyze(s,day);
+  const rows=E.skillRows(m,0);assert.equal(rows.length,246);
+  for(const row of rows){
+    assert.equal(row.kind,'untouched');
+    const [id]=E.skillSet(m,[row]);
+    assert.equal(E.Q[id].tag,row.tag);assert.ok(!E.Q[id].form);
+  }
+  const first=E.skillSet(m,rows);
+  assert.equal(first.length,7);assert.equal(new Set(first.map(id=>E.Q[id].tag)).size,7);
+  const a=first[0],tag=E.Q[a].tag;
+  m=answerSet(s,0,[a],[false]);
+  const next=E.skillRows(m,0);assert.equal(next[0].kind,'weak');
+  assert.equal(next[0].tag,tag);assert.ok(!next[0].transfer);
+  assert.notEqual(E.skillSet(m,[next[0]])[0],a);
+  m=E.analyze(s,E.add(day,1));
+  const later=E.skillRows(m,0)[0];assert.ok(later.transfer);
+  const b=E.skillSet(m,[later])[0];
+  assert.notEqual(b,a);assert.equal(E.Q[b].tag,tag);
+  m=answerSet(s,1,[b],[true]);assert.ok(E.skillRows(m,0)[0].check.ok);
+  m=answerSet(s,1,[a],[true]);assert.equal(E.skillRows(m,0)[0].kind,'weak');
+  m=answerSet(s,4,[a],[true]);
+  const row=E.skillRows(m,0).find(x=>x.tag===tag);
+  assert.equal(row.kind,'retained');
+  for(const id of E.C[tag].bank)s.opened[id]=ts(5);
+  m=E.analyze(s,E.add(day,5));
+  assert.equal(E.skillRows(m,0).find(x=>x.tag===tag).fresh,0);
+  assert.ok(!E.Q[E.skillSet(m,[row])[0]].form);
+});
+

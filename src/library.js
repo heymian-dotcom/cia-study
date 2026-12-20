@@ -68,7 +68,7 @@ function lessonPage(id){
   return `<div class="reading">${title(t.titleZh,id+' · '+P[t.part].titleZh,link('library?section='+t.sec,'教材目录','btn small'))}
     <div class="actions lesson-tools">${btn('topic','做相关题目',id,'btn primary')}${btn('studied',done?icon('check',17)+'已读':'标记已读',id,'btn',`aria-pressed="${!!done}"`)}</div>
     <article class="panel">${lessonSummary(id,true)}</article>
-    <div class="actions block">${btn('topic','练习这个考点',id,'btn primary')}${link('library?section='+t.sec,'返回目录','btn')}</div></div>`;
+    <div class="actions block">${btn('topic','练习这个考点',id,'btn primary')}${link('skills?topic='+id,'按细项练习','btn')}${link('library?section='+t.sec,'返回目录','btn')}</div></div>`;
 }
 function libraryPage(params){
   const s=params.get('section');

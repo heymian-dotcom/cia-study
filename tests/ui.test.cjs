@@ -359,3 +359,29 @@ test('each of the nine sealed papers can be completed from the timer to feedback
   u.nav('home');assert.ok(u.$('.hero a[href*="report?id="]'));
 });
 
+
+test('direct decision practice is filterable and uses a different scenario the next day',t=>{
+  const u=fixture(t,{route:'skills'});
+  assert.equal(u.all('.skill-line').length,24);
+  u.click('skill-more');assert.equal(u.all('.skill-line').length,48);
+  u.select('#skill-section','3D');u.select('#skill-topic','3D6');
+  assert.ok(u.all('.skill-line').every(x=>x.textContent.includes('3D6')));
+  assert.equal(u.all('.skill-line').length,4);
+  u.click('skill-kind','untouched');u.click('skill-mix');
+  let r=u.run();assert.equal(r.mode,'skills');assert.equal(r.ids.length,4);
+  assert.equal(new Set(r.ids.map(id=>u.item(id).tag)).size,4);
+  assert.ok(r.ids.every(id=>!u.item(id).form&&u.item(id).topicId==='3D6'));
+  const original=r.ids[0];
+  u.answer(false);u.click('leave');u.click('end');
+  u.advance(86400);u.nav('skills?topic=3D6');
+  u.click('skill-kind','weak');assert.equal(u.all('.skill-line').length,1);
+  assert.match(u.$('.skill-line').textContent,/換情境/);
+  u.click('skill-one');r=u.run();
+  assert.equal(r.ids.length,1);assert.notEqual(r.ids[0],original);
+  assert.equal(u.item(original).tag,u.item(r.ids[0]).tag);
+  u.answer();u.click('next');assert.match(u.$('.result').textContent,/換情境再答/);
+  u.nav('skills');u.click('part','1');assert.equal(u.$('#skill-section').value,'all');
+  u.click('skill-mix');assert.equal(u.run().ids.length,7);
+  assert.ok(u.run().ids.every(x=>x.startsWith('1')&&!u.item(x).form));
+});
+

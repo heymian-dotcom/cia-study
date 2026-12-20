@@ -12,7 +12,7 @@ function practice(){
     <section class="panel feature">
       <span class="stamp warm">${icon('review',25)}</span><h2>换个情境再试</h2>
       <p>${available?'有 '+available+' 个之前答错、估中或漏答的细项，可用没见过的同考点题再试。':stats.weak?'先检查错因，隔天再用同考点新题检验理解。':'答题时可以标记「没把握」。即使答对，也会安排复习。'}</p>
-      <div class="actions">${btn('transfer','同考点新题',part,'btn',stats.weak||available?'':'disabled')}${link('review','错题记录')}</div>
+      <div class="actions">${btn('transfer','同考点新题',part,'btn',stats.weak||available?'':'disabled')}${link('skills','按判断细项练习')}</div>
     </section></div>
     <section class="panel block">${panelHead('自选练习',pill('训练题库 '+p.bank.length+' 题'))}
       <form data-form="practice" class="form-stack">
@@ -26,7 +26,7 @@ function practice(){
       <button class="btn primary fit" type="submit">开始自选练习</button>
       </form>
     </section>
-    <section class="panel block">${panelHead('按考纲练习',link('library','查教材'))}${sectionBars(part,true)}</section>`;
+    <section class="panel block">${panelHead('按考纲练习',link('skills',p.tags.length+' 个判断细项'))}${sectionBars(part,true)}</section>`;
 }
 function topicOptions(sec){
   const topics=sec==='all'?p.topics:S[sec].topics;
@@ -71,7 +71,7 @@ function review(){
         ${stats.due?btn('do-due','复习 '+Math.min(7,stats.due)+' 题',part,'btn primary'):btn('daily','做一组 7 题',part,'btn primary')}</section>
       <section class="panel feature">${pill('薄弱考点','orange')}<h2>${focus?esc(T[focus].titleZh):'尚未发现集中错题'}</h2>
       <p>${focus?`${focus} · ${topicCounts[focus]} 题待巩固。${reasonTips[tag]||''}`:'答错后标记原因，下次可以按概念、条件或角色等原因集中练习。'}</p>
-      ${focus?`<div class="actions">${btn('transfer','同考点新题',part,'btn')}${link('lesson?id='+focus,'重温考点')}</div>`:link('practice','自选练习','btn')}</section>
+      ${focus?`<div class="actions">${btn('transfer','同考点新题',part,'btn')}${link('skills?topic='+focus,'找出薄弱细项')}</div>`:link('practice','自选练习','btn')}</section>
     </div>
     <section class="panel block review-list">
     ${group('review-filter',names,filter,'tabs wraps','错题筛选')}

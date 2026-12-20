@@ -1,6 +1,6 @@
 const tabs={home:['今日','home'],practice:['刷题','pen'],exam:['模考','exam'],review:['错题','review'],plan:['计划','plan']};
 function shell(page,html){
-  const active=({whatsapp:'practice',lesson:'library',history:'plan',sources:'library',report:'practice',check:'practice'})[page]||page;
+  const active=({whatsapp:'practice',skills:'practice',lesson:'library',history:'plan',sources:'library',report:'practice',check:'practice'})[page]||page;
   return `<header class="bar"><div class="bar-inner">
     ${link('home',logo()+'<span>CIA <b>备考通</b></span>','brand')}
     <nav class="main-nav" aria-label="主要功能">${Object.entries(tabs).map(([k,[s,i]])=>
@@ -40,6 +40,7 @@ function render(reset=true){
   switch(path){
     case 'home':html=home();break;
     case 'practice':html=practice();break;
+    case 'skills':html=skillPage(params);break;
     case 'whatsapp':html=packetPage(params);break;
     case 'exam':html=exam();break;
     case 'review':html=review();break;
@@ -67,7 +68,7 @@ function render(reset=true){
   else scrollTo(0,y);
 }
 function selectPart(k){
-  setSettings({part:k});scope=reason='all';reviewCount=30;libSection='all';render(false);
+  setSettings({part:k});scope=reason='all';reviewCount=30;libSection='all';resetSkills();render(false);
 }
 function changeScript(v){
   if(v===script||!['hk','cn'].includes(v))return;
@@ -107,6 +108,11 @@ function act(kind,arg,el){
       const r=state.runs[arg];startDay(r.part,r.ids);break;
     }
     case 'topic':selectedTopic(arg);break;
+    case 'skill-kind':skillKind=arg;skillLimit=24;render(false);break;
+    case 'skill-clear':resetSkills();render(false);break;
+    case 'skill-more':skillLimit+=24;render(false);break;
+    case 'skill-mix':practiseSkills('');break;
+    case 'skill-one':practiseSkills(arg);break;
     case 'single':launch([arg],Q[arg].part,'mistakes');break;
     case 'transfer':transfer([...new Set([...E.pendingChecks(m,+arg),...E.reviewOrder(m,+arg,'trouble')])],+arg);break;
     case 'variant-one':transfer([arg],Q[arg].part);break;
@@ -221,6 +227,8 @@ document.addEventListener('change',e=>{
     updatePool(el.form);
   }
   if(el.id==='import-file'){importFile(el.files?.[0]);el.value='';}
+  if(el.id==='skill-section'){skillSection=el.value;skillTopic='all';skillLimit=24;render(false);}
+  if(el.id==='skill-topic'){skillTopic=el.value;skillLimit=24;render(false);}
   if(el.id==='rev-scope'){scope=el.value;reviewCount=30;render(false);}
   if(el.id==='rev-reason'){reason=el.value;reviewCount=30;render(false);}
   if(el.id==='lib-section'){libSection=el.value;resetLib();}

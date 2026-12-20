@@ -129,7 +129,7 @@ function transferPanel(){
     ${last.length?`<div class="list">${last.map(x=>link('report?id='+x.run,
       `<div class="grow"><b>${esc(Q[x.id].concept)}</b><small>${shortDay(x.day)}　${x.from} → ${x.id}</small></div>${pill(x.ok?'有把握答对':'需要再试',x.ok?'green':'orange')}`,'list-row')).join('')}</div>`:
       '<p class="muted">尚未有符合条件的新题记录。即日重做原题不计入。</p>'}
-    <div class="actions">${tr.available.length?btn('pending','换情境做 '+Math.min(tr.available.length,ROUND)+' 题',part,'btn primary'):btn('daily','做一组 7 题',part,'btn small')}${link('review','看错因')}</div>
+    <div class="actions">${tr.available.length?btn('pending','换情境做 '+Math.min(tr.available.length,ROUND)+' 题',part,'btn primary'):btn('daily','做一组 7 题',part,'btn small')}${link('skills','查看细项与专练','btn')}${link('review','看错因')}</div>
   </section>`;
 }
 function progressPage(){

@@ -55,7 +55,7 @@ function createEngine(data, random = Math.random) {
       .map(v=>String(v).padStart(2,'0')).join(':');
   };
   const intervals = [0,1,3,7,14,30,60];
-  const modes = ['daily','transfer','mistakes','custom','topic','recall','shared','packet','quick','full','paper'];
+  const modes = ['daily','transfer','mistakes','custom','topic','skills','recall','shared','packet','quick','full','paper'];
   const timed = r => ['quick','full','paper'].includes(r?.mode);
   const picked = v => Number.isInteger(v) && v>=0 && v<4;
   const choiceOrder = s => typeof s==='string' && /^[0-3]{4}$/.test(s) && new Set(s).size===4;
@@ -343,6 +343,47 @@ function createEngine(data, random = Math.random) {
     const cutoff=add(m.today,-27);
     const rows=m.checks.filter(v=>(!part||partOf(v.id)===part)&&v.day>=cutoff&&v.day<=m.today);
     return {ok:rows.filter(v=>v.ok).length,n:rows.length,rows,available:pendingChecks(m,part)};
+  }
+  // Narrow diagnostic groups let a learner practise a decision without
+  // revealing any unseen exam question, even when every drill has been tried.
+  function skillRows(m,part) {
+    const risks={},last={},follow={},checks={};
+    for(const [id,x] of Object.entries(m.items)){
+      const tag=Q[id].tag;
+      if(!last[tag]||x.lastAt>last[tag].lastAt)last[tag]=x;
+      if(!x.due)continue;
+      const row=follow[tag];
+      if(!row||x.due<row.due||x.due===row.due&&x.missCount>row.missCount)follow[tag]={id,...x};
+    }
+    for(const check of m.checks)checks[Q[check.id].tag]=check;
+    for(const s of P[part].sections)risks[s.id]=priority(m,s);
+    return P[part].tags.map(tag=>{
+      const c=C[tag],a=m.byConcept[tag],fresh=c.bank.filter(id=>!m.seen[id]).length;
+      const next=follow[tag],event=last[tag],pending=m.pending[tag];
+      const transfer=!!(fresh&&pending&&pending.day<m.today);
+      const kind=a.weak?'weak':!a.covered?'untouched':a.stable?'retained':'building';
+      const rank=a.weak?0:transfer?1:!a.covered?2:a.due?3:!a.stable?4:5;
+      return {tag,part:c.part,sec:c.sec,topic:c.topicId,name:c.concept,a,fresh,kind,
+        rank,transfer,check:checks[tag],next,last:event?.lastAt||0};
+    }).sort((a,b)=>a.rank-b.rank||b.a.weak-a.a.weak||Number(b.transfer)-Number(a.transfer)||
+      b.a.due-a.a.due||risks[b.sec]-risks[a.sec]||a.last-b.last||a.topic.localeCompare(b.topic));
+  }
+  function skillSet(m,rows,limit=ROUND){
+    const chosen=[],used=new Set();
+    for(const row of rows){
+      if(chosen.length>=limit)break;
+      const {tag,next}=row;
+      if(!own(C,tag)||used.has(tag))continue;
+      const pending=m.pending[tag],bank=C[tag].bank;
+      const newer=pending&&pending.day<m.today&&variants(m,[pending.id],[],1)[0];
+      const due=next?.due<=m.today&&next.lastDay!==m.today&&next.id;
+      const choices=shuffle(bank).sort((a,b)=>Number(!!m.seen[a])-Number(!!m.seen[b])||
+        (m.items[a]?.lastAt||0)-(m.items[b]?.lastAt||0));
+      const pick=newer||due||choices[0];
+      if(!pick||Q[pick].tag!==tag||Q[pick].form&&!m.items[pick])continue;
+      chosen.push(pick);used.add(tag);
+    }
+    return shuffle(chosen);
   }
   function dailySet(m,part,previous=[],count=ROUND){
     if(!count)return [];
@@ -670,7 +711,7 @@ function createEngine(data, random = Math.random) {
 
   return {parts,P,S,T,Q,C,forms,date,validDay,add,span,weekday,shuffle,pct,ratio,clamp,clocks,ROUND,stat,
     modes,choiceOrder,own,positive,picked,timed,defaultPlan,initial,makeRun,remaining,allocate,
-    paperIds,mockSet,report,analyze,reviewOrder,sessionTime,priority,priorities,variants,pendingChecks,transferStats,dailySet,studyPlan,
+    paperIds,mockSet,report,analyze,reviewOrder,sessionTime,priority,priorities,variants,pendingChecks,transferStats,skillRows,skillSet,dailySet,studyPlan,
     focusParts,jointPlan,studyWeeks,splitStudy,sessionSet,newPaperCount,itemLabel,cleanWhy,intervals};
 }
 if (typeof module !== 'undefined') module.exports = createEngine;

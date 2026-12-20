@@ -569,3 +569,15 @@ html:has(dialog[open]){overflow:hidden}
   .week-line>div:first-child{flex-basis:98px}
   .week-line small{font-size:.83rem}
 }
+
+.skill-track{display:flex;height:9px;overflow:hidden;border-radius:6px;margin-top:20px;background:var(--line)}
+.skill-track .weak{background:#e88836}.skill-track .retained{background:var(--accent)}
+.skill-track .building{background:#79bfb3}
+.skill-line h3{margin:5px 0 0;font-size:1.075rem;line-height:1.4}
+.skill-line .flex{gap:10px}.skill-line small{display:block}
+.skill-line>.actions{flex-shrink:0}
+@media(max-width:680px){
+  .skill-line{flex-direction:column;align-items:flex-start;gap:10px}
+  .skill-line>.actions{gap:18px}
+}
+
