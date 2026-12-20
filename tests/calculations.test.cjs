@@ -1,0 +1,191 @@
+'use strict';
+// Independent case arithmetic from the facts in the stems, never from a stored
+// explanation. Check the translated key as well as the original direction.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+global.window={CIA_BANK:[],__CIA_DATA__:{}};
+for (const file of ['content/foundation','content/cases','content/applied','bank/reinforcement',
+    'bank/diagnosis','bank/part1','bank/part2','bank/part3']) require('../'+file+'.js');
+const data=window.__CIA_DATA__;
+const items=Object.fromEntries([...data.questions,...data.cases,...data.applied,
+  ...require('../exam.js').parseBank(window.CIA_BANK)].map(q=>[q.id,q]));
+const key=id=>items[id].options[items[id].answer];
+function matches(id,zh,en){
+  assert.match(key(id).zh,zh,id);
+  assert.match(key(id).en,en,id);
+}
+function amount(id,n,i=0){
+  const re=/(\d+(?:\.\d+)?)(?:\s*(万|million))?/ig;
+  for (const text of Object.values(key(id))) {
+    const m=[...text.replaceAll(',','').matchAll(re)][i];
+    assert.ok(m,id+' missing number in '+text);
+    const actual=Number(m[1])*(m[2]==='万'?1e4:m[2]?1e6:1);
+    assert.ok(Math.abs(actual-n)<.00001,id+' '+text+' expected '+n);
+  }
+}
+const round=(n,d=2)=>Number(n.toFixed(d));
+const check=table=>Object.entries(table).forEach(([k,v])=>{
+  (Array.isArray(v)?v:[v]).forEach((n,i)=>amount(k,n,i));
+});
+test('Risk transfer, risk limits, productivity and probability calculations',()=>{
+  check({
+    '1C4-LT03':.10*80000,
+    '1C5-A5':.10*400000-.25*120000,
+    '1C5-B4':(.04-.01)*2e6-40000,
+    '1C5-LT04':350000-Math.min(200000,(350000-50000)*.80),
+    '1C8-LC04':(25-16)*5000/1000-30,
+    '1C8-LT04':(1500/240/(1000/200)-1)*100,
+    '2A5-LA03':[8,900000],
+    '2A5-LB03':.002*8000*3000,
+    '2A5-LT03':[3*4*.75,4*5*.3],
+    '2A5-LT04':.05*800000-.20*180000,
+    '3D5-LA01':(.20-.05)*1e6-40000,
+    '3D5-LB01':.25*(1-.60)*400000,
+    '3D5-LB02':250000-.80*(250000-50000),
+    '3D5-LC02':500000*.60*.50,
+    '3D5-LT01':.10*500000*.40,
+    '3D5-LT03':.06*(1-1/3)*(500000-(500000-100000)*.50),
+  });
+  assert.equal(Math.max(.08*900000,.03*2e6,.15*400000,.25*200000),.08*900000);
+  matches('1C5-A5',/甲/,/X/);
+  matches('1C5-LB03',/第三周/,/week three/);
+  assert.deepEqual([97,99,95,100].map(n=>n<96),[false,false,true,false]);
+  assert.ok((1-240/20000)<.99 && (1-240/20000)>=.985);
+  matches('1C5-LT03',/未达.*容忍范围内/,/below.*within/i);
+  assert.ok(18/20>=.85 && 16/20<.85);
+  matches('1C8-LT03',/甲达标/,/only A/i);
+  assert.ok(30/3000>60/9000);
+  matches('1D3-LT03',/下降/,/fell/i);
+  matches('2A5-LB03',/第二/,/second/i);
+  matches('2A5-LT04',/甲/,/A\b/);
+  const product=(a,b)=>a*b;
+  assert.equal([product(5,2),product(4,3),product(3,5),product(2,4)].indexOf(15),2);
+  matches('2A5-A1',/第三/,/third/i);
+  const rank=[['W',4*3,0],['X',3*4,1],['Y',5*2,1],['Z',3*3,0]];
+  rank.sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+  assert.deepEqual(Object.values(key('2A5-B1')),[rank[0][0],rank[0][0]]);
+});
+test('Carrying amounts, reporting cutoffs and analysis of financial statements',()=>{
+  check({
+    '2A3-LA06':400000,
+    '2A3-LB09':(540000-160000-20000)/4,
+    '2A3-LB10':(600000+200000)/(800000+200000),
+    '2A3-LC09':900000-540000-(330000-10000),
+    '2A3-LC12':740000/(400000+100000),
+    '2A3-LT02':500000*.90+12000,
+    '2A3-LT04':480000-(480000-30000)/5*6/12,
+    '2A3-LT05':180000-120000,
+    '2A3-LT08':0+40000,
+    '2B5-LA01':(800000+1200000)/2*365/7300000,
+    '2B5-LA03':(900000-300000-100000)/400000,
+    '2B5-LA05':36000*.75*800-20400000,
+    '2B5-LB01':2*5000000/5-900000,
+    '2B5-LB03':(1500-150/2)*400-550000,
+    '2B5-LB04':3900000-5000000*1.2*(3/5),
+    '2B5-LB06':(180/6000-240/12000)*100,
+    '2B5-LB08':870000-800000,
+    '2B5-LC01':Math.round((640000+820000)/2*365/4380000),
+    '2B5-LC05':18000*.8*15-208500,
+    '2B5-LT02':[300000/(200000-50000),300000-(200000-50000)],
+    '2B5-LT05':(400000+600000)/2/3650000*365,
+    '2B5-LT06':(80000+20000+60000)/100000,
+    '2B5-LT07':100*(1-(5700-900)/5000),
+    '2B5-LT08':600*30*.8*100-1368000,
+    '2B5-LT09':(20+10)/(1000+200)*100,
+    '2B5-LT10':260000-(244000-6000-8000)
+  });
+  matches('2A3-LB10',/升.*不变/,/rises.*unchanged/i);
+  matches('2A3-LC09',/亏损/,/loss/i);
+  matches('2A3-LT05',/调减/,/decrease/i);
+  matches('2A3-LT08',/增加/,/increase/i);
+  matches('2B5-LB04',/高/,/above/i);
+  matches('2B5-LT07',/下降/,/down/i);
+  for (const id of ['2B5-LA05','2B5-LB03','2B5-LC05','2B5-LT08']) {
+    matches(id,/少|低/,/below|low|shortfall/i);
+  }
+});
+test('Work plans, time windows, professional capacity and budget constraints',()=>{
+  check({
+    '2A4-LC05':220+270-400,
+    '2A4-LT03':2+Math.max(6+1,4+3)+2,
+    '2A7-11':320-180,
+    '2A7-LA02':[150-(2*55+25),30-25],
+    '2A7-LA05':75000+28000+23000-120000,
+    '2A7-LB01':300-(5*10*7-5*7-35),
+    '2A7-LB04':8000*3+12000+20*700-48000,
+    '2A7-LC01':3000000/3-800000,
+    '2A7-LC04':Math.floor((2*50-16)*60/45),
+    '2A7-LT01':75-2*5*6,
+    '2A7-LT03':96+12-3*(40-5),
+    '2A7-LT04':Math.floor((96000-12000-30000)/450),
+    '2A7-LT06':160-(2*9*8*.75+24),
+    '2A7-LT07':52000+14000+80*350-90000,
+    '2A7-LT08':Math.floor((45000-6000)/(5000*1.1)),
+    '3A2-A2':8500-6*1800*.75,
+    '3A2-B4':18000/(5000-2000),
+    '3A2-LA06':9600*.75-600,
+    '3A2-LB01':780000+420000+360000-1500000,
+    '3A2-LB04':6200-(4*1700*.80+600),
+    '3A2-LC05':Math.max(350-500,0)+Math.max(350-200,0),
+    '3A2-LT08':Math.floor((600000*.90-260000-150000)/650),
+    '3A2-LT09':6100-6*1600*(1-.20)*.75,
+    '3A2-LT10':4000-(3*1500*.80+250),
+    '3B2-LT05':8400*(1-.15)-2100-4700,
+  });
+  for (const id of ['2A7-LA05','2A7-LT07','3A2-LB01']) matches(id,/超支/,/over/i);
+  assert.equal(2+Math.max(7-1,5)+2,10);
+  matches('2A4-LA04',/盘点.*一天/,/counters.*one day/i);
+  assert.equal(Math.max(7,9)-Math.max(7,9-2),2);
+  matches('2A4-LB03',/报关.*各减一天/,/customs.*one day each/i);
+  amountCN('2A4-LC03',6-(2+3));
+  matches('2A4-LC03',/1天/,/one day/i);
+  assert.deepEqual([0,1].map(n=>Math.max(2+4+n,5)+2),[8,9]);
+  matches('2A4-LT02',/8.*9/,/eight.*nine/i);
+  assert.equal(1200-400-100,500+200);
+  matches('3B2-B4',/甲和丙/,/X and Z/i);
+});
+function amountCN(id,n){
+  assert.equal(Number(key(id).zh.match(/\d+/)[0]),n,id);
+}
+test('Sampling, exceptions, labor and materials variances and effective rates',()=>{
+  check({
+    '2B2-LT03':8000*5/200,
+    '2B2-LT04':100*3/50,
+    '2B3-LT03':100*50/200,
+    '2B5-LA02':8000*(6.50-6),
+    '2B5-LB02':(640-1200*.5)*80,
+    '2B5-LC03':(6300-3000*2)*8,
+    '2B5-LC04':46000-(1200*24+16000),
+    '2B5-LT03':[4400*(12-11),(4400-4000)*12],
+    '2B5-LT04':139000-(60000+6000*12),
+    '2B6-LC05':42-30,
+    '2B6-LT06':450-(12000-12000*.97),
+    '3C3-LA04':60-5400/10000*100,
+    '3C3-LB02':42/60*100,
+    '3C3-LC02':100*(1-(1440/20)/(1200/15)),
+    '3C3-LT01':(1200-960)/12,
+    '3C3-LT04':round(100*20/(24-3+5),1),
+    '3C3-LT05':[[4,5,6,8,47][2],100*[4,5,6,8,47].filter(n=>n>10).length/5],
+    '3D3-LC06':500000-200000-180000,
+    '3D7-LT03':100*27/40,
+  });
+  assert.equal(640*(80-75),(640-1200*.5)*80);
+  matches('2B5-LB02',/工资率有利.*效率不利/,/favorable wage.*unfavorable efficiency/i);
+  matches('2B5-LT03',/价格有利.*用量不利/,/price.*favorable.*usage.*unfavorable/i);
+  for (const id of ['2B5-LA02','2B5-LC03','2B5-LC04','2B5-LT04']) matches(id,/不利/,/unfavorable/i);
+});
+test('Weighted priorities and minimum compliant cost, both languages',()=>{
+  const choose=(id,choices,score)=>{
+    const best=choices.sort((a,b)=>score(b)-score(a))[0];
+    for(const text of Object.values(key(id))){
+      const figures=[...text.matchAll(/(\d+(?:,\d{3})*)\s*(万)?/g)]
+        .map(m=>Number(m[1].replaceAll(',',''))*(m[2]?1e4:1));
+      assert.deepEqual(figures,best,id);
+    }
+  };
+  choose('3B2-LA03',[[4,4,4],[4,5,3],[5,2,5],[5,4,3]],([i,l,c])=>5*i+3*l+2*c);
+  choose('3B2-LB01',[[5,3,4],[3,4,5],[4,5,3],[5,4,2]],([i,l,c])=>4*i+4*l+2*c);
+  choose('3B2-LC01',[[100,65],[80,50],[45,20],[60,30]],([risk,cut])=>risk*(100-cut));
+  choose('3D3-LC02',[[10000,40000],[60000,10000],[50000,30000],[40000,20000]],
+    ([cost,loss])=>loss>30000?-Infinity:-(cost+loss));
+});
