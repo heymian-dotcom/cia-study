@@ -6,7 +6,7 @@ function practice(){
       <span class="stamp">${icon('spark',25)}</span>
       <h2>${part?p.titleZh:'三科交错'} · 7 题</h2>
       <p>${part?'先处理到期题，再按考纲比重和薄弱点抽新题。':splitText(plan.split)+'。按考期与答题表现分配。'}</p>
-      <div class="actions">${btn('daily',icon('play',17)+'开始练习',part,'btn primary')}${btn('share',icon('chat',18)+'WhatsApp 一题')}</div>
+      <div class="actions">${btn('daily',icon('play',17)+'开始练习',part,'btn primary')}${link('whatsapp',icon('chat',18)+'WhatsApp 7 题','btn')}</div>
     </section>
     <section class="panel feature">
       <span class="stamp warm">${icon('review',25)}</span><h2>换个情境再试</h2>

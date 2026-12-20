@@ -12,7 +12,7 @@ const shortDay=d=>d?Number(d.slice(5,7))+'/'+Number(d.slice(8,10)):'—';
 const timeText=ts=>new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const partLabel=k=>+k?'Part '+k:'三科联练';
 const langNames={zh:'中文',en:'English',both:'中英对照'};
-const modeNames={daily:'每日 7 题',transfer:'同考点新题',mistakes:'错题重练',custom:'专项练习',topic:'考点练习',recall:'到期复习',shared:'WhatsApp 一题',quick:'短测',full:'训练全卷',paper:'独立模考'};
+const modeNames={daily:'每日 7 题',transfer:'同考点新题',mistakes:'错题重练',custom:'专项练习',topic:'考点练习',recall:'到期复习',shared:'WhatsApp 一题',packet:'WhatsApp 7 题',quick:'短测',full:'训练全卷',paper:'独立模考'};
 const typeNames={wrong:'答错',guess:'估中',omitted:'漏答',concept:'概念混淆',condition:'看漏条件',role:'角色权限',priority:'先后次序',math:'计算错误',time:'时间不足',wording:'英文用词'};
 const reasonTips={
   wrong:'先说出题目在问什么，再用新情境重试。',

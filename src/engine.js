@@ -50,7 +50,7 @@ function createEngine(data, random = Math.random) {
       .map(v=>String(v).padStart(2,'0')).join(':');
   };
   const intervals = [0,1,3,7,14,30,60];
-  const modes = ['daily','transfer','mistakes','custom','topic','recall','shared','quick','full','paper'];
+  const modes = ['daily','transfer','mistakes','custom','topic','recall','shared','packet','quick','full','paper'];
   const timed = r => ['quick','full','paper'].includes(r?.mode);
   const picked = v => Number.isInteger(v) && v>=0 && v<4;
   const choiceOrder = s => typeof s==='string' && /^[0-3]{4}$/.test(s) && new Set(s).size===4;

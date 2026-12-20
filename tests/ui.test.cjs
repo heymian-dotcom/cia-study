@@ -145,7 +145,7 @@ test('all filters, study plan editor and script-independent preferences',t=>{
   nav('home');click('daily',3);assert.ok(run().ids.every(x=>x[0]==='3'));
 });
 test('WhatsApp preview shares only item and order, link reproduces exact choices and rejects a fabricated key',t=>{
-  const f=fixture(t);
+  const f=fixture(t,{route:'settings'});
   f.click('share');const preview=f.$('#share-text').value;
   assert.match(preview,/order=/);assert.ok(!preview.includes('token='));
   assert.ok(f.$('a[href^="https://wa.me/"]'));
@@ -156,4 +156,56 @@ test('WhatsApp preview shares only item and order, link reproduces exact choices
   for(const el of share.all('.choice-body>span:first-child'))assert.ok(preview.includes(el.textContent));
   const bad=fixture(t,{route:'practice?q=1A1-01&order=1233'});assert.ok(!bad.run());
   const reserved=fixture(t,{route:'practice?q=1A1-A01&order=0123'});assert.ok(!reserved.run());
+});
+
+test('WhatsApp 7 preserves language and permutations, accepts pasted answers, schedules guesses, no replay credit',t=>{
+  const f=fixture(t,{route:'whatsapp'});
+  const address=()=>new URL(f.w.location.href);
+  const key=()=>new URLSearchParams(address().hash.split('?')[1]).get('set');
+  const first=key();
+  const entries=first.split('_').map(s=>s.split('.'));
+  assert.equal(entries.length,7);assert.equal(new Set(entries.map(x=>x[0])).size,7);
+  assert.equal(f.all('.packet-stem').length,7);
+  assert.deepEqual([1,2,3].map(p=>entries.filter(x=>x[0][0]===String(p)).length),[3,2,2]);
+  for(const [id,ord] of entries){
+    assert.ok(!f.item(id).form);assert.ok(f.saved().opened[id]);assert.equal(new Set(ord).size,4);
+  }
+  f.click('packet-lang','en');assert.equal(first,key());
+  const card=f.$('#share-text').value;
+  assert.ok(!/token=|secret=|answers?=|&id=/.test(card));
+  const shared=new URL(f.$('a[href^="https://wa.me/"]').href).searchParams.get('text').split('\n').at(-1);
+  assert.equal(shared,address().href);assert.equal(card.split('\n').at(-1),shared);
+  const g=fixture(t,{route:new URL(shared).hash.slice(2)});
+  assert.equal(g.$('#share-text').value,card);
+  const picks=entries.map(([id,order],i)=>{
+    const q=g.item(id),block=g.all('.packet-stem')[i].textContent;
+    assert.ok(card.includes(q.stemEn));
+    const sorted=order.split('').map((idx,j)=>'ABCD'[j]+'. '+q.options[idx].en);
+    assert.equal(block,[(i+1)+'. '+q.stemEn,...sorted].join('\n'));
+    return 'ABCD'[order.indexOf(String((q.answer+(i===4?1:0))%4))]+(i===1?'?':'');
+  });
+  for(const bad of ['ABCD','aabbccde','ABCDABCX','AAAAABCD','1A 3A 2A 4A 5A 6A 7A','?abcdefg','A??BBBBBB']){
+    g.input('#packet-input',bad);assert.ok(g.$('#packet-submit').disabled);
+  }
+  g.input('#packet-input',picks.map((s,i)=>(i+1)+' '+s).join('，').toLowerCase());
+  assert.equal(g.$('#packet-submit').disabled,false);
+  g.form('packet');assert.ok(g.$('.result'));assert.match(g.$('.result-score').textContent,/86%/);
+  const [rec]=Object.values(g.saved().runs);
+  assert.equal(rec.mode,'packet');assert.equal(rec.guesses[1],true);
+  assert.ok(rec.seen.every(Boolean));assert.ok(rec.times.every(x=>!x));
+  assert.equal(rec.lang,'en');assert.ok(rec.finish);assert.equal(g.run(),null);
+  g.nav('review');assert.equal(g.all('.review-row').length,2);
+  g.nav(new URL(shared).hash.slice(2));assert.ok(!g.$('#packet-submit'));assert.equal(Object.keys(g.saved().runs).length,1);
+  g.nav('whatsapp');assert.notEqual(g.w.location.href,shared);
+});
+test('WhatsApp 7 rejects invalid, repeated and reserved IDs without marking them as seen',t=>{
+  const u=fixture(t);
+  const base=['1A1-01','1A2-01','1A3-01','1A4-01','1A5-01','1A6-01'].map(id=>id+'.0123').join('_');
+  for(const bad of ['1A1-01.0123','1A1-A01.0123','1A7-01.1111','bad.0123','__proto__.0123','1A7-01.0123.more','']){
+    u.nav('whatsapp?set='+base+'_'+bad);assert.ok(!u.$('#packet-input'));assert.ok(!u.saved()?.opened['1A1-A01']);
+  }
+  u.nav('whatsapp');const old=u.w.location.href;
+  u.input('#packet-input','ＡＢ？ＣＤＢＡＣ');assert.equal(u.$('#packet-submit').disabled,false);
+  u.click('packet-change');u.click('packet-confirm');assert.notEqual(u.w.location.href,old);
+  assert.equal(u.$('#packet-input').value,'');
 });

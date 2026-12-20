@@ -113,7 +113,7 @@ function home(){
     <div class="shortcut-row">
       ${link('review',`<span class="stamp warm">${icon('review',22)}</span><div><b>错题巩固</b><small>${stats.weak} 题待巩固 · ${stats.due} 题到期</small></div>`,'shortcut')}
       ${link('exam'+(part?'?part='+part:''),`<span class="stamp lilac">${icon('clock',22)}</span><div><b>限时短测</b><small>${part?P[part].questions/5+' 题 · '+P[part].minutes/5+' 分钟':'20 或 25 题 · 交卷看解析'}</small></div>`,'shortcut')}
-      ${btn('share',`<span class="stamp">${icon('chat',22)}</span><div><b>WhatsApp 一题</b><small>预览题目，传给自己练习</small></div>`,'','shortcut')}
+      ${link('whatsapp',`<span class="stamp">${icon('chat',22)}</span><div><b>WhatsApp 7 题</b><small>传给自己练习 · 贴上答案批改</small></div>`,'shortcut')}
     </div>
     <section class="block">${panelHead(part?p.titleZh:'三科进度',link('plan?tab=progress','学习报告'))}
     ${part?`<div class="panel">${sectionBars(part,true)}</div>`:`<div class="three">${parts.map(x=>trackCard(x.part)).join('')}</div>`}</section>

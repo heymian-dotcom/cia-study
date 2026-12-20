@@ -70,7 +70,7 @@ function breakdown(r,rpt){
     return `<div class="section-row"><div class="flex between"><b>${sectionLabel(s)}</b>${pill(pct(x.ok,x.n),x.ok/x.n<.7?'orange':'green')}</div>
       ${meter(x.ok,x.n)}
       <div class="flex between smalltxt"><span>答对 ${x.ok}/${x.n}　漏答 ${x.blank}</span>
-      <span>平均 ${Math.round(x.sec/x.n)} 秒</span></div>
+      <span>${r.mode==='packet'?'未计时':'平均 '+Math.round(x.sec/x.n)+' 秒'}</span></div>
       <div class="actions">${btn('topic','练这一章',s.id,'text-btn')}${link('library?section='+s.id,'复习考点')}</div>
     </div>`;
   }).join('')}</div>`;
@@ -96,7 +96,7 @@ function reportPage(id){
     <section class="panel result">
       <div class="result-score"><div><span class="eyebrow">${fact}${exam?' · '+desc:''}</span>
         <h2>${pct(a.ok,a.n)} <small>答对 ${a.ok} / ${a.n}</small></h2></div>
-        <div class="row-stats">${valuePair(clocks(duration),'作答用时')+valuePair(rpt.wrong.length,'答错')+valuePair(a.blank,'漏答')+valuePair(exam?a.flagged:a.unsure,exam?'标记':'估中')}</div></div>
+        <div class="row-stats">${valuePair(r.mode==='packet'?'—':clocks(duration),'作答用时')+valuePair(rpt.wrong.length,'答错')+valuePair(a.blank,'漏答')+valuePair(exam?a.flagged:a.unsure,exam?'标记':'估中')}</div></div>
       <div class="result-bar">${meter(a.ok,a.n)}</div>
       <p>初见题 ${a.unseen?`答对 ${a.freshOK}/${a.unseen}（${pct(a.freshOK,a.unseen)}）`:'暂无'}　·　见过的题 ${a.n>a.unseen?`答对 ${a.ok-a.freshOK}/${a.n-a.unseen}`:'无'}
       ${exam?'　·　超过 90 秒 '+a.slow+' 题':''}</p>

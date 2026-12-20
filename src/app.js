@@ -1,6 +1,6 @@
 const tabs={home:['今日','home'],practice:['刷题','pen'],exam:['模考','exam'],review:['错题','review'],plan:['计划','plan']};
 function shell(page,html){
-  const active=({lesson:'library',history:'plan',sources:'library',report:'practice',check:'practice'})[page]||page;
+  const active=({whatsapp:'practice',lesson:'library',history:'plan',sources:'library',report:'practice',check:'practice'})[page]||page;
   return `<header class="bar"><div class="bar-inner">
     ${link('home',logo()+'<span>CIA <b>备考通</b></span>','brand')}
     <nav class="main-nav" aria-label="主要功能">${Object.entries(tabs).map(([k,[s,i]])=>
@@ -40,6 +40,7 @@ function render(reset=true){
   switch(path){
     case 'home':html=home();break;
     case 'practice':html=practice();break;
+    case 'whatsapp':html=packetPage(params);break;
     case 'exam':html=exam();break;
     case 'review':html=review();break;
     case 'plan':html=planPage(params.get('tab'));break;
@@ -57,6 +58,7 @@ function render(reset=true){
   }
   const y=scrollY;
   app.innerHTML=shell(path,html);
+  if(path==='whatsapp')showPacketInput();
   if(path==='practice')updatePool($('form[data-form="practice"]'));
   if(path==='library'&&$('#lib-section'))$('#lib-section').disabled=libType==='frameworks';
   if(reset){scrollTo(0,0);$('#content')?.focus({preventScroll:true});}
@@ -150,10 +152,22 @@ function act(kind,arg,el){
     case 'lib-more':libLimit+=60;updateLibrary();break;
     case 'clear-search':libSearch='';libSection='all';resetLib();break;
     case 'share':shareQuestion(a,b);break;
+    case 'packet-lang':
+      if(['zh','en'].includes(arg)&&readSet(packetNow)){
+        packetLanguage=arg;
+        history.replaceState(null,'','#/whatsapp?set='+packetNow+'&lang='+arg);render(false);
+      }
+      break;
+    case 'packet-send':sendPacket();break;
+    case 'packet-change':
+      if(packetInput.trim())pop('换一组练习？','<p>这组尚未批改的答案会清除。</p><div class="actions">'+btn('close','继续作答')+btn('packet-confirm','换题','','btn primary')+'</div>');
+      else changePacket();
+      break;
+    case 'packet-confirm':changePacket();break;
     case 'shared':launch([a],Q[a].part,'shared',{order:b});break;
     case 'copy':{
       const box=$('#share-text');
-      const fallback=()=>{box.focus();box.select();try{say(document.execCommand('copy')?'已复制':'已选取，请手动复制');}catch{say('已选取，请手动复制');}};
+      const fallback=()=>{const wrap=box.closest('details');if(wrap)wrap.open=true;box.focus();box.select();try{say(document.execCommand('copy')?'已复制':'已选取，请手动复制');}catch{say('已选取，请手动复制');}};
       if(navigator.clipboard?.writeText)navigator.clipboard.writeText(box.value).then(()=>say('已复制')).catch(fallback);
       else fallback();break;
     }
@@ -186,6 +200,7 @@ document.addEventListener('submit',e=>{
   switch(form.dataset.form){
     case 'practice':launch(customPool(form).slice(0,+f.get('count')),part,'custom',{lang:f.get('lang')});break;
     case 'plan':savePlan(f);break;
+    case 'packet':gradePacket();break;
     case 'note':stampKV('notes',f.get('id'),f.get('note').trim());closePop();render(false);say('已储存笔记');break;
     case 'sync':doSync({id:f.get('gist').trim(),token:f.get('token').trim(),auto:f.has('auto')});break;
   }
@@ -207,6 +222,7 @@ document.addEventListener('input',e=>{
     libSearch=el.value;libLimit=45;updateLibrary();
   }
   if(el.id==='exam-pad')examPad=el.value;
+  if(el.id==='packet-input')showPacketInput();
 });
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.altKey||e.ctrlKey||e.isComposing||e.repeat||e.target.closest('input,textarea,select,summary'))return;

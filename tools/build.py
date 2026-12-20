@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'src'
 BANK=ROOT/'data'
 FILES=['index.html','zh-hk.html','zh-cn.html','manifest.webmanifest','sw.js','icon-192.png','icon-512.png','apple-touch-icon.png']
-JS=['common','markdown','storage','sync','home','practice','run','exam','plan','library','settings','app']
+JS=['common','markdown','storage','sync','home','practice','whatsapp','run','exam','plan','library','settings','app']
 def read(file):
     return file.read_text(encoding='utf8')
 def write(file,txt):

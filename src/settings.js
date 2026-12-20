@@ -1,5 +1,6 @@
 const official={
   gias:G.meta.officialLinks[0].url,
+  topical:'https://www.theiia.org/en/standards/2024-standards/topical-requirements/',
   cia:'https://www.theiia.org/en/certifications/cia/',
   syllabus:'https://www.theiia.org/en/certifications/cia/exam-prep-resources/exam-syllabus/',
   sample:'https://www.theiia.org/en/certifications/cia/exam-prep-resources/exam-review-courses/exam-preparation-and-practice-resources/sample-exam-questions/',
@@ -29,7 +30,7 @@ function sourcePage(){
     <p>三科共 ${count} 题，其中 ${P[0].bank.length} 道训练题，${count-P[0].bank.length} 道独立模考题。题目按公开大纲和准则编写。大纲权重决定分章题量，真实考题、难度校准和计分算法没有在本程序内重现。</p>
     <p>本程序独立制作，与 The Institute of Internal Auditors（IIA）没有隶属或认可关系。练习成绩不能保证合格。正式语言、考试版本、时间与规则请核对你的预约确认及官方通知。</p>
     <h3>官方资料</h3>
-    <ul class="simple-list">${[['cia','CIA 考试结构'],['syllabus','三科考试大纲'],['sample','公开样题与答案'],['guide','考生手册'],['demo','电脑考试操作示范'],['gias','全球内部审计准则原文']].map(([k,s])=>'<li>'+outside(official[k],s)+'</li>').join('')}</ul>
+    <ul class="simple-list">${[['cia','CIA 考试结构'],['syllabus','三科考试大纲'],['sample','公开样题与答案'],['guide','考生手册'],['demo','电脑考试操作示范'],['gias','全球内部审计准则原文'],['topical','专题要求及适用范围']].map(([k,s])=>'<li>'+outside(official[k],s)+'</li>').join('')}</ul>
     <div class="actions">${parts.map(x=>outside('https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-'+x.part+'-syllabus-cht.pdf','Part '+x.part+' 繁体大纲','btn small')).join('')}</div>
     <p class="muted">教材和解析为中文研习摘要。繁体版由简体内容转换，常用译名与官方大纲可能有别。${link('library?type=terms','中英词汇对照')}</p></section>
     <section class="panel block">${panelHead('温习方法')}${methodText()}
@@ -64,8 +65,8 @@ function settingsPage(){
     <p class="muted">GitHub Secret Gist 为自选功能。打开本地文件时，浏览器可能分开储存不同文件的进度，切换语言前请备份。</p>
     </section>
     <section class="panel block"><h2>随时练习</h2>
-    <p>可在手机浏览器加入主画面，或储存每日练习链接。把题目传给自己后，点开链接即可答题。</p>
-    <div class="actions">${link('practice?mode=daily','直接做 7 题','btn')}${btn('share','WhatsApp 一题')}</div>
+    <p>可在手机浏览器加入主画面，或储存每日练习链接。可复制 7 题传给自己，再贴上 7 个答案批改。</p>
+    <div class="actions">${link('practice?mode=daily','直接做 7 题','btn')}${link('whatsapp','WhatsApp 7 题','btn')}${btn('share','WhatsApp 一题')}</div>
     <p class="muted">${location.protocol==='file:'?'本地独立版可离线使用。':'离线使用视乎浏览器及网站缓存权限。私人网址可能需要登入。'}</p>
     ${link('sources','学习依据与考纲版本')}</section></div>`;
 }
