@@ -147,8 +147,9 @@ window.CIA_DECISIONS = {
   "1C6": [
     ["企业风险管理与战略","01 08 10 A4 LB01 LC01 LT02","COSO_ERM","开拓新市场前比较不同进入方案的风险，可影响战略选择。选定方案后仍要监控执行中的偏差。","Comparing market entry risks can inform strategy selection. Once a route is chosen, monitor departures from expected performance during execution."],
     ["动态调整与融入流程","02 04 A1 A5 B2 B5 C4 LA02 LB02 LC02 LT01","ISO_31000","供应商在年度评审后被制裁，应即时把新资料带入采购和风险决策，不能等下一次例行评分。","Sanctions after an annual supplier review warrant updating procurement and risk decisions promptly, before the next routine rating."],
-    ["集团组合和一致口径","03 06 09 T1 A2 B1 B4 C1 C3 LA01 LA03 LC03","COSO_ERM","各分行的贷款集中度都达标，若依赖同一产业，集团层面的合计风险仍可能超限。","Branches may each meet loan concentration limits while sharing exposure to one industry. Aggregated group risk may still exceed tolerance."],
-    ["验证管理流程运作","05 07 A3 B3 C2 C5 LA04 LB03 LB04 LC04 LT03","9.1","各部门都填妥风险登记册，仍要抽查重大变化有没有触发决策、落实措施并重新评估风险。","Completed risk registers show documentation. Sample major changes to see whether decisions followed, actions occurred and exposure was reassessed."]
+    ["集团组合和一致口径","06 09 A2 B4 C1 C3 LA03","COSO_ERM","各分行的贷款集中度都达标，若依赖同一产业，集团层面的合计风险仍可能超限。","Branches may each meet loan concentration limits while sharing exposure to one industry. Aggregated group risk may still exceed tolerance."],
+    ["验证管理流程运作","05 07 A3 B3 C2 C5 LA04 LB03 LB04 LC04 LT03","9.1","各部门都填妥风险登记册，仍要抽查重大变化有没有触发决策、落实措施并重新评估风险。","Completed risk registers show documentation. Sample major changes to see whether decisions followed, actions occurred and exposure was reassessed."],
+    ["共同依赖与集团集中风险","03 T1 B1 LA01 LC03","COSO_ERM","两座厂房虽有不同的运输商，却同经一座大桥。桥梁封闭时要评估同时停产的影响，合计损失时应避免重复计算同一罚款。","Two factories use different carriers but depend on the same bridge. Estimate the effect of a closure on both sites, taking care to count any shared penalty just once."]
   ],
   "1C7": [
     ["预防、发现及纠正","01 02 03 10 T1 A1 A3 A6 B5 C1 C3 LA01 LA03 LA04 LB01 LB02 LB04 LC01 LC02 LT01 Pa1","COSO_IC","付款前自动拦截重复发票属预防。付款后才列出重复记录属发现，追回款项则处理已发生的后果。","Blocking duplicate invoices before payment is preventive. Listing duplicates afterward is detective. Recovering the money addresses the consequence."],
