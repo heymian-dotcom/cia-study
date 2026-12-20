@@ -281,8 +281,9 @@ window.CIA_DECISIONS = {
   "2B3": [
     ["持续监控与独立评价","01 12 A4 B4 LA04 LB03 LC01 LT01","THREE_LINES","业务部门每天处理异常付款提示，属于管理监控。内审另行验证规则是否遗漏重要异常，才提供独立评价。","Operations handling daily payment alerts performs monitoring. Internal audit independently testing whether the rules miss material exceptions provides assurance."],
     ["自动化与嵌入式工具","02 03 10 T1 A1 C1 C2 LA01 LA03 LB01 LC02","14.1","嵌入式程序只记录高于某金额的交易。若新风险是拆单规避，要重新设定逻辑并验证命中与漏报。","A module captures only transactions over a threshold. To detect splitting, revise the logic and test both hits and missed cases."],
-    ["机器学习与验证","04 05 06 A2 A3 B2 B3 C3 C4 LA02 LB02 LC03 LT02 LT03","4.3 14.1","一千笔交易只有十笔舞弊。全部判为正常也有 99% 准确率，却漏掉全部舞弊，要另查召回率及误报。","Only ten of 1,000 transactions are fraudulent. Calling every transaction normal scores 99% accuracy while missing every fraud. Check recall and false positives."],
-    ["数据质量与技术测试","07 08 09 11 B1 LB04 LC04","14.1","分析程序运行成功也可能读入截断的文件。先将记录数和控制总额与来源核对，再解释结果。","A successful script can still read a truncated file. Compare counts and control totals with the source before interpreting results."]
+    ["分类模型与检出能力","A3 B2 C3 C4 LA02 LB02 LC03 LT03","4.3 14.1","一千笔交易只有十笔舞弊。全部判为正常也有 99% 准确率，却漏掉全部舞弊，要另查召回率及误报。","Only ten of 1,000 transactions are fraudulent. Calling every transaction normal scores 99% accuracy while missing every fraud. Check recall and false positives."],
+    ["数据质量与技术测试","07 08 09 11 B1 LB04 LC04","14.1","分析程序运行成功也可能读入截断的文件。先将记录数和控制总额与来源核对，再解释结果。","A successful script can still read a truncated file. Compare counts and control totals with the source before interpreting results."],
+    ["非结构化信息及模型输出核实","04 05 06 A2 B3 LT02","4.3 5.2 14.1","工具把投诉归为「服务缓慢」，原文却称款项被重复扣除。调查前应核对原文、语境和归类规则，敏感记录只交获准服务处理。","A tool labels a complaint as slow service, but the customer describes a duplicate debit. Check the source and context before investigating and use only approved services for sensitive data."]
   ],
   "2B4": [
     ["责任分配矩阵","01 12 B4 C2 LA02 LB02 LC01 LT02","","RACI 中负责执行的人可准备报表，负最终问责的人核准结果。需要事前征询意见和事后告知也要分开。","In a RACI matrix, the responsible person may prepare a report while the accountable owner signs off. Distinguish consultation before action from notification afterward."],
