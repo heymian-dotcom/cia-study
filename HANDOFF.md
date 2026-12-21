@@ -53,6 +53,7 @@
 | `language.js`、`terms.js`、`reader.js`、`vendor/` | 內置 OpenCC、145 組繁體考綱用詞、中英精讀。保留授權文件 |
 | `content/standards.js`、`content/flashcards.js` | 52 項 GIAS 準則、9 個框架、460 個雙語詞條及延伸閱讀連結 |
 | `progress.js`、`notebook.js`、`offline.js`、`sw.js`、`scripts/release.cjs` | 舊進度相容、備份、離線快取及完整性。任何上線檔案變動都要重新產生清單 |
+| `scripts/icon.svg`、`scripts/make-icons.cjs`、`icon-512.png`、`icon-192.png`、`apple-touch-icon.png` | App 圖示。源檔是 `icon.svg`（字母已轉成路徑，渲染不依賴字體），改圖後執行 `node scripts/make-icons.cjs` 重新產生三個 PNG，再執行 `node scripts/release.cjs`。已裝到主畫面的圖示要刪除後重新加入才會更新 |
 
 ### 資料不可混用的地方
 
