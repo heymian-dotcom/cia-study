@@ -1,84 +1,100 @@
 # CIA 備考通 · 開發交接
 
-- **交接分支** [codex/cia-exam-prep](https://github.com/heymian-dotcom/cia-study/tree/codex/cia-exam-prep)
-- **共同基線** [73bc747](https://github.com/heymian-dotcom/cia-study/commit/73bc7476992f54998fb3d7b1918bfdabadf352b8)（v6）
-- **已測應用版本** `fad3e95c50235b73915513bf1f1e2c718be046c9`，離線版本 `5a0bdb435a88ffed`，27 個檔案。之後的交接提交只涉及說明、比對及校對工具和測試。
+- **應用倉庫** [heymian-dotcom/cia-study](https://github.com/heymian-dotcom/cia-study)，正式站 <https://heymian-dotcom.github.io/cia-study/>。
+- **整合分支** `integrate/cia-study`。已包括 v6 基線 `73bc747`、交接分支 `684db48`、接收端原有版本 `34426ac` 及兩邊合併 `07952ef`。上一交接點 `1d59408`，本輪第二輪校對提交為 `623b272` 至 `f8989f9`。
+- **不要重做合併，不要用 GitHub 舊版覆蓋**。三方比對 1,270 項的紀錄在交接包 `integration/comparison.json`。
 
-這份交接尚未合併接收端的工作，亦未發佈到 `main`。下一步先保存接收端現況，找出雙方重疊修改，再由一處繼續開發。當前首要目標是使考生能在陌生情境下作出合適判斷並應付三科時間限制。保留中英對照、繁簡切換及舊版進度。
+## 1　現況
 
-## 1　安全接收
+| 內容 | 數量 |
+| --- | ---: |
+| 原創四選一題 | 3,307 |
+| 日常練習（基礎 666、補充 194、情境 1,251、應用計算 159） | 2,270 |
+| 獨立診斷 T 卷（三科 27、17、18） | 62 |
+| 九份隔離整卷（第一科每卷 125 題 150 分鐘，第二、三科各 100 題 120 分鐘） | 975 |
+| 考點、細項、相關判斷組 | 62、227、383 |
 
-在現有儲存庫先執行 `git status -sb`，保留接收端未提交和未追蹤的工作。可在獨立分支逐檔提交專案修改，憑證、個人備份和試做紀錄留在本機。以下命令另建目錄，不會切換現有工作目錄。若名稱已存在，請換一個新名稱。
+- 每題題幹、選項及四個選項的解析均有中文及英文。中文解析存於題庫檔，英文解析存於 `content/explanations.js`，兩者都按原始選項次序對應。
+- 整卷及診斷共 1,037 題已完成第二輪校對。上一輪完成 459 題（第一科 402 題全部、第二科 57 題），本輪完成 `remaining.csv` 所列其餘 578 題（第二科 260、第三科 318）。每題依據的準則或框架記錄於交接包 `integration/reviewed.refs`，並由 `content/standards.js` 的 `additionalReadings` 連到題目。
+- 本輪 578 題中 137 題有修改，其餘 441 題核實後無須改動。主要修改如下。
+  - `2A3-C10` 原與 `2A3-B1` 重複借款分類情境，改為宣派現金股利對營運資金的影響，計算測試相應更新。
+  - `3A3-A1` 原與同卷 `3A3-A6` 以互為鏡像的選項重複考使命與願景，改為考願景的作用。
+  - 修正 `2A5-C3` 誤用「採購」、`2A5-A4` 英文理由仍指舊選項、`2B2-B2` 選項中多出空格、`2A3-A5` 不自然的干擾項及 `2A5-B4` 過弱的干擾項。
+  - `2B4-B4`、`2C1-B5`、`2C1-A4` 及 `3D1-C5` 改用中性稱謂。
+  - 約 120 題的正確選項在中英文都明顯比干擾項長或短，已在不改變意思下調整長度。
+- 已用 `scripts/review-cues.py` 重新排序，結果在交接包 `integration/review-12.csv`。本輪 578 題的選項線索差值平均由 0.72 降至 0.64，差值 2 以上由 119 題降至 101 題。這只是編輯篩查，不代表題目對錯或難度。
+- 第二、三科整卷及診斷已做跨卷及同卷重複情境掃描，未見其他重複題。
 
-```sh
-git fetch origin refs/heads/codex/cia-exam-prep:refs/remotes/origin/codex/cia-exam-prep
-git worktree add -b integrate/cia-study ../cia-combined origin/codex/cia-exam-prep
-git merge-base HEAD origin/codex/cia-exam-prep
-git diff --stat 73bc747 HEAD
-git diff --stat 73bc747 origin/codex/cia-exam-prep
-node ../cia-combined/scripts/compare-content.cjs . > ../cia-content-review.json
-```
+### 用戶偏好
 
-- 上面的 `.` 指接收端原有專案，可包括尚未提交的磁碟內容。程式以 v6、交接分支和接收端三份資料比對。若接收端有不同共同祖先，先查清其歷史。可用第二個參數傳入真正的舊版基線 HTML。
-- `incomingOnly` 是接收端獨有的改動，`bothDiffer` 要逐項人工合併。`sameChange` 可跳過。`handoffOnly` 已在交接分支。工具只讀，標出刪除、新增及答案序號或題目主題變動。舊版的壓縮題庫可直接讀取，沒有執行接收端網頁程式。
-- 範圍包括舊版考綱、精講、原有題目、閃卡、準則和框架。與原基線比對共 1,270 筆，交接版改動了其中 748 筆。接收端如另有 `bank/`、UI、腳本、新資料格式或未追蹤檔案，需另外比較。比對無法解析時保留原檔，按實際資料結構抽取再對照。
-- 建議在 `../cia-combined` 逐項移入獨有內容，對兩邊都改過的題目檢查題意、答案及四個解釋。不要以整份舊版 `index.html` 覆蓋拆檔版。已有獨立、不衝突的提交可選擇性套用。確定合併後再重建 `index.html` 的資源雜湊及 `sw.js`。
-- 若只需獨立檢視，可用 `git clone --branch codex/cia-exam-prep https://github.com/heymian-dotcom/cia-study.git cia-incoming`。若使用離線備份，解壓後可用 `git clone -b codex/cia-exam-prep cia-study.bundle cia-incoming`。兩者都有遷移測試要讀取的 Git 歷史。
+三科一起準備，喜歡正常學習、每組 7 題的刷題及錯題複練。不做 WhatsApp 練習，不靠背閃卡。保留中英對照、繁簡切換、所有舊進度及 9 套獨立模考。日常練習不得抽用整卷。
 
 ## 2　實作分佈
 
 | 檔案 | 功能及銜接重點 |
 | --- | --- |
-| `index.html` | 主頁、路由、精講、閃卡、SM-2 複習、進度儲存及合併、Gist、JSON 匯入匯出 |
-| `content/lessons.js`、`content/skills.js`、`objectives.js` | 62 考點、227 細項、判斷提示、題目歸類及補弱。每細項有至少三道基礎題及至少一道完整模考題，按三套合計 |
-| `content/foundation.js` | v6 的 666 題，以固定 ID、主題及原本正確選項索引承接舊進度。與基線逐筆比對有 633 筆內容變動，包括小修 |
-| `bank/reinforcement.js`、`bank/diagnosis.js` | 194 道補充基礎題、62 道獨立診斷題。基礎題合計 860 道 |
-| `bank/part1.js` 至 `bank/part3.js` | 每科 A、B、C 三份獨立試卷，共 975 題。一般練習及限時短練不預先抽用完整卷 |
-| `exam.js`、`training.js`、`calculator.js` | 組卷、作答、重新排列、計時、標記、計算器、草稿恢復、交卷分析、模組換題、25 題語言試做 |
-| `coach.js`、`planner.js` | 今日建議、錯因、首次達標、按考期分配精講及練習、補回欠下進度 |
-| `guide.js`、`topical.js` | 35 組情境對照、15 類換數計算、4 項專題要求共 12 道兩選一判斷，與四選一題量分開 |
-| `language.js`、`terms.js`、`vendor/` | 內置 OpenCC，100 組繁體考綱詞中英對照。保留原詞、ID、輸入值及儲存內容，保留授權文件 |
-| `content/standards.js`、`content/flashcards.js` | 52 項 GIAS 準則、460 張雙語閃卡及可查閱所有詞條的術語表 |
-| `exam.css`、`manifest.webmanifest`、`sw.js`、`scripts/release.cjs` | 手機佈局、PWA、離線快取及初次載入完整性保護。任何上線檔案變動都要重新產生清單 |
+| `index.html`、`study.css`、`exam.css`、`exam-room.css` | 主頁、路由、精講、進度儲存及合併、Gist、JSON 匯入匯出、手機佈局 |
+| `content/lessons.js`、`content/skills.js`、`objectives.js`、`content/decisions.js` | 62 考點、227 細項、383 組判斷及題目歸類 |
+| `content/foundation.js`、`content/cases.js`、`content/applied.js`、`bank/reinforcement.js` | 日常練習題。`foundation.js` 保留 v6 的 666 個固定 ID 及原始正確索引 |
+| `bank/diagnosis.js`、`bank/part1.js` 至 `bank/part3.js` | 62 道診斷題及九份整卷，日常練習不預先抽用整卷 |
+| `content/explanations.js` | 全部 3,307 題四個選項的英文解析，由交接包 `integration/editor.py emit` 產生 |
+| `exam.js`、`exam-room.js`、`training.js`、`calculator.js` | 組卷、作答、重新排列選項、計時、標記、計算器、草稿恢復及交卷分析 |
+| `adaptive.js`、`workbook.js`、`rounds.js`、`review.js`、`coach.js` | 每組 7 題刷題、錯題及不確定題間隔換題、閉卷複習及今日建議 |
+| `planner.js`、`plan-view.js`、`calendar.js` | 三科日程、按考期分配精講及練習、整卷預留時間 |
+| `guide.js`、`content/methods.js`、`topical.js` | 35 組情境對照、40 個方法精解、42 組換數練習、4 項專題要求共 12 道判斷 |
+| `language.js`、`terms.js`、`reader.js`、`vendor/` | 內置 OpenCC、145 組繁體考綱用詞、中英精讀。保留授權文件 |
+| `content/standards.js`、`content/flashcards.js` | 52 項 GIAS 準則、9 個框架、460 個雙語詞條及延伸閱讀連結 |
+| `progress.js`、`notebook.js`、`offline.js`、`sw.js`、`scripts/release.cjs` | 舊進度相容、備份、離線快取及完整性。任何上線檔案變動都要重新產生清單 |
 
 ### 資料不可混用的地方
 
-- `content/foundation.js` 的 `answer` 從零起算，`whyWrongZh` 與四個原始選項逐項對應。`bank/*.js` 的一行為 `ID | 中文題幹 | 英文題幹 | 正解 | 干擾項 | 干擾項 | 干擾項`。每個選項是 `中文~英文~中文理由`，文字內避免使用分隔符號。`Exam.parseBank` 轉為穩定索引，前端再按每次作答洗牌並記錄原始索引。解析不要引用固定答案字母。
-- 35 道綜合題只歸到考點，其他每題最多歸入一個主要細項。維持 `content/skills.js` 的對應關係。若需大幅改變已發佈題目所測能力，應保留舊項或設計清晰遷移，避免重用舊 ID 造成錯誤紀錄。
-- 本機進度鍵 `cia_study_app_v1`，同步設定 `cia_study_sync_v1`，進行中計時草稿 `cia_exam_v2`，繁簡偏好 `cia_script`。保留舊版統計，不推算舊版沒有的首答資料。進度和草稿分開，計時在背景繼續，切換裝置前應先完成考試並同步。
-- 真正做過的原始答對率與剔除猜對後的練習目標分開。每科兩套不同全新整卷首次完成、全答、扣除猜對後總分至少 80% 及各模組至少 70%，是本站自測建議。官方 600 分採換算制。不能用本題庫聲稱 90% 真題相似、換算合格率或保證通過。
+- `content/*.js` 的 `answer` 從零起算，`whyWrongZh` 與四個原始選項逐項對應。`bank/*.js` 每行為 `ID | 中文題幹 | 英文題幹 | 正解 | 干擾項 | 干擾項 | 干擾項`，每個選項是 `中文~英文~中文理由`。文字內不可使用分隔符。前端每次作答重新排列並記錄原始索引，解析不要引用固定答案字母。
+- 不要改穩定題號、原始正確索引及存儲鍵。本機進度 `cia_study_app_v1`，同步設定 `cia_study_sync_v1`，計時草稿 `cia_exam_v2`，繁簡偏好 `cia_script`。不要清空學習數據。若大幅改變已發佈題目所測能力，應保留在同一考點及判斷組內。
+- 中文源為簡體，運行時轉繁體。整卷中文正解理由至少 30 字、干擾理由至少 14 字。英文理由至少 17 字符並以句末標點結束。
 
-## 3　下一輪工作
+## 3　校對工作流程
 
-1. **先完成接收端差異比對。** 保留雙方有價值的題目、功能及修正。核對新增題有沒有相同情境、相同 ID 或不同答案。新的完整模考內容要與練習分開。
-2. **繼續題質校對。** 上次完成 `fad3e95` 的 22 題基礎題修改。未完成的重點是部分選項單看措辭即可猜出答案。先看 `1D4-C1`、`3B3-B4`、`1C5-B2`、`2B7-C4` 及 `3B1-B1`，同時檢視 `2B2-Sc1`、`2C2-06`、`1B5-Sb2`。換成實務上可行但在指定時點、權限或證據條件下次佳的選項。中英文及四個理由要同步更新。逐題查核只剩一個最佳答案。
-3. **重建校對清單。** 下載交接包內有 `review-queue.csv`。也可用 Python、NumPy、SciPy 及 scikit-learn 1.6 或以上執行 `python3 scripts/review-cues.py > ../review-queue.csv`。程式按考點分八組驗證，以中英文選項的字詞、長度及句式排序，沒有使用題幹或答案位置做特徵。較高的差值表示值得先檢視，並不代表題目有錯。專業詞彙本身也有訊息。勿為壓低數值而改錯答案。
-4. **核對適用日期。** `topical.js` 目前按 IIA 參考書目 V5.5.2026.10.15 區分生效日與開考月份。第三方、組織行為及組織韌性分別標為 2027 年 3 月、6 月及 10 月起。正式推出前查看最新官方資料。
-5. **整合後重新測試及發佈。** 此次交接沒有更新正式版。最終由接手的一方按授權統一發佈。先再次核對遠端 `main`，如有其他提交應先整合，避免強制推送。完成後核對 GitHub Pages 實際載入的離線版本，再用隔離瀏覽器驗證。
+編輯底稿不在本倉庫，隨交接包的 `integration/` 提供，勿發佈到 Pages。工具放在應用倉庫旁邊的 `integration/` 內運行，並讀寫相鄰的 `../cia-combined/`。
 
-## 4　驗證
+```sh
+node editor-db.cjs
+python3 forms.py list 3D8 16 re
+python3 polish11.py get '2A3-C10 2B5-A2' 2 re rank 0
+# 寫 pending.psv 後
+python3 polish11.py save
+python3 forms.py pass 3D8 'A1,B1:15.2'
+python3 forms.py emit
+node editor-db.cjs
+python3 editor.py emit
+cd ../cia-combined && node scripts/release.cjs && node --test tests/*.test.cjs
+```
 
-交接時使用 Node 24、Playwright 1.62.1 及 Chromium 156。測試程式會建立臨時本機伺服器和獨立瀏覽器資料，毋須填真實令牌。沒有 Playwright 時，可在儲存庫外安裝到獨立目錄並設定 `NODE_PATH`。`CHROME` 可指向本機 Chromium 可執行檔，預設為 `/usr/bin/chromium`。`migration.cjs` 及 `handoff.test.cjs` 要求 Git 歷史包括 `73bc747`。
+編輯工具以 0 表示正確項，1 至 3 為原始順序循環後續的干擾項，與考生看到的次序無關。`pending.psv` 每題一行題號，之後只列要改的選項，空欄保留原值。直接手改應用題庫時須同步編輯底稿，否則再次運行會覆蓋。`tests/engine.test.cjs` 對部分計算題及四道關鍵題的措辭有獨立檢查，改題後要一併核對。
+
+## 4　下一步
+
+1. **專題要求日期。** `topical.js` 按 IIA 參考書目 V5.5.2026.10.15，第三方、組織行為、組織韌性分別從 2027 年 3、6、10 月開考，網絡安全已列入參考書目。生效日和開考月份分開顯示。每次發佈前查看 IIA 最新公告。
+2. **真機驗收。** 尚未用真實 iPhone 或 iPad Safari 及個人 Gist 同步驗收。
+3. **日常練習校對。** `review-12.csv` 排在前列的多為日常情境題（`content/cases.js`），可作下一輪校對起點。
+4. **中性稱謂。** 第一科及部分日常練習仍以「他」泛指，可在下一輪按需要統一。
+
+## 5　驗證
+
+本輪使用 Node 22、Playwright 1.63 及 Chrome for Testing 158。瀏覽器測試會建立臨時本機伺服器和獨立瀏覽器資料，毋須真實令牌。`CHROME` 須指向 Chromium 可執行檔，預設 `/usr/bin/chromium`。`migration.cjs` 及 `handoff.test.cjs` 要求 Git 歷史包括 `73bc747`。
 
 ```sh
 set -e
 node scripts/release.cjs
 node scripts/release.cjs --check
-node --test tests/engine.test.cjs tests/handoff.test.cjs
-node tests/browser.cjs
-node tests/full.cjs
-node tests/migration.cjs
-node tests/offline.cjs
-node tests/sync.cjs
+node --test tests/*.test.cjs
+for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods; do node "tests/$t.cjs"; done
 git diff --check
 ```
 
-交接快照通過 25 項核心測試、2 項內容比對測試，以及上述瀏覽器、舊版遷移、離線及模擬同步流程。九套整卷共實際操作 975 道題，測試會故意答錯、漏答和標記沒把握，日誌分數屬測試輸入。螢幕寬度涵蓋 320、390、768、900 及 1366。未用真實 iPhone／iPad Safari 或個人 Gist 進行驗收。
+正式發佈只把應用倉庫快進推送到 `main`，不得強推。若遠端有新工作，先合併再全套重測。發佈後設定 `CIA_URL=https://heymian-dotcom.github.io/cia-study/` 再跑 `tests/browser.cjs`、`tests/full.cjs` 及 `tests/offline.cjs`，並比較線上 `sw.js` 的離線版本與本地是否一致。若快取未更新，先確認 Pages 檔案一致，切勿清除考生進度。
 
-正式發佈完成後，可分別設定 `CIA_URL=https://heymian-dotcom.github.io/cia-study/` 執行 `tests/browser.cjs`、`tests/full.cjs` 和 `tests/offline.cjs`。離線測試偵測到該參數便略過本機故障注入。若快取版本未更新，先確認 Pages 的檔案和版本一致，切勿清除考生進度。
-
-## 5　官方核對來源
+## 6　官方核對來源
 
 [三科題數及時間](https://www.theiia.org/en/certifications/cia/) · [考綱](https://www.theiia.org/en/certifications/cia/exam-prep-resources/exam-syllabus/) · [考生手冊](https://www.theiia.org/globalassets/site/certifications/certification-candidate-handbook.pdf) · [公開樣題](https://www.theiia.org/en/certifications/cia/exam-prep-resources/exam-review-courses/exam-preparation-and-practice-resources/sample-exam-questions/) · [考試參考書目](https://www.theiia.org/globalassets/site/certifications/certified-internal-auditor/cia-exam-references-v5.pdf) · [專題要求](https://www.theiia.org/en/standards/2024-standards/topical-requirements/) · [全球內部審計準則](https://www.theiia.org/en/content/standards/complete-global-internal-audit-standards/)
 
-繁體考綱 PDF 可分科查閱 [Part 1](https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-1-syllabus-cht.pdf)、[Part 2](https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-2-syllabus-cht.pdf) 和 [Part 3](https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-3-syllabus-cht.pdf)。
+繁體考綱 PDF 可分科查閱 [Part 1](https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-1-syllabus-cht.pdf)、[Part 2](https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-2-syllabus-cht.pdf) 和 [Part 3](https://www.theiia.org/globalassets/site/certifications/certifications/cia/cia-part-3-syllabus-cht.pdf)。練習分數不能換算為官方 250 至 750 分，亦不承諾真題相似度或通過率。
