@@ -341,7 +341,11 @@ test('All calculation exercises vary, accept numeric notation and reject missing
   const lab=require('../guide.js');
   // Separate calculations for the lower endpoint of every input range.
   const values=[100*(60000-21000)/60000,2,42500/290000*365,12000/180000*360,
-    16/15,100*8/500,500,467,(120000-1200)*2/36,7,44,132,35,30000*0.10*0.8,99000];
+    16/15,100*8/500,500,467,(120000-1200)*2/36,7,44,132,35,30000*0.10*0.8,99000,
+    300000/175000,120000-40000-4000,42*2,19/16,120000-117000+200,50+26-60,
+    100*4/60,21000,117000/2,430*12+60*6,1,12,10,13000/3000,
+    50000*0.8*0.9,35000/26000,2,120000*0.10-1200,120*(35-26),
+    18500*365/160000,15*100/34,2200,18,100*20/24,10000+90000*0.4,80,10*100/112];
   assert.equal(values.length,lab.exercises.length);
   for(const [i,value] of values.entries()){
     const q=lab.make(i,()=>0);
@@ -991,4 +995,65 @@ test('Every task and item links to its own start page across all nine IIA syllab
   }
   assert.equal(n,867);
   assert.equal(Objectives.syllabusLinks('1A1"','en'),'');
+});
+
+test('Review-only worked examples cover the applied methods and route to independent numerical drills',()=>{
+  const methods=require('../content/methods.js'),lab=require('../guide.js');
+  Objectives.resources(window.__CIA_STANDARDS_REF__,all);
+  const kinds=new Set();
+  assert.equal(methods.cases.length,40);
+  for(const c of methods.cases){
+    for(const id of c.targets)assert.ok(Object.hasOwn(map,id)||Object.hasOwn(decisions,id),id);
+    for(const [zh,en] of [c.title,c.rule,c.example]){
+      assert.match(zh,/\p{Script=Han}/u);
+      assert.doesNotMatch(en,/undefined|\p{Script=Han}/u);
+      assert.match(en,/[a-zA-Z]+/);
+    }
+    for(const key of c.drills){
+      assert.ok(lab.exercise(key),key);
+      kinds.add(key);
+    }
+  }
+  assert.equal(kinds.size,lab.exercises.length);
+  assert.equal(all.filter(q=>methods.get(q)).length,308);
+  for(const q of all){
+    assert.ok(q.readings.length||decisions[q.decisionId].more.length||methods.get(q),q.id);
+  }
+  assert.deepEqual(methods.get(map['2A3-LC10']).drills,['estimate']);
+  assert.deepEqual(methods.get(map['2A4-A5']).drills,[]);
+  assert.deepEqual(methods.get(map['2B5-C4']).drills,['leverage','interest']);
+});
+
+test('Numerical drills give a targeted hint only when a distinct plausible error matches',()=>{
+  const lab=require('../guide.js');
+  const upper=[128/180*100,9,77500*365/600000,30000*360/340000,56/42,22*100/1080,
+    2700,860,(38*12000-8*1200)*11/120,22,1049,712,32,170000*0.40*0.2,188000,820000/440000,
+    208000,65/90*100,64/38,12900,26,24/110*100,69000,171000/7,
+    720*54+180*27,4,72,8/60*100,58/8,220000*0.4*0.7,64/61,16,380000*0.17-3600,
+    14*320,30000/350000*365,62*100/104,43200,288,68*100/88,90000,90*16,25*100/135];
+  assert.equal(upper.length,lab.exercises.length);
+  for(const [i,row] of lab.exercises.entries()){
+    const key=row[4];
+    assert.strictEqual(lab.exercise(key),row,key);
+    assert.equal(lab.make(i,()=>.99999).answer,Number(upper[i].toFixed(2)),key);
+    let checked=0;
+    for(let j=0;j<60;j++){
+      let seed=(i+17)*129+j;
+      const q=lab.make(i,()=>((seed=seed*16807%2147483647)/2147483647));
+      assert.equal(lab.diagnose('',q),null);
+      assert.equal(lab.diagnose(String(q.answer),q),null);
+      assert.equal(lab.diagnose('9876543210',q),null);
+      assert.match(q.tip,/\p{Script=Han}/u,key);
+      assert.doesNotMatch(q.tipEn,/\p{Script=Han}|undefined/iu,key);
+      assert.match(q.tipEn,/[a-z]{4}/i,key);
+      for(const [n,why] of q.traps){
+        assert.equal(lab.matches(String(n),q),false,key);
+        assert.deepEqual(lab.diagnose(String(n),q),why,key);
+        assert.match(why[0],/\p{Script=Han}/u);
+        assert.match(why[1],/[a-z]{4}/i);
+        checked++;
+      }
+    }
+    assert.ok(checked,key);
+  }
 });

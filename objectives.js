@@ -255,6 +255,7 @@
         ${mode!=='zh'?`<p lang="en">${C.esc(d.en)}</p>`:''}
         ${d.more.length?`<div class="ref-item"><span>延伸阅读</span>${refButtons(C,d.more)}</div>`:''}
       </details>
+      ${StudyMethods.render(C,q,StudyGuide)}
       ${u?StudyTerms.note(u.id):''}
       ${syllabusLinks(u?.id||q.topicId,mode)}
       ${StudyNotebook.note(C,q.id)}

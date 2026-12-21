@@ -828,3 +828,18 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .syllabus-source .reading-links{margin:4px 0 8px}
 .syllabus-source .faint{font-size:13px;color:var(--ink-2)}
 .syllabus-source .reading-links a{min-height:36px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+.worked-method .worked-example,.lab-trap{
+  padding:9px 13px;margin:10px 0;background:var(--card);border-inline-start:3px solid var(--primary);
+  border-radius:0 10px 10px 0;overflow-wrap:anywhere
+}
+.worked-method .worked-example p:last-child{margin-bottom:2px}
+.worked-method .worked-en{color:var(--ink-2)}
+.worked-method .btn{max-width:100%;min-height:36px;white-space:normal;overflow-wrap:anywhere}
+.lab-trap{background:var(--primary-soft)}
+.lab-result .lab-en,.lab-stem .lab-en{font-size:.97em;line-height:1.68}
+.lab-result .lab-equation{font-variant-numeric:tabular-nums}
+.lab #lab-type{min-width:0;max-width:100%}
+.lab #lab-value{font-size:16px}
+.lab .lab-summary b{min-width:0;overflow-wrap:anywhere}
+.lab-stem,.lab-result{font-size:calc(16px * var(--size))}

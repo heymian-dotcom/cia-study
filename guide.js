@@ -46,100 +46,318 @@
       const sales=pick(6,18)*10000, cost=pick(21,52)*1000;
       return [`净销售额 ${sales}，销售成本 ${cost}。毛利率是多少？`,
         `Net sales are ${sales} and cost of sales is ${cost}. What is the gross margin?`,
-        (sales-cost)/sales*100,'%',`(${sales} − ${cost}) ÷ ${sales} × 100`,'毛利以净销售额为分母。以销售成本为分母算的是成本加成率。'];
-    }],
+        (sales-cost)/sales*100,'%',`(${sales} − ${cost}) ÷ ${sales} × 100`,'毛利以净销售额为分母。以销售成本为分母算的是成本加成率。','Gross margin divides gross profit by net sales. Dividing by cost of sales gives markup.',
+        [[(sales-cost)/cost*100,'你以成本作分母算到加成率，毛利率用销售额作分母。','Dividing by cost gives markup. Margin uses net sales.']]];
+    },'gross'],
     ['2B5','百分比与百分点','Percentage points',pick=>{
       const margin=pick(23,47),diff=pick(2,9),sales=pick(8,20)*1000,cost=sales*(100-margin+diff)/100;
       return [`上季毛利率 ${margin}%。本季净销售额 ${sales}，销售成本 ${cost}。毛利率下降了几个百分点？`,
         `Last quarter’s gross margin was ${margin}%. Net sales this quarter are ${sales} and cost of sales is ${cost}. By how many percentage points did the margin decline?`,
-        diff,'百分点 / pp',`${margin} − (${sales} − ${cost}) ÷ ${sales} × 100`,'两个比率直接相减得到百分点。相对降幅还要除以上期毛利率。'];
-    }],
+        diff,'百分点 / pp',`${margin} − (${sales} − ${cost}) ÷ ${sales} × 100`,'两个比率直接相减得到百分点。相对降幅还要除以上期毛利率。','Subtract the margins to get percentage points. A relative change would also divide by the earlier margin.',
+        [[diff/margin*100,'这是相对降幅。题目问两个比率直接相差几个百分点。','That is the relative decline. The question asks for the difference in percentage points.']]];
+    },'pp'],
     ['2B5','存货周转天数','Inventory days',pick=>{
       const start=pick(30,65)*1000,end=pick(55,90)*1000,cost=pick(29,60)*10000;
       return [`期初存货 ${start}，期末 ${end}，全年销售成本 ${cost}。按平均存货及 365 天计算周转天数。`,
         `Opening inventory is ${start}, closing inventory ${end} and annual cost of sales ${cost}. Use average inventory and a 365-day year. Find inventory days.`,
-        (start+end)/2/cost*365,'天 / days',`(${start} + ${end}) ÷ 2 ÷ ${cost} × 365`,'分母与存货采用相同成本口径。天数上升时，可进一步核查积压、季节性和产品组合。'];
-    }],
+        (start+end)/2/cost*365,'天 / days',`(${start} + ${end}) ÷ 2 ÷ ${cost} × 365`,'分母与存货采用相同成本口径。天数上升时，可进一步核查积压、季节性和产品组合。','Cost of sales and inventory use a consistent cost basis. If days rise, test for slow stock, seasonality and changes in mix.',
+        [[end/cost*365,'你用了期末存货。先取期初期末平均数。','That uses closing inventory. Average the opening and closing balances first.']]];
+    },'inventory'],
     ['2B5','应收账款周转天数','Collection period',pick=>{
       const ar=pick(12,30)*1000,credit=pick(18,34)*10000,cash=pick(2,8)*10000;
       return [`年赊销净额 ${credit}，现金销售 ${cash}，平均应收账款 ${ar}。按 360 天算平均收账期。`,
         `Annual net credit sales are ${credit}, cash sales ${cash} and average trade receivables ${ar}. Use a 360-day year. Find the average collection period.`,
-        ar/credit*360,'天 / days',`${ar} ÷ ${credit} × 360`,'使用赊销净额。现金销售不会产生这笔应收账款。'];
-    }],
+        ar/credit*360,'天 / days',`${ar} ÷ ${credit} × 360`,'使用赊销净额。现金销售不会产生这笔应收账款。','Net credit sales generate receivables. Exclude cash sales when measuring collection time.',
+        [[ar/(credit+cash)*360,'现金销售不会形成这笔应收账款，分母只需赊销净额。','Cash sales create no receivable. Use net credit sales alone.']]];
+    },'collection'],
     ['2B5','速动比率','Quick ratio',pick=>{
       const cash=pick(4,18)*1000,ar=pick(12,38)*1000,inv=pick(16,44)*1000,prep=pick(1,4)*1000,liab=pick(15,42)*1000;
       return [`流动资产仅有现金 ${cash}、应收账款净额 ${ar}、存货 ${inv}、预付款 ${prep}，流动负债 ${liab}。求速动比率。`,
         `Current assets consist of cash ${cash}, net receivables ${ar}, inventory ${inv} and prepayments ${prep}. Current liabilities are ${liab}. Find the quick ratio.`,
-        (cash+ar)/liab,'倍 / ×',`(${cash} + ${ar}) ÷ ${liab}`,'速动资产剔除存货与预付款。流动比率则计入全部流动资产。'];
-    }],
+        (cash+ar)/liab,'倍 / ×',`(${cash} + ${ar}) ÷ ${liab}`,'速动资产剔除存货与预付款。流动比率则计入全部流动资产。','Exclude inventory and prepayments from quick assets. The current ratio would include all current assets.',
+        [[(cash+ar+inv+prep)/liab,'计入所有流动资产得到流动比率。先找出可以迅速变现的项目。','Using all current assets gives the current ratio. Identify the assets readily convertible to cash.']]];
+    },'quick'],
     ['2B5','加权偏差率','Combined exception rate',pick=>{
       const x=pick(10,18)*10,y=pick(40,90)*10,a=pick(4,13),b=pick(4,9);
       return [`同一控制在甲组共 ${x} 笔中有 ${a} 笔例外，乙组 ${y} 笔中有 ${b} 笔例外。两组均全查且互不重叠，合计偏差率是多少？`,
         `All ${x} items in group A and ${y} in group B were tested against the same control. There were ${a} and ${b} exceptions respectively, with no overlap. What is the overall rate?`,
-        (a+b)/(x+y)*100,'%',`(${a} + ${b}) ÷ (${x} + ${y}) × 100`,'分组规模不同，不能简单平均百分比。若只是分层抽样，则还要考虑总体权重。'];
-    }],
+        (a+b)/(x+y)*100,'%',`(${a} + ${b}) ÷ (${x} + ${y}) × 100`,'分组规模不同，不能简单平均百分比。若只是分层抽样，则还要考虑总体权重。','With unequal group sizes, combine counts first. If sampling fractions differ by stratum, consider population weights.',
+        [[(a/x+b/y)*50,'两个比率的算术平均令大小组别的权重相同。先分别合计分子和分母。','A simple mean gives both groups equal weight. Aggregate the counts and group sizes first.']]];
+    },'combined'],
     ['2B5','弹性预算差异','Flexible budget variance',pick=>{
       const plan=pick(8,16)*100,actual=plan+pick(1,6)*100,rate=pick(8,24),fixed=pick(5,20)*1000,over=pick(5,27)*100,total=fixed+actual*rate+over;
       return [`预算产量 ${plan} 件，每件预算变动成本 ${rate}，固定成本 ${fixed}。实际产量 ${actual} 件，总成本 ${total}。实际成本高于弹性预算多少？`,
         `Planned volume is ${plan} units with variable cost of ${rate} per unit and total fixed costs of ${fixed}. Actual volume is ${actual} and cost ${total}. By how much was actual cost above the flexible budget?`,
-        over,'金额 / amount',`${total} − (${fixed} + ${actual} × ${rate})`,'弹性预算按实际产量调整变动成本。在相关范围内，固定成本保持不变。'];
-    }],
+        over,'金额 / amount',`${total} − (${fixed} + ${actual} × ${rate})`,'弹性预算按实际产量调整变动成本。在相关范围内，固定成本保持不变。','Base variable costs on actual volume. Fixed costs stay constant within the relevant range.',
+        [[total-fixed-plan*rate,'这是与原固定预算的差异，弹性预算按实际产量调整。','That is the static budget variance. Rebuild the budget at actual volume.']]];
+    },'flex'],
     ['2A3','盈亏平衡点','Break-even volume',pick=>{
       const rate=pick(15,64),v=pick(14,80),p=v+rate,f=pick(7,55)*1000+pick(1,9);
       return [`单价 ${p}，单位变动成本 ${v}，固定成本 ${f}。至少要售出多少整件才不亏损？`,
         `Unit price is ${p}, variable cost per unit ${v}, and fixed costs ${f}. How many whole units must be sold to avoid a loss?`,
-        Math.ceil(f/rate),'件 / units',`${f} ÷ (${p} − ${v}) ↑`,'每件贡献毛益等于售价减变动成本。题目要求最少整件数，有余数就向上取整。'];
-    }],
+        Math.ceil(f/rate),'件 / units',`${f} ÷ (${p} − ${v}) ↑`,'每件贡献毛益等于售价减变动成本。题目要求最少整件数，有余数就向上取整。','Contribution per unit equals price less variable cost. Round up any fractional volume to cover all fixed costs.',
+        [[Math.floor(f/rate),'再少一件就未能收回全部固定成本。整件数有余数时向上取整。','That many units leave some fixed cost uncovered. Round fractional units up.']]];
+    },'break'],
     ['2A3','直线折旧','Straight-line depreciation',pick=>{
       const cost=pick(10,38)*12000,res=pick(1,8)*1200,months=pick(2,11),life=pick(3,10);
       return [`设备成本 ${cost}，预计残值 ${res}，使用年限 ${life} 年。本期可供使用 ${months} 整月，按月直线法应计折旧多少？`,
         `Equipment costs ${cost}, residual value is ${res} and useful life is ${life} years. It was available for ${months} full months this period. Find monthly prorated straight-line depreciation for this period.`,
-        (cost-res)/life*months/12,'金额 / amount',`(${cost} − ${res}) ÷ ${life} × ${months} ÷ 12`,'先扣除残值，再处理年限与本期可用月数。不要把全年折旧直接当本期费用。'];
-    }],
+        (cost-res)/life*months/12,'金额 / amount',`(${cost} − ${res}) ÷ ${life} × ${months} ÷ 12`,'先扣除残值，再处理年限与本期可用月数。不要把全年折旧直接当本期费用。','Deduct residual value first. Spread the depreciable amount over the useful life and prorate for months available.',
+        [[(cost-res)/life,'这是全年折旧。本期只计可供使用的月份。','That is a full year’s charge. Prorate for months available this period.']]];
+    },'depreciation'],
     ['2A4','关键路径','Critical path',pick=>{
       const a=pick(2,5),b=pick(3,10),c=pick(2,7),d=pick(2,6),e=pick(1,4);
       return [`A 用 ${a} 天。A 后 B（${b} 天）与 C（${c} 天）同时开始，C 完成后做 D（${d} 天）。B 与 D 均完成才可做 E（${e} 天）。最短总工期是多少？`,
         `A takes ${a} days. B (${b}) and C (${c}) then start together. D (${d}) follows C. E (${e}) starts after both B and D. Find the earliest completion in days.`,
-        a+Math.max(b,c+d)+e,'天 / days',`${a} + max(${b}, ${c} + ${d}) + ${e}`,'并行分支取较长的一条，再加上共同的前置和收尾活动。'];
-    }],
+        a+Math.max(b,c+d)+e,'天 / days',`${a} + max(${b}, ${c} + ${d}) + ${e}`,'并行分支取较长的一条，再加上共同的前置和收尾活动。','Use the longer parallel branch and include the common opening and closing tasks once each.',
+        [[a+b+c+d+e,'你把并行工作顺序相加了。两条路径同时开展，等较长的一条完成即可。','The paths run concurrently. Only the longer branch drives the join.']]];
+    },'critical'],
     ['2A6','系统抽样','Systematic sampling',pick=>{
       const step=pick(14,50),n=pick(4,18)*10,start=pick(2,step-1),j=pick(4,21),size=step*n;
       return [`为 ${size} 笔交易做等距系统抽样，选取 ${n} 笔，第一笔是第 ${start} 号。第 ${j} 个样本的交易编号是多少？编号从 1 开始。`,
         `Take a systematic sample of ${n} from ${size} transactions numbered from 1. The first selection is ${start}. Which transaction is selection number ${j}?`,
-        start+(j-1)*step,'编号 / ID',`${start} + (${j} − 1) × (${size} ÷ ${n})`,'首笔已经选取，第 n 笔只跨 n−1 个间距。抽样前还需评估总体是否存在相同周期。'];
-    }],
+        start+(j-1)*step,'编号 / ID',`${start} + (${j} − 1) × (${size} ÷ ${n})`,'首笔已经选取，第 n 笔只跨 n−1 个间距。抽样前还需评估总体是否存在相同周期。','Selection one is already included. The nth item is n−1 intervals beyond it. Check for periodicity before using the design.',
+        [[start+j*step,'第一笔已是第一个样本，间隔多算了一次。','The first selection already counts. You have advanced one interval too far.']]];
+    },'systematic'],
     ['2A7','可用工时','Available engagement hours',pick=>{
       const staff=pick(3,7),days=pick(6,14),training=pick(2,8),other=pick(3,8)*2;
       return [`${staff} 人各工作 ${days} 天，每天 8 小时。每人另有 ${training} 小时培训，全组另需 ${other} 小时行政工作。两者均占用工时，可用于本业务多少小时？`,
         `${staff} auditors each have ${days} eight-hour days. Each needs ${training} training hours. Administration needs another ${other} hours across the whole team. How many hours remain for this engagement?`,
-        staff*(days*8-training)-other,'小时 / hours',`${staff} × (${days} × 8 − ${training}) − ${other}`,'区分每个人的时间和整个小组共用的总时间。可用时间足够仍须核查技能是否匹配。'];
-    }],
+        staff*(days*8-training)-other,'小时 / hours',`${staff} × (${days} × 8 − ${training}) − ${other}`,'区分每个人的时间和整个小组共用的总时间。可用时间足够仍须核查技能是否匹配。','Distinguish time per person from time for the team. Check skill requirements even when total hours are sufficient.',
+        [[staff*days*8-training-other,'培训是每人都要参加，每人的可用时间都要扣。','Training takes time away from every auditor. Deduct it per person.']]];
+    },'hours'],
     ['3C3','覆盖率与达成率','Risk coverage',pick=>{
       const total=pick(40,75),plan=pick(25,39),actual=pick(14,24);
       return [`高风险单位共 ${total} 个，本年计划审计其中 ${plan} 个，已完成 ${actual} 个，均不重复。本年至今实际覆盖全体高风险单位的百分比是多少？`,
         `Of ${total} high-risk units, ${plan} are on this year’s plan and ${actual} distinct units have been audited. What percentage of all high-risk units has actually been covered this year?`,
-        actual/total*100,'%',`${actual} ÷ ${total} × 100`,'分母是全部高风险单位。换成计划内单位，会变成计划的完成率。'];
-    }],
+        actual/total*100,'%',`${actual} ÷ ${total} × 100`,'分母是全部高风险单位。换成计划内单位，会变成计划的完成率。','Use all high-risk units for coverage. The approved plan has a different denominator for completion.',
+        [[actual/plan*100,'这是用计划数量作分母的结果。覆盖率要看全部高风险单位。','That uses the plan count. Coverage uses all high-risk units.']]];
+    },'coverage'],
     ['3D5','预期剩余损失','Expected residual loss',pick=>{
       const prob=pick(2,8)*5,impact=pick(3,17)*10000,cut=pick(2,8)*10;
       return [`某风险一年内最多发生一次，原概率 ${prob}%，损失 ${impact}。经验证控制将发生概率相对降低 ${cut}%，损失程度不变。求年预期剩余损失。`,
         `A risk can occur at most once a year. Initial probability is ${prob}% and impact is ${impact}. A tested control reduces probability by ${cut}% relative to its original value without changing impact. What is the expected annual residual loss?`,
-        impact*prob*(100-cut)/10000,'金额 / amount',`${impact} × ${prob}% × (1 − ${cut}%)`,'把相对降幅乘到原概率。此处使用题设的预期损失模型，实务还须考虑极端损失与风险偏好。'];
-    }],
+        impact*prob*(100-cut)/10000,'金额 / amount',`${impact} × ${prob}% × (1 − ${cut}%)`,'把相对降幅乘到原概率。此处使用题设的预期损失模型，实务还须考虑极端损失与风险偏好。','Apply the relative reduction to the original probability. Also consider tail losses and risk appetite when making decisions.',
+        [[impact*prob*cut/10000,'这部分是控制减少的预期损失。题目问实施后余下的金额。','That is the expected loss avoided. Find what remains after the control.']]];
+    },'residual'],
     ['3A2','预算使用预测','Budget forecast',pick=>{
       const months=pick(3,9),rate=pick(8,15)*1000,once=pick(3,8)*1000,spent=months*rate+once;
       return [`前 ${months} 个月支出 ${spent}，含已付一次性评估费 ${once}，其他支出每月相同。若其后经常性支出不变，全年支出预计多少？`,
         `Spending over ${months} months is ${spent}, including a one-time assessment fee of ${once}. If other monthly spending stays constant, forecast total annual cost.`,
-        rate*12+once,'金额 / amount',`(${spent} − ${once}) ÷ ${months} × 12 + ${once}`,'先剔除单次费用，推算每月经常成本。全年只计一次评估费。'];
-    }]
+        rate*12+once,'金额 / amount',`(${spent} − ${once}) ÷ ${months} × 12 + ${once}`,'先剔除单次费用，推算每月经常成本。全年只计一次评估费。','Remove the single payment before estimating recurring monthly costs. Include it just once in the annual total.',
+        [[spent*12/months,'直接年化全部支出会把一次性费用也重复计算。','Annualizing total spending repeats the one-off charge.']]];
+    },'budget'],
+    ['2B5','总资产周转率','Asset turnover',pick=>{
+      const a=pick(15,35)*10000,b=a+pick(5,18)*10000,s=pick(30,82)*10000,profit=pick(12,29)*10000;
+      return [`年初总资产 ${a}，年末 ${b}，全年净销售额 ${s}，净利润 ${profit}。用期初期末平均数计算总资产周转率。`,
+        `Assets open at ${a} and close at ${b}. Annual net sales are ${s} and net income ${profit}. Using the two-point average, find total asset turnover.`,
+        s*2/(a+b),'次 / ×',`${s} ÷ ((${a} + ${b}) ÷ 2)`,'周转率用净销售额衡量资产产生销售的效率。','Turnover uses net sales to measure how efficiently assets generate sales.',
+        [[s/b,'你用了期末余额。分母要代表全期的平均占用。','You used closing assets. The denominator should represent assets throughout the year.'],
+        [profit*2/(a+b),'净利润除以平均资产是按净利润计算的资产回报率。','Net income over average assets measures return on assets.']]];
+    },'asset'],
+    ['2A7','未承诺的预算','Uncommitted budget',pick=>{
+      const limit=pick(12,30)*10000,spent=pick(4,8)*10000,booked=pick(4,12)*1000,future=pick(5,11)*1000;
+      return [`预算 ${limit}，已支出 ${spent}。尚未入账的不可撤销合约共 ${booked}，另有拟议但未批准的 ${future}。未承诺的预算还剩多少？`,
+        `The limit is ${limit}. Spending is ${spent}. Binding commitments of ${booked} are still unrecorded. A proposal for ${future} is pending approval. How much remains uncommitted?`,
+        limit-spent-booked,'金额 / amount',`${limit} − ${spent} − ${booked}`,'尚未入账的有效承诺也占用预算。拟议项目尚未形成承诺。','Unrecorded binding commitments consume budget. A pending proposal does not yet commit funds.',
+        [[limit-spent,'已签合约的款项尚未入账，但已承诺支付。','The signed contract already commits funds even before posting.'],
+        [limit-spent-booked-future,'拟议支出只会影响预测，尚未占用承诺额度。','The proposal belongs in a forecast if expected, but is still uncommitted.']]];
+    },'committed'],
+    ['3D7','已验证的按期完成率','Verified on-time completion',pick=>{
+      const due=pick(50,90),claimed=due-pick(4,11),verified=claimed-pick(2,7),late=pick(2,7);
+      return [`本期到期 ${due} 项。管理层称已完成 ${claimed} 项。内审核实其中 ${verified} 项已落实，内含逾期才完成的 ${late} 项。按全部到期项目算，已核实的按时完成率是多少？`,
+        `Of ${due} actions due, management reports ${claimed} complete. Auditors verify ${verified} completions, including ${late} after the due date. What percentage of all actions due were verified as completed on time?`,
+        (verified-late)/due*100,'%',`(${verified} − ${late}) ÷ ${due} × 100`,'用所有到期项目作分母，分子只计经核实并按时完成的项目。','Include all actions due in the denominator and only verified on-time completions in the numerator.',
+        [[verified/due*100,'核实完成的项目中还包括逾期项目。','Verified completions include late actions.'],
+        [claimed/due*100,'管理层报告完成的数字尚未全部核实。','Some reported completions remain unverified.']]];
+    },'completion'],
+    ['2B5','清偿后的流动比率','Current ratio after payment',pick=>{
+      const l=pick(20,50)*1000,a=l+pick(3,26)*1000,p=pick(4,12)*1000;
+      return [`流动资产 ${a}，流动负债 ${l}。公司以流动资产内的现金清偿应付账款 ${p}，其余不变。求清偿后的流动比率。`,
+        `Current assets are ${a} and current liabilities ${l}. The company pays trade payables of ${p} using cash included in those assets. All else stays the same. Find the revised current ratio.`,
+        (a-p)/(l-p),'倍 / ×',`(${a} − ${p}) ÷ (${l} − ${p})`,'付款令现金及应付款同时减少。营运资本不变，比率却可能改变。','Both cash and payables fall. Working capital stays constant, but the ratio can change.',
+        [[a/(l-p),'应付账款减少时，付款用的现金也要扣减。','Cash used for the payment must fall along with the payable.'],
+        [a/l,'分子分母同时扣减相同金额，比率仍须重算。','Recalculate the ratio after deducting the same amount from both balances.']]];
+    },'current'],
+    ['2A3','固定资产处置','Loss on disposal',pick=>{
+      const cost=pick(20,40)*10000,acc=pick(8,12)*10000,price=cost-acc-pick(3,12)*1000,fee=pick(2,9)*100;
+      return [`设备成本 ${cost}，处置日累计折旧 ${acc}，无减值。售价 ${price}，另付直接处置费 ${fee}。求处置损失的金额，填正数。`,
+        `Equipment cost ${cost} and accumulated depreciation is ${acc} on disposal. No impairment applies. Sale price is ${price} and direct disposal fees are ${fee}. Enter the loss as a positive amount.`,
+        cost-acc-price+fee,'金额 / amount',`(${cost} − ${acc}) − (${price} − ${fee})`,'处置损失取账面额超过净收入的部分。出售费用减少净收入。','The loss is the excess of carrying amount over net proceeds. Disposal fees reduce proceeds.',
+        [[cost-acc-price,'还要从售价扣减直接处置费。','Deduct the direct disposal fees from the sale price.']]];
+    },'disposal'],
+    ['2A3','恢复时间超限','Service downtime over target',pick=>{
+      const limit=pick(1,4)*60,boot=limit-pick(10,24),checks=pick(26,50),lag=pick(2,9);
+      return [`故障后 ${boot} 分钟服务器重启，再过 ${checks} 分钟才能对外接单。数据回退 ${lag} 分钟。以接单能力为准，实际停机时间超过 ${limit/60} 小时的恢复时间目标多少分钟？`,
+        `The server restarts ${boot} minutes after an outage. Orders resume ${checks} minutes later. The recovered data lag by ${lag} minutes. Using order acceptance, by how many minutes did downtime exceed the ${limit/60}-hour RTO?`,
+        boot+checks-limit,'分钟 / min',`${boot} + ${checks} − ${limit/60} × 60`,'服务可用时才停止计时。数据回退时长另与恢复点目标比较。','Stop the service clock when orders resume. Compare the data gap separately with the recovery point objective.',
+        [[boot+checks,'这是全部停机时间。还要扣掉允许的时长。','That is total downtime. Deduct the permitted duration.'],
+        [boot+checks+lag-limit,'数据回退与修复用时是两段不同的时间。','The data lag and service recovery duration describe different intervals.']]];
+    },'downtime'],
+    ['3C3','每项用时的降幅','Reduction in hours per job',pick=>{
+      const x=pick(8,14),y=pick(16,25),base=pick(60,110),cut=pick(4,24),a=x*base,b=y*(base-cut);
+      return [`去年完成 ${x} 项业务，用 ${a} 小时。今年完成 ${y} 项同等复杂度的业务，用 ${b} 小时。每项平均用时相对下降多少百分比？`,
+        `Last year ${x} engagements took ${a} hours. This year ${y} equally complex engagements took ${b} hours. By what percentage did mean hours per engagement fall?`,
+        cut/base*100,'%',`(1 − (${b} ÷ ${y}) ÷ (${a} ÷ ${x})) × 100`,'先算各期每项用时，再以上期每项用时作比较基数。','Find time per job in each period and use the previous time per job as the base.',
+        [[cut/(base-cut)*100,'你算出的可能是每小时产出的增幅。题目问每项耗时的降幅。','That is the increase in output per hour. The question asks for the reduction in hours per job.']]];
+    },'efficiency'],
+    ['2B5','反推期末存货','Closing inventory',pick=>{
+      const start=pick(15,35)*1000,avg=start+pick(3,17)*1000,turns=pick(3,9),cost=turns*avg;
+      return [`期初存货 ${start}，全年销售成本 ${cost}，存货周转率 ${turns} 次，按期初与期末的算术平均计算。期末存货是多少？`,
+        `Opening inventory is ${start}. Annual cost of sales is ${cost} and inventory turns ${turns} times based on the mean of opening and closing balances. Find closing inventory.`,
+        2*avg-start,'金额 / amount',`2 × (${cost} ÷ ${turns}) − ${start}`,'销售成本除以周转率得平均存货。用平均数的两倍减去期初数，才得到期末数。','Cost of sales divided by turns gives average inventory. Double the mean and subtract opening inventory to get the closing balance.',
+        [[avg,'这是平均存货。还要从平均数反推期末余额。','That is the average. Solve for the closing balance from this mean.']]];
+    },'ending'],
+    ['2A3','修订使用年期','Revised useful life',pick=>{
+      const cost=pick(18,30)*10000,acc=pick(6,12)*10000,res=pick(3,9)*1000,left=pick(2,7);
+      return [`设备成本 ${cost}，年初累计折旧 ${acc}。年初因新资料把剩余使用年期改为 ${left} 年，预计残值改为 ${res}。无减值，按直线法计算今年折旧。`,
+        `Cost is ${cost}, with accumulated depreciation of ${acc} at the start of the year. New information then revises the remaining life to ${left} years and residual value to ${res}. No impairment applies. Find this year's straight-line depreciation.`,
+        (cost-acc-res)/left,'金额 / amount',`(${cost} − ${acc} − ${res}) ÷ ${left}`,'按变更时的账面金额及修订后的残值，分摊至剩余年期。','Allocate the current carrying amount less the revised residual value over the remaining life.',
+        [[(cost-res)/left,'资产已有累计折旧，先求变更日的账面额。','Deduct accumulated depreciation to find the carrying amount at revision.'],
+        [(cost-acc)/left,'新残值在期末仍会保留，要先扣除。','Exclude the revised residual amount before allocation.']]];
+    },'estimate'],
+    ['2B5','独立预期金额','Independent estimate',pick=>{
+      const n=pick(50,95)*10,free=pick(1,5)*10,half=pick(6,18)*10,fee=pick(6,27)*2;
+      return [`独立门禁记录显示共有 ${n} 名访客。其中 ${free} 人免费，另有 ${half} 人享半价，其余每人 ${fee}。没有其他收费或扣减，预计门票收入是多少？`,
+        `Independent entry logs record ${n} visitors. Of these, ${free} enter free and another ${half} pay half price. All others pay ${fee} each. With no other charges or deductions, estimate ticket revenue.`,
+        (n-free-half/2)*fee,'金额 / amount',`(${n} − ${free} − ${half}) × ${fee} + ${half} × ${fee} ÷ 2`,'分开计算全价、半价及免费人数，三组总人数应与独立记录一致。','Split visitors into full, half and zero price groups. Their counts should reconcile to the independent log.',
+        [[(n-free)*fee,'部分收费访客只需支付一半票价。','Some paying visitors receive a half-price concession.'],
+        [(n-free-half)*fee,'半价访客仍有产生收入。','Half-price visitors still contribute revenue.']]];
+    },'expected'],
+    ['2A4','并行工作的总浮时','Total float',pick=>{
+      const start=pick(2,5),x=pick(3,7),y=pick(1,4),f=pick(1,4),a=x+y+f,end=pick(1,4);
+      return [`准备需 ${start} 天，随后可同时开始 A、B。A 需 ${a} 天，B 需 ${x} 天，B 结束后做 C 需 ${y} 天。等 A 和 C 均完成，再复核 ${end} 天。其他不变，B 最多延误几天不影响最早完工日？`,
+        `After ${start} days of preparation, A and B start together. A takes ${a} days. B takes ${x} days followed by C for ${y} days. Joint review takes ${end} days after A and C. How many days can B slip without delaying the earliest finish?`,
+        f,'天 / days',`${a} − (${x} + ${y})`,'计算两条并行路径的工期差。共同准备与复核在路径两边相同。','Compare the parallel branches. Common setup and review take the same time on both paths.',
+        [[a-x,'B 后必须接着做 C，计算分支长度时须计入 C。','Include C after B when measuring the shorter branch.']]];
+    },'float'],
+    ['2A4','预计完工超支','Forecast hours over budget',pick=>{
+      const total=pick(30,65)*10,spent=pick(16,24)*10,earned=spent-pick(1,5)*10,more=total-spent+pick(1,6)*12;
+      return [`业务工时预算 ${total}，目前已用 ${spent}，已完成工作按预算折合 ${earned} 小时。余下工作最新估计还需 ${more} 小时。预计完工时超出原预算多少小时？`,
+        `The budget is ${total} hours. The team has spent ${spent} hours on work budgeted at ${earned}. The latest estimate for the remaining work is ${more} hours. How many hours over budget is the engagement forecast to finish?`,
+        spent+more-total,'小时 / hours',`${spent} + ${more} − ${total}`,'预计总工时由已耗时间及剩余估算组成。已完工作按预算计值可以衡量迄今的效率。','Add actual hours spent to estimated hours remaining. Budgeted hours earned help assess efficiency to date.',
+        [[spent-earned,'这是已完成部分的工时差异，尚未计入余下工作的最新估算。','That variance covers completed work only. Use the new estimate of remaining hours.']]];
+    },'forecast'],
+    ['2B5','同店销售增长','Comparable sales growth',pick=>{
+      const prior=pick(20,60)*10000,newSales=pick(3,10)*10000,added=pick(2,8)*10000,total=prior+added+newSales;
+      return [`去年销售额 ${prior}，所有旧店持续营业。本年销售总额 ${total}，其中新店贡献 ${newSales}。只比较两年均营业的店铺，同店销售增长百分比是多少？`,
+        `Last year's sales were ${prior}. All original stores remained open. This year sales total ${total}, including ${newSales} from new stores. Find the percentage sales growth of stores open in both years.`,
+        added/prior*100,'%',`(${total} − ${newSales} − ${prior}) ÷ ${prior} × 100`,'先剔除新店销售，再以上年同店销售作分母计算增长。','Remove new stores before measuring growth over the prior comparable base.',
+        [[(total-prior)/prior*100,'整体增长包括新增地点的影响。','That is total growth, including the effect of new locations.']]];
+    },'growth'],
+    ['2B5','利息保障倍数','Interest coverage',pick=>{
+      const ebt=pick(10,50)*1000,int=pick(3,8)*1000;
+      return [`贷款契约以息税前利润（EBIT）除以利息费用。本年税前利润 ${ebt}，已扣利息费用 ${int}，没有利息收入或其他调整。求利息保障倍数。`,
+        `The covenant divides earnings before interest and taxes (EBIT) by interest expense. Profit before tax of ${ebt} is after interest expense of ${int}. There is no interest income or other adjustment. Calculate interest coverage.`,
+        (ebt+int)/int,'倍 / ×',`(${ebt} + ${int}) ÷ ${int}`,'题设给的是税前利润，利息费用已扣。加回利息后才是此处的 EBIT。','Profit before tax is after interest expense here. Add back interest to obtain EBIT.',
+        [[ebt/int,'税前利润仍包含利息支出的影响。','Profit before tax still reflects the interest charged.']]];
+    },'interest'],
+    ['3D5','连续降低风险','Successive reductions',pick=>{
+      const loss=pick(5,22)*10000,a=pick(2,6)*10,b=pick(1,3)*10;
+      return [`原年预期损失 ${loss}。第一道控制减少 ${a}%，第二道再减少第一道控制后余额的 ${b}%。两项效果均已验证。年预期剩余损失是多少？`,
+        `Initial expected annual loss is ${loss}. One control cuts it by ${a}%. A second reduces the remaining loss by ${b}%. Both effects are verified. What is the residual expected annual loss?`,
+        loss*(100-a)*(100-b)/10000,'金额 / amount',`${loss} × (1 − ${a}%) × (1 − ${b}%)`,'第二项降低的是剩余金额。连续乘每次保留比例。','The second reduction applies to the amount left after the first. Multiply the retained proportions.',
+        [[loss*(100-a-b)/100,'两次降低的基数不同，不能把两个降幅相加。','The two reductions have different bases. Adding their percentages overstates the saving.']]];
+    },'layered'],
+    ['2B5','发行股份还债','Liabilities to equity',pick=>{
+      const debt=pick(40,80)*1000,eq=pick(21,45)*1000,cash=pick(5,16)*1000;
+      return [`原负债 ${debt}，权益 ${eq}。发行普通股收取现金 ${cash}，随即全数用于偿还负债。无交易成本。以负债总额除以权益总额，结果是多少倍？`,
+        `Total liabilities are ${debt} and equity ${eq}. An issue of ordinary shares raises ${cash}, all used immediately to repay debt. Ignore fees. Compute total liabilities divided by total equity afterward.`,
+        (debt-cash)/(eq+cash),'倍 / ×',`(${debt} − ${cash}) ÷ (${eq} + ${cash})`,'发行股份增加权益，还款降低负债。现金净变化为零仍会改变融资结构。','The share issue raises equity and repayment lowers liabilities. Cash is unchanged overall but financing has changed.',
+        [[(debt-cash)/eq,'还债前发行股份已增加权益。','Include the equity raised before the debt repayment.']]];
+    },'leverage'],
+    ['2A3','数据回退超限','Recovery point gap',pick=>{
+      const limit=pick(1,3)*5,m=pick(34,57),lag=limit+pick(2,16),restore=pick(45,75);
+      return [`服务于 14:${m} 中断，最新可用的一致数据截至 14:${String(m-lag).padStart(2,'0')}，${restore} 分钟后服务恢复。恢复点目标为 ${limit} 分钟。数据回退超出容许值多少分钟？`,
+        `Service fails at 14:${m}. Consistent data can be recovered through 14:${String(m-lag).padStart(2,'0')}. Service returns ${restore} minutes later. The recovery point objective is ${limit} minutes. By how many minutes does the data gap exceed it?`,
+        lag-limit,'分钟 / min',`(${m} − ${m-lag}) − ${limit}`,'以中断时刻向前计算可恢复数据的差距，再扣除允许的回退时长。','Measure backward from failure to the recoverable data and deduct the permitted lag.',
+        [[lag,'这是实际回退时间，还要扣除允许值。','That is the data gap before deducting the permitted lag.'],
+        [restore-limit,'服务恢复需时用于评价 RTO，数据回退用于评价 RPO。','Recovery duration measures service downtime. RPO concerns the age of recoverable data.']]];
+    },'losswindow'],
+    ['1C5','控制的年度净效益','Annual net control benefit',pick=>{
+      const amount=pick(12,38)*10000,prior=pick(12,25),after=pick(2,8),cost=pick(12,36)*100;
+      return [`某损失每年最多发生一次，影响 ${amount}。控制将概率由 ${prior}% 降至 ${after}%，损失程度不变，每年成本 ${cost}。从预期避免的损失扣除控制成本，净效益是多少？`,
+        `A loss of ${amount} could occur once a year at most. A control cuts the probability from ${prior}% to ${after}% without changing severity. It costs ${cost} per year. Find the annual net benefit after control cost.`,
+        amount*(prior-after)/100-cost,'金额 / amount',`${amount} × (${prior}% − ${after}%) − ${cost}`,'避免的损失等于控制前后预期损失之差。净效益还要扣除每年控制成本。','Avoided loss is the difference between expected losses before and after control. Deduct annual control cost for net benefit.',
+        [[amount*(prior-after)/100,'这是预期避免的损失，尚未扣除实施成本。','That is the expected loss avoided before control cost.']]];
+    },'netbenefit'],
+    ['2A3','存货减记','Inventory write-down',pick=>{
+      const cost=pick(35,72),sale=cost+pick(2,8),finish=pick(8,15),sell=pick(3,7),count=pick(12,32)*10;
+      return [`${count} 件存货每件成本 ${cost}，预计售价 ${sale}，另需完工成本 ${finish} 和必要销售费用 ${sell}，均按每件计。按成本与可变现净值孰低，合计须减记多少？`,
+        `Each of ${count} units cost ${cost}. Expected selling price is ${sale}, with ${finish} to finish and ${sell} necessary to sell each unit. Using the lower of cost and net realizable value, find the total write-down.`,
+        (cost-sale+finish+sell)*count,'金额 / amount',`max(0, ${cost} − (${sale} − ${finish} − ${sell})) × ${count}`,'先算每件可变现净值。单位成本超过该数的部分乘数量，才是总减记额。','Find NRV per unit. Multiply any excess of unit cost over NRV by quantity to get the total write-down.',
+        [[cost-sale+finish+sell,'这是每件减记金额，尚未乘数量。','That is the write-down per unit. Multiply by the number of units.'],
+        [(sale-finish-sell)*count,'这是减记后的存货金额。题目问本次减少的金额。','That is inventory after the write-down. Find the reduction in value.']]];
+    },'nrv'],
+    ['2B5','应付账款周转天数','Payables days',pick=>{
+      const a=pick(12,22)*1000,b=pick(25,38)*1000,p=pick(16,35)*10000,cash=pick(3,9)*10000;
+      return [`年初贸易应付账款 ${a}，年末 ${b}。本年赊购净额 ${p}，现金采购 ${cash}。按年初年末平均数及 365 天计算应付账款周转天数。`,
+        `Trade payables open at ${a} and close at ${b}. Annual net credit purchases are ${p} and cash purchases ${cash}. Calculate payables days using the two-point average and 365 days.`,
+        (a+b)/2/p*365,'天 / days',`(${a} + ${b}) ÷ 2 ÷ ${p} × 365`,'现金采购没有形成贸易应付款，分母采用同期赊购净额。','Cash purchases create no trade payables. Use net credit purchases for the same period.',
+        [[(a+b)/2/(p+cash)*365,'应付款只与赊购对应，分母不应包括现金采购。','Pair trade payables with credit purchases. Exclude purchases paid for immediately.']]];
+    },'payables'],
+    ['2B3','查准率','Precision',pick=>{
+      const trueAlert=pick(15,62),falseAlert=pick(19,42),missed=pick(3,15);
+      return [`经独立复核，${trueAlert+falseAlert} 个警报中有 ${trueAlert} 个确属违规。警报以外还有 ${missed} 宗违规。查准率（所有警报中正确的百分比）是多少？`,
+        `Independent review confirms ${trueAlert} breaches among ${trueAlert+falseAlert} alerts and another ${missed} breaches outside the alerts. What is precision, the percentage of alerts that are true breaches?`,
+        trueAlert/(trueAlert+falseAlert)*100,'%',`${trueAlert} ÷ ${trueAlert+falseAlert} × 100`,'分母为全部警报，包括误报。漏报没有触发警报。','The denominator includes all alerts, including false alarms. Missed cases never generated an alert.',
+        [[trueAlert/(trueAlert+missed)*100,'你计算的是召回率，分母用了全部真实违规。','That is recall. It uses all true breaches as the denominator.']]];
+    },'precision'],
+    ['2B5','材料价格差异','Purchase price variance',pick=>{
+      const units=pick(22,72)*100,used=units-pick(3,12)*100,std=pick(8,32),price=std+pick(1,6);
+      return [`材料标准价每件 ${std}，本期按每件 ${price} 采购 ${units} 件，已耗用 ${used} 件。若在采购时确认价格差异，求不利差异的金额。`,
+        `Standard material price is ${std} per unit. The entity buys ${units} units at ${price} each and uses ${used} units. If the price variance is recognized at purchase, find the unfavorable amount.`,
+        (price-std)*units,'金额 / amount',`(${price} − ${std}) × ${units}`,'确认时点在采购日，用全部实际采购量。用量差异另按实际耗用量分析。','Recognition at purchase uses the full quantity bought. Analyze usage variance separately on consumption.',
+        [[(price-std)*used,'这个数按耗用量计算。题设在采购时确认差异。','This amount uses consumption. The policy recognizes price differences on purchase.']]];
+    },'price'],
+    ['2B2','偏差数的点估计','Projected exceptions',pick=>{
+      const n=pick(5,14)*20,m=n*pick(9,36),e=pick(2,8);
+      return [`从 ${m} 项等权交易简单随机抽取 ${n} 项，其中 ${e} 项审批有偏差。按样本偏差率作点估计，预计总体内有多少项偏差？`,
+        `A simple random sample of ${n} from ${m} equally weighted transactions finds ${e} approval exceptions. Using the sample rate for a point estimate, how many exceptions are projected to the population?`,
+        m*e/n,'项 / items',`${e} ÷ ${n} × ${m}`,'点估计未包含抽样风险的余量。作依赖决定前还要评价置信上限。','The point estimate excludes an allowance for sampling risk. Assess the upper confidence limit before relying on the control.',
+        [[e,'这是样本中的实际偏差数。还要用偏差率乘总体数量。','That count belongs to the sample. Apply its rate to the population size.']]];
+    },'projection'],
+    ['2B3','召回率','Recall',pick=>{
+      const found=pick(20,68),falseAlert=pick(26,40),missed=pick(4,20);
+      return [`独立验证确认模型发现 ${found} 宗真实异常，漏掉 ${missed} 宗真实异常，并误报 ${falseAlert} 宗正常交易。召回率（真实异常中已识别的百分比）是多少？`,
+        `Validation confirms ${found} true anomalies detected, ${missed} true anomalies missed and ${falseAlert} normal transactions wrongly flagged. Find recall, the percentage of real anomalies detected.`,
+        found/(found+missed)*100,'%',`${found} ÷ (${found} + ${missed}) × 100`,'真实异常包括已识别及漏报两类，分母不计正常交易。','All actual anomalies include both detected and missed cases. Exclude normal transactions from the denominator.',
+        [[found/(found+falseAlert)*100,'以所有警报为分母得查准率。召回率以真实异常为分母。','Using all alerts yields precision. Recall uses actual anomalies as the base.']]];
+    },'recall'],
+    ['3D5','赔付上限与自留额','Retained loss after insurance',pick=>{
+      const loss=pick(10,25)*10000,d=pick(1,3)*10000,pct=pick(6,9)*10,cap=pick(6,16)*10000,paid=Math.min(cap,(loss-d)*pct/100);
+      return [`承保事故损失 ${loss}。先扣自负额 ${d}，保险按余额的 ${pct}% 赔偿，每次赔付最多 ${cap}，无其他追回。机构最终承担的损失是多少？`,
+        `A covered event costs ${loss}. After a deductible of ${d}, insurance pays ${pct}% of the balance up to a payment cap of ${cap}. There are no other recoveries. Find the loss retained by the entity.`,
+        loss-paid,'金额 / amount',`${loss} − min(${cap}, (${loss} − ${d}) × ${pct}%)`,'按合约顺序计算赔款，再由总损失扣除实际可赔金额。','Compute the recovery in contract order and subtract the amount payable from gross loss.',
+        [[paid,'这个数是保险公司的赔款，尚未算机构自留额。','That is the insurer’s payment. Subtract it from the loss to find the retained amount.'],
+        [loss-(loss-d)*pct/100,'保单另有赔付上限，先检查按比例计算的赔款是否超限。','Apply the cap if the percentage recovery exceeds it.']]];
+    },'retained'],
+    ['2B5','材料用量差异','Material usage variance',pick=>{
+      const n=pick(20,55)*10,std=pick(2,6),qty=n*std+pick(2,9)*10,price=pick(4,16),actual=price+pick(1,4);
+      return [`实际产量 ${n} 件，每件标准用料 ${std} 公斤，标准价每公斤 ${price}。实际耗用 ${qty} 公斤，每公斤 ${actual}。单独计算用量超标造成的不利金额。`,
+        `Output is ${n} units, allowing ${std} kg per unit at a standard price of ${price} per kg. Actual usage is ${qty} kg at ${actual} per kg. Find the unfavorable material usage variance alone.`,
+        (qty-n*std)*price,'金额 / amount',`(${qty} − ${n} × ${std}) × ${price}`,'先按实际产量计算允许用量，再以标准价格计量多用的部分。','Base the allowance on actual output, then value excess usage at the standard price.',
+        [[(qty-n*std)*actual,'你用了实际单价。单独量度用量影响要固定在标准价格。','You used actual price. Hold price at standard to isolate the usage effect.']]];
+    },'usage'],
+    ['2B5','从收入反推销量','Volume from revenue',pick=>{
+      const price=pick(12,35),rev=pick(2,10);
+      return [`单一产品销售单价上升 ${price}%，销售收入上升 ${rev}%。没有折让或退货。销量下降了多少百分比？`,
+        `For a single product, selling price rises ${price}% and revenue rises ${rev}%. There are no discounts or returns. By what percentage did units sold fall?`,
+        (price-rev)/(100+price)*100,'%',`(1 − (100 + ${rev}) ÷ (100 + ${price})) × 100`,'收入倍数除以单价倍数得销量倍数。用 1 减销量倍数求降幅。','Divide the revenue factor by the price factor to obtain the volume factor. Subtract it from one for the decrease.',
+        [[price-rev,'两个变化率的差忽略了单价与销量相乘的关系。','The difference in rates ignores the multiplicative link between price and volume.']]];
+    },'volume']
   ];
 
+  const exercise=key=>exercises.find(row=>row[4]===key);
+  const round=value=>Math.round((value+1e-9)*100)/100;
   function make(index,random=Math.random){
     const [topic,zh,en,build]=exercises[index];
     const pick=(min,max)=>min+Math.floor(random()*(max+1-min));
-    const [askZh,askEn,value,units,formula,tip]=build(pick);
-    const answer=Math.round((value+1e-9)*100)/100;
-    return {index,topic,title:[zh,en],stem:[askZh,askEn],answer,units,formula,tip};
+    const [askZh,askEn,value,units,formula,tip,tipEn,missteps]=build(pick);
+    const answer=round(value);
+    const traps=missteps.map(([n,...why])=>[round(n),why])
+      .filter(([n],i,rows)=>n>=0&&n!==answer&&rows.filter(([v])=>n===v).length===1);
+    return {index,topic,title:[zh,en],stem:[askZh,askEn],answer,units,formula,tip,tipEn,traps};
   }
   function number(text,unit){
     const clean=text.normalize('NFKC').trim().replace(unit==='%'?/%$/u:/^$/u,'').trim();
@@ -150,9 +368,14 @@
   function matches(text,row){
     const n=number(text,row.units);
     if(n==null)return null;
-    return Math.abs(n-row.answer)<1e-8 || Math.round((n+1e-9)*100)/100===row.answer;
+    return round(n)===row.answer;
   }
-  const path=(part,tab='case',tid='')=>'#/learn/guide?part='+part+'&tab='+tab+(tid?'&topic='+tid:'');
+  function diagnose(text,row){
+    const n=number(text,row.units);
+    return n==null?null:row.traps.find(([v])=>v===round(n))?.[1]||null;
+  }
+  const path=(part,tab='case',tid='',key='')=>'#/learn/guide?part='+part+'&tab='+tab+
+    (tid?'&topic='+tid:'')+(key?'&exercise='+encodeURIComponent(key):'');
   function links(t){
     const en=window.CIA?.state.settings.lang==='en';
     return `<div class="row lab-links">
@@ -170,15 +393,17 @@
     const topical=params.get('tab')==='topical';
     const terms=params.get('tab')==='terms';
     const tid=C.TOPICS.find(t=>t.id===params.get('topic')&&t.part===part)?.id||'';
-    const esc=C.esc;
+    const esc=C.esc,enMode=C.state.settings.lang==='en';
+    const local=(zh,en)=>enMode?en:zh;
+    const units=s=>s.includes(' / ')?s.split(' / ')[+enMode]:s;
     const bi=([zh,en])=>(C.state.settings.lang!=='en'?esc(zh):'')+
       (C.state.settings.lang!=='zh'?`<span class="lab-en" lang="en">${esc(en)}</span>`:'');
     const items=pairs.filter(row=>row.t.some(id=>+id[0]===part)&&(!tid||row.t.includes(tid)));
     el.innerHTML=`<div class="lesson lab fade-in">
       ${C.studyReturnLink?.() || ''}
       <div class="crumb"><a href="#/learn?part=${part}">大纲精讲</a> / 专项训练</div>
-      <div class="page-head"><div><h1>${terms?'繁体考纲用词':topical?'专题要求':calc?'计算练习':'易混考点对照'}</h1>
-        <p>${terms?'粗体保留 IIA 繁体考纲原词，旁边列出常用译法和对应英文。可按考纲编号、繁简中文或英文搜索，再练相关细项。':topical?'每个专题有三个两选一判断，看看哪些证据最能回答问题。模拟考试另用四选一题。':calc?'先列式再输入答案。每次换数字重做，保留两位小数即可。':'两种相似情境，先想清楚下一步，再展开对照。练习不占用模考题。'}</p>
+      <div class="page-head"><div><h1>${terms?'繁体考纲用词':topical?'专题要求':calc?local('计算练习','Calculation practice'):'易混考点对照'}</h1>
+        <p>${terms?'粗体保留 IIA 繁体考纲原词，旁边列出常用译法和对应英文。可按考纲编号、繁简中文或英文搜索，再练相关细项。':topical?'每个专题有三个两选一判断，看看哪些证据最能回答问题。模拟考试另用四选一题。':calc?local('先列式再输入答案。只在最后一步四舍五入，保留两位小数即可。','Set up the calculation first. Round only the final result to two decimal places.'):'两种相似情境，先想清楚下一步，再展开对照。练习不占用模考题。'}</p>
       </div><div class="row">
         <a class="btn sm ${calc||topical||terms?'':'primary'}" href="${path(part)}">情境对照</a>
         <a class="btn sm ${calc?'primary':''}" href="${path(part,'calc')}">计算练习</a>
@@ -224,41 +449,44 @@
       }
       m.response=''; m.submitted=false;
     }
-    if(!m.item||m.target!==tid){
-      m.target=tid;
-      m.active=exercises.findIndex(x=>x[0]===tid);
+    const requested=exercises.findIndex(x=>x[0]===tid&&x[4]===params.get('exercise'));
+    const target=tid+'-'+requested;
+    if(!m.item||m.target!==target){
+      m.target=target;
+      m.active=requested<0?exercises.findIndex(x=>x[0]===tid):requested;
       begin();
     }
     panel.innerHTML=`<section class="card">
       <div class="row between">
-        <label for="lab-type">计算类型</label>
+        <label for="lab-type">${local('计算类型','Calculation type')}</label>
         <select id="lab-type">
-          <option value="-1">全部 ${exercises.length} 类 · 随机</option>
+          <option value="-1">${enMode?`Random · all ${exercises.length} types`:`全部 ${exercises.length} 类 · 随机`}</option>
           ${exercises.map(([id,zh,en],i)=>`<option value="${i}" ${m.active===i?'selected':''}>${id} · ${esc(C.state.settings.lang==='en'?en:zh)}</option>`).join('')}
         </select>
       </div>
       <div id="lab-task"></div>
     </section>
-    <p class="faint">本页只统计本次打开软件后已提交的计算练习，重开即重置，不计入题库或模考成绩。</p>`;
+    <p class="faint">${local('换数练习只统计本次打开软件后提交的答案。重新打开会重置本页计数，不影响刷题或模考成绩。','This counter resets when the app reopens. These extra calculations do not change your question bank or exam scores.')}</p>`;
     function problem(){
-      const q=m.item,ok=matches(m.response,q);
+      const q=m.item,ok=matches(m.response,q),why=m.submitted&&!ok&&diagnose(m.response,q);
       const task=panel.querySelector('#lab-task');
-      task.innerHTML=`<div class="row between lab-summary"><b>${q.topic} · ${bi(q.title)}</b><span class="badge">本次答对 ${m.correct} / ${m.total}</span></div>
+      task.innerHTML=`<div class="row between lab-summary"><b>${q.topic} · ${bi(q.title)}</b><span class="badge">${local('本次答对','Correct')} ${m.correct} / ${m.total}</span></div>
         <p class="lab-stem">${bi(q.stem)}</p>
         <form id="lab-form" class="row">
-          <input id="lab-value" type="text" inputmode="decimal" autocomplete="off" placeholder="输入数值" aria-label="答案" value="${esc(m.response)}" required ${m.submitted?'readonly':''} maxlength="30">
-          <span>${esc(q.units)}</span>
-          ${m.submitted?'':'<button class="btn primary" type="submit">检查答案</button>'}
+          <input id="lab-value" type="text" inputmode="decimal" autocomplete="off" placeholder="${local('输入数值','Number')}" aria-label="${local('答案','Answer')}" value="${esc(m.response)}" required ${m.submitted?'readonly':''} maxlength="30">
+          <span>${esc(units(q.units))}</span>
+          ${m.submitted?'':`<button class="btn primary" type="submit">${local('检查答案','Check answer')}</button>`}
         </form>
         <div id="lab-error" role="status"></div>
         ${m.submitted?`<div class="lab-result" role="status">
-          <strong class="badge ${ok?'ok':'bad'}">${ok?'正确':'再核对一下'}</strong>
-          <p><b>${esc(q.formula)} ≈ ${q.answer} ${esc(q.units)}</b></p>
-          <p>${esc(q.tip)}</p>
-          <div class="row"><button class="btn primary" id="lab-retry">换数字重做</button>
-          ${m.active<0?'<button class="btn" id="lab-next">随机下一题</button>':''}
-          <a href="#/learn/${q.topic}" class="btn">回看精讲</a></div>
-        </div>`:'<p class="faint">百分比直接填百分数的数值，例如 12.5% 输入 12.5。</p>'}`;
+          <strong class="badge ${ok?'ok':'bad'}">${ok?local('正确','Correct'):local('再核对一下','Check your calculation')}</strong>
+          ${why?`<p class="lab-trap"><b>${local('可能的错因','Possible reason')}</b><br>${bi(why)}</p>`:''}
+          <p class="lab-equation"><b>${esc(q.formula)} ≈ ${q.answer} ${esc(units(q.units))}</b></p>
+          <p class="lab-explanation">${bi([q.tip,q.tipEn])}</p>
+          <div class="row"><button class="btn primary" id="lab-retry">${local('换数字重做','Try new numbers')}</button>
+          ${m.active<0?`<button class="btn" id="lab-next">${local('随机下一题','Random next')}</button>`:''}
+          <a href="#/learn/${q.topic}" class="btn">${local('回看精讲','Read lesson')}</a></div>
+        </div>`:q.units==='%'?`<p class="faint">${local('百分比直接填百分数的数值，例如 12.5% 输入 12.5。','Enter a percent as a number, e.g. 12.5 for 12.5%.')}</p>`:''}`;
       const field=task.querySelector('#lab-value');
       field.oninput=()=>{if(!m.submitted)m.response=field.value;};
       task.querySelector('#lab-form').onsubmit=e=>{
@@ -266,7 +494,7 @@
         if (m.submitted)return;
         m.response=field.value;
         const valid=matches(m.response,q);
-        if(valid==null){task.querySelector('#lab-error').textContent='请输入有效的非负数字，检查小数点与千位分隔符。';field.focus();return;}
+        if(valid==null){task.querySelector('#lab-error').textContent=local('请输入有效的非负数字，检查小数点与千位分隔符。','Enter a nonnegative number. Check the decimal point and thousands separators.');field.focus();return;}
         m.submitted=true;
         m.total++;
         if(valid)m.correct++;
@@ -281,7 +509,7 @@
     panel.querySelector('#lab-type').onchange=e=>{m.active=+e.target.value;begin();problem();};
     problem();
   }
-  const api={pairs,exercises,make,matches,path,links,render};
+  const api={pairs,exercises,exercise,make,matches,diagnose,path,links,render};
   if(typeof module!=='undefined')module.exports=api;
   else root.StudyGuide=api;
 })(globalThis);
