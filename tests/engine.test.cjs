@@ -706,6 +706,21 @@ test('Independent contrast examples and reference drills link every standard wit
   assert.ok(map['1D1-04'].readings.includes('ACFE_FRAUD'));
   assert.ok(refs.byRef['Domain III'].includes('3C2-06'));
   assert.ok(!refs.byRef['Domain III'].includes('3C2-C4'));
+  for(const [key,ids] of Object.entries(lib.additionalReadings)){
+    assert.ok(Object.hasOwn(refs.labels,key),key);
+    assert.equal(ids.length,new Set(ids).size,key);
+    for(const id of ids){
+      assert.ok(map[id]?.readings.includes(key),id+' '+key);
+      assert.equal(refs.byRef[key].includes(id),!map[id].form,id);
+    }
+  }
+  for(const [key,ids] of Object.entries(refs.byRef)){
+    assert.ok(ids.every(id=>!map[id].form),key);
+    assert.doesNotMatch(Objectives.refTitle(refs,key,'en'),/\p{Script=Han}/u,key);
+  }
+  assert.deepEqual(map['1A4-B2'].readings,['13.3','GLOSSARY']);
+  assert.ok(map['1A7-C2'].readings.includes('7.1'));
+  assert.ok(map['1A8-C4'].readings.includes('THREE_LINES'));
   const fake={id:'amount',stemZh:'库存 7.1 万元',stemEn:'Price 13.6',explanationZh:'成本 9.4'};
   Objectives.resources(lib,[fake]);
   assert.deepEqual(fake.readings,[]);

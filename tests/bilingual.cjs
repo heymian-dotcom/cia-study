@@ -48,6 +48,10 @@ withSite(async(browser,site)=>{
         if(root.querySelector('.rule-zh')?.textContent!==(lang==='en'?undefined:u?.tip))throw Error('rule zh '+q.id);
         if(lang==='en'&&/\p{Script=Han}/u.test(root.querySelector('.rule-title').textContent))throw Error('title '+q.id);
         if(lang!=='zh'&&!root.querySelector('.contrast-case').textContent.includes(d.labelEn))throw Error('case title '+q.id);
+        const refs=Array.from(root.querySelectorAll('[data-quick-ref]'));
+        const keys=[...new Set([...q.readings,...d.more])];
+        if(refs.length!==keys.length||refs.some((el,j)=>el.dataset.quickRef!==keys[j]))throw Error('reference '+q.id);
+        if(lang==='en' && refs.some(el=>/\p{Script=Han}/u.test(el.textContent)))throw Error('ref label '+q.id);
         const links=root.querySelectorAll('.syllabus-source a'),id=q.objectiveId||q.topicId;
         const target=Objectives.syllabusPages(id);
         if(links.length!==3||!root.querySelector('.syllabus-source summary').textContent.endsWith(id))throw Error('syllabus '+q.id);

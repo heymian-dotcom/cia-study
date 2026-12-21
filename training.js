@@ -909,7 +909,10 @@ window.installTraining = function(C) {
       } else if (mode==='reference') {
         const key=params.get('key');
         const ids=Objectives.related(C,key);
-        if(ids.length)return startPractice(ids,C.REF_INDEX.labels[key]+' · 相关练习');
+        if(ids.length){
+          const lang=C.state.settings.lang;
+          return startPractice(ids,Objectives.refTitle(C.REF_INDEX,key,lang)+(lang==='en'?' · Practice':' · 相关练习'));
+        }
         C.toast('没有这项参考资料的练习');
       } else if (mode==='coverage') {
         const id=params.get('item');

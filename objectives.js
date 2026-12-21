@@ -186,9 +186,12 @@
     return C.shuffle(list).sort((a,b)=>rank(a)-rank(b)||
       (C.state.qStats[a]?.lastAt||0)-(C.state.qStats[b]?.lastAt||0)).slice(0,n);
   }
+  function refTitle(index,key,lang){
+    return lang==='en' && (key==='Domain I'||key==='Domain III')?'GIAS · '+key:index.labels[key];
+  }
   function refButtons(C,keys) {
     return keys?.length?`<div class="reading-links">${keys.map(key=>
-      `<button type="button" class="ref-jump-chip" data-quick-ref="${C.esc(key)}">${C.esc(C.REF_INDEX.labels[key])}</button>`).join('')}</div>`:'';
+      `<button type="button" class="ref-jump-chip" data-quick-ref="${C.esc(key)}">${C.esc(refTitle(C.REF_INDEX,key,C.state.settings.lang))}</button>`).join('')}</div>`:'';
   }
   function why(C,q,i) {
     const mode=C.state.settings.lang,en=q.whyWrongEn?.[i];
@@ -252,6 +255,7 @@
   function feedback(C,q){
     const u=C.OBJECTIVES[q.objectiveId],d=C.DECISIONS[q.decisionId];
     const readings=refButtons(C,q.readings);
+    const additional=d.more.filter(key=>!q.readings?.includes(key));
     const mode=C.state.settings.lang,en=mode==='en',both=mode==='bilingual';
     return `<div class="skill-note">
       <b class="rule-title">${C.esc(u?.id||q.topicId)} · ${C.esc(en?u?.en||d.labelEn:u?.zh||d.label)}</b>
@@ -263,7 +267,7 @@
         ${both?`<span class="task-name" lang="en">${C.esc(d.labelEn)}</span>`:''}
         ${mode!=='en'?`<p>${C.esc(d.zh)}</p>`:''}
         ${mode!=='zh'?`<p lang="en">${C.esc(d.en)}</p>`:''}
-        ${d.more.length?`<div class="ref-item"><span>${en?'Further reading':'延伸阅读'}</span>${refButtons(C,d.more)}</div>`:''}
+        ${additional.length?`<div class="ref-item"><span>${en?'Further reading':'延伸阅读'}</span>${refButtons(C,additional)}</div>`:''}
       </details>
       ${StudyMethods.render(C,q,StudyGuide)}
       ${u?StudyTerms.note(u.id):''}
@@ -377,7 +381,7 @@
     get('clear').onclick=()=>{get('status').value=get('section').value=get('search').value='';update();};
     update();
   }
-  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,syllabusPages,syllabusLinks,why,explain,feedback,lesson,home,render};
+  const api={index,classify,measure,overview,rows,drill,remedy,href,practice,resources,related,refTitle,syllabusPages,syllabusLinks,why,explain,feedback,lesson,home,render};
   if(typeof module!=='undefined')module.exports=api;
   else root.Objectives=api;
 })(globalThis);
