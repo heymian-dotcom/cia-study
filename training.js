@@ -807,7 +807,7 @@ window.installTraining = function(C) {
               <span class="badge ${!correct?'bad':doubt?'amber':'ok'}">${chosen<0?'未答':correct?(doubt?'猜对':'答对'):`选 ${C.LETTERS[chosen]}`} · 答案 ${C.LETTERS[q.answer]}</span>
             </summary>
             <div class="body">
-              <p class="muted" data-question-text>${C.inlineMd(C.state.settings.lang === 'en'?q.stemZh:q.stemEn)}</p>
+              ${C.state.settings.lang==='bilingual'?`<p class="muted" lang="en">${C.inlineMd(q.stemEn)}</p>`:''}
               ${StudyWorkbook.compare(C,q,chosen)}
               ${Objectives.feedback(C,q)}
               <div class="row"><a class="btn sm" href="#/learn/${q.topicId}">${q.topicId} · 回看精讲</a>

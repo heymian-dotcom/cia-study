@@ -9,7 +9,7 @@
         const id=t.id+String.fromCharCode(97+i);
         const spec=definitions[id];
         if (!spec || !spec[0] || !spec[1]) throw Error('考纲细项缺失 '+id);
-        const [zh,tip,relative]=spec;
+        const [zh,tip,relative,tipEn]=spec;
         const base=[],timed=[];
         for (const suffix of relative.split(' ').filter(Boolean)){
           const q=questions[t.id+'-'+suffix];
@@ -17,7 +17,7 @@
           q.objectiveId=id;
           (q.form?timed:base).push(q.id);
         }
-        units[id]={id,topic:t.id,part:t.part,section:t.sectionId,en,zh,tip,base,timed};
+        units[id]={id,topic:t.id,part:t.part,section:t.sectionId,en,zh,tip,tipEn,base,timed};
         return id;
       });
     }
@@ -33,7 +33,7 @@
   function classify(topics,questions,definitions){
     const groups={};
     for (const t of topics) {
-      t.decisionIds=definitions[t.id].map(([label,list,related,zh,en],i)=>{
+      t.decisionIds=definitions[t.id].map(([label,list,related,zh,en,labelEn],i)=>{
         const id=t.id+'.'+(i+1);
         const base=[];
         for(const suffix of list.split(' ').filter(Boolean)){
@@ -41,10 +41,11 @@
           if(!q || q.topicId!==t.id || q.decisionId) throw Error('判断练习归类错误 '+id+' '+suffix);
           q.decisionId=id;
           q.concept=label;
+          q.conceptEn=labelEn;
           if(!q.form)base.push(q.id);
         }
         const more=related.split(' ').filter(Boolean).map(k=>k==='I'?'Domain I':k);
-        groups[id]={id,label,topic:t.id,base,more,zh,en};
+        groups[id]={id,label,labelEn,topic:t.id,base,more,zh,en};
         return id;
       });
     }
@@ -196,20 +197,21 @@
     return chinese+english;
   }
   function explain(C,q,chosen,{doubt=false,review=false}={}) {
-    const correct=chosen===q.answer;
-    const title=correct?(review?'答对了，选下次复习时间':doubt?'答对但没把握，已加入复习':'答对了'):
+    const correct=chosen===q.answer,en=C.state.settings.lang==='en';
+    const title=en?(correct?(review?'Correct. Choose when to review':doubt?'Correct but unsure. Added to review':'Correct'):
+      chosen<0?'Unanswered':review?'Incorrect. Try again shortly':'Incorrect. Added to review'):correct?(review?'答对了，选下次复习时间':doubt?'答对但没把握，已加入复习':'答对了'):
       chosen<0?'未作答':review?'本次答错，稍后再练':'答错了，已加入复习';
     const line=i=>{
       const right=i===q.answer,selected=i===chosen;
       return `<li data-why="${i}" class="${right?'is-ans':selected?'picked':''}">
-        <b>${C.LETTERS[i]}${right?' · 最佳答案':selected?' · 你的选择':''}</b>
+        <b>${C.LETTERS[i]}${right?en?' · Best answer':' · 最佳答案':selected?en?' · Your choice':' · 你的选择':''}</b>
         ${why(C,q,i)}</li>`;
     };
     const others=[0,1,2,3].filter(i=>i!==chosen&&i!==q.answer);
     return `<div class="explain">
-      <div role="status" class="verdict ${correct?'ok':'bad'}">${title} · ${C.LETTERS[q.answer]}</div>
+      <div role="status" class="verdict ${correct?'ok':'bad'}">${title} · ${en?'Answer ':'答案 '}${C.LETTERS[q.answer]}</div>
       <ul class="why-list">${!correct&&chosen>=0?line(chosen):''}${line(q.answer)}</ul>
-      <details class="skill-tip"><summary>其他 ${others.length} 项为什么不合适？</summary>
+      <details class="skill-tip"><summary>${en?'Why the other options fall short':`其他 ${others.length} 项为什么不合适？`}</summary>
         <ul class="why-list">${others.map(line).join('')}</ul>
       </details>
     </div>`;
@@ -242,25 +244,32 @@
       <span class="faint">${en?'Online PDF. If the viewer opens at the cover, use the page shown above.':'联网打开 PDF。如停在封面，可按上方页码查阅。'}</span>
     </${tag}>`;
   }
+  function studyRule(C,u){
+    const lang=C.state.settings.lang;
+    return (lang==='en'?'':`<p class="rule-zh">${C.esc(u.tip)}</p>`)+
+      (lang==='zh'?'':`<p class="rule-en" lang="en">${C.esc(u.tipEn)}</p>`);
+  }
   function feedback(C,q){
     const u=C.OBJECTIVES[q.objectiveId],d=C.DECISIONS[q.decisionId];
     const readings=refButtons(C,q.readings);
-    const mode=C.state.settings.lang;
+    const mode=C.state.settings.lang,en=mode==='en',both=mode==='bilingual';
     return `<div class="skill-note">
-      <b>${C.esc(u?.id||q.topicId)} · ${C.esc(u?.zh||d.label)}</b>
-      ${u?`${mode==='zh'?'':`<p class="task-name" lang="en">${C.esc(u.en)}</p>`}<p>${C.esc(u.tip)}</p>`:''}
-      ${readings?`<div class="ref-item"><span>本题参考</span>${readings}</div>`:''}
+      <b class="rule-title">${C.esc(u?.id||q.topicId)} · ${C.esc(en?u?.en||d.labelEn:u?.zh||d.label)}</b>
+      ${both?`<p class="task-name" lang="en">${C.esc(u?.en||d.labelEn)}</p>`:''}
+      ${u?studyRule(C,u):''}
+      ${readings?`<div class="ref-item"><span>${en?'Reference':'本题参考'}</span>${readings}</div>`:''}
       <details class="skill-tip contrast-case">
-        <summary>换个情境 · ${C.esc(d.label)}</summary>
+        <summary>${en?'Another case':'换个情境'} · ${C.esc(en?d.labelEn:d.label)}</summary>
+        ${both?`<span class="task-name" lang="en">${C.esc(d.labelEn)}</span>`:''}
         ${mode!=='en'?`<p>${C.esc(d.zh)}</p>`:''}
         ${mode!=='zh'?`<p lang="en">${C.esc(d.en)}</p>`:''}
-        ${d.more.length?`<div class="ref-item"><span>延伸阅读</span>${refButtons(C,d.more)}</div>`:''}
+        ${d.more.length?`<div class="ref-item"><span>${en?'Further reading':'延伸阅读'}</span>${refButtons(C,d.more)}</div>`:''}
       </details>
       ${StudyMethods.render(C,q,StudyGuide)}
       ${u?StudyTerms.note(u.id):''}
       ${syllabusLinks(u?.id||q.topicId,mode)}
       ${StudyNotebook.note(C,q.id)}
-      ${u?`<a class="btn sm" href="${href(u.part,u.id)}">查看细项与练习</a>`:''}
+      ${u?`<a class="btn sm" href="${href(u.part,u.id)}">${en?'View syllabus item and practice':'查看细项与练习'}</a>`:''}
     </div>`;
   }
 
@@ -343,7 +352,7 @@
       const filtered=list.filter(({u,status:key})=>{
         if(status && status!==key || section && u.section!==section) return false;
         const title=C.TOPIC_MAP[u.topic].titleZh;
-        const hay=[u.id,u.zh,u.en,u.tip,title,StudyTerms.words(u.id)].join(' ').toLowerCase();
+        const hay=[u.id,u.zh,u.en,u.tip,u.tipEn,title,StudyTerms.words(u.id)].join(' ').toLowerCase();
         return tokens.every(t=>hay.includes(t));
       });
       get('count').textContent='匹配 '+filtered.length+' 项';
@@ -354,7 +363,7 @@
             <span class="badge ${unresolved?'amber':status==='strong'?'ok':''}">${statuses[status]}</span>
           </div>
           <span class="en" lang="en">${esc(u.en)}</span>
-          <details class="skill-tip"><summary>判断要点</summary>${esc(u.tip)}${syllabusLinks(u.id,C.state.settings.lang,true)}</details>
+          <details class="skill-tip"><summary>${C.state.settings.lang==='en'?'Decision rule':'判断要点'}</summary>${studyRule(C,u)}${syllabusLinks(u.id,C.state.settings.lang,true)}</details>
           <div class="row between">
             <span class="muted">已练 ${count} / ${u.base.length} · 未见 ${unseen} 题</span>
             <div class="row"><a class="btn sm" href="#/learn/${u.topic}">精讲</a>

@@ -385,6 +385,9 @@ test('Every syllabus item is linked to independent practice and has a bilingual 
     assert.match(u.zh,/\p{Script=Han}/u,u.id);
     assert.match(u.en,/[a-z]/i,u.id);
     assert.ok(u.tip.length>=12,u.id);
+    assert.ok(u.tipEn.length>50,u.id);
+    assert.doesNotMatch(u.tipEn,/\p{Script=Han}|undefined/u,u.id);
+    assert.match(u.tipEn,/[.!?]$/,u.id);
     assert.ok(u.base.length>=7,u.id+' has only '+u.base.length+' practice cases');
     assert.ok(u.timed.some(id=>Exam.forms.includes(map[id].form)),u.id+' not in any full paper');
     const work=Objectives.drill(C,u.part,[u.id],7);
@@ -688,6 +691,9 @@ test('Independent contrast examples and reference drills link every standard wit
   for(const name of ['zh','en'])assert.equal(new Set(Object.values(decisions).map(d=>d[name])).size,Object.keys(decisions).length);
   for(const d of Object.values(decisions)){
     assert.ok(d.zh.length>20 && d.en.length>45,d.id);
+    assert.ok(d.labelEn.length>6,d.id);
+    assert.doesNotMatch(d.labelEn,/\p{Script=Han}|undefined/u,d.id);
+    for(const id of d.base)assert.equal(map[id].conceptEn,d.labelEn,id);
     assert.doesNotMatch(d.en,/\p{Script=Han}/u);
     for(const k of d.more)assert.ok(refs.labels[k],d.id);
   }

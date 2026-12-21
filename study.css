@@ -843,3 +843,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .lab #lab-value{font-size:16px}
 .lab .lab-summary b{min-width:0;overflow-wrap:anywhere}
 .lab-stem,.lab-result{font-size:calc(16px * var(--size))}
+
+.rule-zh+.rule-en,.point-en{color:var(--ink-2);line-height:1.6;overflow-wrap:anywhere}
+.point-en{display:block;margin-top:4px;font-size:14px}
+.skill-row .skill-tip p{margin:6px 0}
+.skill-note .rule-title,.skill-note .rule-en,.contrast-case,.skill-row{overflow-wrap:anywhere}

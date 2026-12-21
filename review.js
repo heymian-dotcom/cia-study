@@ -311,7 +311,7 @@ window.StudyReview=(()=>{
         <summary>
           <div class="review-marker">
             <span class="tag p${q.part}">${q.topicId}</span>
-            <b>${C.esc(q.concept)}</b>
+            <b>${C.esc(language==='en'?q.conceptEn:q.concept)}</b>
             ${why?`<span class="badge">${C.esc(why)}</span>`:''}
             <span class="badge ${type==='wrong'?'bad':type==='right'?'ok':'amber'}">${desc}</span>
             ${w?`<small>${due?'待复习':'下次 '+C.esc(w.due)}</small>`:''}
@@ -324,9 +324,8 @@ window.StudyReview=(()=>{
         </summary>
         <div class="body">
           <p class="faint">${id} · ${last?.attempts||0} 次作答 · 字母按本页顺序显示</p>
-          <p data-question-text>${C.inlineMd(q.stemZh)}</p>
-          <p lang="en">${C.inlineMd(q.stemEn)}</p>
-          ${StudyWorkbook.compare(C,q,last?.lastAns,'上次选择')}
+          ${StudyWorkbook.reviewStem(C,q)}
+          ${StudyWorkbook.compare(C,q,last?.lastAns,true)}
           ${Objectives.feedback(C,q)}
           <div class="row review-tail">
             <button class="btn sm" data-redo-one="${id}">单题重练</button>
@@ -342,7 +341,7 @@ window.StudyReview=(()=>{
     function keywords(id){
       if(!cache.has(id)){
         const q=C.Q_MAP[id],t=C.TOPIC_MAP[q.topicId];
-        const source=[id,q.objectiveId,q.concept,q.stemZh,q.stemEn,t.titleZh,t.titleEn,
+        const source=[id,q.objectiveId,q.concept,q.conceptEn,q.stemZh,q.stemEn,t.titleZh,t.titleEn,
           ...(q.readings||[]),...q.options.flatMap(o=>[o.zh,o.en]),StudyLanguage.query(st.notes?.[id]?.value||'')];
         cache.set(id,source.join(' ').toLowerCase());
       }

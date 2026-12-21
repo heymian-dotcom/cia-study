@@ -31,7 +31,23 @@ withSite(async(browser,site)=>{
           li.querySelector('b').remove();why?.remove();
           if(li.textContent.trim()!==(lang==='en'?'':text(q.whyWrongZh[k]).trim()))throw Error('zh '+q.id);
         }
+        root.innerHTML=StudyWorkbook.reviewStem(context,shown)+StudyWorkbook.compare(context,shown,chosen);
+        if(lang==='en'&&/\p{Script=Han}/u.test(root.textContent))throw Error('mixed recap '+q.id);
+        if(lang==='zh'&&root.querySelector('[lang=en]'))throw Error('mixed recap '+q.id);
+        const recap=root.querySelectorAll('.o');
+        if(recap.length!==4)throw Error('incomplete recap '+q.id);
+        recap.forEach((el,j)=>{
+          const opt=q.options[order[j]];
+          if(!el.querySelector('b').textContent.includes(text(lang==='en'?opt.en:opt.zh)))throw Error('recap order '+q.id);
+          if(lang==='bilingual'&&el.querySelector('.en')?.textContent!==text(opt.en))throw Error('recap translation '+q.id);
+          if(el.classList.contains('right')!==(order[j]===q.answer))throw Error('recap key '+q.id);
+        });
         root.innerHTML=Objectives.feedback(context,shown);
+        const u=CIA.OBJECTIVES[q.objectiveId],d=CIA.DECISIONS[q.decisionId];
+        if(root.querySelector('.rule-en')?.textContent!==(lang==='zh'?undefined:u?.tipEn))throw Error('rule en '+q.id);
+        if(root.querySelector('.rule-zh')?.textContent!==(lang==='en'?undefined:u?.tip))throw Error('rule zh '+q.id);
+        if(lang==='en'&&/\p{Script=Han}/u.test(root.querySelector('.rule-title').textContent))throw Error('title '+q.id);
+        if(lang!=='zh'&&!root.querySelector('.contrast-case').textContent.includes(d.labelEn))throw Error('case title '+q.id);
         const links=root.querySelectorAll('.syllabus-source a'),id=q.objectiveId||q.topicId;
         const target=Objectives.syllabusPages(id);
         if(links.length!==3||!root.querySelector('.syllabus-source summary').textContent.endsWith(id))throw Error('syllabus '+q.id);

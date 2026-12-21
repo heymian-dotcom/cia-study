@@ -95,7 +95,7 @@ window.StudyWorkbook=(()=>{
     const tasks=Object.values(C.DECISIONS).filter(d=>!k||C.TOPIC_MAP[d.topic].part===k).map(d=>{
       const t=C.TOPIC_MAP[d.topic],r=m.decisions[d.id];
       const targets=[...new Set(d.base.map(id=>C.Q_MAP[id].objectiveId).filter(Boolean))];
-      const hay=[d.id,d.label,d.en,t.titleZh,t.titleEn,...d.more,...targets.flatMap(id=>[id,C.OBJECTIVES[id].zh,C.OBJECTIVES[id].en,StudyTerms.words(id)])].join(' ').toLowerCase();
+      const hay=[d.id,d.label,d.labelEn,d.zh,d.en,t.titleZh,t.titleEn,...d.more,...targets.flatMap(id=>[id,C.OBJECTIVES[id].zh,C.OBJECTIVES[id].en,StudyTerms.words(id)])].join(' ').toLowerCase();
       return {d,t,r,hay,ready:waiting.has(d.id)};
     });
     function draw(reset=true){
@@ -117,7 +117,8 @@ window.StudyWorkbook=(()=>{
       $('point-results').innerHTML=rows.slice(page*show,(page+1)*show).map(({d,t,r,ready})=>{
         const n=Math.min(7,d.base.length);
         return `<div class="point-row" data-point="${d.id}">
-          <div><div class="row"><span class="tag p${t.part}">${t.id}</span><b>${C.esc(d.label)}</b></div>
+          <div><div class="row"><span class="tag p${t.part}">${t.id}</span><b>${C.esc(C.state.settings.lang==='en'?d.labelEn:d.label)}</b></div>
+            ${C.state.settings.lang==='bilingual'?`<span class="point-en" lang="en">${C.esc(d.labelEn)}</span>`:''}
             <p>已练 ${r.covered} / ${d.base.length} · ${r.unseen} 题未见${ready?' · 可隔日换题':r.weak?' · 待巩固':''}</p></div>
           <div class="row">
             <a class="btn sm ghost" href="#/learn/${t.id}">精讲</a>
@@ -145,12 +146,16 @@ window.StudyWorkbook=(()=>{
   }
 
   // All callers pass options and the chosen index in the same order.
-  function compare(C,q,chosen,when='你的选择'){
+  function compare(C,q,chosen,last=false){
+    const mode=C.state.settings.lang,en=mode==='en';
+    const when=last?(en?'Last choice':'上次选择'):(en?'Your choice':'你的选择');
+    const mark=s=>en?' ('+s+')':'（'+s+'）';
     return q.options.map((opt,i)=>{
       const right=i===q.answer,selected=i===chosen;
+      const label=(right?mark(en?'Best answer':'最佳答案'):'')+(selected?mark(when):'');
       return `<div class="o ${right?'right':selected?'picked':''}">
-        <b data-question-text>${C.LETTERS[i]}. ${C.inlineMd(opt.zh)}${right?'（最佳答案）':''}${selected?'（'+when+'）':''}</b>
-        <span lang="en" class="en">${C.inlineMd(opt.en)}</span>
+        <b data-question-text ${en?'lang="en"':''}>${C.LETTERS[i]}. ${C.inlineMd(en?opt.en:opt.zh)}${label}</b>
+        ${mode==='bilingual'?`<span lang="en" class="en">${C.inlineMd(opt.en)}</span>`:''}
         <div class="why">${Objectives.why(C,q,i)}</div></div>`;
     }).join('');
   }
@@ -229,14 +234,13 @@ window.StudyWorkbook=(()=>{
         list.insertAdjacentHTML('beforeend',rows.map(({q,i,chosen,certain,ok})=>`<details class="wq" data-question="${q.id}">
           <summary>
             <span class="tag p${q.part}">${i+1}</span>
-            <span class="s"><b>${C.esc(q.concept)}</b>
+            <span class="s"><b>${C.esc(C.state.settings.lang==='en'?q.conceptEn:q.concept)}</b>
               <span data-question-text>${C.inlineMd(C.state.settings.lang==='en'?q.stemEn:q.stemZh)}</span>
             </span>
             <span class="badge ${certain?'ok':ok?'amber':'bad'}">${certain?'答对':ok?'猜对':'答错'}</span>
           </summary>
           <div class="body">
-            <p data-question-text>${C.inlineMd(q.stemZh)}</p>
-            <p lang="en">${C.inlineMd(q.stemEn)}</p>
+            ${reviewStem(C,q)}
             ${compare(C,q,chosen)}
             ${Objectives.feedback(C,q)}
             <div class="row practice-remedy">
@@ -254,6 +258,11 @@ window.StudyWorkbook=(()=>{
     }
     el.querySelectorAll('[data-recap]').forEach(b=>b.onclick=()=>draw(b.dataset.recap));
     draw(weak.length?'weak':'all');
+  }
+  function reviewStem(C,q){
+    const lang=C.state.settings.lang;
+    return (lang==='en'?'':`<p data-question-text>${C.inlineMd(q.stemZh)}</p>`)+
+      (lang==='zh'?'':`<p lang="en">${C.inlineMd(q.stemEn)}</p>`);
   }
   function stem(C,q,lang){
     return `${lang==='en'?'':`<div class="qstem" data-question-text>${C.inlineMd(q.stemZh)}</div>`}
@@ -278,5 +287,5 @@ window.StudyWorkbook=(()=>{
       window.scrollBy({top:Math.max(0,panel.getBoundingClientRect().top-Math.min(155,innerHeight*.22)),behavior:'instant'});
     }
   }
-  return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary,stem,options,showFeedback};
+  return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary,reviewStem,stem,options,showFeedback};
 })();

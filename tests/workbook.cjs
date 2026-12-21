@@ -22,6 +22,9 @@ withSite(async (browser,site)=>{
   assert.match(await $('#point-n').innerText(),/2 \/ /);
   await click('#point-prev');
   const points=()=>p.locator('[data-point]').evaluateAll(nodes=>nodes.map(n=>n.dataset.point));
+  await $('#point-search').fill('Inventory turnover and write-downs');
+  assert.deepEqual(await points(),['2B5.1']);
+  assert.match(await $('.point-en').textContent(),/Inventory turnover/);
   await $('#point-search').fill('抽樣');
   assert.ok((await points()).length);
   const t=await points();
