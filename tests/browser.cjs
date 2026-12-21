@@ -350,6 +350,8 @@ async function checklist(browser,base) {
   await search.fill('1A4c');
   assert.equal(await rows.count(),1);
   await rows.locator('summary').click();
+  assert.equal(await rows.locator('.syllabus-source a').count(),3);
+  assert.ok(await rows.locator('.syllabus-source a').first().isVisible());
   await rows.locator('[data-practise-skill]').click();
   const ids=new Set();
   for(let i=0;i<3;i++){

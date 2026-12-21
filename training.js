@@ -933,6 +933,14 @@ window.installTraining = function(C) {
         const items=Exam.lessonSet(C,part,ids,C.state.settings.dailyGoalQ);
         if(items.length) return startPractice(items,`Part ${part} · ${ids.join(' / ')} 配套练习`);
         C.toast('没有匹配的学习计划，请回到计划选择考点');
+      } else if (mode==='contrast'){
+        const row=StudyGuide.pairs[Number(params.get('pair'))-1];
+        const pool=row?StudyGuide.contrastPool(C,part,row):[];
+        if(pool.length){
+          setup.tab='practice';
+          return startPractice(StudyWorkbook.choose(C,pool,7),`Part ${part} · 易混考点${C.state.settings.lang==='en'?' · '+row.name[1]:' · '+row.name[0]}`);
+        }
+        C.toast('找不到相关练习，请重新选择对照情境。');
       } else if (mode === 'drill') {
         const target = params.get('target');
         const tids=(target||'').split(',').filter(t=>C.TOPIC_MAP[t]?.part===part);

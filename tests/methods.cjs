@@ -100,6 +100,20 @@ withSite(async(browser,site)=>{
   await click('.worked-method a[href$="=ending"]');
   await page.waitForSelector('#lab-value');
   assert.match(await page.locator('.lab-stem [lang=en]').textContent(),/closing inventory/);
+  await page.evaluate(()=>CIA.go(StudyGuide.path(2,'case','2A3')));
+  await page.waitForSelector('#case-filter');
+  await page.locator('#case-filter').fill('RPO');
+  assert.equal(await page.locator('.pair').count(),1);
+  await click('.pair summary');
+  assert.match(await page.locator('.pair-rule [lang=en]').textContent(),/RTO/);
+  await click('[data-contrast-drill]');
+  await page.waitForSelector('[data-opt="1"]');
+  const retried=await page.evaluate(()=>JSON.parse(localStorage.cia_practice_v1).qids.map(id=>{
+    const q=CIA.Q_MAP[id];
+    if(q.form||q.part!==2)throw Error('crossed boundary');
+    return q.decisionId;
+  }));
+  assert.deepEqual(retried,Array(7).fill('2A3.2'));
   assert.deepEqual(errors,[]);
   console.log('OK 320px, specific numeric error, retry, bilingual result and resuming the original unanswered queue');
   await page.close();

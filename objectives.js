@@ -232,14 +232,15 @@
       return {edition,page,name,lang,href:url+'#page='+page};
     });
   }
-  function syllabusLinks(id,mode){
+  function syllabusLinks(id,mode,inline=false){
     const en=mode==='en',pages=syllabusPages(id);
     if(!pages.length)return '';
-    return `<details class="skill-tip syllabus-source">
-      <summary>${en?'IIA exam syllabus':'IIA 考纲原文'} · ${id}</summary>
+    const tag=inline?'div':'details',title=inline?'strong':'summary';
+    return `<${tag} class="skill-tip syllabus-source">
+      <${title}>${en?'IIA exam syllabus':'IIA 考纲原文'} · ${id}</${title}>
       <div class="reading-links">${pages.map(s=>`<a class="btn sm" href="${s.href}" target="_blank" rel="noopener noreferrer" lang="${s.lang}" data-script="fixed">${s.name} · p. ${s.page} ↗</a>`).join('')}</div>
       <span class="faint">${en?'Online PDF. If the viewer opens at the cover, use the page shown above.':'联网打开 PDF。如停在封面，可按上方页码查阅。'}</span>
-    </details>`;
+    </${tag}>`;
   }
   function feedback(C,q){
     const u=C.OBJECTIVES[q.objectiveId],d=C.DECISIONS[q.decisionId];
@@ -353,7 +354,7 @@
             <span class="badge ${unresolved?'amber':status==='strong'?'ok':''}">${statuses[status]}</span>
           </div>
           <span class="en" lang="en">${esc(u.en)}</span>
-          <details class="skill-tip"><summary>判断要点</summary>${esc(u.tip)}${syllabusLinks(u.id,C.state.settings.lang)}</details>
+          <details class="skill-tip"><summary>判断要点</summary>${esc(u.tip)}${syllabusLinks(u.id,C.state.settings.lang,true)}</details>
           <div class="row between">
             <span class="muted">已练 ${count} / ${u.base.length} · 未见 ${unseen} 题</span>
             <div class="row"><a class="btn sm" href="#/learn/${u.topic}">精讲</a>

@@ -321,7 +321,18 @@ test('Paired drills cover all topics and bilingual standards are aligned',()=>{
   const covered=new Set(lab.pairs.flatMap(x=>x.t));
   assert.equal(lab.pairs.length,35);
   assert.deepEqual(covered,new Set(topics.map(t=>t.id)));
+  const C=context();
   for(const pair of lab.pairs){
+    assert.match(pair.ruleEn,/[a-z]+/i);
+    assert.doesNotMatch(pair.ruleEn,/\p{Script=Han}/u);
+    for(const p of new Set(pair.t.map(id=>+id[0]))){
+      const pool=lab.contrastPool(C,p,pair);
+      assert.ok(new Set(pool).size>=7,pair.name[0]);
+      for(const id of pool){
+        assert.equal(map[id].part,p);
+        assert.ok(!map[id].form&&pair.groups.includes(map[id].decisionId),id);
+      }
+    }
     assert.equal(pair.cases.length,2);
     for(const [zh,en] of pair.cases.flat()){
       assert.match(zh,/\p{Script=Han}/u);
