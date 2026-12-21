@@ -408,6 +408,7 @@ async function topical(browser,base) {
   assert.doesNotMatch(await notice.innerText(),/組織/);
   await p.locator('.tr-plan summary').click();
   assert.match(await p.locator('.tr-plan details').innerText(),/2027-10/);
+  assert.match(await p.locator('.tr-plan details').innerText(),/反腐敗[\s\S]*2027-11-23/);
   await p.locator('.tr-plan a.btn').click();
   assert.match(await p.locator('.tr-course h2').innerText(),/Third-Party/);
   for(let i=0;i<4;i++){

@@ -1,5 +1,6 @@
 // Dates use the IIA CIA exam reference list V5.5.2026.10.15 and the
-// individual Topical Requirement pages. No exact exam day is inferred.
+// individual Topical Requirement pages, both rechecked on 2026-12-21.
+// No exact exam day is inferred.
 (function(root){
   'use strict';
   const base='https://www.theiia.org/en/standards/2024-standards/topical-requirements/';
@@ -94,6 +95,11 @@
         ],
       ]},
   ];
+  // Issued but not yet on the exam reference list. IIA policy keeps scored
+  // questions off the CIA exam until at least six months after the effective date.
+  const pending=[
+    {slug:'anti-corruption',label:['反腐败','Anti-Corruption'],effective:'2027-11-23'}
+  ];
   const eligible=(x,date)=>!x.start || date.slice(0,7)>=x.start;
   const inScope=date=>topics.filter(t=>eligible(t,date));
   const path=(part,slug='')=>'#/learn/guide?part='+part+'&tab=topical'+(slug?'&subject='+slug:'');
@@ -111,6 +117,7 @@
         `<a href="${path(x.part)}">Part ${x.part} · ${x.end.slice(0,7)} · ${inScope(x.end).map(t=>t.label[0]).join('、')} ↗</a>`).join('')}</div>`:''}
       <details class="method"><summary>生效日期与开考月份</summary>
         ${topics.map(t=>`<p><b>${t.label[0]} · ${t.label[1]}</b><br>生效 ${t.effective} · ${t.start?'开始纳入考试 '+t.start:'已列入考试参考书目'} <a href="${base+t.slug}/" target="_blank" rel="noopener noreferrer">IIA ↗</a></p>`).join('')}
+        ${pending.map(t=>`<p><b>${t.label[0]} · ${t.label[1]}</b><br>生效 ${t.effective} · 尚未列入考试参考书目，按 IIA 政策至少在生效六个月后才会出题 <a href="${base+t.slug}/" target="_blank" rel="noopener noreferrer">IIA ↗</a></p>`).join('')}
         <p>依据 ${refLink}（V5.5.2026.10.15）。月份不代表具体出题日或必考。报考前请核对最新公告。</p>
       </details>
     </section>`;
@@ -169,7 +176,7 @@
       panel.querySelector('.tr-case').scrollIntoView({block:'start'});
     };
   }
-  const api={topics,path,plan,render,inScope,base,references};
+  const api={topics,pending,path,plan,render,inScope,base,references};
   if(typeof module!=='undefined')module.exports=api;
   else root.StudyTopical=api;
 })(globalThis);

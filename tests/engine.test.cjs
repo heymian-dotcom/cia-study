@@ -468,6 +468,12 @@ test('Planning uses published CIA testing months separately from effective dates
     '2026-12-20':1,'2027-02-28':1,'2027-03-01':2,'2027-05-31':2,
     '2027-06-01':3,'2027-09-30':3,'2027-10-01':4,'2028-01-01':4,
   }))assert.equal(TR.inScope(date).length,n,date);
+  // Issued requirements missing from the exam reference list stay out of scope.
+  assert.ok(TR.pending.length>0);
+  for(const t of TR.pending){
+    assert.match(t.effective,/^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!TR.inScope('2030-01-01').some(x=>x.slug===t.slug),t.slug);
+  }
   for(const t of TR.topics){
     for(const id of t.anchors)assert.ok(objectives[id],id);
     assert.equal(t.cases.length,3);
