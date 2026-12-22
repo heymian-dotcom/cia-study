@@ -89,7 +89,24 @@ async function mock(ctx,options={}){
   return state;
 }
 const KEYS={openai:'sk-proj-'+'a1B2'.repeat(8)+'WXYZ',claude:'sk-ant-'+'c3D4'.repeat(8)+'QRST'};
-// A page whose device already holds the keys, as after a successful connection.
+// A device whose keys are locked, and the session of a tab that is logged in. Made here
+// with Node's own functions, so that it also proves the format that lock.js reads.
+const {pbkdf2Sync,hkdfSync,createCipheriv}=require('node:crypto');
+const PASSWORD='nihonbashi-2027',SALT=Buffer.alloc(16,7),DEK=Buffer.alloc(32,9),TAG=Buffer.alloc(12,5).toString('base64');
+let outer;
+function lockbox(key,data,part,iv){
+  const c=createCipheriv('aes-256-gcm',key,iv);
+  c.setAAD(Buffer.from('cia-ai-lock v1 '+part+' '+TAG));
+  return {iv:iv.toString('base64'),ct:Buffer.concat([c.update(data),c.final(),c.getAuthTag()]).toString('base64')};
+}
+function sealed(houses=['openai']){
+  outer||=Buffer.from(hkdfSync('sha256',pbkdf2Sync(PASSWORD,SALT,600000,32,'sha256'),SALT,'cia-ai-lock v1 password',32));
+  const {first,ask,voice,...keys}=JSON.parse(joined(houses));
+  return {password:PASSWORD,prefs:JSON.stringify({first,ask,voice}),
+    lock:JSON.stringify({v:1,tag:TAG,mode:'password',salt:SALT.toString('base64'),rounds:600000,minutes:30,made:1,houses,wrap:lockbox(outer,DEK,'wrap',Buffer.alloc(12,1)),box:lockbox(DEK,Buffer.from(JSON.stringify(keys)),'box',Buffer.alloc(12,2))}),
+    open:()=>JSON.stringify({tag:TAG,dek:DEK.toString('base64'),keys,until:Date.now()+30*6e4})};
+}
+// The plain store of the version before the login.
 const joined=(houses=['openai'],more={})=>JSON.stringify({first:houses[0],ask:3,voice:'yue',...Object.fromEntries(houses.map(h=>[h,{key:KEYS[h],
   models:h==='openai'?['gpt-6.3-astra','gpt-6.2-sol','gpt-transcribe','gpt-audio-1.5']:['claude-opus-5-6'],route:'',at:1}])),...more});
-module.exports={mock,KEYS,joined,wav};
+module.exports={mock,KEYS,joined,sealed,wav};

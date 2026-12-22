@@ -73,7 +73,9 @@ GitHub Pages 的首頁可在瀏覽器留存十分鐘。發佈後，未安裝離�
 
 ## AI 老師（2026-12-22）
 
-- 密鑰在 `cia_ai_v1`，老師對學習者的記錄在 `cia_ai_log_v1`，未完成的草稿在 `cia_ai_draft_v1`（逐項儲存並各有日期：答錯待想的題只保留當天，講解及訪談保留 7 天；分頁只寫自己改過的項目），錄音在 IndexedDB `cia-ai-audio`。四者都不得放入 `C.state`，否則會進入備份和 Gist。重設學習數據會清除後三者，保留密鑰。
+- 登入及加密在 `lock.js`。隨機金鑰加密 API 密鑰（`box`），該金鑰再由「密碼（PBKDF2-SHA-256，60 萬次）＋ passkey 的 PRF 值」經 HKDF 得出的金鑰包住（`wrap`），都用 AES-GCM，存於 `cia_ai_lock_v1`。登入後的內容在記憶體及該分頁的 `sessionStorage`（`cia_ai_open_v1`），逾時、上鎖或關閉後清除。沒有伺服器，保護來自加密，不是畫面。passkey 不支援 PRF 時 `mode` 為 `gate`，只由密碼加密，畫面會照實說明；完全沒有 passkey 才可只用密碼。
+- 建立 passkey 後要再登入一次，成功才寫入，並清除舊版的明文密鑰。Safari 只接受點擊時直接呼叫 passkey，`make`、`finish`、`open` 之前不可有 `await`。passkey 綁定 `heymian-dotcom.github.io`，換網址要重設。未有真 iPhone，只以 Chromium 的虛擬 passkey 測過（`SUITE=lock`、`tests/lock.test.cjs`）。
+- AI 的選項在 `cia_ai_v1`（不再含密鑰），老師對學習者的記錄在 `cia_ai_log_v1`，未完成的草稿在 `cia_ai_draft_v1`（逐項儲存並各有日期：答錯待想的題只保留當天，講解及訪談保留 7 天；分頁只寫自己改過的項目），錄音在 IndexedDB `cia-ai-audio`。以上都不得放入 `C.state`，否則會進入備份和 Gist。重設學習數據會清除後三者，保留登入及密鑰。
 - `ai.js` 的 `send()` 是唯一出口。`A.guard()` 在模考進行時擋下所有請求及重試，包括其他分頁。新功能不可繞過它自行 `fetch`。
 - AI 不寫入任何作答記錄。第二次選擇、講解及訪談都不影響掌握度。送出題目前要經 `StudyTutor.open()`，未交卷的整卷題目不可送出。
 - 提示要經 `leaks()` 核對，不合格會再問一次，再不行就用 `spare()` 的通用提示。不可改用細項規則作後備，該規則常常就是答案。`tests/ai.cjs` 的 `hold` 會以全題庫核對。
@@ -101,7 +103,7 @@ GitHub Pages 的首頁可在瀏覽器留存十分鐘。發佈後，未安裝離�
 | `guide.js`、`content/methods.js`、`topical.js` | 35 組情境對照、40 個方法精解、42 組換數練習、4 項專題要求共 12 道判斷 |
 | `language.js`、`terms.js`、`reader.js`、`vendor/` | 內置 OpenCC、145 組繁體考綱用詞、中英精讀。保留授權文件 |
 | `japanese.js`、`content/japanese.js` | 日文用語、官方日文標題、每日三詞及自測 |
-| `ai.js`、`tutor.js`、`ai-page.js`、`content/scenes.js` | AI 老師。`ai.js` 是 OpenAI 及 Claude 的請求、密鑰、錄音及顯示。`tutor.js` 是答錯先想、問老師及麥克風。`ai-page.js` 是 `#/learn/ai` 各頁。`scenes.js` 是訪談情境 |
+| `lock.js`、`ai.js`、`tutor.js`、`ai-page.js`、`content/scenes.js` | AI 老師。`lock.js` 是登入及密鑰加密。`ai.js` 是 OpenAI 及 Claude 的請求、密鑰、錄音及顯示。`tutor.js` 是答錯先想、問老師及麥克風。`ai-page.js` 是 `#/learn/ai` 各頁。`scenes.js` 是訪談情境 |
 | `content/standards.js`、`content/flashcards.js` | 52 項 GIAS 準則、9 個框架、460 個雙語詞條及延伸閱讀連結 |
 | `progress.js`、`notebook.js`、`offline.js`、`sw.js`、`scripts/release.cjs` | 舊進度相容、備份、離線快取及完整性。任何上線檔案變動都要重新產生清單 |
 | `scripts/icon.svg`、`scripts/make-icons.cjs`、`icon-512.png`、`icon-192.png`、`apple-touch-icon.png`、`splash/` | App 圖示及 iPhone 啟動畫面。三段圓弧代表三科，顏色與應用內三科一致，勾代表通過。源檔是 `icon.svg`，`board.js` 的 `logo()` 及首頁進度環用同一圖形。改圖後執行 `node scripts/make-icons.cjs`，再執行 `node scripts/release.cjs`。已裝到主畫面的圖示不會自動更新，見下方「iPhone 版面」 |

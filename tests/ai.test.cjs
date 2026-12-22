@@ -1,7 +1,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const store=new Map();
-Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)}});
-const A=require('../ai.js'),{KEYS,joined,wav}=require('./ai-mock.cjs');
+for(const [name,at] of [['localStorage',''],['sessionStorage','tab ']])Object.defineProperty(globalThis,name,{configurable:true,
+  value:{getItem:k=>store.get(at+k)??null,setItem:(k,v)=>store.set(at+k,String(v)),removeItem:k=>store.delete(at+k)}});
+const A=require('../ai.js'),{KEYS,joined,sealed,wav}=require('./ai-mock.cjs'),L=require('../lock.js');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const C={esc,inlineMd:s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')};
 const schema={type:'object',properties:{a:{type:'string'}},required:['a'],additionalProperties:false};
@@ -27,7 +28,8 @@ const openai=(text,end=message(text))=>event({type:'response.created'})+[...text
 const claude=(text,why='end_turn')=>event({type:'message_start'})+event({type:'content_block_start',index:0,content_block:{type:'thinking'}})+event({type:'ping'})+
   event({type:'content_block_start',index:1,content_block:{type:'text',text:''}})+[...text].map(t=>event({type:'content_block_delta',index:1,delta:{type:'text_delta',text:t}})).join('')+
   event({type:'message_delta',delta:{stop_reason:why}})+event({type:'message_stop'});
-const join=(...h)=>{store.set(A.key,joined(h));A.reload();};
+const join=(...h)=>{const s=sealed(h);store.set(A.key,s.prefs);store.set(L.LOCK,s.lock);store.set('tab '+L.OPEN,s.open());A.reload();};
+const none=()=>{join('openai');return A.remove('openai');};
 const ask=more=>A.ask({system:'S',turns:[{role:'user',text:'问'}],...more});
 const kind=async(job,k)=>{await assert.rejects(job,e=>{assert.equal(e.kind,k,e.message+' '+e.detail);assert.ok(/[\u4e00-\u9fff]/.test(e.message));return true;});};
 test.before(()=>{globalThis.setTimeout=(f,ms,...a)=>real(f,ms>=100000?ms:0,...a);});
@@ -119,23 +121,26 @@ test('Structured answers are checked, and a missing model or a blocked stream fi
 
 test('Connecting tests the key first, keeps the old one on failure and falls back to the older route',async()=>{
   store.clear();A.reload();
+  await kind(A.connect('openai',KEYS.openai),'locked');
+  await none();
   await kind(A.connect('openai','  '),'key');
   serve({status:401,json:{error:{code:'invalid_api_key',message:'x'}}});
   await kind(A.connect('openai',KEYS.openai),'key');
-  assert.equal(A.on(),false);assert.equal(store.size,0);
+  assert.equal(A.on(),false);assert.ok(![...store.values()].join().includes('sk-'));
   const list={json:{data:[{id:'gpt-6.2-sol'},{id:'dall-e'},{id:'gpt-audio-1.5'}]}};
   serve(list,{stream:openai('OK')});
   assert.deepEqual(await A.connect('openai',' '+KEYS.openai+'\n'),['gpt-6.2-sol','gpt-audio-1.5']);
   assert.ok(A.has('openai')&&A.mask('openai').length<10&&!A.mask('openai').includes(KEYS.openai.slice(5,20)));
   serve({status:401,json:{error:{code:'invalid_api_key',message:'x'}}});
   await kind(A.connect('openai','sk-'+'z'.repeat(30)),'key');
-  assert.equal(JSON.parse(store.get(A.key)).openai.key,KEYS.openai);
+  assert.equal(L.keys().openai.key,KEYS.openai);
+  assert.ok(!store.get(A.key).includes('sk-')&&!store.get(L.LOCK).includes('sk-'),'a key in plain text');
   const chat='data: '+JSON.stringify({choices:[{delta:{content:'OK'}}]})+'\n\ndata: '+JSON.stringify({choices:[{delta:{},finish_reason:'stop'}]})+'\n\ndata: [DONE]\n\n';
   serve(list,new TypeError('CORS'),list,new TypeError('CORS'),list,{stream:chat});
   await A.connect('openai',KEYS.openai);
   assert.match(sent.at(-1).url,/chat\/completions$/);
   serve({stream:chat});assert.equal((await ask()).text,'OK');assert.equal(sent[0].body.store,false);
-  A.remove('openai');assert.equal(A.on(),false);assert.ok(!store.get(A.key).includes('sk-'));
+  await A.remove('openai');assert.equal(A.on(),false);assert.ok(![...store.values()].join().includes('sk-'));
   // A damaged store never stops the app.
   for(const v of ['{','null','[]','{"openai":{"key":5},"ask":"x","first":"y"}']){store.set(A.key,v);A.reload();assert.equal(A.on(),false);assert.deepEqual(A.prefs(),{first:'openai',ask:3,voice:'yue'});}
 });
@@ -156,7 +161,7 @@ test('Nothing leaves the device while a paper is running, not even a repeat, and
   const wrong=A.connect('claude',KEYS.claude);await new Promise(f=>real(f,2));
   A.set({ask:99});assert.equal(A.has('claude'),false);
   answer(new Response(JSON.stringify({error:{type:'authentication_error',message:'x'}}),{status:401}));
-  await kind(wrong,'key');assert.ok(!store.get(A.key).includes(KEYS.claude));assert.equal(A.prefs().ask,99);
+  await kind(wrong,'key');assert.ok(![...store.values()].join().includes(KEYS.claude));assert.equal(A.prefs().ask,99);
   // 403 for one model moves on to the next; 403 for the key does not.
   for(const error of [{code:'model_not_found',message:'Project x does not have access to model y'},{message:'Your organization must be verified to use the model'}]){
     A.reload();serve({status:403,json:{error}},{stream:openai('换了')});
@@ -165,7 +170,7 @@ test('Nothing leaves the device while a paper is running, not even a repeat, and
   A.reload();serve({status:403,json:{error:{message:'x'}}});await kind(ask(),'scope');
   // The last word of the service, not a program error, and no endless waiting.
   serve({status:400,json:{error:{message:'x'}}});await kind(A.hear(new Blob(['x'])),'bad');
-  serve({status:503,json:{error:{message:'x'}}});const gone=ask();await new Promise(f=>real(f,1));A.remove('openai');await kind(gone,'key');join('openai');
+  serve({status:503,json:{error:{message:'x'}}});const gone=ask();await new Promise(f=>real(f,1));A.lock.shut();await kind(gone,'locked');join('openai');
   A.guard(()=>false);
 });
 

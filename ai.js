@@ -1,10 +1,10 @@
 // OpenAI and Claude, called straight from the browser with the learner's own key.
-// The key and the choices stay in one store on this device. They are never part of
-// C.state, so no backup, Gist or export can hold them. Nothing is sent before the
-// learner connects a key and asks for something.
+// The choices stay in one store on this device, and the keys in lock.js, encrypted.
+// They are never part of C.state, so no backup, Gist or export can hold them. Nothing
+// is sent before the learner has logged in, connected a key and asked for something.
 (function(root){
   'use strict';
-  const key='cia_ai_v1';
+  const key='cia_ai_v1',L=root.StudyLock||require('./lock.js');
   const houses={
     openai:{name:'OpenAI',base:'https://api.openai.com/v1/',keys:'https://platform.openai.com/api-keys',
       quick:['gpt-6.2-sol','gpt-6.1-sol','gpt-6-sol','gpt-5.6-sol','gpt-5.5'],
@@ -16,10 +16,9 @@
   const HEAR='gpt-transcribe',VOICE='gpt-audio-1.5';
 
   // ---------- The store on this device ----------
-  function load(){
-    let v;
-    try{v=JSON.parse(root.localStorage.getItem(key));}catch{}
-    const out={first:names.includes(v?.first)?v.first:'openai',ask:[0,3,99].includes(v?.ask)?v.ask:3,voice:v?.voice==='zh'?'zh':'yue'};
+  const stored=()=>{try{return JSON.parse(root.localStorage.getItem(key));}catch{return null;}};
+  function tidy(v){
+    const out={};
     for(const h of names){
       const c=v?.[h];
       if(c&&clean(c.key))out[h]={key:c.key,models:Array.isArray(c.models)?c.models.filter(m=>typeof m==='string'):[],
@@ -27,17 +26,24 @@
     }
     return out;
   }
+  // Keys in plain text from before there was a login. They cannot be used, only locked up.
+  const bare=()=>tidy(stored());
+  function load(){
+    const v=stored();
+    return {first:names.includes(v?.first)?v.first:'openai',ask:[0,3,99].includes(v?.ask)?v.ask:3,voice:v?.voice==='zh'?'zh':'yue',...tidy(L.keys())};
+  }
   const clean=s=>typeof s==='string'&&/^[\x21-\x7e]{20,400}$/.test(s.trim())?s.trim():'';
   let cfg=load();
   function save(){
-    try{root.localStorage.setItem(key,JSON.stringify(cfg));return true;}catch{return false;}
+    const {first,ask,voice}=cfg;
+    try{root.localStorage.setItem(key,JSON.stringify({first,ask,voice,...bare()}));return true;}catch{return false;}
   }
   root.addEventListener?.('storage',e=>{if(e.key===key||e.key===null)cfg=load();});
   const has=h=>!!cfg[h]?.key;
   // A key under test stands beside the saved ones until it has worked.
   const trial={};
   const use=h=>trial[h]||cfg[h];
-  const on=()=>names.some(has);
+  const on=()=>{L.check();return names.some(has);};
   const first=()=>has(cfg.first)?cfg.first:names.find(has);
   const other=h=>names.find(n=>n!==h&&has(n));
   const mask=h=>has(h)?cfg[h].key.slice(0,3)+'…'+cfg[h].key.slice(-4):'';
@@ -45,11 +51,33 @@
     for(const k of ['first','ask','voice'])if(k in changes)cfg[k]=changes[k];
     save();cfg=load();
   }
-  function remove(h){delete cfg[h];save();}
+  async function remove(h){
+    await L.change(k=>{delete k[h];});
+    cfg=load();
+  }
+  // Once the keys are in the lock, no plain copy stays behind.
+  function strip(){
+    const {first,ask,voice}=load();
+    try{root.localStorage.setItem(key,JSON.stringify({first,ask,voice}));}catch{try{root.localStorage.removeItem(key);}catch{}}
+    cfg=load();lost.clear();
+  }
+  const lock={state:L.state,info:L.info,make:L.make,fits:L.fits,shut:L.shut,setMinutes:L.setMinutes,watch:L.watch,MINUTES:L.MINUTES,SHORTEST:L.SHORTEST,
+    waiting:()=>Object.keys(bare()),
+    async finish(draft){await L.finish(draft,bare());strip();},
+    async plain(password){await L.plain(password,bare());strip();},
+    async open(password){
+      await L.open(password);
+      const old=bare();
+      if(Object.keys(old).length)await L.change(k=>{for(const h in old)k[h]||=old[h];});
+      strip();
+    },
+    drop(){L.drop();strip();}};
+  L.watch(()=>{cfg=load();lost.clear();});
 
   // ---------- Errors a learner can act on ----------
   const texts={
     exam:()=>['模考进行中，AI 已停用。交卷后再用。','AI is off while a paper is running.'],
+    locked:()=>['AI 老师已上锁。请到“教材 → AI 老师”登录后再试。','The AI tutor is locked. Log in under Lessons, AI tutor, and try again.'],
     key:h=>[`${h} 不接受这条密钥。请核对有没有贴漏，或在 ${h} 后台重新建立一条。`,`${h} does not accept this key. Check that it is complete, or create a new one.`],
     scope:h=>[`这条密钥的权限不够。请在 ${h} 后台把权限改为 All，或允许模型请求。`,`This key lacks permission. Set it to All, or allow model requests, in the ${h} console.`],
     credit:h=>[`${h} 的额度已用完，或已到你设定的上限。请到 ${h} 后台查看。`,`The ${h} credit is used up or your limit is reached. Please check the ${h} console.`],
@@ -102,7 +130,9 @@
     if(root.navigator?.onLine===false)throw new AIError('offline',h);
     if(signal?.aborted)throw new AIError('stopped',h);
     if(closed())throw new AIError('exam',h);
-    if(!use(h))throw new AIError('key',h);
+    L.check();
+    if(!use(h))throw new AIError(L.state()==='locked'?'locked':'key',h);
+    L.touch();
     const control=new AbortController(),stop=()=>control.abort();
     let timer,late=false,reached=false,paper=false;
     const watch=setInterval(()=>{if(closed()){paper=true;stop();}},400);
@@ -256,7 +286,7 @@
   // is parsed into "data" and has passed "check", which throws or returns false.
   async function ask({by,level='quick',schema,check,onText,...o}){
     const h=by&&use(by)?by:first();
-    if(!h)throw new AIError('key','openai');
+    if(!h)throw new AIError(L.state()==='locked'?'locked':'key','openai');
     o.effort||=level==='deep'?'high':'medium';
     let stream=true,busy=0,broken=0,plain=false;
     for(;;){
@@ -288,6 +318,7 @@
   // ---------- Connect a key ----------
   async function connect(h,value,signal){
     const secret=clean(value);
+    if(L.state()!=='open')throw new AIError('locked',h);
     if(!secret)throw new AIError('key',h);
     const mine={key:secret,models:[],route:'',at:0};
     trial[h]=mine;
@@ -305,11 +336,10 @@
       }
     }finally{if(trial[h]===mine)delete trial[h];}
     mine.at=Date.now();
+    try{await L.change(k=>{k[h]=mine;});}
+    catch(e){throw e.kind==='closed'?new AIError('locked',h):e;}
     cfg=load();
-    const kept=JSON.stringify(cfg);
-    cfg[h]=mine;
-    if(!has(cfg.first))cfg.first=h;
-    if(!save()){cfg=JSON.parse(kept);throw new Error('这部设备的储存空间不足，未能保存密钥。');}
+    if(!has(cfg.first)){cfg.first=h;save();}
     return mine.models;
   }
 
@@ -436,8 +466,8 @@
     return out.join('');
   }
 
-  const StudyAI={guard(f){closed=f;},houses,on,has,first,other,mask,set,remove,connect,ask,hear,speak,show,wav,samples,AIError,
-    prefs:()=>({first:cfg.first,ask:cfg.ask,voice:cfg.voice}),sound:()=>has('openai'),reload(){cfg=load();lost.clear();},key};
+  const StudyAI={lock,guard(f){closed=f;},houses,on,has,first,other,mask,set,remove,connect,ask,hear,speak,show,wav,samples,AIError,
+    prefs:()=>({first:cfg.first,ask:cfg.ask,voice:cfg.voice}),sound:()=>has('openai'),reload(){L.reload();cfg=load();lost.clear();},key};
   if(typeof module!=='undefined')module.exports=StudyAI;
   root.StudyAI=StudyAI;
 })(typeof window==='undefined'?globalThis:window);

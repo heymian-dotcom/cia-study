@@ -80,6 +80,9 @@ window.StudyAIPage=(()=>{
     return out;
   }
   function today(C){
+    if(!T.quiet(C)&&(A.lock.state()==='locked'||A.lock.state()==='new'&&A.lock.waiting().length))
+      return `<section class="card ai-today"><div class="line-title"><h2>AI 老师</h2></div>${A.lock.state()==='locked'?row(home,'lock','登录后使用','已上锁，要用密码'+(A.lock.info().mode==='password'?'':'和 passkey')):
+        row(home,'lock','先设定登录','设好后，只有你能用这部设备上的密钥')}</section>`;
     if(!T.ready(C))return '';
     const v=T.log(),day=C.todayStr(),t=nextLesson(C),w=week(C),rows=[];
     const told=Object.entries(v.explain).find(([,e])=>StudyProgress.day(e.at)===day);
@@ -88,6 +91,102 @@ window.StudyAIPage=(()=>{
     if(A.sound()&&(w.wrong.length||t))rows.push(row(to('listen'),'play','今天的听练',v.heard===day?'今天听过了':'最近的错题和要点 · 约 8 分钟',v.heard===day));
     if(w.answers>=30&&w.wrong.length>=4&&(!v.week||StudyProgress.day(v.week.at)<=StudyProgress.addDay(day,-7)))rows.push(row(to('week'),'chart','这周的诊断',`${w.answers} 次作答，找出一个最该改的习惯`));
     return rows.length?`<section class="card ai-today"><div class="line-title"><h2>AI 老师</h2><a href="${home}">全部 <span aria-hidden="true" class="chev">›</span></a></div>${rows.join('')}</section>`:'';
+  }
+
+  // ---------- Log in ----------
+  // "passkey" is one that has been created but not yet tried, "redo" a login that
+  // is to be replaced once the old one has been passed.
+  let passkey=null,redo=false;
+  const field2=(id,label,auto)=>`<label for="${id}">${label}</label><input type="password" id="${id}" autocomplete="${auto}" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128">`;
+  // A password manager needs a name beside the password.
+  const who='<input class="ai-who" type="text" name="username" autocomplete="username" value="CIA AI" tabindex="-1" aria-hidden="true" readonly>';
+  function gate(){
+    const state=A.lock.state(),info=A.lock.info(),kept=A.lock.waiting().map(h=>A.houses[h].name).join('、');
+    if(state==='locked')return `<section class="card ai-key ai-gate"><h2>登录</h2>
+      ${redo?'<p>先用现在的登录方式确认是你本人，再设新的。</p>':''}
+      <form id="gate-in">${who}${field2('gate-word','密码','current-password')}
+        <label class="ai-show"><input type="checkbox" id="gate-show"> 显示密码</label>
+        <div class="row"><button class="btn primary">${info.mode==='password'?'登录':'用 passkey 登录'}</button>${redo?'<button type="button" class="btn ghost" id="gate-back">不改了</button>':''}</div></form>
+      <p class="ai-error" role="alert" hidden></p>
+      <details class="skill-tip"><summary>忘记密码，或 passkey 不见了</summary>
+        <p>没有人能替你解开。重设会删除这部设备上的密钥和登录设定，之后要在后台建立一条新密钥再贴一次，旧的那条记得停用。学习进度、笔记和 AI 的记录都会保留。</p>
+        <div class="row"><button type="button" class="btn sm" id="gate-drop">重设登录</button></div></details></section>`;
+    if(passkey)return `<section class="card ai-key ai-gate"><h2>再登录一次作确认</h2>
+      <p>passkey 已经建立。现在用它登录一次，确认能解开，然后才会加密保存。</p>
+      <div class="row"><button type="button" class="btn primary" id="gate-try">用 passkey 确认</button><button type="button" class="btn ghost" id="gate-over">重来</button></div>
+      <p class="ai-error" role="alert" hidden></p></section>`;
+    return `<section class="card ai-key ai-gate"><h2>${redo?'设新的登录方式':'设定登录'}</h2>
+      <p>密钥会在这部设备上加密。每次使用都要密码，再加 passkey（Face ID、指纹或设备密码），两样齐全才能解开。</p>
+      ${kept?`<p>你已接入的 ${kept} 密钥会一起加密，不用再贴。</p>`:''}
+      <form id="gate-make">${who}${field2('gate-new',`密码（至少 ${A.lock.SHORTEST} 个字符）`,'new-password')}${field2('gate-again','再输入一次','new-password')}
+        <label class="ai-show"><input type="checkbox" id="gate-show"> 显示密码</label>
+        <div class="row"><button class="btn primary">建立 passkey</button><button type="button" class="btn" id="gate-plain" ${A.lock.fits()?'hidden':''}>只用密码</button>${redo?'<button type="button" class="btn ghost" id="gate-back">不改了</button>':''}</div></form>
+      <p class="ai-error" role="alert" hidden></p>
+      <p class="muted">密码不会离开这部设备，也没有人能帮你找回。忘记了就要重设，并换一条新密钥，学习进度不受影响。</p></section>`;
+  }
+  function bindGate(C,el){
+    const $=q=>el.querySelector(q),error=$('.ai-gate .ai-error');
+    if(!$('.ai-gate'))return;
+    const show=$('#gate-show');
+    if(show)show.onchange=()=>el.querySelectorAll('.ai-gate input:not(.ai-who):not([type=checkbox])').forEach(i=>{i.type=show.checked?'text':'password';});
+    // Nothing may be awaited before the passkey is called, or Safari refuses it.
+    const step=async(b,busy,job,done)=>{
+      if(b.disabled)return;
+      const name=b.textContent;
+      error.hidden=true;b.disabled=true;b.textContent=busy;
+      try{await job();}
+      catch(e){
+        if(!b.isConnected){if(C.getHash()===home)C.toast(e.message);return;}
+        error.textContent=e.message;error.hidden=false;b.disabled=false;b.textContent=name;
+        if(['unfit','cancel'].includes(e.kind)&&$('#gate-plain'))$('#gate-plain').hidden=false;
+        if(e.kind==='password')$('#gate-word')?.select();
+        error.scrollIntoView({block:'nearest',behavior:'instant'});
+        return;
+      }
+      done();
+      if(!C.getHash().startsWith(home))return;
+      C.rerender({preserveScroll:true});
+      window.scrollTo({top:0,behavior:'instant'});land(document,'.ai-page h1');
+    };
+    const ready=()=>{redo=false;passkey=null;C.toast(A.on()?'已登录':'登录已设好，可以接入密钥了。');};
+    if($('#gate-in'))$('#gate-in').onsubmit=e=>{
+      e.preventDefault();
+      const input=$('#gate-word');
+      if(!input.value){input.focus();return;}
+      step(e.target.querySelector('button'),'正在登录…',()=>A.lock.open(input.value),()=>{if(!redo)ready();});
+    };
+    const chosen=()=>{
+      const a=$('#gate-new'),b=$('#gate-again');
+      if(a.value===b.value)return a.value;
+      error.textContent='两次输入的密码不一样。';error.hidden=false;b.focus();
+      return '';
+    };
+    if($('#gate-make'))$('#gate-make').onsubmit=e=>{
+      e.preventDefault();
+      const word=chosen();
+      if(word)step(e.target.querySelector('button'),'正在建立…',async()=>{passkey=await A.lock.make(word);},()=>{});
+    };
+    if($('#gate-plain'))$('#gate-plain').onclick=e=>{const word=chosen();if(word)step(e.currentTarget,'正在加密…',()=>A.lock.plain(word),ready);};
+    if($('#gate-try'))$('#gate-try').onclick=e=>step(e.currentTarget,'正在确认…',()=>A.lock.finish(passkey),ready);
+    if($('#gate-over'))$('#gate-over').onclick=()=>{passkey=null;C.rerender({preserveScroll:true});land(document,'.ai-gate h2');};
+    if($('#gate-back'))$('#gate-back').onclick=()=>{redo=false;passkey=null;C.rerender({preserveScroll:true});land(document,'.ai-page h1');};
+    if($('#gate-drop'))$('#gate-drop').onclick=e=>{
+      const b=e.currentTarget;
+      if(!b.dataset.sure){b.dataset.sure='1';b.textContent='确定删除密钥？再按一次';return;}
+      redo=false;passkey=null;A.lock.drop();C.toast('已重设。旧密钥请到后台停用，旧的 passkey 可以在系统的密码设置里删除。');
+      C.rerender({preserveScroll:true});land(document,'.ai-gate h2');
+    };
+  }
+  const modes={both:['密码 + passkey','密码和 passkey 一起加密，缺一样都解不开。'],
+    gate:['密码 + passkey 确认','这部设备的 passkey 不能参与加密，所以密钥由密码加密，passkey 只多做一次确认。'],
+    password:['只有密码','这里只用密码加密，没有第二重保护。换到支持 passkey 的设备或浏览器后可以重新设定。']};
+  function guardCard(seg){
+    const info=A.lock.info(),[name,note]=modes[info.mode];
+    return `<section class="card ai-set ai-guard"><div class="line-title"><h2>登录和上锁</h2><span class="badge ${info.mode==='both'?'ok':'amber'}">${name}</span></div>
+      <p class="muted">${note}</p>
+      <div><h3>多久没有操作就上锁</h3>${seg('minutes',A.lock.MINUTES.map(n=>[n,n<60?n+' 分钟':n/60+' 小时']),info.minutes)}
+        <p class="muted">完全关闭应用后，也要重新登录。</p></div>
+      <div class="row"><button type="button" class="btn" id="gate-shut">现在上锁</button><button type="button" class="btn ghost" id="gate-change">更改密码或 passkey</button></div></section>`;
   }
 
   // ---------- Connect ----------
@@ -110,7 +209,8 @@ window.StudyAIPage=(()=>{
     };
     el.innerHTML=`${card('openai')}${card('claude')}
       <section class="card ai-notes"><h2>密钥和资料</h2><ul>
-        <li>密钥只存在这部设备，不会进入备份、Gist 同步或代码仓库。换设备要再贴一次。从主屏幕图标打开时，和 Safari 分开保存。</li>
+        <li>密钥加密后只存在这部设备，不会进入备份、Gist 同步或代码仓库。别人打开这个网站，看不到也用不到你的密钥。</li>
+        <li>换设备要再设一次登录、再贴一次密钥。从主屏幕图标打开时，和 Safari 分开保存。</li>
         <li>只在你使用 AI 功能时，才会把当前的题目、精讲和你写的内容发给所选的公司。录音只用来转成文字。</li>
         <li>不要输入公司的机密资料或同事的个人资料。对方可能保留内容最多 30 天，用来防止滥用。</li>
         <li>朗读的声音由 AI 合成，不是真人。</li></ul></section>`;
@@ -136,18 +236,20 @@ window.StudyAIPage=(()=>{
         error.textContent=err.message;error.hidden=false;b.disabled=false;b.textContent='接入并测试';
       }
     });
-    el.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{
-      A.remove(b.dataset.drop);C.toast('已从这部设备移除密钥。如不再使用，请同时在后台停用。');C.rerender({preserveScroll:true});
+    el.querySelectorAll('[data-drop]').forEach(b=>b.onclick=async()=>{
+      try{await A.remove(b.dataset.drop);}catch(e){C.toast(e.message);return;}
+      C.toast('已从这部设备移除密钥。如不再使用，请同时在后台停用。');C.rerender({preserveScroll:true});
     });
   }
 
   // ---------- The first page ----------
   function hub(C,el){
-    const on=A.on(),v=T.log(),p=A.prefs(),w=week(C);
+    const open=A.lock.state()==='open'&&!redo,on=open&&A.on(),v=T.log(),p=A.prefs(),w=week(C);
     // How the questions went that were talked through, the next time they were answered.
     const later=v.misses.map(m=>(C.state.journal?.[m.id]||[]).find(r=>r[0]>m.at&&r[1]>m.day)).map((r,i)=>r&&r[2]===C.Q_MAP[v.misses[i].id]?.answer?1:r?0:-1).filter(n=>n>=0);
     const seg=(name,list,now)=>`<div class="seg" role="group">${list.map(([k,label])=>`<button type="button" data-set="${name}" data-value="${k}" class="${k===now?'on':''}" aria-pressed="${k===now}">${label}</button>`).join('')}</div>`;
-    el.innerHTML=page('AI 老师',on?'先让你自己想，再指出差在哪里。答案和解析以本站为准。':'接入你自己的 OpenAI 或 Claude 密钥后，就能用下面的功能。',`
+    el.innerHTML=page('AI 老师',on?'先让你自己想，再指出差在哪里。答案和解析以本站为准。':A.lock.state()==='locked'?'已上锁。登录后可以继续使用。':open?'接入你自己的 OpenAI 或 Claude 密钥后，就能用下面的功能。':'先设好只有你能用的登录，再接入你自己的 OpenAI 或 Claude 密钥。',`
+      ${open?'':gate()}
       ${on?`<section class="card ai-tools">
         ${row(to('explain'),'spark','讲给我听','用自己的话讲一节，老师逐个要点核对')}
         ${A.sound()?row(to('listen'),'play','听练','错题和要点做成问答录音，通勤时先想再听答案'):''}
@@ -161,17 +263,22 @@ window.StudyAIPage=(()=>{
           <div class="row"><button type="button" class="btn sm" id="ai-try">${icon('play',15)} 试听</button><span class="muted" id="ai-tried" role="status"></span></div></div>`:''}</section>
       ${later.length>=5?`<section class="card"><h2>有没有帮助</h2><p>和老师拆解过的题，隔天以后再做，${later.length} 题答对 ${later.filter(Boolean).length} 题。</p></section>`:''}
       ${v.doubts.length?`<details class="card method"><summary>AI 认为答案可能有疑问的题 · ${v.doubts.length}</summary><p class="muted">AI 也会看错。这些题仍以本站解析为准，可以把题号告诉维护者核对。</p>
-        ${v.doubts.map(d=>`<div><b class="mono">${C.esc(d.id)}</b> ${show(C,d.text)}</div>`).join('')}</details>`:''}`:
+        ${v.doubts.map(d=>`<div><b class="mono">${C.esc(d.id)}</b> ${show(C,d.text)}</div>`).join('')}</details>`:''}`:A.lock.state()==='locked'||redo?'':
       `<section class="card ai-notes"><h2>可以做什么</h2><ul>
         <li><b>答错先想</b>　先说你为什么这样选，老师给一个提示，你再选一次，然后才看解析。</li>
         <li><b>讲给我听</b>　用自己的话讲一节，说话或打字都行。老师逐个要点告诉你讲到了什么、漏了什么。</li>
         <li><b>听练</b>　把最近的错题和要点做成问答录音，通勤时用。</li>
         <li><b>审计访谈</b>　AI 扮演被审部门的人，用中文或日文练习提问和取证。</li>
         <li><b>每周诊断</b>　从一周的错题里找出最该改的一个习惯。</li></ul></section>`}
-      <div id="ai-connect"></div>`,false);
-    connect(C,el.querySelector('#ai-connect'));
+      ${open?`<div id="ai-connect"></div>${guardCard(seg)}`:''}`,false);
+    if(open)connect(C,el.querySelector('#ai-connect'));else bindGate(C,el);
+    if(open){
+      el.querySelector('#gate-shut').onclick=()=>{T.saveDraft();A.lock.shut();C.toast('已上锁');};
+      el.querySelector('#gate-change').onclick=()=>{T.saveDraft();redo=true;passkey=null;A.lock.shut();};
+    }
     el.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{
-      A.set({[b.dataset.set]:b.dataset.set==='ask'?+b.dataset.value:b.dataset.value});C.rerender({preserveScroll:true});
+      if(b.dataset.set==='minutes')A.lock.setMinutes(+b.dataset.value);
+      else A.set({[b.dataset.set]:b.dataset.set==='ask'?+b.dataset.value:b.dataset.value});C.rerender({preserveScroll:true});
       land(document,`[data-set="${b.dataset.set}"][data-value="${b.dataset.value}"]`);
     });
     const test=el.querySelector('#ai-try');
@@ -656,6 +763,7 @@ Use only what the item says. Write numbers and abbreviations so that they can be
     }
     // Opened anew, also after a page outside this one, and not only drawn again.
     if(at!==route||!el.querySelector('.ai-page')){
+      passkey=null;redo=false;
       // A finished result is for its own day. After that the exercise starts empty,
       // or the answers would be read just before they are to be recalled.
       const log=T.log(),old=x=>x&&StudyProgress.day(x.at)<C.todayStr();
@@ -671,6 +779,12 @@ Use only what the item says. Write numbers and abbreviations so that they can be
   }
   // Take up what was unfinished before a reload. Every value is checked.
   function init(C){
+    // Locked by time, by hand or in another tab: show the login where the tutor stood.
+    A.lock.watch(why=>{
+      if(why==='open')return;
+      T.saveDraft();
+      setTimeout(()=>{const h=C.getHash();if(h.startsWith(home)||h.startsWith('#/home'))C.rerender({preserveScroll:!h.startsWith(home)});if(h.startsWith(home))land(document,'.ai-page h1');},0);
+    });
     const str=v=>typeof v==='string'?v:'',obj=v=>v&&typeof v==='object'?v:{};
     const lessons=T.draft('told',()=>[...told].filter(([,s])=>s.text||s.result).slice(-20).map(([id,s])=>[id,{text:s.text,more:s.more,result:s.result,ask:s.ask}]),7);
     for(const [id,e] of lessons){

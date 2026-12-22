@@ -2,7 +2,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const {serve}=require('./support.cjs'),{mock,KEYS,joined}=require('./ai-mock.cjs');
+const {serve}=require('./support.cjs'),{mock,KEYS,joined,sealed}=require('./ai-mock.cjs');
 const groups={
   // Without a key nothing changes; the key never leaves its own store.
   async connect({page,go,p,api,keys}){
@@ -14,13 +14,20 @@ const groups={
     assert.equal(await p.locator('.explain').count(),1);await quiet();
     assert.equal(api.log.length,0,'a request without a key');
     await go('learn');await p.locator('.ai-link').click();
+    // The login comes first. This address has no passkeys, so a password must do.
+    assert.equal(await p.locator('[data-join]').count(),0);
+    const word=async(a,b=a)=>{await p.locator('#gate-new').fill(a);await p.locator('#gate-again').fill(b);};
+    await word('kabutocho-2027','kabutocho-2028');await p.locator('#gate-make .primary').click();assert.match(await p.locator('.ai-error:visible').innerText(),/不一樣/);
+    assert.equal(await p.locator('#gate-plain').isVisible(),false);
+    await word('kabutocho-2027');await p.locator('#gate-make .primary').click();await p.waitForSelector('#gate-plain:visible');
+    await p.locator('#gate-plain').click();await p.waitForSelector('#key-openai');
     await p.locator('#key-openai').fill('sk');await p.locator('[data-join=openai] button').click();
     assert.match(await p.locator('.ai-error:visible').innerText(),/密鑰/);
     assert.equal(api.log.length,0);
     api.fail.push({status:401,body:{error:{code:'invalid_api_key',message:'x'}}});
     await p.locator('#key-openai').fill(KEYS.openai);await p.locator('[data-join=openai] button').click();
     await p.waitForFunction(()=>/不接受/.test(document.querySelector('.ai-error:not([hidden])')?.textContent||''));
-    assert.equal(await p.evaluate(()=>localStorage.getItem('cia_ai_v1')),null);
+    assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage)+JSON.stringify(sessionStorage))).includes('sk-'));
     await p.locator('[data-join=openai] button').click();await p.waitForSelector('[data-drop=openai]');
     await p.locator('#key-claude').fill(KEYS.claude);await p.locator('[data-join=claude] button').click();await p.waitForSelector('[data-drop=claude]');
     // The page, the study state, an export and the sync payload are free of both keys.
@@ -31,7 +38,7 @@ const groups={
       for(const k of Object.keys(localStorage))look(k,localStorage[k]);
       return hits;
     },secret);
-    assert.deepEqual(found,['cia_ai_v1']);
+    assert.deepEqual(found,[]);
     await go('plan?tab=stats');
     const [file]=await Promise.all([p.waitForEvent('download'),p.evaluate(()=>document.getElementById('exp-json').click())]);
     const text=require('node:fs').readFileSync(await file.path(),'utf8');
@@ -61,7 +68,7 @@ const groups={
     await go('learn/ai');
     await p.locator('[data-drop=openai]').click();await p.locator('[data-drop=claude]').click();
     await p.waitForFunction(()=>!document.querySelector('[data-drop]'));
-    assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage))).includes('sk-'));
+    assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage)+JSON.stringify(sessionStorage))).includes('sk-'));
   },
   // Reason, hint, second try, comment. The study record counts the first answer only.
   async hold({page,go,p,api,keys}){
@@ -456,6 +463,80 @@ const groups={
     assert.ok(!(await p.locator('.tutor').innerText()).includes('最后决定资源'));
   },
   // A reply that comes late finds its own question or stays away; drafts survive a reload.
+  // Only the owner opens the tutor: a password and a passkey, with the system's own dialog
+  // replaced by Chromium's virtual one. Passkeys need a host name, not an IP address.
+  async lock({page,p,api,ctx,base}){
+    const at=base.replace('127.0.0.1','localhost'),cdp=await ctx.newCDPSession(p),word='nihonbashi-2027';
+    const go=async h=>{await p.evaluate(h=>CIA.go('#/'+h),h);await p.waitForSelector('#view h1, #q-next');};
+    await cdp.send('WebAuthn.enable');
+    const add=async hasPrf=>(await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',ctap2Version:'ctap2_1',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,hasPrf,automaticPresenceSimulation:true}})).authenticatorId;
+    let id=await add(true);
+    const button=async q=>{await p.waitForTimeout(470);await p.locator(q).click();};
+    const login=async(w=word)=>{await p.locator('#gate-word').fill(w);await button('#gate-in .primary');};
+    const setup=async w=>{await p.locator('#gate-new').fill(w);await p.locator('#gate-again').fill(w);await button('#gate-make .primary');await p.waitForSelector('#gate-try');await button('#gate-try');await p.waitForSelector('.ai-guard');};
+    const error=re=>p.waitForFunction(re=>new RegExp(re).test(document.querySelector('.ai-gate .ai-error:not([hidden])')?.textContent||''),re);
+    const none=async()=>assert.equal(await p.locator('.ask-tutor,.tutor,[data-ask-lesson],[data-join],.ai-tools').count(),0);
+    // As when the learner closes the system's sheet. Chromium's stand-in cannot be used again after a refusal of its own.
+    const cancel=what=>p.evaluate(what=>{const c=navigator.credentials,real=c[what].bind(c);c[what]=()=>{c[what]=real;return Promise.reject(new DOMException('x','NotAllowedError'));};},what);
+    // A device that already holds a key in plain text: it is of no use until it is locked up.
+    await p.goto(at+'#/home');await p.waitForSelector('#view h1');
+    await p.evaluate(v=>{CIA.state.lessonsDone['1A1']=CIA.state.lessonsDone['1C5']=Date.now()-3*864e5;CIA.saveState();localStorage.setItem('cia_ai_v1',v);},joined(['openai']));
+    await p.reload();await p.waitForSelector('.ai-today');assert.match(await p.locator('.ai-today').innerText(),/先設定登錄/);
+    await page.drill('1C5',2);await page.miss();assert.equal(await p.locator('.explain').count(),1);await none();
+    const study=()=>p.evaluate(()=>{const {meta,...s}=CIA.state;return JSON.stringify(s);});
+    await go('home');await p.locator('.ai-today .ai-row').click();await p.waitForSelector('#gate-new');await none();
+    // A refusal by the system leaves everything as it was.
+    await cancel('create');
+    await p.locator('#gate-new').fill(word);await p.locator('#gate-again').fill(word);await button('#gate-make .primary');await error('passkey');
+    assert.equal(await p.evaluate(()=>localStorage.getItem('cia_ai_lock_v1')),null);
+    await setup(word);
+    assert.match(await p.locator('.ai-guard .badge').innerText(),/^密碼 \+ passkey$/);
+    assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage))).includes('sk-'),'a key in plain text');
+    assert.equal(await p.locator('[data-drop=openai]').count(),1);assert.equal(api.log.length,0);
+    // Locked in the middle of a text: the same page and the same words after the login.
+    await go('learn/ai?do=explain&t=1A1');await p.locator('#tell-text').fill('写到一半的讲解');
+    await p.evaluate(()=>StudyAI.lock.shut());await p.waitForSelector('#gate-in');await none();
+    await login('nihonbashi-2028');await error('密碼不對');
+    await cancel('get');await login();await error('passkey');
+    await login();await p.waitForSelector('#tell-text');assert.equal(await p.locator('#tell-text').inputValue(),'写到一半的讲解');
+    // A reload stays logged in. Another tab, or the app opened again, does not.
+    await p.reload();await p.waitForSelector('#tell-text');
+    const other=await ctx.newPage();await other.goto(at+'#/home');await other.waitForSelector('.ai-today');
+    assert.match(await other.locator('.ai-today').innerText(),/登錄後使用/);assert.equal(await other.evaluate(()=>StudyAI.on()),false);
+    // Time without use. A question that is being thought over stays, and says what to do.
+    await p.evaluate(()=>StudyAI.set({ask:99}));await page.drill('1A1',2);await page.miss();await p.waitForSelector('#tutor-why');await p.locator('#tutor-why').fill('因为写着备份');
+    const later=ms=>p.evaluate(ms=>{const now=window.realNow||=Date.now.bind(Date);Date.now=()=>now()+ms;},ms);
+    await later(31*6e4);await button('[data-tutor-hint]');await p.waitForSelector('.tutor .tutor-say');
+    assert.match(await p.locator('.tutor').innerText(),/已上鎖/);assert.equal(api.log.length,0);
+    await go('learn/ai');const before=await study();await login();await p.waitForSelector('.ai-guard');
+    await later(31*6e4+9*6e4);await p.mouse.click(5,300);await later(31*6e4+38*6e4);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));assert.equal(await p.evaluate(()=>StudyAI.on()),true,'use puts the lock off');
+    await button('[data-set=minutes][data-value="10"]');await later(31*6e4+49*6e4);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForSelector('#gate-in');
+    await login();await p.waitForSelector('.ai-guard');assert.equal(await p.locator('[data-set=minutes][data-value="10"]').getAttribute('aria-pressed'),'true');
+    // A new password and passkey: first the old login, then the new one. The key stays.
+    // Browsers create a passkey only in the tab in front.
+    await p.bringToFront();
+    await button('#gate-change');await p.waitForSelector('#gate-in');await login();await p.waitForSelector('#gate-new');await none();
+    await setup('kabutocho-2028');assert.equal(await p.locator('[data-drop=openai]').count(),1);
+    await button('#gate-shut');await p.waitForSelector('#gate-in');await login();await error('密碼不對');await login('kabutocho-2028');await p.waitForSelector('.ai-guard');
+    // The second key goes into the same lock.
+    await p.locator('#key-claude').fill(KEYS.claude);await button('[data-join=claude] button');await p.waitForSelector('[data-drop=claude]');
+    assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage))).includes('sk-'));assert.equal(await study(),before,'the login changed the study record');
+    // Reset in another tab: this one closes, and nothing but the login and the keys is gone.
+    await other.reload();await other.evaluate(()=>CIA.go('#/learn/ai'));await other.locator('.ai-gate summary').click();await other.locator('#gate-drop').click();
+    assert.ok(await other.evaluate(()=>localStorage.cia_ai_lock_v1),'one press deletes nothing');
+    await other.waitForTimeout(470);await other.locator('#gate-drop').click();await other.waitForSelector('#gate-new');
+    await p.waitForSelector('#gate-new');assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage)+JSON.stringify(sessionStorage))).includes('sk-'));
+    assert.equal(await p.evaluate(()=>StudyAI.on()),false);assert.equal(await study(),before);await other.close();
+    // A passkey that cannot encrypt is named for what it is.
+    await cdp.send('WebAuthn.removeVirtualAuthenticator',{authenticatorId:id});id=await add(false);
+    await setup(word);assert.match(await p.locator('.ai-guard .badge').innerText(),/確認/);await button('#gate-shut');await p.waitForSelector('#gate-in');
+    for(const [width,height] of [[320,568],[440,894],[956,440],[1366,800]]){
+      await p.setViewportSize({width,height});
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' overflows');
+      for(const b of await p.locator('.ai-gate :is(button,input:not(.ai-who),summary):visible').all())if(width<=860)assert.ok((await b.boundingBox()).height>=19.5);
+    }
+    await login();await p.waitForSelector('.ai-guard');
+  },
   // Nothing the learner has said, written or paid for is lost or used unseen.
   async keep({page,go,p,api,keys,ctx,base}){
     await keys(['openai']);
@@ -496,10 +577,15 @@ const groups={
           l.explain['1A1'].at-=864e5;localStorage.cia_ai_draft_v1=JSON.stringify(d);localStorage.cia_ai_log_v1=JSON.stringify(l);
         });
         await p.goto(base+'#/home');await p.waitForSelector('.today-view');
-      }else{await go('home');await clock(864e5);}
+      }else{
+        // An app left open over night has locked itself.
+        await go('home');await clock(864e5);assert.equal(await p.evaluate(()=>StudyAI.on()),false);
+        await p.evaluate(w=>StudyAI.lock.open(w),sealed().password);
+      }
       await go('learn/ai?do=explain&t=1A1');
       assert.equal(await p.locator('.tell-result').count(),0,'reload '+reload);assert.equal(await p.locator('#tell-text').inputValue(),'');
-      if(!reload){await p.evaluate(()=>{Date=window.keepDate;Date.now=window.keepNow;});await p.reload();await p.waitForSelector('#tell-text');}
+      if(!reload){await p.evaluate(()=>{Date=window.keepDate;Date.now=window.keepNow;});await p.reload();await p.waitForSelector('#gate-in');
+        await p.locator('#gate-word').fill(sealed().password);await p.locator('#gate-in .primary').click();await p.waitForSelector('#tell-text');}
     }
     // Another tab in which nothing was written leaves these words alone.
     const other=await ctx.newPage();await other.goto(base+'#/home');await other.waitForSelector('.today-view');
@@ -657,14 +743,21 @@ async function run(name,browser,site){
     },n)
   };
   // A learner who has read some lessons, with the given keys on this device.
+  // Every tab of these tests is logged in when it opens; the suite "lock" tests that part.
   const keys=async list=>{
     await p.goto(base+'#/home');await p.waitForSelector('#view h1');
+    const box=list&&sealed(list),open=box?.open();
+    if(box)await ctx.addInitScript(({lock,open})=>{
+      if(sessionStorage.getItem('test-seen'))return;
+      sessionStorage.setItem('test-seen','1');
+      if(localStorage.getItem('cia_ai_lock_v1')===lock)sessionStorage.setItem('cia_ai_open_v1',open);
+    },{lock:box.lock,open});
     await p.evaluate(v=>{
       const day=864e5;
       ['N1','N2','N3','N4','1A1','1A2','1C5'].forEach((id,i)=>{CIA.state.lessonsDone[id]=Date.now()-(9-i)*day;});
       CIA.saveState();
-      if(v)localStorage.setItem('cia_ai_v1',v);
-    },list?joined(list):null);
+      if(v){localStorage.setItem('cia_ai_v1',v.prefs);localStorage.setItem('cia_ai_lock_v1',v.lock);}
+    },box&&{prefs:box.prefs,lock:box.lock});
     await p.reload();await p.waitForSelector('#view h1');
   };
   await groups[name]({page,go,p,api,keys,ctx,base});
