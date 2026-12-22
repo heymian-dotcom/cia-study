@@ -2,14 +2,22 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta name="cia-build" content="2815721109d7f90c" />
+<meta name="cia-build" content="9fb560b89de98358" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#f3f7f6" />
+<meta name="theme-color" content="#f2f7f6" />
 <title>CIA 备考通 · 三科双语学习与模拟考试</title>
 <meta name="description" content="国际注册内部审计师 (CIA) 三科备考。中英对照，七题练习、考纲精讲、九套独立模考、间隔复习及个别学习计划。" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="./splash/1320x2868-light.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="./splash/1320x2868-dark.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="./splash/1290x2796-light.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="./splash/1290x2796-dark.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="./splash/1284x2778-light.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="./splash/1284x2778-dark.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="./splash/1242x2688-light.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="./splash/1242x2688-dark.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -113,12 +121,6 @@ h3 { font-size: 16px; font-weight: 650; }
   display: flex; flex-direction: column; gap: 4px;
 }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; }
-.brand-mark {
-  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  background: linear-gradient(145deg, var(--primary-2), var(--primary));
-  color: var(--primary-ink); font-weight: 800; font-size: 13px; letter-spacing: .04em;
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .25), var(--shadow-sm);
-}
 .brand b { display: block; font-size: 15px; letter-spacing: .02em; }
 .brand small { color: var(--ink-3); font-size: 12px; }
 .nav a {
@@ -644,8 +646,9 @@ window.addEventListener('error',function(event){
 },true);
 </script>
 <link rel="stylesheet" href="./exam.css?v=22f247bdc418cbf2" integrity="sha256-IvJHvcQYy/Ik7Mm9sBsLQqsPpjpq2z7bs6VpKwRDcs4=">
-<link rel="stylesheet" href="./study.css?v=3dda9e0b9a40e573" integrity="sha256-PdqeC5pA5XO58eH8s835n+iHsLR7hSfqjwm1cnTXKeg=">
-<link rel="stylesheet" href="./exam-room.css?v=026bc7a75b3ff9fc" integrity="sha256-AmvHp1s/+fwkZgBg0yAl3TcjRNFW8MImWSRZS98SbGM=">
+<link rel="stylesheet" href="./study.css?v=bc06448c138cc6e1" integrity="sha256-vAZEjBOMxuEg0XgToVbUJe4CgfNL1uWAeEG7f3oiXyU=">
+<link rel="stylesheet" href="./exam-room.css?v=e561d5fc9bdfd82e" integrity="sha256-5WHV/Jvf2C7VJNwbd4pXp/h9UdKsk9Td2OTSJbjUjvo=">
+<link rel="stylesheet" href="./phone.css?v=aa827e1db57781cc" integrity="sha256-qoJ+HbV3gcxLrD2QIyuYlMLce1C7x+QdVkwWln2CM9U=">
 </head>
 <body>
 <a class="skip-nav" href="#view">跳到主要内容</a>
@@ -672,7 +675,7 @@ window.addEventListener('error',function(event){
     <div id="storage-status" role="alert" hidden></div>
     <div class="wrap" id="view" tabindex="-1">
       <div class="card" style="text-align:center;padding:42px 24px;margin-top:24px">
-        <div class="brand-mark" style="margin:0 auto 14px">CIA</div>
+        <img src="./icon-192.png" alt="" width="72" height="72" style="display:block;margin:0 auto 16px;border-radius:17px">
         <h2 style="margin-bottom:6px">正在加载 CIA 2025 全科考纲与题库…</h2>
         <p class="faint" style="margin:0;font-size:13.5px">Part 1–3 · 62 节双语精讲 · 分科诊断与九套限时模拟</p>
         <p class="faint" style="margin:16px auto 0;max-width:460px;font-size:12.5px;line-height:1.6">若画面一直停在此处，说明当前预览器（如 iPhone/iPad「档案」快速查看）禁用了脚本。请部署为网页后用 Safari 打开并「添加到主屏幕」，或使用电脑浏览器打开。</p>
@@ -709,7 +712,7 @@ window.addEventListener('error',function(event){
 <script src="./rounds.js?v=c371ac72ab6cfefa" integrity="sha256-w3Gscqts/vrqrW7Qhkv+8q4rtGDBD+FXVDchQASQaa0="></script>
 <script src="./adaptive.js?v=1cbd2da0f8457e5a" integrity="sha256-HL0toPhFflpMMmWaJW7eWJp2ZgDrQkaCVlITBBKf0cI="></script>
 <script src="./calendar.js?v=7bd6c8e69d018410" integrity="sha256-e9bI5p0BhBA/Tz120Nz+ZjJzXOFAtsLi+pLbjqPPKs4="></script>
-<script src="./path.js?v=5f256a0288d3de43" integrity="sha256-XyVqAojT3kPpb5MmKOnQfSNtcVZSSjmx+N+UrCXrkTY="></script>
+<script src="./path.js?v=c953ae53e04bf8f3" integrity="sha256-yVOuU+BL+PPbr/qyW89fA1ichMIlb2nMDSI/6tLzceQ="></script>
 <script src="./reader.js?v=3f38a52dcfc6d7f9" integrity="sha256-PzilLc/G1/lI9RbN3s8AyoxU0idymiM3dDQg4mmkE9s="></script>
 <script src="./objectives.js?v=a69a653c62b3d04d" integrity="sha256-ppplPGKz0E2zOk1UTxQkyxangk4b4rd7BlKZ6eKiVyQ="></script>
 <script>window.CIA_BANK = [];</script>
@@ -721,9 +724,9 @@ window.addEventListener('error',function(event){
 <script src="./topical.js?v=fa80a1358b3aeff3" integrity="sha256-+oChNYs67/MS36aHDDYMitNsIf1bCrkRXdNdKUfKuG8="></script>
 <script src="./guide.js?v=f6d5a50850318189" integrity="sha256-9tWlCFAxgYlgsbDnG2vA9sWM0hx3CUw8Ta3oa4wRd28="></script>
 <script src="./coach.js?v=2d541aaae6348fa8" integrity="sha256-LVQaquY0j6jYC1l4eT7VDiu5d61Gr1Fg9wdf9q5Sz5Q="></script>
-<script src="./board.js?v=9dc5136ef153d34c" integrity="sha256-ncUTbvFT00wD5w1hRAjsgaQlobd08eDM5XOYzNmGGAM="></script>
-<script src="./path-view.js?v=11cf319ceff0994d" integrity="sha256-Ec8xnO/wmU3/18Ed8KZupkZy/9apB8/LH4h2pjXebt4="></script>
-<script src="./plan-view.js?v=9dc1e2206497bf0d" integrity="sha256-ncHiIGSXvw25cuZSXG4PsspQk2d0XYZ+cixDbSe4hvE="></script>
+<script src="./board.js?v=bb2f0b2c42d20596" integrity="sha256-uy8LLELSBZZsIkvegmpxkQ683Wuh5J6wnGmC44Fb3TA="></script>
+<script src="./path-view.js?v=247ccf4c4340c45f" integrity="sha256-JHzPTENAxF/0InvzlYSEZHYWXSyuGa42QMdCKk9/LxU="></script>
+<script src="./plan-view.js?v=34c4b4416d24b55c" integrity="sha256-NMS0QW0ktVweLNjyOXW885vFBD883VhXB/SxbdKGesE="></script>
 <script src="./calculator.js?v=b7ebe1d8984767a4" integrity="sha256-t+vh2JhHZ6S2TAltL9wI6gwVrirpQKqJj/dV+eK1Y10="></script>
 <script src="./exam-room.js?v=632c89f0d51c151f" integrity="sha256-YyyJ8NUcFR+2hubpMRuCPI1rJdolQd2D4eNuaxkvUWE="></script>
 <script src="./review.js?v=26bab9e9205ce475" integrity="sha256-Jrq56SBc5HVGR4S5kIN7GKKv8kBpzM8w1HDWK9BkgAQ="></script>
@@ -1392,7 +1395,7 @@ window.__CIA_BOOT__ = function () {
     }
     document.documentElement.setAttribute('data-theme', t);
     const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', t === 'dark' ? '#101c22' : '#f3f7f6');
+    if (tc) tc.setAttribute('content', t === 'dark' ? '#0b1519' : '#f2f7f6');
     document.documentElement.dataset.size=STATE.settings.scale||'normal';
     const label = t === 'dark' ? '浅色' : '深色';
     const b1 = document.getElementById('btn-theme');
@@ -2800,7 +2803,7 @@ window.__CIA_BOOT__ = function () {
             <h1>大纲知识点精讲</h1>
             <p>按 IIA 2025 考纲和 2024 全球内部审计准则整理，中英术语对照。</p>
           </div>
-          <div class="row">
+          <div class="row tool-grid">
             <a class="btn sm primary" href="${StudyPathView.home}">学习路线</a>
             <a class="btn sm" href="${Objectives.href(partObj.part)}">考纲细项检查</a>
             <a class="btn sm" href="${StudyGuide.path(partObj.part)}">易混考点对照</a>
@@ -2813,7 +2816,7 @@ window.__CIA_BOOT__ = function () {
 
         <div class="card flat" style="margin-bottom:20px">
           <div class="row between" style="gap:12px">
-            <div class="seg" role="tablist" id="learn-part-tabs">
+            <div class="seg part-tabs" role="tablist" id="learn-part-tabs">
               ${C.PARTS.map(p => {
                 const ps = C.getPartStats(p.part);
                 return `<button class="${!qInit && learnState.part === p.part ? 'on' : ''}" data-part="${p.part}">Part ${p.part} ${esc(p.titleZh)} <span class="faint mono" style="margin-left:3px">${ps.lessonsDone}/${ps.lessonsTotal}</span></button>`;

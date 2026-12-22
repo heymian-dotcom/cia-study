@@ -34,7 +34,7 @@
 .exam-start .btn{padding-inline:18px;min-height:46px}
 .exam-language p{line-height:1.68}
 .exam-language .line-title{flex-wrap:wrap}
-.in-exam .main{padding:16px var(--edge) calc(22px + var(--safe))}
+.in-exam .main{padding:16px var(--side) calc(22px + var(--safe))}
 .in-exam .quiz{max-width:920px}
 .in-exam .test-room .exam-bar{gap:13px;margin:0;background:var(--card);padding:14px 22px;flex-wrap:nowrap;justify-content:space-between;border-radius:16px 16px 0 0;box-shadow:none;border-bottom:none}
 .exam-id{display:flex;align-items:center;gap:10px;color:var(--ink-2)}
@@ -138,12 +138,12 @@
   .blueprint-facts b{font-size:20px}
   .exam-legend{gap:3px 6px;font-size:12px}
   .in-exam .main{padding:0 0 var(--safe)}
-  .in-exam .test-room .exam-bar{gap:5px;padding:10px var(--edge);border:none;border-radius:0}
+  .in-exam .test-room .exam-bar{gap:5px;padding:10px var(--side);border:none;border-radius:0}
   .exam-bar .exam-id{display:none}
   .test-clock .timer{font-size:20px}
   .in-exam .test-room .test-clock{align-items:start}
   .in-exam .test-room .exam-bar .row{gap:7px}
-  .in-exam .test-room .qcard{padding:14px var(--edge) 0;min-height:calc(100dvh - 68px);border:none;border-radius:0;display:flex;flex-direction:column}
+  .in-exam .test-room .qcard{padding:14px var(--side) 0;min-height:calc(100dvh - 68px);border:none;border-radius:0;display:flex;flex-direction:column}
   .in-exam .test-room .exam-tools{margin-bottom:15px;gap:6px}
   .test-room .exam-tools .mono{font-size:15px}
   .test-room .exam-tools button{font-size:13px;padding:6px 10px;gap:4px}
@@ -154,8 +154,8 @@
   .candidate{gap:3px;margin-right:-5px}
   .candidate .strike{width:33px}
   .candidate .opt{padding:11px 12px}
-  .in-exam .test-room .quiz-foot{margin:auto calc(-1 * var(--edge)) 0;border-radius:0;box-shadow:0 -4px 8px rgb(14 42 54 / .025);padding:10px var(--edge) calc(10px + var(--safe))}
-  .test-room .exam-caption{padding:10px var(--edge)}
+  .in-exam .test-room .quiz-foot{margin:auto calc(-1 * var(--side)) 0;border-radius:0;box-shadow:0 -4px 8px rgb(14 42 54 / .025);padding:10px var(--side) calc(10px + var(--safe))}
+  .test-room .exam-caption{padding:10px var(--side)}
   .modal-bg{padding:14px}
   .modal{padding:18px}
   .nav-dialog .navgrid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:7px}

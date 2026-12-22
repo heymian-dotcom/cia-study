@@ -71,7 +71,8 @@ window.StudyPathView=(()=>{
   }
 
   // ---------- Home ----------
-  function ticks(C,I){
+  // The day's steps as [name, finished, text], and which one comes next.
+  function steps(C,I){
     // Exams, papers and reports have the day to themselves.
     const alone={exam:'考试',paper:'模考',sat:'模考',debrief:'复盘'}[I.now.type];
     const r=I.review,open=r.ids.length,rest=I.lastMix&&K.span(I.lastMix,I.today)<4;
@@ -80,6 +81,10 @@ window.StudyPathView=(()=>{
       ['学习',I.learned,I.learned?'已学':I.step?describe(C,I.step,I).brief:'今天不排新内容'],
       ['综合',I.mixed>0,I.mixed?'已练':I.open.length<3?'学过 3 节后开始':rest?'可选':'7 题'],
     ];
+    return {rows,next:rows.findIndex(r=>!r[1]),done:['done','finished'].includes(I.now.type)};
+  }
+  function ticks(C,I){
+    const {rows}=steps(C,I);
     return `<ul class="day-ticks">${rows.map(([name,on,text])=>`<li class="${on?'on':''}" aria-label="${name} · ${on?'已完成':C.esc(text)}">
       <span class="tick" aria-hidden="true">${on?StudyBoard.icon('check',15):''}</span>
       <b>${name}</b><small>${C.esc(text)}</small></li>`).join('')}</ul>`;
@@ -421,5 +426,5 @@ window.StudyPathView=(()=>{
       requestAnimationFrame(()=>document.getElementById('guide-'+at)?.scrollIntoView({block:'start',behavior:'instant'}));
     }
   }
-  return {home,lesson,describe,ticks,strip,notice,after,outcome,warnings,draw,shelf,background,primer,guide,passed,readIn};
+  return {home,lesson,describe,ticks,steps,strip,notice,after,outcome,warnings,draw,shelf,background,primer,guide,passed,readIn};
 })();

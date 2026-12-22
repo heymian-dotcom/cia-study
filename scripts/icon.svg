@@ -1,16 +1,24 @@
-<!-- CIA study app icon (source of icon-512.png, icon-192.png and apple-touch-icon.png).
-     Letters are Inter Display ExtraBold outlines (SIL Open Font License 1.1) converted to paths,
-     so no font is needed to render it. Gold bars stand for the three exam parts.
-     Keep the lettering and bars inside a circle of radius 205 around the centre so that Android
-     maskable cropping never clips them. Regenerate the PNGs with: node scripts/make-icons.cjs -->
+<!-- CIA study app icon (source of icon-512.png, icon-192.png, apple-touch-icon.png and the
+     iPhone launch screens). The three arcs are the three exam parts, in the colours the app
+     uses for them, clockwise from the top. The tick is a pass. board.js draws the same mark.
+     Keep the ring inside a circle of radius 205 around the centre so that Android maskable
+     cropping never clips it. Regenerate the PNGs with: node scripts/make-icons.cjs -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f9486"/><stop offset="1" stop-color="#054a45"/></linearGradient>
-<radialGradient id="glow" cx="0.28" cy="0.2" r="0.75"><stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-<filter id="lift" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#00302c" flood-opacity="0.38"/></filter>
+<radialGradient id="bg" cx="0.3" cy="0.08" r="1.08"><stop offset="0" stop-color="#23978a"/><stop offset="0.5" stop-color="#0c5a55"/><stop offset="1" stop-color="#063735"/></radialGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#57e6bd" stop-opacity="0.26"/><stop offset="0.62" stop-color="#57e6bd" stop-opacity="0.1"/><stop offset="1" stop-color="#57e6bd" stop-opacity="0"/></radialGradient>
+<linearGradient id="p1" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#a4ffdd"/><stop offset="1" stop-color="#1fc79d"/></linearGradient>
+<linearGradient id="p2" x1="0.6" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a0d9ff"/><stop offset="1" stop-color="#3488ff"/></linearGradient>
+<linearGradient id="p3" x1="0.7" y1="1" x2="0.2" y2="0"><stop offset="0" stop-color="#8a5ff5"/><stop offset="1" stop-color="#d9c5ff"/></linearGradient>
+<linearGradient id="tick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8f7ec"/></linearGradient>
+<filter id="lift" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#001614" flood-opacity="0.42"/></filter>
 </defs>
 <rect width="512" height="512" fill="url(#bg)"/>
-<rect width="512" height="512" fill="url(#glow)"/>
-<g filter="url(#lift)" transform="translate(80.43 304.00)"><path d="M75.25 2.35C110.92 2.35 136.79 -19.5 141.2 -53.01H105.73C102.59 -37.53 91.52 -28.42 75.84 -28.42C53.3 -28.42 40.57 -45.17 40.57 -72.9C40.57 -100.73 53.4 -117.58 75.84 -117.58C91.52 -117.58 102.69 -108.37 105.63 -92.79H141.2C136.89 -126.3 110.92 -148.35 75.25 -148.35C35.18 -148.35 5.1 -120.62 5.1 -72.9C5.1 -25.57 35.18 2.35 75.25 2.35Z" fill="#ffffff"/><path d="M189.88 -146H154.6V0H189.88Z" fill="#ffffff"/><path d="M198.97 0H237.29L246.2 -28.12H298.04L306.66 0H346.05L295.59 -146H249.14ZM255.02 -55.66 257.67 -64.18C262.76 -80.45 267.47 -96.42 272.46 -114.35C277.36 -96.42 282.07 -80.45 286.87 -64.18L289.51 -55.66Z" fill="#ffffff"/></g>
-<rect x="85.5" y="338.0" width="103.0" height="18" rx="9" fill="#f4c24f"/><rect x="204.5" y="338.0" width="103.0" height="18" rx="9" fill="#f4c24f"/><rect x="323.5" y="338.0" width="103.0" height="18" rx="9" fill="#f4c24f"/>
+<circle cx="256" cy="256" r="250" fill="url(#halo)"/>
+<g fill="none" stroke-width="50" stroke-linecap="round" filter="url(#lift)">
+<path d="M136.67 142.79A164.5 164.5 0 0 1 375.33 142.79" stroke="url(#p1)"/>
+<path d="M413.71 209.27A164.5 164.5 0 0 1 294.38 415.96" stroke="url(#p2)"/>
+<path d="M217.62 415.96A164.5 164.5 0 0 1 98.29 209.27" stroke="url(#p3)"/>
+</g>
+<path d="M178 261l54 54 105-116" fill="none" stroke="url(#tick)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" filter="url(#lift)"/>
 </svg>

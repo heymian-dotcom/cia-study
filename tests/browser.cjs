@@ -170,7 +170,7 @@ async function practice(browser,base) {
   const transfer=await p.locator('.qmeta .mono').innerText();
   assert.ok(await p.evaluate(id=>CIA.Q_MAP[id]?.topicId==='1A1' && !CIA.Q_MAP[id].form && CIA.TOPIC_MAP['1A1'].questionIds.includes(id),transfer),transfer);
   assert.ok(!(await state(p)).qStats[transfer]);
-  await go(p,'home');
+  await go(p,'plan?tab=stats');
   assert.equal(await p.locator('.reason-summary .history-entry').count(),2);
   await p.locator('a[href*="mode=cause"][href*="reason=3"]').click();
   assert.notEqual(await p.locator('.qmeta .mono').innerText(),second);
@@ -523,6 +523,7 @@ async function sprint(browser,base) {
 async function glossary(browser,base){
   const ctx=await browser.newContext({locale:'zh-HK',serviceWorkers:'block',viewport:{width:320,height:680}});
   const p=await pageIn(ctx,base);
+  await go(p,'plan?tab=stats');
   await p.locator('.lab-links a[href*="tab=terms"]').click();
   const search=p.locator('#term-search'),rows=p.locator('[data-term]');
   assert.equal(await rows.count(),145);

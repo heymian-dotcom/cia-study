@@ -98,7 +98,7 @@ window.StudyPlanView=(()=>{
     if(a.tight)warnings.push(`到 ${a.tight.d} 前的题量不足。至少还要练 ${a.tight.need} 道不同的基础题，按当前安排约能再做 ${a.tight.cap} 题。优先补齐未练细项。`);
     if(a.shortfall)warnings.push(`因考期或学习日限制，${a.shortfall} 场整卷和复盘未能配对。可考虑增加学习日。`);
     if(stock.length)warnings.push(stock.map(e=>'Part '+e.part).join('、')+' 剩余全新试卷不足以再验证两套达标。重考可以练节奏。');
-    if(a.route.held)warnings.push(`Part ${a.route.held.part} 的整卷会等学完全科并练好节奏才做，今天照常学习。`);
+    if(a.route.held&&a.route.parts[a.route.held.part-1].own)warnings.push(`Part ${a.route.held.part} 的整卷会等学完全科并练好节奏才做，今天照常学习。`);
     warnings.push(...StudyPathView.warnings(C,a.route));
     if(plan.goal&&pace.planned>plan.minutes)warnings.push(`按目前练习速度，${pace.goal} 题约需 ${pace.planned} 分钟，超过每天 ${plan.minutes} 分钟的安排。`);
     return `<section class="card plan-summary">
@@ -107,7 +107,7 @@ window.StudyPlanView=(()=>{
         <div>每天练习<b>${pace.goal} 题</b><small>约 ${pace.planned} 分钟</small></div>
         <div>可用学习日<b>${a.dates.length} 天</b><small>至 ${a.end}</small></div>
         <div>基础题至少还需<b>${needed} 题</b><small>每个细项至少 1 题</small></div>
-        <div>已排全新整卷<b>${a.slots.length} 场</b><small>每场另留复盘日</small></div>
+        <div>已排全新整卷<b>${a.slots.length} 场</b><small>${a.active.some(x=>a.route.parts[x.part-1].stage<3)?'学完该科后才做':'每场另留复盘日'}</small></div>
       </div>
       ${warnings.map(w=>`<p class="warning">${w}</p>`).join('')}
       <details class="method"><summary>题量、间隔和模考怎样安排？</summary>
@@ -124,9 +124,15 @@ window.StudyPlanView=(()=>{
     const y=x.type==='mock'&&a.route.parts[x.part-1];
     return !!y&&y.stage<3&&!(y.own&&K.span(x.d,y.date)<=21);
   };
+  // Without an exam date nothing fixes the day of a paper, so the days before
+  // a part is learnt are plain study days.
+  const loose=(a,x)=>{
+    const y=(x.type==='mock'||x.type==='report'&&!x.id)&&a.route.parts[x.part-1];
+    return !!y&&y.stage<3&&!y.own;
+  };
   function row(C,a,x){
     const {k}=a,now=x.d===a.today;
-    if(now&&early(a,x))x={...x,type:'practice',parts:a.active.map(t=>t.part),goal:a.pace.goal};
+    if(loose(a,x)||now&&early(a,x))x={...x,type:'practice',parts:a.active.map(t=>t.part),goal:a.pace.goal};
     let title='',detail='',action='';
     const course='Part '+x.part;
     if(x.type==='exam'){title='考试日';detail=x.tests.map(x=>'Part '+x).join('、')+' · 不排练习';}

@@ -30,45 +30,30 @@ const paths={
  help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .5-1 2m0 3v.1"/>'
 };
 function icon(name,n=20){return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[name]||''}</svg>`;}
-function logo(){return `<svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#075e58"/><path d="M8 12h13a9 9 0 1 1 0 18H11V12" stroke="#fff" fill="none" stroke-width="3.3" stroke-linecap="round"/><path d="m16 19 4 4L31 10" stroke="#c5f38b" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
-function illustration(){
-  return `<svg aria-hidden="true" class="hero-art" viewBox="0 0 350 255" fill="none">
-  <defs>
-    <linearGradient id="fileFace" x1="20%" y1="5%" x2="100%" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcf6e7"/></linearGradient>
-    <linearGradient id="folder" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5cd8b6"/><stop offset="1" stop-color="#168f83"/></linearGradient>
-    <linearGradient id="pencil" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ebffc6"/><stop offset=".55" stop-color="#c4ee86"/><stop offset=".56" stop-color="#a0cf59"/><stop offset="1" stop-color="#8dbd45"/></linearGradient>
-  </defs>
-  <g opacity=".46" stroke="#65d6b6">
-    <circle cx="185" cy="139" r="133"/><circle cx="185" cy="139" r="156"/><circle cx="185" cy="139" r="180"/>
-    <path stroke-dasharray="2 8" d="M34 171 276 19M97 239 307 93"/>
-  </g>
-  <path d="M21 208q70-27 143-23l131 15q32 8 0 15l-134 26-136-17q-17-5-4-16Z" fill="#062d2c" opacity=".42"/>
-  <g transform="matrix(.98 .13 -.29 .9 113 11)">
-    <rect y="12" x="-13" width="162" height="208" rx="14" fill="#00423f"/>
-    <rect y="5" x="-13" width="162" height="208" rx="14" fill="url(#folder)"/>
-    <rect y="6" x="-13" width="162" height="204" rx="14" stroke="#87ecd0"/>
-    <rect y="20" width="137" height="180" rx="6" fill="#9adccc"/>
-    <rect y="16" width="137" height="180" rx="6" fill="#c2e9da"/>
-    <rect y="11" width="137" height="181" rx="6" fill="url(#fileFace)"/>
-    <path d="M34 13Q34 5 43 5h9q3-13 16-13T84 5h10q8 0 8 8v13H34Z" fill="#063e3e"/>
-    <path d="M40 19h55" stroke="#3d9384" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="68" cy="2" r="4" fill="#78dac0"/>
-    <g stroke-linecap="round" stroke-width="5"><path d="M19 47h58" stroke="#187f72"/><path d="M19 59h97" stroke="#b7dcd1"/></g>
-    ${[0,1,2].map(i=>`<g transform="translate(19 ${78+i*35})">
-      <rect width="18" height="18" rx="4" fill="${i===2?'none':'#b7f17c'}" stroke="${i===2?'#80bfb2':'#b7f17c'}" stroke-width="2"/>
-      ${i<2?'<path d="m4 8 4 5 9-12" stroke="#126f5c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>':''}
-      <path d="M29 4h${i===1?51:68}M29 15h${i===0?47:58}" stroke="#8fc6b8" stroke-width="5" stroke-linecap="round"/>
-    </g>`).join('')}
-  </g>
-  <g transform="translate(284 80) rotate(37)">
-    <rect x="-8" y="-6" width="20" height="125" rx="7" fill="#052d31" opacity=".19"/>
-    <path d="m-10 114 10 25 10-25" fill="#f5dfb4"/><path d="m-4 129 4 10 4-10" fill="#123d3a"/>
-    <rect x="-10" y="-10" width="20" height="125" rx="2" fill="url(#pencil)"/>
-    <rect x="-10" y="-16" width="20" height="18" rx="5" fill="#edffbd"/><path d="M-10 0h20" stroke="#1d7c71" stroke-width="9"/>
-  </g>
-  <g transform="translate(63 160)"><circle r="30" fill="#12564e" opacity=".3" cy="5"/><circle r="29" fill="#cefa93" stroke="#e9ffc8" stroke-width="2"/><path d="m-11 0 8 8L12-9" stroke="#095951" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <path d="m70 31 3 9 9 3-9 3-3 9-3-9-9-3 9-3Zm215 123 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#d4f998"/>
-  <circle cx="260" cy="41" r="4" fill="#e2fceb"/><circle cx="26" cy="106" r="3" fill="#91dfbc"/>
+// The app mark: three exam parts around a pass. scripts/icon.svg is the large version.
+const arc=(r,a,b,c)=>{
+  const at=d=>[c+r*Math.cos(d*Math.PI/180),c+r*Math.sin(d*Math.PI/180)].map(v=>+v.toFixed(2)).join(' ');
+  return `M${at(a)}A${r} ${r} 0 ${b-a>180?1:0} 1 ${at(b)}`;
+};
+const tones=[['#a4ffdd','#1fc79d'],['#a0d9ff','#3488ff'],['#d9c5ff','#8a5ff5']];
+const shades=id=>tones.map(([a,b],i)=>`<linearGradient id="${id}${i}" x1="${i?.6:0}" y1="0" x2="${i?.3:1}" y2="${i?1:.4}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('');
+function logo(){return `<svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs><radialGradient id="logoBack" cx=".3" cy=".08" r="1.08"><stop stop-color="#23978a"/><stop offset=".5" stop-color="#0c5a55"/><stop offset="1" stop-color="#063735"/></radialGradient>${shades('logo')}</defs>
+  <rect width="40" height="40" rx="10" fill="url(#logoBack)"/>
+  <g stroke-width="3.9">${[0,1,2].map(i=>`<path d="${arc(12.85,-136.5+120*i,-43.5+120*i,20)}" stroke="url(#logo${i})"/>`).join('')}</g>
+  <path d="m13.9 20.4 4.2 4.2 8.2-9.1" stroke="#fff" stroke-width="4.1"/></svg>`;}
+// The same ring shows how far today has come: one arc for each step.
+function ring({rows,next,done}){
+  const n=rows.length,full=done||rows.every(r=>r[1]);
+  return `<svg aria-hidden="true" class="hero-art" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>${shades('ring')}</defs>
+    <g stroke-width="21">${rows.map(([,on],i)=>{
+      const d=n===1?arc(82,-90,-90+359.9,100):arc(82,-138.5+120*i,-41.5+120*i,100);
+      return `<path class="${on||full?'':i===next?'next':'track'}" d="${d}" stroke="url(#ring${i})"/>`;
+    }).join('')}</g>
+    ${full?'<path d="m68 102 23 23 42-48" stroke="#fff" stroke-width="17"/>':
+      n===1?`<g transform="translate(66 66) scale(2.85)" stroke="#fff" stroke-width="1.7">${paths.exam}</g>`:
+      `<text x="100" y="112" font-size="46" font-weight="700">${rows.filter(r=>r[1]).length}<tspan dx="2" dy="-2" font-size="26" opacity=".72">/${n}</tspan></text><text x="100" y="138" font-size="17" font-weight="600" opacity=".8">今日</text>`}
   </svg>`;
 }
 
@@ -123,7 +108,7 @@ function illustration(){
     const d=StudyPathView.describe(C,I.now,I);
     const note={rest:'休息日，有空再学',before:'计划尚未开始，可以先学'}[a.now.type];
     return `<section class="start-panel">
-      ${illustration()}
+      ${ring(StudyPathView.steps(C,I))}
       <div class="start-copy"><div class="start-kicker">${icon('stack',16)} ${C.esc(note||d.kicker)}</div>
         <h2 ${d.title.length>11?'class="long"':''}>${C.esc(d.title)}</h2><p class="start-breakdown">${C.esc(d.sub)}</p>
         <div class="start-controls"><a href="${d.href}" id="begin-today" class="btn jump">${icon('play',17)}${d.button}</a>
@@ -213,6 +198,10 @@ function illustration(){
       </div>
       <p><b data-copy-offline>${C.esc(document.getElementById('offline-state')?.textContent||'')}</b></p>
       <p class="faint">学习记录储存在本机。清除浏览器资料或换设备前，请先导出备份。</p>
+      <details class="method" id="home-screen"><summary>添加到 iPhone 主屏幕</summary>
+        <p>用 Safari 打开本页，点分享按钮，再选「添加到主屏幕」。从图标打开时没有浏览器工具栏，画面更大，断网也能用。</p>
+        <p><b>想换成新图标？</b>iPhone 不会自动更换已经添加的图标，要删除后重新添加。图标里的学习记录与 Safari 分开存放，直接删除很可能一并消失。请先从图标打开应用，导出备份或完成同步，再删除旧图标。重新添加后导入备份。</p>
+      </details>
       ${StudyCoach.method()}</div>`);
     root.querySelector('#prefs-close').onclick=C.closeModal;
     root.querySelector('#prefs-lang').onclick=()=>C.cycleLang();

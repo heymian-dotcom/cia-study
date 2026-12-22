@@ -427,7 +427,7 @@
   // ---------- Time to finish ----------
   // A rough reading of the work left, checked against simulated study days.
   // One review and one lesson or set take about 25 minutes, the least the
-  // route asks for on a study day. Extra repair can add up to a third.
+  // route asks for on a study day. Extra repair can add up to nearly half.
   const LEAST=25;
   function forecast(C,info){
     const parts=info.live,plan=K.config(C,info.focus,info.today);
@@ -460,7 +460,7 @@
         late:!!x.date&&finish>x.date};
     });
     const weeks=rows.length?last(rows).weeks:0;
-    return {rows,days,minutes,weeks,most:Math.ceil(weeks*1.3),finish:rows.length?last(rows).finish:info.today,
+    return {rows,days,minutes,weeks,most:Math.ceil(weeks*1.45),finish:rows.length?last(rows).finish:info.today,
       late:rows.filter(r=>r.late)};
   }
 

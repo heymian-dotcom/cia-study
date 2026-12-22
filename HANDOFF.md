@@ -39,8 +39,19 @@
 - 作答記錄以題組編號前綴分辨來源。`S<考點>-` 是本節練習，`G<模組>-` 是模組檢測，`D<科目>` 是綜合或 7 題練習。改動 `StudyProgress.key` 的格式時要同步更新 `path.js` 的 `scan`。
 - 本節練習、模組檢測及綜合練習只從日常題抽取，不會用到整卷及診斷題。
 - 錯題當天不會排入複習，隔天起才到期。路線每天最多排 7 題複習。
+- 「共同目標日」只用來排序及提醒時間是否足夠。只有各科自己的考試日期才會觸發考前安排及考試日。
+- 備考週數是按剩餘工作量的估計，曾用不同正確率、時間及已有刷題記錄的模擬學習者核對，實際多落在顯示範圍內。它不是通過預測。
 - 舊的 `planner.js`（按日平均分配章節及積壓清單）已移除，由路線取代。首頁的自測記錄移到「學習報告與備份」。
-- 考試指南的事實按 IIA 網頁在 2026-12-22 核對，每項附官方連結。更新內容時同步修改 `content/path.js` 的 `checked`。
+- 考試指南的事實按 IIA 網頁在 2026-12-22 核對，屬官方規定的項目附 IIA 連結。更新內容時同步修改 `content/path.js` 的 `checked`。
+
+### iPhone 版面（2026-12-22）
+
+- 用戶使用 iPhone Pro Max。`phone.css` 最後載入，只在闊度 860 以下生效，以 440 × 956 及 430 × 932 點為準，向下兼容至 320。電腦及平板版面仍在 `study.css`。
+- `--dock` 是底部標籤欄頂端到畫面底部的距離，`--side` 是連安全區在內的左右邊距。新增貼底元件時用這兩個值，不要寫固定數字。
+- 做題及複習時標籤欄收起，「下一題」固定在底部，進度條固定在頂部。考場版面仍由 `exam-room.css` 控制。
+- 頁面底色改動時，要同步改 `study.css`、`index.html` 的 `theme-color` 與 `applyTheme`、`manifest.webmanifest` 及 `make-icons.cjs` 的啟動畫面底色，否則狀態列會出現色差。`tests/phone.cjs` 會核對。
+- WebKit 不會更新已加到主畫面的圖示（bugs.webkit.org 216197），主畫面應用的儲存空間也與 Safari 分開（181849）。換圖示前必須先備份或同步，說明已放在「學習設置」。
+- 版面以 Chromium 的 Pro Max 模擬及 WebKitGTK 核對過，未在實機測試。
 
 ### 用戶偏好
 
@@ -63,7 +74,7 @@
 | `language.js`、`terms.js`、`reader.js`、`vendor/` | 內置 OpenCC、145 組繁體考綱用詞、中英精讀。保留授權文件 |
 | `content/standards.js`、`content/flashcards.js` | 52 項 GIAS 準則、9 個框架、460 個雙語詞條及延伸閱讀連結 |
 | `progress.js`、`notebook.js`、`offline.js`、`sw.js`、`scripts/release.cjs` | 舊進度相容、備份、離線快取及完整性。任何上線檔案變動都要重新產生清單 |
-| `scripts/icon.svg`、`scripts/make-icons.cjs`、`icon-512.png`、`icon-192.png`、`apple-touch-icon.png` | App 圖示。源檔是 `icon.svg`（字母已轉成路徑，渲染不依賴字體），改圖後執行 `node scripts/make-icons.cjs` 重新產生三個 PNG，再執行 `node scripts/release.cjs`。已裝到主畫面的圖示要刪除後重新加入才會更新 |
+| `scripts/icon.svg`、`scripts/make-icons.cjs`、`icon-512.png`、`icon-192.png`、`apple-touch-icon.png`、`splash/` | App 圖示及 iPhone 啟動畫面。三段圓弧代表三科，顏色與應用內三科一致，勾代表通過。源檔是 `icon.svg`，`board.js` 的 `logo()` 及首頁進度環用同一圖形。改圖後執行 `node scripts/make-icons.cjs`，再執行 `node scripts/release.cjs`。已裝到主畫面的圖示不會自動更新，見下方「iPhone 版面」 |
 
 ### 資料不可混用的地方
 
@@ -106,7 +117,7 @@ set -e
 node scripts/release.cjs
 node scripts/release.cjs --check
 node --test tests/*.test.cjs
-for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods route; do node "tests/$t.cjs"; done
+for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods route phone; do node "tests/$t.cjs"; done
 git diff --check
 ```
 
