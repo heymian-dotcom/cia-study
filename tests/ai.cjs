@@ -47,7 +47,14 @@ const groups={
     for(const h of ['openai','claude'])await p.locator('[data-drop='+h+']').click();
     await p.locator('#key-openai').fill(KEYS.openai);await p.locator('[data-join=openai] button').click();await p.locator('#key-claude').fill(KEYS.claude);
     await p.waitForSelector('[data-drop=openai]');assert.equal(await p.locator('#key-claude').inputValue(),KEYS.claude);
-    await p.locator('[data-join=claude] button').click();await p.waitForSelector('[data-drop=claude]');api.delay=0;
+    await p.locator('[data-join=claude] button').click();await p.waitForSelector('[data-drop=claude]');
+    // The card shows the truth when the page was drawn anew, or left, during the test.
+    for(const leave of [false,true]){
+      await p.locator('[data-drop=openai]').click();await p.locator('#key-openai').fill(KEYS.openai);await p.locator('[data-join=openai] button').click();await p.waitForTimeout(80);
+      if(leave){await go('home');await go('learn/ai');}else await p.evaluate(()=>CIA.rerender({preserveScroll:true}));
+      await p.waitForSelector('[data-drop=openai]');await p.waitForTimeout(300);assert.equal(await p.locator('[data-drop]').count(),2,'left '+leave);
+    }
+    api.delay=0;
     // A reset clears what the tutor knows about the learner, not the key.
     await p.evaluate(()=>{StudyTutor.note(v=>{v.misses.push({id:'1A1-01',day:'2026-01-01',at:1,why:'x',reason:0,second:0});});CIA.resetAllState();});
     assert.deepEqual(await p.evaluate(()=>[localStorage.getItem('cia_ai_log_v1'),StudyAI.on()]),[null,true]);
@@ -261,14 +268,16 @@ const groups={
     // A text left in the evening is there in the morning, a held answer is not.
     await p.locator('#tell-again').click();await p.locator('#tell-text').fill('昨晚写到这里');await p.evaluate(()=>StudyTutor.saveDraft());
     const at=await p.evaluate(()=>CIA.getHash().slice(2)),shift=n=>p.evaluate(n=>{
-      const v=JSON.parse(localStorage.cia_ai_draft_v1),d=new Date(v.day+'T12:00:00');d.setDate(d.getDate()-n);
-      v.day=d.toISOString().slice(0,10);localStorage.cia_ai_draft_v1=JSON.stringify(v);
+      const v=JSON.parse(localStorage.cia_ai_draft_v1);
+      for(const e of Object.values(v)){const d=new Date(e.day+'T12:00:00');d.setDate(d.getDate()-n);e.day=d.toISOString().slice(0,10);}
+      localStorage.cia_ai_draft_v1=JSON.stringify(v);
     },n);
     for(const [days,text] of [[1,'昨晚写到这里'],[9,'']]){
       // A picture of the same site: the app is closed, its storage is not.
       await p.goto(base+'icon-192.png');await shift(days);
       await p.goto(base+'#/home');await p.waitForSelector('.today-view');await go(at);
       assert.equal(await p.locator('#tell-text').inputValue(),text,days+' days');
+      assert.equal(await p.evaluate(()=>(localStorage.cia_ai_draft_v1||'').includes('昨晚写到这里')),!!text,'an old draft stays on the device');
     }
     // An answer that skips a point is asked for once more and then refused.
     api.reply.explanation={points:[],question:'',about:0};const n=api.log.length;
@@ -474,19 +483,33 @@ const groups={
     await p.locator('#tell-add').click();await p.waitForSelector('#tell-reply');await inside('#tell-reply');delete api.reply.explanation;
     // The result survives a reload on the same day. The next day starts from memory.
     await p.reload();await p.waitForSelector('.tell-result');
-    await p.goto(base+'icon-192.png');
-    await p.evaluate(()=>{
-      const d=JSON.parse(localStorage.cia_ai_draft_v1),l=JSON.parse(localStorage.cia_ai_log_v1),t=new Date(d.day+'T12:00:00');
-      t.setDate(t.getDate()-1);d.day=t.toISOString().slice(0,10);l.explain['1A1'].at-=864e5;
-      localStorage.cia_ai_draft_v1=JSON.stringify(d);localStorage.cia_ai_log_v1=JSON.stringify(l);
-    });
-    await p.goto(base+'#/home');await p.waitForSelector('.today-view');await go('learn/ai?do=explain&t=1A1');
-    assert.equal(await p.locator('.tell-result').count(),0);assert.equal(await p.locator('#tell-text').inputValue(),'');
+    const today=await p.evaluate(()=>Date.now()),clock=d=>p.evaluate(t=>{const now=Date.now;window.keepNow||=now.bind(Date);const shift=t;Date.now=()=>window.keepNow()+shift;
+      const D=window.keepDate||=Date;window.Date=class extends D{constructor(...a){super(...(a.length?a:[D.now()]));}};window.Date.now=()=>window.keepNow()+shift;},d);
+    assert.ok(today);
+    for(const reload of [false,true]){
+      if(reload){
+        await p.locator('#tell-text').fill(said);await p.locator('#tell-done').click();await p.waitForSelector('.tell-result');
+        await p.goto(base+'icon-192.png');
+        await p.evaluate(()=>{
+          const d=JSON.parse(localStorage.cia_ai_draft_v1),l=JSON.parse(localStorage.cia_ai_log_v1);
+          for(const e of Object.values(d)){const t=new Date(e.day+'T12:00:00');t.setDate(t.getDate()-1);e.day=t.toISOString().slice(0,10);}
+          l.explain['1A1'].at-=864e5;localStorage.cia_ai_draft_v1=JSON.stringify(d);localStorage.cia_ai_log_v1=JSON.stringify(l);
+        });
+        await p.goto(base+'#/home');await p.waitForSelector('.today-view');
+      }else{await go('home');await clock(864e5);}
+      await go('learn/ai?do=explain&t=1A1');
+      assert.equal(await p.locator('.tell-result').count(),0,'reload '+reload);assert.equal(await p.locator('#tell-text').inputValue(),'');
+      if(!reload){await p.evaluate(()=>{Date=window.keepDate;Date.now=window.keepNow;});await p.reload();await p.waitForSelector('#tell-text');}
+    }
     // Another tab in which nothing was written leaves these words alone.
     const other=await ctx.newPage();await other.goto(base+'#/home');await other.waitForSelector('.today-view');
     await p.locator('#tell-text').fill(said);await p.evaluate(()=>StudyTutor.saveDraft());
-    await other.evaluate(()=>StudyTutor.saveDraft());await other.evaluate(()=>StudyTutor.saveDraft());await other.close();
+    await other.evaluate(()=>StudyTutor.saveDraft());
+    // Not even when it stores something of its own.
+    await other.evaluate(()=>{const q=CIA.QUESTIONS.find(q=>!q.form);CIA.go('#/practice');CIA.startPractice([q.id],'测试',{});});await other.waitForSelector('[data-opt]:not([disabled])');
+    await other.evaluate(()=>CIA.go('#/learn/ai?do=explain&t=1A2'));await other.waitForSelector('#tell-text');await other.locator('#tell-text').fill('另一页写的');await other.close({runBeforeUnload:true});await p.waitForTimeout(300);
     await p.reload();await p.waitForSelector('#tell-text');assert.equal(await p.locator('#tell-text').inputValue(),said);
+    await go('learn/ai?do=explain&t=1A2');assert.equal(await p.locator('#tell-text').inputValue(),'另一页写的');
     // An interview: all that were begun are kept, and so is the review.
     for(const id of ['S2','S1','S3','S4','S5']){
       await go('learn/ai?do=scene&s='+id);if(id==='S2')await p.locator('[data-scene-lang=ja]').click();
@@ -503,16 +526,27 @@ const groups={
     await p.locator('#scene-again').click();assert.equal(await p.locator('[data-scene-lang=ja]').getAttribute('aria-pressed'),'true');
     await go('learn/ai?do=scene');assert.equal((await p.locator('.ai-row').allInnerTexts()).filter(t=>/進行中/.test(t)).length,4);
     // One press on the button for the note ends the recording and keeps its words.
-    await page.drill('1C5',2);const q=await page.miss();await p.locator('[data-tutor-reason="0"]').click();await p.locator('[data-tutor-hint]').click();
+    await page.drill('1C5',3);const q=await page.miss();await p.locator('[data-tutor-reason="0"]').click();await p.locator('[data-tutor-hint]').click();
     await p.waitForSelector('.tutor .tutor-say');await p.waitForTimeout(470);await p.locator('[data-tutor-pass]').click();await p.waitForSelector('[data-tutor-keep]');
     await talk();await p.locator('[data-tutor-keep]').click();await p.waitForFunction(()=>/已存/.test(document.querySelector('[data-tutor-keep]').textContent));
     assert.match(await p.evaluate(id=>CIA.state.notes[id].value,q.id),/最后决定资源/);
+    // Also when the learner goes on before the words are there.
+    await p.locator('#q-next').click();await p.waitForTimeout(470);const q2=await page.miss();await p.locator('[data-tutor-reason="0"]').click();await p.locator('[data-tutor-hint]').click();
+    await p.waitForSelector('.tutor .tutor-say');await p.waitForTimeout(470);await p.locator('[data-tutor-pass]').click();await p.waitForSelector('[data-tutor-keep]');
+    await p.locator('#tutor-rule').fill('先看清单从哪里来');await talk();api.delay=900;await p.locator('[data-tutor-keep]').click();await p.waitForTimeout(100);await p.locator('#q-next').click();
+    await p.waitForFunction(id=>/先看清单从哪里来\n最后决定资源/.test(CIA.state.notes[id]?.value||''),q2.id);api.delay=0;
     // A question spoken in a sheet that was closed meanwhile waits in its field.
     await go('learn/1C5');await p.locator('[data-ask-lesson]').click();await talk();api.delay=900;const n=count('responses');
     await p.locator('#ask-send').click();await p.waitForTimeout(150);await p.locator('#ask-close').click();await p.locator('[data-ask-lesson]').click();
     await p.waitForTimeout(1500);api.delay=0;
     assert.equal(count('responses'),n);
     assert.ok(/最后决定资源/.test(await p.locator('#ask-text').inputValue())||await p.locator('[data-mic-again]').count()===1);
+    // Once a question has been answered, no dead button is left beside the field. The keys ask in the same way.
+    await p.locator('#ask-text').fill('这一节最难的是什么？');for(let i=0;i<3;i++)api.fail.push({path:'audio/transcriptions',status:500,body:{}});
+    await talk();await p.locator('[data-mic]').click();await p.waitForSelector('[data-mic-again]',{timeout:15000});
+    const m=count('responses');await p.locator('#ask-text').press('Control+Enter');await p.waitForTimeout(200);assert.equal(count('responses'),m);
+    await p.locator('#ask-text').press('Control+Enter');await p.waitForFunction(()=>document.querySelector('#ask-log .tutor-say')&&!document.querySelector('#ask-log .tutor-wait'));
+    assert.equal(count('responses'),m+1);assert.equal(await p.locator('[data-mic-again]').count(),0);
   },
   async late({page,go,p,api,keys}){
     await keys(['openai']);await p.evaluate(()=>StudyAI.set({ask:99}));
@@ -546,7 +580,7 @@ const groups={
     // Damaged notes of the tutor neither stop the app nor run as script.
     const bad=['{"explain":{"1A1":null}}','{"week":{"at":1,"items":"abc"}}','{"explain":{"<img src=x onerror=window.hacked=1>":{"at":1e13,"marks":{}}}}','{"scenes":[{"id":"S1","yes":"<img src=x onerror=window.hacked=1>"}]}','{"misses":[null,{"id":5}],"doubts":[{"id":"1A1-01","text":{}}]}','[]','{'];
     for(const v of bad){
-      await p.evaluate(v=>{localStorage.setItem('cia_ai_log_v1',v);localStorage.setItem('cia_ai_draft_v1',JSON.stringify({day:CIA.todayStr(),held:v,told:[[v,1],['1A1',{result:{marks:1}}]],talk:{id:'S1',turns:[1,{role:'user'}]}}));CIA.go('#/home');},v);
+      await p.evaluate(v=>{localStorage.setItem('cia_ai_log_v1',v);localStorage.setItem('cia_ai_draft_v1',JSON.stringify({day:CIA.todayStr(),held:v,['held|'+v]:{day:CIA.todayStr(),v},'told|1A1':{day:CIA.todayStr(),v:{result:{marks:1}}},'told|x':1,'told|1A2':{day:CIA.todayStr(),v},'talks|S1':{day:CIA.todayStr(),v:{turns:[1,{role:'user'}]}},'talks|S2':{day:CIA.todayStr(),v}}));CIA.go('#/home');},v);
       await p.reload();await p.waitForSelector('.today-view');
       for(const h of ['learn/ai','learn/ai?do=scene','learn/ai?do=scene&s=S1','learn/ai?do=week','learn/ai?do=explain','learn/ai?do=explain&t=constructor','learn/ai?do=explain&t=1A1'])await go(h);
       assert.equal(await p.evaluate(()=>window.hacked),undefined);

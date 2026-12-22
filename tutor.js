@@ -36,24 +36,34 @@ window.StudyTutor=(()=>{
   }
 
   // Unfinished words survive a reload, which iOS does to an app in the background.
-  // Each part gives what it wants kept; nothing here is study progress.
+  // Each part gives a list of [key, what it wants kept]; nothing here is study progress.
+  // Every entry has its own day and is written only by a tab in which it changed, so
+  // that two open tabs never undo each other.
   const DRAFT='cia_ai_draft_v1',parts={};
-  let waiting=0,mine='{}';
-  const gather=()=>Object.fromEntries(Object.entries(parts).map(([k,f])=>[k,f()]).filter(([,x])=>x));
-  function saveDraft(){
+  let waiting=0,mine={};
+  const gather=()=>Object.fromEntries(Object.entries(parts).flatMap(([n,p])=>p.give().map(([k,v])=>[n+'|'+k,JSON.stringify(v)])));
+  const stored=()=>Object.fromEntries(Object.entries(read(DRAFT)).filter(([k,e])=>{
+    const p=parts[k.split('|')[0]],day=str(e?.day);
+    return p&&/^\d{4}-\d\d-\d\d$/.test(day)&&StudyProgress.addDay(day,p.days)>=CIA.todayStr();
+  }));
+  function saveDraft(start=false){
     clearTimeout(waiting);waiting=0;
-    const v=gather(),now=JSON.stringify(v);
-    // A tab in which nothing changed leaves the words of another tab alone.
-    if(now===mine)return;
-    mine=now;
-    try{if(Object.keys(v).length)localStorage.setItem(DRAFT,JSON.stringify({...v,day:CIA.todayStr()}));else localStorage.removeItem(DRAFT);}catch{}
+    const now=gather(),all=stored();
+    for(const k of new Set([...Object.keys(now),...Object.keys(mine)]))if(now[k]!==mine[k]){
+      if(now[k])all[k]={day:start&&all[k]?.day||CIA.todayStr(),v:JSON.parse(now[k])};
+      // Another tab may have begun anew under the same key. Take out only what this one knew.
+      else if(JSON.stringify(all[k]?.v)===mine[k])delete all[k];
+    }
+    try{
+      if(Object.keys(all).length)localStorage.setItem(DRAFT,JSON.stringify(all));else localStorage.removeItem(DRAFT);
+      mine=now;
+    }catch{}
   }
-  const later=()=>{waiting||=setTimeout(saveDraft,900);};
+  const later=()=>{waiting||=setTimeout(()=>saveDraft(),900);};
   // A held answer is for the same day. Longer texts wait for a week.
   function draft(name,give,days=0){
-    parts[name]=give;
-    const v=read(DRAFT),day=str(v.day);
-    return /^\d{4}-\d\d-\d\d$/.test(day)&&StudyProgress.addDay(day,days)>=CIA.todayStr()?v[name]:undefined;
+    parts[name]={give,days};
+    return Object.entries(stored()).filter(([k])=>k.startsWith(name+'|')).map(([k,e])=>[k.slice(name.length+1),e.v]);
   }
 
   // ---------- When the tutor may help ----------
@@ -330,7 +340,13 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     el.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>settle(+b.dataset.try));
     if($('[data-tutor-keep]'))$('[data-tutor-keep]').onclick=async e=>{
       const b=e.currentTarget;
-      if(!await heard(b))return;
+      if(!await heard(b)){
+        if(spot({id:'tutor-rule',place:k}))return;
+        // The learner has gone on meanwhile. The rule belongs to the note all the same.
+        s.rule=[s.rule.trim(),said(k)].filter(Boolean).join('\n');
+        if(s.rule&&keep(C,s.id,s.rule)){s.kept=true;C.toast(say(C,'已存进笔记','Saved'));}
+        return;
+      }
       if(!s.rule.trim()){C.toast(say(C,'先写一句你自己的规则。','Write your own rule first.'));rule.focus();return;}
       if(keep(C,s.id,s.rule)){s.kept=true;b.textContent=say(C,'已存进笔记','Saved');}
     };
@@ -349,7 +365,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   // words belong to, so that they can never land in another field.
   let rec=null,last=null,saved=null;
   const canHear=()=>A.sound()&&!!navigator.mediaDevices?.getUserMedia&&typeof MediaRecorder==='function';
-  const again=()=>`<button type="button" class="btn sm" data-mic-again>${say(CIA,'录音还在，再转一次','Recording kept. Try again')}</button>`;
+  const again=()=>`<button type="button" class="btn sm" data-mic-again>${saved.said?say(CIA,'刚才说的话还在，放进来','Put in what you just said'):say(CIA,'录音还在，再转一次','Recording kept. Try again')}</button>`;
   // A text field with a microphone. One id at a time stands on a page.
   function field(id,value,hint,rows=3,max=600,place=''){
     return `<div class="talk-field" data-place="${CIA.esc(place)}"><textarea id="${id}" rows="${rows}" maxlength="${max}" placeholder="${CIA.esc(hint)}" spellcheck="false">${CIA.esc(value)}</textarea>
@@ -389,11 +405,17 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   function kept(){
     if(!saved||saved.told||!spot(saved))return false;
     saved.told=true;
-    CIA.toast(say(CIA,'有一段录音还没有转成文字。请先按“再转一次”；不需要它，就再按一次。','A recording has not become text yet. Tap "Try again" first, or press once more to go on without it.'));
+    CIA.toast(saved.said?say(CIA,'刚才说的话还没有放进来。请先按“放进来”；不需要它，就再按一次。','What you just said is not in the text yet. Tap "Put in" first, or press once more to go on without it.'):
+      say(CIA,'有一段录音还没有转成文字。请先按“再转一次”；不需要它，就再按一次。','A recording has not become text yet. Tap "Try again" first, or press once more to go on without it.'));
     return true;
   }
   // Once the words of a place have been answered, the recording it had before is out of date.
-  const sent=place=>{const old=saved?.place===place&&saved;return()=>{if(old&&saved===old)saved=null;};};
+  const sent=place=>{
+    const old=saved?.place===place&&saved;
+    return()=>{if(old&&saved===old){spot(old)?.querySelector('[data-mic-again]')?.remove();saved=null;}};
+  };
+  // Words that arrived after their field had gone.
+  const said=place=>{const v=saved?.place===place&&saved.said||'';if(v)saved=null;return v;};
   function face(r,state){
     const b=spot(r)?.querySelector('.mic');
     if(!b)return;
@@ -401,11 +423,11 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     const name=micNames[state];
     b.setAttribute('aria-label',name);b.title=name;b.disabled=state==='wait';
   }
-  async function turnToText(C,r,blob,about){
+  async function turnToText(C,r,blob,about,ready=''){
     face(r,'wait');
     try{
-      const said=await A.hear(blob,about),box=spot(r)?.querySelector('textarea');
-      if(!box){saved={...r,blob,about};return false;}
+      const said=ready||await A.hear(blob,about),box=spot(r)?.querySelector('textarea');
+      if(!box){saved={...r,blob,about,said};return false;}
       if(saved?.blob===blob)saved=null;
       if(!saved||!spot(saved))spot(r).querySelector('[data-mic-again]')?.remove();
       box.value=(box.value.trim()?box.value.trimEnd()+'\n':'')+said;
@@ -579,25 +601,22 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
       clearInterval(watch);s.abort?.abort();
       if(here)C.closeModal();
     },300);
-    $('#ask-text').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();send(e.target.value);}};
+    $('#ask-text').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();if(!busy())$('#ask-send').click();}};
     draw();
   }
   function init(C){
     A.guard(()=>quiet(C));
-    const kept=draft('held',()=>{
-      const v=[...held].slice(-8).filter(([,s])=>s.day===CIA.todayStr());
-      return v.length?v:null;
-    });
-    if(Array.isArray(kept))for(const e of kept){
-      const [k,s]=Array.isArray(e)?e:[],q=C.Q_MAP[s?.id];
-      if(typeof k!=='string'||!q||s.day!==C.todayStr()||!Exam.isOrder(s.order)||!open(C,s.id)||!Number.isInteger(s.chosen)||s.order[s.chosen]===q.answer)continue;
+    for(const [k,s] of draft('held',()=>[...held].slice(-8).filter(([,s])=>s.day===CIA.todayStr()))){
+      const q=C.Q_MAP[s?.id];
+      if(!q||s.day!==C.todayStr()||!Exam.isOrder(s.order)||!open(C,s.id)||!Number.isInteger(s.chosen)||s.order[s.chosen]===q.answer)continue;
       held.set(k,{id:s.id,day:str(s.day),order:s.order,chosen:s.chosen,stage:s.stage==='wait'?'why':['why','hint','after'].includes(s.stage)?s.stage:'why',
         why:str(s.why),reason:[0,1,2,3,4,5,6].includes(s.reason)?s.reason:-1,hint:str(s.hint),second:[0,1,2,3].includes(s.second)?s.second:-1,
         after:s.after==='…'?'':str(s.after),rule:str(s.rule),kept:s.kept===true});
     }
     window.StudyAIPage?.init(C);
-    mine=JSON.stringify(gather());
-    window.addEventListener('pagehide',saveDraft);
+    // Keeps the days as they are and removes what is out of date.
+    saveDraft(true);
+    window.addEventListener('pagehide',()=>saveDraft());
     document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft();});
     document.addEventListener('click',e=>{
       const b=e.target.closest?.('[data-ask-tutor],[data-ask-lesson],[data-mic],[data-mic-again]');
@@ -605,9 +624,9 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
       if(b.dataset.mic)return void listen(C,b,()=>terms(C));
       if('micAgain' in b.dataset){
         if(!saved||last||rec||!spot(saved))return;
-        const {blob,about,id,place}=saved;
+        const {blob,about,id,place,said}=saved;
         const own=last={id,place,text:null};
-        own.text=turnToText(C,{id,place},blob,about).then(ok=>{if(last===own)last=null;return ok;});
+        own.text=turnToText(C,{id,place},blob,about,said).then(ok=>{if(last===own)last=null;return ok;});
         return;
       }
       if(b.dataset.askLesson){

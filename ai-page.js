@@ -125,7 +125,7 @@ window.StudyAIPage=(()=>{
         C.toast(A.houses[h].name+' 已接入');
         if(C.getHash()===home||form.isConnected){
           // The other card keeps a pasted key and a test that is still running.
-          const rest=[...document.querySelectorAll('[data-join]')].find(f=>f!==form)?.closest('[data-house]');
+          const rest=[...document.querySelectorAll('[data-join]')].find(f=>f.dataset.join!==h)?.closest('[data-house]');
           C.rerender({preserveScroll:true});
           if(rest)document.querySelector(`[data-house="${rest.dataset.house}"]`)?.replaceWith(rest);
           land(document,`[data-house="${h}"] h2`);
@@ -653,6 +653,9 @@ Use only what the item says. Write numbers and abbreviations so that they can be
     if(at!==route){
       if(!making)stop();
       problem=null;if(heard)heard.on=false;
+    }
+    // Opened anew, also after a page outside this one, and not only drawn again.
+    if(at!==route||!el.querySelector('.ai-page')){
       // A finished result is for its own day. After that the exercise starts empty,
       // or the answers would be read just before they are to be recalled.
       const log=T.log(),old=x=>x&&StudyProgress.day(x.at)<C.todayStr();
@@ -669,24 +672,18 @@ Use only what the item says. Write numbers and abbreviations so that they can be
   // Take up what was unfinished before a reload. Every value is checked.
   function init(C){
     const str=v=>typeof v==='string'?v:'',obj=v=>v&&typeof v==='object'?v:{};
-    const lessons=T.draft('told',()=>{
-      const v=[...told].filter(([,s])=>s.text||s.result).slice(-20).map(([id,s])=>[id,{text:s.text,more:s.more,result:s.result,ask:s.ask}]);
-      return v.length?v:null;
-    },7);
-    if(Array.isArray(lessons))for(const e of lessons){
-      const id=Array.isArray(e)&&str(e[0]),v=obj(Array.isArray(e)&&e[1]);
-      if(!id||!Object.hasOwn(C.TOPIC_MAP,id))continue;
+    const lessons=T.draft('told',()=>[...told].filter(([,s])=>s.text||s.result).slice(-20).map(([id,s])=>[id,{text:s.text,more:s.more,result:s.result,ask:s.ask}]),7);
+    for(const [id,e] of lessons){
+      const v=obj(e);
+      if(!Object.hasOwn(C.TOPIC_MAP,id))continue;
       const n=C.TOPIC_MAP[id].lesson.keyPoints.length,r=obj(v.result),marks=obj(r.marks),points=obj(r.points),a=obj(v.ask),nums=Array.from({length:n},(_,i)=>i+1);
       told.set(id,{text:str(v.text),more:str(v.more),
         result:nums.every(k=>Object.hasOwn(MARK,marks[k]))?{marks:Object.fromEntries(nums.map(k=>[k,marks[k]])),points:Object.fromEntries(nums.map(k=>[k,{quote:str(obj(points[k]).quote),fix:str(obj(points[k]).fix)}]))}:null,
         ask:str(a.question)&&nums.includes(a.n)?{question:a.question,n:a.n,...(str(a.reply)?{reply:a.reply,was:str(a.was),fix:str(a.fix)}:{})}:null});
     }
-    const talks=T.draft('talks',()=>{
-      const v=[...open].filter(([,t])=>t.turns.length).map(([id,t])=>({id,lang:t.lang,turns:t.turns,draft:t.draft,told:[...t.told],result:t.result}));
-      return v.length?v:null;
-    },7);
-    if(Array.isArray(talks))for(const x of talks){
-      const t=obj(x),s=scenes().find(v=>v.id===t.id);
+    const talks=T.draft('talks',()=>[...open].filter(([,t])=>t.turns.length).map(([id,t])=>[id,{lang:t.lang,turns:t.turns,draft:t.draft,told:[...t.told],result:t.result}]),7);
+    for(const [id,x] of talks){
+      const t=obj(x),s=scenes().find(v=>v.id===id);
       if(!s||!Array.isArray(t.turns))continue;
       const turns=t.turns.filter(m=>['user','assistant'].includes(m?.role)&&str(m.text)).map(m=>({role:m.role,text:m.text,kana:str(m.kana),zh:str(m.zh)}));
       let draft=str(t.draft);
