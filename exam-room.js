@@ -74,9 +74,9 @@ window.ExamRoom=(()=>{
   }
   function notice(){
     return `<details class="paper-help">
-      <summary>计时、覆核与快捷键</summary>
+      <summary>计时、复核与快捷键</summary>
       <p>按开始才计时。模拟卷用独立题目，离开页面、休息或重开浏览器都不会暂停。时间到自动交卷。请在同一设备和浏览器完成。</p>
-      <p>可跳题、改答、标记覆核。题号旁的「没把握」是本站学习记录；猜对仍计入卷面成绩，另外安排复习。答错不倒扣，漏答计错。</p>
+      <p>可跳题、改答、标记复核。题号旁的「没把握」是本站学习记录；猜对仍计入卷面成绩，另外安排复习。答错不倒扣，漏答计错。</p>
       <p>电脑可用 A–D 或 1–4 作答，方向键换题，F 标记，G 打开答题卡，K 打开计算器，Esc 收起。双语辅助、草稿及排除选项供本站练习。</p>
       <p>试题与界面由本站独立编写。考场程序以
         <a href="https://www.theiia.org/globalassets/site/certifications/certification-candidate-handbook.pdf" target="_blank" rel="noopener noreferrer">IIA 考生手册 ↗</a>

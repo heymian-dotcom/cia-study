@@ -43,6 +43,12 @@ withSite(async(browser,site)=>{
     await p.waitForTimeout(470);
     await p.locator('[data-mopt="2"]').click();
     assert.notEqual(await state(),filled,size+' an answer is still taken');
+    // So does a quick correction from the edge of one option to the option beside it.
+    await p.waitForTimeout(470);
+    const near=[await p.locator('[data-mopt="0"]').boundingBox(),await p.locator('[data-mopt="1"]').boundingBox()];
+    const across=near[0].x+120;
+    for(const y of [near[0].y+near[0].height-8,near[1].y+8]){if(touch)await p.touchscreen.tap(across,y);else await p.mouse.click(across,y);await p.waitForTimeout(200);}
+    assert.equal(await p.locator('[data-mopt="1"]').getAttribute('aria-pressed'),'true',size+' correction lost');
     await p.evaluate(()=>localStorage.clear());
     await p.goto('about:blank');
 

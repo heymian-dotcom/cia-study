@@ -298,7 +298,8 @@ window.StudyWorkbook=(()=>{
   }
   // After a step to another question the same finger rests on something else.
   // Until 450 ms after the last tap there, nothing but the same button reacts:
-  // no option, rating, tab or link. After an answer only the rating and "next" wait.
+  // no option, rating, tab or link. After an answer only the rating and "next" wait,
+  // so a quick correction to the option beside it still counts.
   // A click by keyboard has no detail and passes.
   const control='a,button,summary,label,input,select';
   const option='[data-opt],[data-ropt],[data-mopt],[data-ja-opt]';
@@ -309,7 +310,7 @@ window.StudyWorkbook=(()=>{
     if(!e.detail||!e.target.closest)return;
     const hit=e.target.closest(control),id=hit?name(hit):'';
     if(last&&e.timeStamp-last.at<450&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<32&&
-      (last.step||hit?.matches(option)||last.answer&&hit?.matches(step))&&!(id&&id===last.id)){
+      (last.step||hit?.matches(last.answer?step:option))&&!(id&&id===last.id)){
       last.at=e.timeStamp;
       e.preventDefault();e.stopPropagation();
     }else last=hit&&{at:e.timeStamp,x:e.clientX,y:e.clientY,id,step:hit.matches(step),answer:hit.matches(option)};
