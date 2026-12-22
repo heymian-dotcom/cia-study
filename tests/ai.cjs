@@ -479,7 +479,7 @@ const groups={
     // The reply to the follow-up answer is in sight.
     api.reply.explanation=r=>{const n=JSON.parse(r.turns[0].text.match(/<material>\n(.*)\n/)[1]).points.length;
       return {points:Array.from({length:n},(_,i)=>({n:i+1,quote:'',fix:'补一句。',mark:'missing'})),question:'遇到目标不清楚怎么办？',about:2};};
-    await p.locator('#tell-done').click();await p.waitForSelector('#tell-more');await p.locator('#tell-more').fill('先跟管理层把目标说清楚');
+    await p.locator('#tell-done').click();await p.waitForSelector('#tell-more');await p.locator('#tell-more').fill('先跟管理层把目标说清楚');await p.waitForTimeout(470);
     await p.locator('#tell-add').click();await p.waitForSelector('#tell-reply');await inside('#tell-reply');delete api.reply.explanation;
     // The result survives a reload on the same day. The next day starts from memory.
     await p.reload();await p.waitForSelector('.tell-result');
@@ -510,6 +510,16 @@ const groups={
     await other.evaluate(()=>CIA.go('#/learn/ai?do=explain&t=1A2'));await other.waitForSelector('#tell-text');await other.locator('#tell-text').fill('另一页写的');await other.close({runBeforeUnload:true});await p.waitForTimeout(300);
     await p.reload();await p.waitForSelector('#tell-text');assert.equal(await p.locator('#tell-text').inputValue(),said);
     await go('learn/ai?do=explain&t=1A2');assert.equal(await p.locator('#tell-text').inputValue(),'另一页写的');
+    // What is ended stays ended, also when another tab was opened in between.
+    const visit=async()=>{const t=await ctx.newPage();await t.goto(base+'#/home');await t.waitForSelector('.today-view');await t.close({runBeforeUnload:true});await p.waitForTimeout(250);};
+    await go('learn/ai?do=explain&t=1A1');await p.locator('#tell-done').click();await p.waitForSelector('.tell-result');
+    if(await p.locator('#tell-more').count()){await p.waitForTimeout(470);await p.locator('#tell-more').fill('先跟管理层把目标说清楚');await p.locator('#tell-add').click();await p.waitForSelector('#tell-reply');}
+    await p.evaluate(()=>StudyTutor.saveDraft());await visit();await p.locator('#tell-again').click();await p.reload();await p.waitForSelector('#tell-text');
+    assert.equal(await p.locator('.tell-result').count(),0);assert.equal(await p.locator('#tell-text').inputValue(),'');
+    await go('learn/ai?do=scene&s=S6');await p.locator('#scene-start').click();await p.locator('#scene-text').fill('先问一句');await p.locator('#scene-send').click();
+    await p.waitForFunction(()=>document.querySelectorAll('#scene-lines>.tutor-say').length===2);await visit();
+    await p.locator('#scene-end').click();await p.waitForFunction(()=>document.querySelectorAll('.ai-row').length===8);await p.reload();await p.waitForSelector('.ai-row');
+    assert.ok(!/進行中/.test(await p.locator('.ai-row').nth(5).innerText()));
     // An interview: all that were begun are kept, and so is the review.
     for(const id of ['S2','S1','S3','S4','S5']){
       await go('learn/ai?do=scene&s='+id);if(id==='S2')await p.locator('[data-scene-lang=ja]').click();
@@ -535,6 +545,17 @@ const groups={
     await p.waitForSelector('.tutor .tutor-say');await p.waitForTimeout(470);await p.locator('[data-tutor-pass]').click();await p.waitForSelector('[data-tutor-keep]');
     await p.locator('#tutor-rule').fill('先看清单从哪里来');await talk();api.delay=900;await p.locator('[data-tutor-keep]').click();await p.waitForTimeout(100);await p.locator('#q-next').click();
     await p.waitForFunction(id=>/先看清单从哪里来\n最后决定资源/.test(CIA.state.notes[id]?.value||''),q2.id);api.delay=0;
+    // If the words never come, it does not claim to have saved them. Going back completes the note.
+    await page.drill('1C3',3);const q3=await page.miss();await p.locator('[data-tutor-reason="0"]').click();await p.locator('[data-tutor-hint]').click();
+    await p.waitForSelector('.tutor .tutor-say');await p.waitForTimeout(470);await p.locator('[data-tutor-pass]').click();await p.waitForSelector('[data-tutor-keep]');
+    await p.locator('#tutor-rule').fill('先看谁有权批准');await talk();for(let i=0;i<3;i++)api.fail.push({path:'audio/transcriptions',status:500,body:{}});
+    await p.locator('[data-tutor-keep]').click();await p.waitForTimeout(100);await p.locator('#q-next').click();
+    await p.waitForFunction(()=>/打字的部分已存進筆記。錄音還沒有轉成文字/.test(document.getElementById('toast').textContent),null,{timeout:15000});
+    assert.equal(await p.evaluate(id=>CIA.state.notes[id].value,q3.id),'先看谁有权批准');
+    await p.locator('#q-prev').click();await p.waitForSelector('[data-mic-again]');assert.doesNotMatch(await p.locator('[data-tutor-keep]').innerText(),/已存/);
+    await p.locator('[data-mic-again]').click();await p.waitForFunction(()=>/最后决定资源/.test(document.querySelector('#tutor-rule').value));await p.waitForTimeout(470);
+    await p.locator('[data-tutor-keep]').click();await p.waitForFunction(()=>/已存/.test(document.querySelector('[data-tutor-keep]').textContent));
+    assert.equal(await p.evaluate(id=>CIA.state.notes[id].value,q3.id),'先看谁有权批准\n最后决定资源放在哪里。');
     // A question spoken in a sheet that was closed meanwhile waits in its field.
     await go('learn/1C5');await p.locator('[data-ask-lesson]').click();await talk();api.delay=900;const n=count('responses');
     await p.locator('#ask-send').click();await p.waitForTimeout(150);await p.locator('#ask-close').click();await p.locator('[data-ask-lesson]').click();

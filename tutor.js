@@ -40,7 +40,8 @@ window.StudyTutor=(()=>{
   // Every entry has its own day and is written only by a tab in which it changed, so
   // that two open tabs never undo each other.
   const DRAFT='cia_ai_draft_v1',parts={};
-  let waiting=0,mine={};
+  // "mine" is what this tab had at its last save, "seen" how that stood in the store.
+  let waiting=0,mine={},seen={};
   const gather=()=>Object.fromEntries(Object.entries(parts).flatMap(([n,p])=>p.give().map(([k,v])=>[n+'|'+k,JSON.stringify(v)])));
   const stored=()=>Object.fromEntries(Object.entries(read(DRAFT)).filter(([k,e])=>{
     const p=parts[k.split('|')[0]],day=str(e?.day);
@@ -49,14 +50,16 @@ window.StudyTutor=(()=>{
   function saveDraft(start=false){
     clearTimeout(waiting);waiting=0;
     const now=gather(),all=stored();
+    if(start){mine=now;seen=Object.fromEntries(Object.entries(all).map(([k,e])=>[k,JSON.stringify(e.v)]));}
+    const next={...seen};
     for(const k of new Set([...Object.keys(now),...Object.keys(mine)]))if(now[k]!==mine[k]){
-      if(now[k])all[k]={day:start&&all[k]?.day||CIA.todayStr(),v:JSON.parse(now[k])};
+      if(now[k]){all[k]={day:CIA.todayStr(),v:JSON.parse(now[k])};next[k]=now[k];}
       // Another tab may have begun anew under the same key. Take out only what this one knew.
-      else if(JSON.stringify(all[k]?.v)===mine[k])delete all[k];
+      else{if(JSON.stringify(all[k]?.v)===seen[k])delete all[k];delete next[k];}
     }
     try{
       if(Object.keys(all).length)localStorage.setItem(DRAFT,JSON.stringify(all));else localStorage.removeItem(DRAFT);
-      mine=now;
+      mine=now;seen=next;
     }catch{}
   }
   const later=()=>{waiting||=setTimeout(()=>saveDraft(),900);};
@@ -134,9 +137,11 @@ Rules:
 
   // ---------- The learner's own notes ----------
   function keep(C,id,value){
-    const add=value.trim(),old=(C.state.notes?.[id]?.value||'').trim();
-    if(!add||quiet(C))return false;
-    if(old.includes(add))return true;
+    const old=(C.state.notes?.[id]?.value||'').trim(),had=new Set(old.split('\n').map(l=>l.trim()));
+    if(!value.trim()||quiet(C))return false;
+    // A rule that was saved in part before adds only what is new.
+    const add=value.trim().split('\n').filter(l=>!had.has(l.trim())).join('\n').trim();
+    if(!add||old.includes(add))return true;
     const next=old?old+'\n'+add:add;
     if(next.length>3000){C.toast('这题的笔记已满 3,000 字，请先整理旧笔记。');return false;}
     (C.state.notes||={})[id]={at:Date.now(),value:next};
@@ -341,10 +346,18 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     if($('[data-tutor-keep]'))$('[data-tutor-keep]').onclick=async e=>{
       const b=e.currentTarget;
       if(!await heard(b)){
-        if(spot({id:'tutor-rule',place:k}))return;
+        const own={id:'tutor-rule',place:k};
+        if(spot(own))return;
         // The learner has gone on meanwhile. The rule belongs to the note all the same.
-        s.rule=[s.rule.trim(),said(k)].filter(Boolean).join('\n');
-        if(s.rule&&keep(C,s.id,s.rule)){s.kept=true;C.toast(say(C,'已存进笔记','Saved'));}
+        const words=said(own),typed=s.rule.trim();
+        s.rule=[typed,words].filter(Boolean).join('\n');
+        const done=!!s.rule&&keep(C,s.id,s.rule);
+        if(words)s.kept=done;
+        // Never call it saved while the spoken part is missing.
+        if(words&&done)C.toast(say(C,'已存进笔记','Saved'));
+        else if(!words)C.toast((done?say(C,'打字的部分已存进笔记。','What you typed is in the note. '):'')+(saved?.id===own.id&&saved.place===k?
+          say(C,'录音还没有转成文字，回到那一题可以再转一次。','The recording has not become text. Go back to that question to try again.'):
+          say(C,'录音里没有听到内容。','Nothing was heard in the recording.')));
         return;
       }
       if(!s.rule.trim()){C.toast(say(C,'先写一句你自己的规则。','Write your own rule first.'));rule.focus();return;}
@@ -415,7 +428,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     return()=>{if(old&&saved===old){spot(old)?.querySelector('[data-mic-again]')?.remove();saved=null;}};
   };
   // Words that arrived after their field had gone.
-  const said=place=>{const v=saved?.place===place&&saved.said||'';if(v)saved=null;return v;};
+  const said=r=>{const v=saved?.id===r.id&&saved.place===r.place&&saved.said||'';if(v)saved=null;return v;};
   function face(r,state){
     const b=spot(r)?.querySelector('.mic');
     if(!b)return;
@@ -614,7 +627,7 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
         after:s.after==='…'?'':str(s.after),rule:str(s.rule),kept:s.kept===true});
     }
     window.StudyAIPage?.init(C);
-    // Keeps the days as they are and removes what is out of date.
+    // Leaves what is stored as it is and only removes what is out of date.
     saveDraft(true);
     window.addEventListener('pagehide',()=>saveDraft());
     document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft();});
