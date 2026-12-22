@@ -20,13 +20,13 @@ window.StudyPlanView=(()=>{
         <label class="field">备考范围<select id="pl-scope">${[0,1,2,3].map(k=>opt(k||'all',a.k||'all',label(k))).join('')}</select></label>
         <label class="field">${a.k?'考试日期':'共同目标日'}（选填）${input(p,'id="pl-date"')}</label>
         <label class="field">备考周数<input type="number" id="pl-weeks" min="1" max="104" inputmode="numeric" value="${p.weeks}" ${p.exam?'disabled':''}></label>
-        <label class="field">每天练习时间（分钟）<input id="pl-minutes" type="number" inputmode="numeric" min="${min}" max="${limit}" value="${p.minutes}"></label>
+        <label class="field">每天学习时间（分钟）<input id="pl-minutes" type="number" inputmode="numeric" min="${min}" max="${limit}" value="${p.minutes}"></label>
         <label class="field">每周学习天数<select id="pl-days">${labels.map((_,i)=>i?opt(i,p.days.length,'每周 '+i+' 天'):'').join('')}</select></label>
-        <label class="field">每日练习目标<select id="pl-goal">${opt(0,p.goal||0,'按时间估算 · '+a.pace.auto+' 题')}${goals.map(n=>opt(n,p.goal,n+' 题')).join('')}</select></label>
+        <label class="field">每日题量<select id="pl-goal">${opt(0,p.goal||0,'按时间估算 · '+a.pace.auto+' 题')}${goals.map(n=>opt(n,p.goal,n+' 题')).join('')}</select></label>
       </div>
       <div class="study-days" role="group" aria-label="选择学习日">${labels.map((d,i)=>i?
         `<button type="button" data-day="${i}" aria-pressed="${p.days.includes(i)}">周${d}</button>`:'').join('')}</div>
-      <p class="tiny">${p.exam?'已按指定日期排期。清空日期后可按周数调整。':'未定日期，暂按 '+p.weeks+' 周安排。'}${p.goal?'已固定每日题量。':'每天按可用时间安排整组练习，时间不足一组时按能完成的题数估算。'}</p>
+      <p class="tiny">${p.exam?'已按指定日期排期。清空日期后可按周数调整。':'未定日期，暂按 '+p.weeks+' 周安排。'}${p.goal?'已固定每日题量。':'题量按学习时间估算。读精讲的日子会少做几题。'}</p>
       <div class="plan-dates">${a.all.filter(x=>!a.k||x.part===a.k).map(x=>`<div class="date-line p${x.part}">
         <span class="part-label">Part ${x.part}</span>
         <span class="cal-course">${C.esc(C.PART_MAP[x.part].titleZh)}</span>
@@ -98,6 +98,7 @@ window.StudyPlanView=(()=>{
     if(a.tight)warnings.push(`到 ${a.tight.d} 前的题量不足。至少还要练 ${a.tight.need} 道不同的基础题，按当前安排约能再做 ${a.tight.cap} 题。优先补齐未练细项。`);
     if(a.shortfall)warnings.push(`因考期或学习日限制，${a.shortfall} 场整卷和复盘未能配对。可考虑增加学习日。`);
     if(stock.length)warnings.push(stock.map(e=>'Part '+e.part).join('、')+' 剩余全新试卷不足以再验证两套达标。重考可以练节奏。');
+    if(a.route.held)warnings.push(`今天排了 Part ${a.route.held.part} 的整卷。学习路线建议先学完全科并练好节奏，再用全新试卷。`);
     if(plan.goal&&pace.planned>plan.minutes)warnings.push(`按目前练习速度，${pace.goal} 题约需 ${pace.planned} 分钟，超过每天 ${plan.minutes} 分钟的安排。`);
     return `<section class="card plan-summary">
       <div class="line-title"><h2>${label(k)}</h2><span class="label-green">${remaining>0?'余 '+remaining+' 天':'待更新'}</span></div>
@@ -135,9 +136,15 @@ window.StudyPlanView=(()=>{
       const left=Math.max(0,x.goal-(now?a.studied:0));
       const size=Math.min(left||StudySeven.SIZE,StudySeven.SIZE);
       const scope=x.parts.length===1?x.parts[0]:k;
-      title=(now&&!left?'已达目标':B.byPart(scope))+' · '+x.goal+' 题';
-      detail=now?'今天已答 '+a.studied+' 题'+(left?' · 余 '+left+' 题':''):'新题、间隔复习与同考点换题';
-      action=now?link(StudySeven.practiceLink(scope)+(size===7?'':'&n='+size),(!left?'加练 ':'开始 ')+size+' 题','btn primary sm'):'';
+      title=(now&&!left?'已达目标':B.byPart(scope))+' · 约 '+x.goal+' 题';
+      detail='复习、学习、综合练习';
+      if(now){
+        // The route decides what comes next. Extra sets fit the time left.
+        const done=a.route.now.type==='done',next=done?null:StudyPathView.describe(C,a.route.now,a.route);
+        detail='今天已答 '+a.studied+' 题 · '+(done?'今天的学习已完成':'下一步：'+C.esc(next.brief));
+        action=done?link(StudySeven.practiceLink(scope)+(size===7?'':'&n='+size),'加练 '+size+' 题'):
+          link(next.href,next.button,'btn primary sm');
+      }
     }else if(x.type==='before'){title='尚未开始';detail='可自由练习';}
     else if(x.type==='after'){title='计划结束';detail='按需要更新考期';}
     else title='休息日';
@@ -159,7 +166,6 @@ window.StudyPlanView=(()=>{
     }).join('')}</div>`;
   }
   function chapters(C,a){
-    const overdue=C.buildSchedule().pending.filter(x=>a.active.some(p=>p.part===x.part));
     const list=a.active.map(track=>{
       const part=C.PART_MAP[track.part];
       const assignments=Exam.assignments(C,track.part,part.topicIds);
@@ -187,15 +193,13 @@ window.StudyPlanView=(()=>{
     });
     if(!list.length)return '';
     return `<section class="card"><h2>按章学习</h2>
-      <p class="tiny">想集中补一个考点时，选配套题或读精讲。作答会计入每日目标。</p>
-      ${overdue.length?`<details class="method arrears">
-        <summary>回顾前期计划 · ${overdue.filter(it=>it.kind==='topic').length} 节未读 · ${overdue.reduce((n,it)=>n+(it.left||0),0)} 道配套题待练</summary>
-        <div class="row">${overdue.map(it=>link(it.href,C.esc(it.label))).join('')}</div></details>`:''}
+      <p class="tiny">按次序学请用<a href="${StudyPathView.home}">学习路线</a>。想集中补一个考点时，选配套题或读精讲，作答会计入每日目标。</p>
       ${list.join('')}
     </section>`;
   }
   function draw(C,el){
     const model=StudySeven.analyze(C),a=K.build(C,model);
+    a.route=StudyPath.build(C,model);
     el.innerHTML=`<div class="plan-board">
       ${advice(C,a)}
       <div class="agenda-columns">

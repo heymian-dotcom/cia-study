@@ -16,7 +16,7 @@ withSite(async(browser,site)=>{
     await p.waitForSelector('#begin-today');
     return p.evaluate(()=>CIA.todayStr());
   })();
-  assert.equal(await p.locator('#begin-today').getAttribute('href'),'#/practice?mode=seven&part=0');
+  assert.equal(await p.locator('#begin-today').getAttribute('href'),'#/learn/N1');
   assert.equal(await p.locator('#side-nav a').count(),5);
   assert.equal(await p.locator('#tabbar a').count(),5);
   assert.equal(await p.locator('#tabbar a[href*="cards"]').count(),0);
@@ -33,7 +33,8 @@ withSite(async(browser,site)=>{
   await p.locator('#pl-days').selectOption('7');
   await p.locator('#pl-minutes').fill('10');
   await p.locator('#pl-minutes').press('Tab');
-  assert.equal(await p.locator('.day-line.today a').getAttribute('href'),'#/practice?mode=seven&part=0&n=5');
+  assert.equal(await p.locator('.day-line.today a').getAttribute('href'),'#/learn/N1');
+  assert.match(await p.locator('.day-line.today').innerText(),/約 5 題/);
   await p.locator('#pl-minutes').fill('26');
   await p.locator('#pl-minutes').press('Tab');
   for(let i=1;i<=3;i++)await p.locator('[data-cal-exam="'+i+'"]').fill(end[i-1]);
@@ -57,7 +58,8 @@ withSite(async(browser,site)=>{
   assert.equal(await p.locator('.week-list .exam').count(),2);
   assert.equal(await p.locator('.week-list .mock').count(),4);
   await p.locator('#tabbar a[href="#/home"]').click();
-  await p.locator('#begin-today').click();
+  await go('practice?mode=seven&part=0');
+  await p.waitForSelector('#q-exit');
   const ids=await p.evaluate(()=>StudyRounds.current(CIA).qids);
   assert.ok(ids.every(k=>!k.startsWith('2')));
   assert.ok(ids.some(k=>k.startsWith('3'))&&ids.some(k=>k.startsWith('1')));

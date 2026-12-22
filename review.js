@@ -41,9 +41,9 @@ window.StudyReview=(()=>{
     };
     let automatic=true;
     function persist(s){
-      const {id,at,queue,idx,order,total,part,tab,spent}=s;
+      const {id,at,queue,idx,order,total,part,tab,spent,path}=s;
       try{
-        localStorage.setItem(key,JSON.stringify({id,at,owner,queue,idx,order,total,part,tab,spent}));
+        localStorage.setItem(key,JSON.stringify({id,at,owner,queue,idx,order,total,part,tab,spent,path}));
         s.stored=true;
       }catch{
         if(!s.warned)C.toast('未能保存复习位置，请在本页完成。');
@@ -92,18 +92,18 @@ window.StudyReview=(()=>{
       const e=C.state.journal?.[id]?.find(e=>e[4]===attempt(s)&&(e[3]&P.REVIEW));
       const chosen=e&&P.picked(e[2])?s.order.indexOf(e[2]):undefined;
       state.session={id:s.id,at:s.at,queue:s.queue,idx:s.idx,order:s.order,total:s.total,
-        part:s.part,tab:s.tab,spent:Number.isFinite(s.spent)?s.spent:0,chosen};
+        part:s.part,tab:s.tab,path:!!s.path,spent:Number.isFinite(s.spent)?s.spent:0,chosen};
       state.tab=s.tab;state.part=s.part;
       persist(state.session);
       return true;
     }
-    function start(ids){
+    function start(ids,path=false){
       if(C.hasActiveExam()||state.session)return;
       const queue=[...new Set(ids)].filter(id=>allowed(C,id)&&C.state.wrongSrs[id]);
       if(!queue.length){C.toast('当前没有待复习的题目');return;}
       automatic=false;
       const s=state.session={id:P.key('R'),at:Date.now(),queue,idx:0,total:queue.length,
-        part:state.part,tab:state.tab,order:Exam.shuffled(C.Q_MAP[queue[0]],C.shuffle),spent:0};
+        part:state.part,tab:state.tab,path,order:Exam.shuffled(C.Q_MAP[queue[0]],C.shuffle),spent:0};
       persist(s);
       C.rerender();
     }
@@ -116,6 +116,8 @@ window.StudyReview=(()=>{
         const left=s.queue.slice(0,count).filter(id=>C.state.wrongSrs[id]?.due<=C.todayStr()).length;
         clear(false);
         C.toast(`已复习 ${count} 题${left?'，还有 '+left+' 题可再练。':'。'}`);
+        // The route continues from the home page.
+        if(s.path)return C.go('#/home');
         render(el);return;
       }
       const id=s.queue[s.idx];

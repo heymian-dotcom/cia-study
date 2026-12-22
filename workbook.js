@@ -193,8 +193,10 @@ window.StudyWorkbook=(()=>{
           '即时练习会预留 '+later+' 个判断点的新题，明天可在「隔日换题」检查是否记得。':
           '即日再做可以订正。隔一段时间再闭卷作答，检查是否记得。'}</p>`:
           `<p class="after-today">本组全部有把握答对。下次练习会穿插未见过的考点和到期题。</p>`}
+        ${StudyPathView.outcome(C,s,confident,total)}
         <div class="row">
-          <button class="btn primary" id="next-seven">下一组 7 题 ${C.IC.arrowR}</button>
+          ${StudyPathView.after(C,s)}
+          <button class="btn" id="next-seven">再练 7 题</button>
           ${ids.length?`<button class="btn" id="transfer">换个情境练 ${ids.length} 题</button>`:''}
           ${weak.length?`<button class="btn" id="redo-wrong">重做 ${weak.length} 题</button>`:''}
         </div>

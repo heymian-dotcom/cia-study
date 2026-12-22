@@ -87,7 +87,7 @@ async function full(browser,base,part,mode) {
   await page.locator('[data-opt="0"]').click();
   assert.equal(await page.locator('.explain').count(),1);
   assert.equal(await page.evaluate(()=>CIA.state.mockHistory.length),1);
-  await page.evaluate(()=>CIA.go('#/home'));
+  await page.evaluate(()=>CIA.go('#/plan?tab=stats'));
   assert.equal(await page.locator('[data-focus="'+part+'"]').getAttribute('aria-pressed'),'true');
   await page.locator('.first-sets summary').click();
   assert.equal(await page.locator('.first-sets tbody tr').count(),Object.keys(r.bySection).length+1);

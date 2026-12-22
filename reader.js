@@ -95,7 +95,7 @@ window.StudyReader = (() => {
     const status=stats.acc===null?local('本节尚未练习','No practice yet'):
       local('本节正确率 ','Accuracy ')+Math.round(stats.acc*100)+`% · ${stats.correct}/${stats.attempted}`;
     const short=local('练本节 7 题','Practice 7');
-    const target=`#/practice?topic=${id}`;
+    const target=`#/practice?topic=${id}`,practise=StudyPathView.lesson(id);
     return `<div class="lesson reading">
       <aside class="reading-aside">
         <div class="reading-tools">
@@ -107,7 +107,7 @@ window.StudyReader = (() => {
             <div class="eyebrow">${id} · ${local('本节目录','Contents')}</div>
             ${index.map(([key,v],i)=>`<button type="button" data-reading="${key}">${i>0&&i<=links.length?`<small>${String(i).padStart(2,'0')}</small>`:''}${esc(v)}</button>`).join('')}
           </nav>
-          <a class="btn primary" id="reading-practice" href="${target}&n=7">${IC.quiz} ${short}</a>
+          <a class="btn primary" id="reading-practice" href="${practise}">${IC.quiz} ${short}</a>
           ${C.studyReturnLink?.()||''}
         </div>
       </aside>
@@ -124,6 +124,7 @@ window.StudyReader = (() => {
             <div>${pair(C,lang,lesson.mnemonic,lesson.mnemonicEn)}</div>
           </aside>
           ${StudyGuide.links(t)}
+          ${StudyPathView.background(C,id)}
         </header>
         <article class="card md" aria-label="${local('精讲','Lesson')}">${body}</article>
         <section class="card" tabindex="-1" id="takeaways">
@@ -150,9 +151,12 @@ window.StudyReader = (() => {
         ${refs.chipsHtml}
         ${refs.sectionHtml}
         <div class="row between reading-end">
-          <button class="btn ${done?'':'primary'}" id="toggle-done" aria-pressed="${done}">
-            ${IC.check} ${done?local('已读 · 取消','Read · Undo'):local('标记为已读','Mark as read')}
-          </button>
+          <div class="row">
+            <button class="btn primary" id="finish-lesson">${done?local('做本节 7 题','Practice 7'):local('读完，做本节 7 题','Done reading. Practice 7')}</button>
+            <button class="btn" id="toggle-done" aria-pressed="${done}">
+              ${IC.check} ${done?local('已读 · 取消','Read · Undo'):local('标记为已读','Mark as read')}
+            </button>
+          </div>
           <div class="row">
             ${prev ? `<a class="btn sm" href="#/learn/${prev.id}" title="${esc(local(prev.titleZh,prev.titleEn))}">${IC.arrowL} ${prev.id}</a>` : ''}
             ${next ? `<a class="btn sm" href="#/learn/${next.id}" title="${esc(local(next.titleZh,next.titleEn))}">${next.id} ${IC.arrowR}</a>` : ''}
@@ -197,5 +201,5 @@ window.StudyReader = (() => {
       window.scrollBy({top:now.top-bounds.top+fraction*(now.height-bounds.height),behavior:'instant'});
     };
   }
-  return {article, render, connect, capture, marker};
+  return {article, pair, render, connect, capture, marker};
 })();

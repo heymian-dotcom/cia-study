@@ -108,67 +108,22 @@ window.StudyCoach = (() => {
       <div class="row">${p.sections.map(sec=>`<a class="btn sm" href="#/practice?mode=drill&part=${p.part}&target=${sec.topics.map(t=>t.id).join(',')}">${sec.id} · ${C.esc(sec.titleZh)}</a>`).join('')}</div>
     </details>`;
   }
-  function home(C,el,daysLeft,part=focus(C)) {
+  // First answers, full papers and weak topics of one part, in the report.
+  function evidence(C,el,part=focus(C)) {
     const st = C.state, p = C.PART_MAP[part];
     const ranks=Exam.priorities(C,part);
     const weak=ranks.filter(r=>r.open || r.needsTransfer);
     const done=ranks.filter(r=>!r.needsBase).length;
-    const due=C.getDueWrongIds(part).length;
     const reports=st.mockHistory.filter(r=>r.part===part && r.detail);
     const first=mode=>reports.filter(m=>m.mode===mode).at(-1);
     const assessments=Exam.forms.map(first);
     const met=assessments.filter(r=>Exam.reached(p,r)).length;
-    const next=Exam.forms.find(m=>!first(m));
-    const coverage=Objectives.overview(C,part);
-    const remainingItems=coverage.total-coverage.attempted;
-    const canTrain=ranks.filter(r=>r.needsBase || (r.unseen && r.needsTransfer));
-    const minutes=Math.ceil(p.topicIds.length*1.2);
     const setup=`#/practice?mode=mock&part=${part}`;
-    let title='先找出没把握的考点', sub=`每个考点 1 题，约 ${minutes} 分钟。交卷后再看解析，完整模拟卷会留到最后。`;
-    let label=`考点诊断 · ${p.topicIds.length} 题`, href=setup+'&paper=T';
-    if (due) {
-      title='先重做错题和没把握的题';
-      sub='试着说出为什么其余三个选项不够好。答对后安排复习，再换个情境检验。';
-      label=due>10?`先复习 10 题 · 共 ${due} 题`:`复习 ${due} 题`;
-      href=`#/review?due=${part}`+(due>10?'&batch=10':'');
-    } else if (reports.length || done===ranks.length) {
-      if (remainingItems || coverage.check) {
-        title=coverage.check?'换个情境，检验刚复习过的判断':'把未练的考纲细项补齐';
-        sub=[coverage.check && `${coverage.check} 个细项曾经答错、漏答或没把握，还有新题可验证。`,
-          remainingItems && `还有 ${remainingItems} 个细项没答过基础题。`,
-          '优先用新题，完整模拟卷另外保留。'].filter(Boolean).join('');
-        label='补弱与查漏 · 10 题';
-        href=Objectives.practice(part);
-      } else if (canTrain.length) {
-        const top=canTrain[0];
-        title=`加强 ${top.t.id} · ${top.t.titleZh}`;
-        sub=top.needsTransfer ? '同一题重做答对后，再用两道未见过的基础题验证。练习优先安排待巩固及未覆盖的考点。' :
-          `还有 ${ranks.length-done} 个考点未做满 ${Exam.foundationTarget} 道基础题。先练权重较高的考点，首答与重做分开记录。`;
-        label=`针对练习 · ${Exam.drill(C,part).length} 题`; href=`#/practice?mode=drill&part=${part}`;
-      } else if (next) {
-        title='用完整试卷检验时间分配'; sub=`留出不受打扰的 ${p.minutes} 分钟，交卷后再查阅资料。`;
-        label=Exam.modeName[next]; href=setup+'&paper='+next;
-      } else {
-        title='再用独立样题检验判断';
-        sub='完整模拟卷都做过了。试试 IIA 公开样题，再复盘失分原因和答题节奏。';
-        label='IIA 公开样题 ↗'; href=publicSamples;
-      }
-    }
     const firstStats=p.questionIds.map(id=>st.qStats[id]).filter(s=>s?.firstAt && !s.firstSeen);
     const firstOK=firstStats.filter(s=>s.firstCorrect && !s.firstUnsure).length;
     const open=weak.filter(r=>r.open).length;
     el.innerHTML=`
       <div class="seg evidence-picker" role="group" aria-label="自测科目">${C.PARTS.map(x=>`<button class="${part===x.part?'on':''}" data-focus="${x.part}" aria-pressed="${part===x.part}">Part ${x.part}</button>`).join('')}</div>
-      <section class="hero guide">
-        <div class="eyebrow">PART ${part} &nbsp; / &nbsp; ${C.esc(p.titleZh)} &nbsp; · &nbsp; 今日建议</div>
-        <h3>${C.esc(title)}</h3>
-        <p>${C.esc(sub)}</p>
-        <div class="row">
-          <a class="btn light" href="${href}" ${href.startsWith('https')?'target="_blank" rel="noopener noreferrer"':''}>${C.IC.quiz} ${label}</a>
-          <a class="btn outline" href="${setup}">${C.IC.clock} 计时模考</a>
-          <a class="btn outline" href="#/learn?part=${part}">${C.IC.book} 大纲精讲</a>
-        </div>
-      </section>
       <section class="card evidence">
         <div class="row between"><h2>Part ${part} · 自测记录</h2><span class="badge pri">首次全卷达标 ${met} 套 · 目标 2 套</span></div>
         <div class="signals overview">
@@ -196,8 +151,8 @@ window.StudyCoach = (() => {
       </section>
       ${reasonPanel(C,part)}`;
     el.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{
-      home(C,el,daysLeft,+b.dataset.focus);
+      evidence(C,el,+b.dataset.focus);
     });
   }
-  return {home, focus, method, history, trialPanel, pct, reasons, reasonItems, reasonPanel};
+  return {evidence, focus, method, history, trialPanel, pct, reasons, reasonItems, reasonPanel};
 })();

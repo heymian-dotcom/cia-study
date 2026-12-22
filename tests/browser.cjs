@@ -33,11 +33,13 @@ async function layouts(browser,base) {
   const p=await pageIn(ctx,base);
   assert.equal(await p.locator('html').getAttribute('lang'),'zh-HK');
   assert.equal(await p.evaluate(()=>CIA.state.settings.lang),'bilingual');
+  assert.equal(await p.locator('.route-steps li').count(),5);
+  await go(p,'plan?tab=stats');
   assert.equal(await p.locator('.overview>div').count(),5);
   for(const width of [320,390,768,900,1366]){
     await p.setViewportSize({width,height:800});
     for(const hash of ['home','learn?part=2','learn/checklist?part=1','learn/checklist?part=3&item=3B1a','learn/3D8','learn/guide?part=1','learn/guide?part=2&tab=calc','learn/guide?part=3&tab=topical','learn/guide?part=2&tab=terms',
-        'practice?part=2','practice?mode=mock&part=1&paper=C','review','cards','plan','plan?tab=stats']){
+        'learn/N2','learn/exam','practice?part=2','practice?mode=mock&part=1&paper=C','review','cards','plan','plan?tab=path','plan?tab=stats']){
       await go(p,hash);
       await fit(p,hash);
     }
@@ -103,7 +105,7 @@ async function layouts(browser,base) {
   assert.equal((await state(p)).plan.examDate,end);
   assert.equal((await state(p)).plan.daysPerWeek,6);
   assert.equal((await state(p)).settings.dailyGoalQ,20);
-  await go(p,'home');
+  await go(p,'plan?tab=stats');
   assert.equal(await p.locator('[data-focus="3"]').getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
   await ctx.close();
@@ -385,7 +387,7 @@ async function checklist(browser,base) {
   assert.equal(next.slice(0,3),'1A4');
   assert.ok(await p.evaluate(id=>!CIA.Q_MAP[id].form && CIA.Q_MAP[id].objectiveId==='1A4c',next));
   await go(p,'home');
-  assert.equal(await p.locator('.hero .btn.light').getAttribute('href'),'#/review?due=1');
+  await go(p,'plan?tab=stats');
   await p.locator('.coverage-overview a[href*="mode=coverage"]').click();
   for(let i=0;i<10;i++){
     const id=await p.locator('.qmeta .mono').innerText();
@@ -584,15 +586,22 @@ async function agenda(browser,base){
   assert.match(await p.locator('.target-date').innerText(),/預設/);
   const qids=await p.evaluate(()=>{
     const ids=CIA.PART_MAP[2].questionIds.slice(0,12);
-    for(const id of ids)CIA.recordAnswer(id,(CIA.Q_MAP[id].answer+1)%4);
+    for(const id of ids){
+      CIA.recordAnswer(id,(CIA.Q_MAP[id].answer+1)%4);
+      CIA.state.qStats[id].lastAt-=864e5;
+    }
     CIA.state.plan={...CIA.state.plan,scope:'2',startDate:CIA.todayStr(-9),examDate:CIA.todayStr(40)};
     CIA.touchPlan();
     CIA.saveState();CIA.rerender();
     return ids;
   });
-  const button=p.locator('.hero .btn.light');
-  assert.match(await button.getAttribute('href'),/due=2&batch=10/);
+  const button=p.locator('#begin-today');
+  assert.equal(await button.getAttribute('href'),'#/review?path=1');
   await button.click();
+  assert.match(await p.locator('.quiz-top .mono').innerText(),/7 題/);
+  assert.equal(await p.evaluate(()=>location.hash),'#/review');
+  await p.locator('#rs-exit').click();
+  await go(p,'review?due=2&batch=10');
   assert.match(await p.locator('.quiz-top .mono').innerText(),/10 題/);
   await p.locator('#rs-exit').click();
   await p.locator('#review-ten').click();
@@ -612,8 +621,8 @@ async function agenda(browser,base){
   assert.equal(await p.locator('.explain').count(),0);
   await p.locator('#q-exit').click();
   await go(p,'plan');
-  await p.locator('.arrears summary').click();
-  const assigned=p.locator('.arrears a[href*="mode=lessonSet"]').first();
+  await p.locator('.chapter summary').first().click();
+  const assigned=p.locator('.chapter a[href*="mode=lessonSet"]').first();
   const tasks=new URLSearchParams((await assigned.getAttribute('href')).split('?')[1]).get('target').split(',');
   await assigned.click();
   const id=await p.locator('.qmeta .mono').innerText();

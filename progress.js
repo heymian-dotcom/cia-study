@@ -123,12 +123,16 @@
       const p=input?.[k];
       if(!obj(p)||!validDay(p.start))continue;
       const days=[1,2,3,4,5,6,7].filter(n=>Array.isArray(p.days)&&p.days.includes(n));
+      // A failed sitting and the domains named on its score report.
+      const again=k&&!p.done&&validDay(p.retake?.date)?p.retake:null;
       result[k]={
         start:p.start,exam:validDay(p.exam)?p.exam:'',
         minutes:Number.isInteger(p.minutes)?Math.min(600,Math.max(5,p.minutes)):25,
         days:days.length?days:[1,2,3,4,5,6],done:!!p.done,
         ...(Number.isInteger(p.goal)&&p.goal>0?{goal:Math.min(300,p.goal)}:{}),
         weeks:Number.isInteger(p.weeks)?Math.max(1,Math.min(104,p.weeks)):16,
+        ...(again?{retake:{date:again.date,sections:Array.isArray(again.sections)?
+          ['A','B','C','D'].map(c=>k+c).filter(id=>again.sections.includes(id)):[]}}:{}),
         updated:timestamp(p.updated)
       };
     }

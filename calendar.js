@@ -74,7 +74,9 @@
   function evidence(C,p){
     const reports=(C.state.mockHistory||[]).filter(r=>r.part===p.part&&E.forms.includes(r.mode)&&r.detail);
     const first=E.forms.map(f=>reports.filter(r=>r.mode===f).at(-1));
-    const eligible=first.filter(r=>E.reached(p,r)).length;
+    // Preparing to sit a part again needs papers taken since the last sitting.
+    const since=C.state.plan?.routes?.[p.part]?.retake?.date||'';
+    const eligible=first.filter(r=>E.reached(p,r)&&(!since||r.date>since)).length;
     const unseen=E.forms.filter((f,i)=>!first[i]&&!C.QUESTIONS.some(q=>q.form===f&&q.part===p.part&&
       (C.state.exposed[q.id]||C.state.qStats[q.id]?.attempts||C.state.qStats[q.id]?.lastAt)));
     return {first,eligible,unseen,reports};
@@ -153,7 +155,7 @@
       if(reserved.has(d))return {d,type:'mock',goal:0,...reserved.get(d)};
       if(post[d])return {d,type:'report',goal:0,part:post[d].part,mode:post[d].mode,id:post[d].id};
       const parts=active.filter(t=>t.end>d).map(t=>t.part);
-      const goal=span(d,end)<=3?Math.min(7,pace.goal):pace.goal;
+      const goal=active.some(t=>t.end>d&&span(d,t.end)<=3)?Math.min(7,pace.goal):pace.goal;
       return {d,type:'practice',goal,parts};
     }
     const week=Array.from({length:7},(_,i)=>task(add(today,i)));

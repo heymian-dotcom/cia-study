@@ -104,22 +104,12 @@ function illustration(){
         <small>${cur?'今':dates[(i+1)%7]}</small><b>${done?icon('check',16):isExam?'考':+d.slice(-2)}</b></span>`;
     }).join('')}</div>`;
   }
-  function status(C,a){
-    const {studied,now}=a;
-    let title=studied+' / '+now.goal+' 题',sub=studied>=now.goal?'今日目标已完成':now.goal-studied+' 题达到今日目标';
-    let mark=`<span class="day-ring" style="--turn:${Math.min(100,studied*100/(now.goal||1))}%"><b>${Math.min(100,Math.round(100*studied/(now.goal||1)))}<small>%</small></b></span>`;
-    if(now.type!=='practice'){
-      const what={before:'计划未开始',after:'调整备考日期',rest:'休息日',report:'考后复盘',finished:'已完成整卷',exam:'考试日',mock:'全卷计时'};
-      title=what[now.type];
-      if(now.type==='mock'||now.type==='report'||now.type==='finished')sub='Part '+now.part+' · 模拟卷 '+now.mode;
-      else if(now.type==='exam')sub=now.tests.map(k=>'Part '+k).join('、')+' · 不排新任务';
-      else sub=studied?'今天已答 '+studied+' 题':'今天可以自由练习';
-      mark=`<span class="tile-badge">${icon('plan',24)}</span>`;
-    }
+  function status(C,a,I){
     return `<section class="card day-card">
       <div class="line-title"><h2>今日进度</h2><a href="#/plan">学习计划 ${arrow()}</a></div>
-      <div class="day-main">${mark}<div><b>${title}</b><p>${sub}</p></div></div>
+      ${StudyPathView.ticks(C,I)}
       ${weekRow(C,a)}
+      <p class="day-count">今天已答 ${a.studied} 题</p>
     </section>`;
   }
   function splitText(C,m,k){
@@ -129,27 +119,15 @@ function illustration(){
     }
     return Object.entries(StudySeven.split(C,m)).filter(([,n])=>n).map(([i,n])=>`<span>P${i} · ${n} 题</span>`).join('');
   }
-  function start(C,m,a,k){
-    const {now,pace}=a;
-    let title=now.type==='rest'?'自由练习 7 题':a.studied?'再练 7 题':'今日练习 7 题';
-    let sub=splitText(C,m,k),hint=byPart(k)+' · 约 '+pace.minutes+' 分钟';
-    let url=StudySeven.practiceLink(k),button='开始 7 题';
-    let second='#/practice?mode=setup&part='+k,label='自选练习';
-    if(now.type==='mock'){
-      title='模拟卷 '+now.mode;hint='Part '+now.part+' · 今日计划';
-      sub=C.PART_MAP[now.part].questions+' 题 · '+C.PART_MAP[now.part].minutes+' 分钟';
-      url=mock(now.part,now.mode);button='查看试卷';second=StudySeven.practiceLink(k);label='练 7 题';
-    }else if((now.type==='report'||now.type==='finished')&&now.id){
-      title='查看失分原因';hint='Part '+now.part+' · 计时后复盘';
-      sub='模拟卷 '+now.mode+' · 先看错题和猜中的题';
-      url='#/practice?report='+encodeURIComponent(now.id);button='打开报告';second=StudySeven.practiceLink(k);label='练 7 题';
-    }
+  function start(C,a,I){
+    const d=StudyPathView.describe(C,I.now,I);
+    const note={rest:'休息日，有空再学',before:'计划尚未开始，可以先学'}[a.now.type];
     return `<section class="start-panel">
       ${illustration()}
-      <div class="start-copy"><div class="start-kicker">${icon('stack',16)} ${hint}</div>
-        <h2>${title}</h2><div class="start-breakdown">${sub}</div>
-        <div class="start-controls"><a href="${url}" id="begin-today" class="btn jump">${icon('play',17)}${button}</a>
-          <a class="white-link" href="${second}">${label}</a></div>
+      <div class="start-copy"><div class="start-kicker">${icon('stack',16)} ${C.esc(note||d.kicker)}</div>
+        <h2 ${d.title.length>11?'class="long"':''}>${C.esc(d.title)}</h2><p class="start-breakdown">${C.esc(d.sub)}</p>
+        <div class="start-controls"><a href="${d.href}" id="begin-today" class="btn jump">${icon('play',17)}${d.button}</a>
+          <a class="white-link" href="#/practice?mode=setup&part=${I.focus}">自选练习</a></div>
       </div>
     </section>`;
   }
@@ -157,7 +135,7 @@ function illustration(){
     return `<a class="card shortcut ${kind}" href="${href}"><span class="tile-badge">${icon(ico,21)}</span>
       <div><b>${title}</b><small>${sub}</small></div>${arrow()}</a>`;
   }
-  function track(C,m,row){
+  function track(C,m,row,x){
     const k=row.part,t=m.parts[k],p=C.PART_MAP[k],n=p.topicIds.length;
     const date=row.cfg.exam;
     const count=p.topicIds.reduce((a,id)=>a+C.TOPIC_MAP[id].objectiveIds.length,0);
@@ -166,12 +144,12 @@ function illustration(){
       <h3><a href="#/learn?part=${k}">${C.esc(p.titleZh)}</a></h3>
       <a class="syllabus-progress" href="${Objectives.href(k)}"><span>已练考纲细项</span><b>${t.objectives} / ${count}</b>
       <span class="board-meter"><i style="width:${100*t.objectives/count}%"></i></span></a>
-      <p class="metrics">新题首答 <b>${percent(t.confident,t.first)}</b><span>已练考点 <b>${t.topics}/${n}</b></span></p>
+      <p class="metrics">新题首答 <b>${percent(t.confident,t.first)}</b><span>精讲 <b>${StudyPathView.readIn(C,x)}/${n}</b></span><span>模块 <b>${StudyPathView.moved(x)}/${x.mods.length}</b></span></p>
       <div class="row"><a class="btn sm tone-button" href="${StudySeven.practiceLink(k)}">练 7 题</a>
         <a class="btn sm ghost" href="${mock(k)}">限时模考</a></div></section>`;
   }
   function home(C,el){
-    const k=C.state.settings.focusPart||0,m=StudySeven.analyze(C),a=K.build(C,m,k);
+    const k=C.state.settings.focusPart||0,m=StudySeven.analyze(C),a=K.build(C,m,k),I=StudyPath.build(C,m);
     const date=C.parseDate(a.today),due=C.getDueWrongIds(k).length;
     const count=Object.keys(C.state.wrongSrs).filter(id=>!k||C.Q_MAP[id].part===k).length;
     const checks=m.waiting.filter(x=>!k||x.part===k).length;
@@ -179,23 +157,22 @@ function illustration(){
     const report=m.parts[k];
     el.innerHTML=`<div id="coach" class="today-view fade-in">
       <div class="board-title"><div><small>${date.getMonth()+1} 月 ${date.getDate()} 日　星期${dates[date.getDay()]}</small>
-        <h1>今日练习</h1></div>${selector(k)}</div>
+        <h1>今日学习</h1></div>${selector(k)}</div>
+      ${StudyPathView.notice(C,I)}
       ${StudyReview.link(C)}
       ${StudyRounds.links(C,true)}
-      <div class="start-grid">${start(C,m,a,k)}${status(C,a)}</div>
+      <div class="start-grid">${start(C,a,I)}${status(C,a,I)}</div>
+      ${StudyPathView.strip(C,I,`<a class="target-date" href="#/plan">${a.plan.preset?'预设 ':''}目标 · ${C.esc(a.end)} ${arrow()}</a>`)}
       <div class="shortcuts">
         ${jump('#/review?part='+k,'review','错题巩固',count+' 题待巩固 · '+due+' 题到期','amber-tone')}
         ${jump(mock(active,'sprint'),'clock','限时短测','P'+active+' · 25 题 · 30 分钟','blue-tone')}
         ${jump(checks?'#/practice?mode=transfer&part='+k:StudyGuide.path(active),'stack',checks?'隔日换题':'易混考点',checks?checks+' 个判断待验证':'换个情境，辨清关键差别')}
       </div>
       <div class="line-title part-heading"><h2>三科进度</h2><a href="#/plan?tab=stats">学习报告 ${arrow()}</a></div>
-      <div class="course-grid">${a.all.map(row=>track(C,m,row)).join('')}</div>
+      <div class="course-grid">${a.all.map(row=>track(C,m,row,I.parts[row.part-1])).join('')}</div>
       <div class="metric-key">新题首答按第一次见到并作答的练习题计算，猜对不计入答对数。${report.checks?'近 28 天隔日换题答对 '+report.verified+' / '+report.checks+' 题。':''}</div>
-      <div class="line-title part-heading"><h2>分科自测</h2><a class="target-date" href="#/plan">${a.plan.preset?'预设 ':''}目标 · ${C.esc(a.end)} ${arrow()}</a></div>
-      <div id="coach-detail"></div>
     </div>`;
     bindSelector(C,el);
-    StudyCoach.home(C,el.querySelector('#coach-detail'),a.remaining);
   }
 
   const tabs=[
@@ -228,6 +205,7 @@ function illustration(){
         <button class="btn" id="prefs-theme">明暗主题</button></div>
       <hr class="sep">
       <div class="links-list">
+        <a href="${StudyPathView.home}">${icon('goal')} 学习路线 ${arrow()}</a>
         <a href="#/plan">${icon('plan')} 每周计划与考试日期 ${arrow()}</a>
         <a href="#/plan?tab=stats" id="prefs-backup">${icon('save')} 进度备份及跨设备同步 ${arrow()}</a>
         <a href="#/learn?part=${StudyCoach.focus(C)}">${icon('book')} 教材与考纲 ${arrow()}</a>

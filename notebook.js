@@ -62,7 +62,7 @@
   function stats(st){
     return {
       '作答次数':Object.values(st.qStats).reduce((n,q)=>n+q.attempts,0),'计时记录':st.mockHistory.length,
-      '收藏题目':Object.keys(st.bookmarks).length,'已读考点':Object.keys(st.lessonsDone).length,
+      '收藏题目':Object.keys(st.bookmarks).length,'已读考点':Object.keys(st.lessonsDone).filter(id=>!StudyPath.PRIMERS.includes(id)).length,
       '错题记录':Object.keys(st.wrongSrs).length,'笔记':Object.values(st.notes||{}).filter(v=>v.value).length
     };
   }

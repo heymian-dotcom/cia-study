@@ -103,14 +103,33 @@ window.installTraining = function(C) {
     });
   }
 
-  function startPractice(qids, title = '专项练习', { skipRerender = false, subject, transfer=false } = {}) {
+  // One set of the learning route. An unfinished set for the same step is
+  // continued, so its questions are not replaced by another draw.
+  function startPath(params) {
+    const step=params.get('step'),tid=params.get('topic'),sid=params.get('section');
+    const drafts=StudyRounds.list(C),held=drafts.flatMap(s=>s.qids);
+    setup.tab='practice';
+    if(step==='mix'){
+      const info=StudyPath.build(C),ids=StudyPath.mixSet(C,info,held);
+      if(ids.length)return startPractice(ids,'综合练习',{subject:info.focus,skipRerender:true});
+      return C.toast('先读几节精讲，再做综合练习。');
+    }
+    const topic=step==='lesson'&&Object.hasOwn(C.TOPIC_MAP,tid),section=step==='check'&&Object.hasOwn(C.SECTION_MAP,sid);
+    if(!topic&&!section)return C.toast('找不到这一步，请从学习路线重新选择。');
+    const prefix=topic?'S'+tid+'-':'G'+sid+'-',draft=drafts.find(s=>s.id.startsWith(prefix));
+    if(draft&&(activeSession=StudyRounds.resume(C,draft.id)))return;
+    return topic?startPractice(StudyPath.lessonSet(C,tid,held),`${tid} · 本节练习`,{prefix,skipRerender:true}):
+      startPractice(StudyPath.checkSet(C,sid,held),`${sid} · 模块检测`,{prefix,skipRerender:true});
+  }
+
+  function startPractice(qids, title = '专项练习', { skipRerender = false, subject, transfer=false, prefix } = {}) {
     if (hasActiveExam()) return;
     setup.tab = 'practice';
     if (!qids.length) { C.toast('当前筛选条件下没有题目'); return; }
     clearExamTimer();
     if(live())shelvePractice();
     const s = {
-      id:StudyProgress.key(subject==null?'P':(transfer?'X':'D')+subject), kind: 'practice', subject,
+      id:StudyProgress.key(prefix||(subject==null?'P':(transfer?'X':'D')+subject)), kind: 'practice', subject,
       title,
       qids,
       idx: 0, orders: {}, doubts: {}, fresh: {},
@@ -769,6 +788,7 @@ window.installTraining = function(C) {
         <p class="muted">${weak.length ? `${targets.length} 个考点需要巩固。建议先看解析、记录错因，再用不同的题目验证。` : '本场没有错题或猜对题。可换一套卷，检查能否迁移到新情境。'} 正确率不换算成官方分数。</p>
         <div class="row">
           ${weak.length ? `<button class="btn primary" id="mr-drill">同考点换题练</button><button class="btn" id="mr-redo">重做待巩固题</button>` : ''}
+          ${StudyPathView.after(C,s)}
           <a class="btn" href="#/practice?mode=mock&part=${p.part}&paper=${next}">选择下一场</a>
         </div>
         ${StudyCoach.method()}
@@ -883,6 +903,8 @@ window.installTraining = function(C) {
         activeSession=StudyRounds.resume(C,params.get('id'));
         setup.tab='practice';
         if(!activeSession)C.toast('这组已完成或未能读取。');
+      }else if(mode==='path'){
+        startPath(params);
       }else if(mode==='seven'||mode==='transfer'){
         setup.part=scope;setup.section='';setup.topic='';
         const count=+params.get('n');

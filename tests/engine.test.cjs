@@ -277,45 +277,6 @@ test('Numerical keys recomputed independently from assumptions in the cases',()=
   }
 });
 
-test('Study calendar covers scope once, leaves the exam date clear and pairs full exams with reviews',()=>{
-  const schedule=require('../planner.js');
-  global.Exam=Exam;
-  const stamp=date=>new Date(date).toISOString().slice(0,10);
-  const start=Date.UTC(2028,1,24),day=864e5;
-  const C=context();
-  Object.assign(C,{TOPICS:topics,clamp:(n,a,b)=>Math.min(b,Math.max(a,n)),parseDate:d=>new Date(d+'T00:00:00'),
-    diffDays:(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/day)});
-  Object.assign(C.state,{mockHistory:[],lessonsDone:{}});
-  for(const scope of ['all','1','2',3])for(const freq of [1,2,5,7]){
-    for(const length of [-1,0,1,2,4,7,8,14,22,28,30,90,180,365,800]){
-      const plan=C.state.plan={startDate:stamp(start),examDate:stamp(start+length*day),daysPerWeek:freq,scope};
-      const {days,studyDayCount,rounds,targetParts}=schedule(C);
-      const count=Math.ceil(Math.max(0,Math.min(length,730))*freq/7);
-      assert.equal(count,studyDayCount);
-      assert.equal(days.length,count);
-      assert.equal(new Set(days.map(d=>d.date)).size,count);
-      const expected=topics.filter(t=>scope==='all'||t.part===+scope).map(t=>t.id);
-      const actual=[];
-      let tests=0;
-      for(const [i,d] of days.entries()){
-        assert.ok(d.date>=plan.startDate&&d.date<plan.examDate);
-        assert.ok(d.items.length>0);
-        for(const item of d.items) {
-          assert.ok(targetParts.includes(item.part));
-          assert.match(item.href,/^#\//);
-          if (item.kind==='topic') actual.push(item.id);
-          if (item.kind==='mock' && item.mode!=='T') {
-            tests++;
-            assert.equal(days[i+1].items[0].kind,'debrief');
-            assert.equal(days[i+1].items[0].part,item.part);
-          }
-        }
-      }
-      assert.deepEqual(actual,count?expected:[]);
-      assert.equal(tests,rounds*targetParts.length);
-    }
-  }
-});
 test('Paired drills cover all topics and bilingual standards are aligned',()=>{
   const lab=require('../guide.js');
   const covered=new Set(lab.pairs.flatMap(x=>x.t));
@@ -554,43 +515,32 @@ test('Question calculator handles decimals, replacements, sign, percentages, bac
   assert.equal(calc([...'3/0=','clear']).error,'');
 });
 
-test('Plan exercises cover every scheduled topic and item without using mock questions',()=>{
-  global.Exam=Exam;
-  const schedule=require('../planner.js'),C=context();
-  Object.assign(C,{TOPICS:topics,clamp:(n,a,b)=>Math.min(b,Math.max(a,n)),parseDate:d=>new Date(d+'T00:00:00'),
-    todayStr:()=>'2028-02-27',diffDays:(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000)});
-  Object.assign(C.state,{mockHistory:[],lessonsDone:{},settings:{dailyGoalQ:10},
-    plan:{scope:'all',startDate:'2028-02-11',examDate:'2028-03-02',daysPerWeek:7}});
-  let result=schedule(C);
-  assert.ok(result.pending.some(it=>it.kind==='topic'));
-  assert.ok(result.pending.some(it=>it.kind==='lessonSet'));
-  for(const day of result.days){
-    const assigned=day.items.filter(it=>it.kind==='topic').map(it=>it.id);
-    const groups=day.items.filter(it=>it.kind==='lessonSet');
-    assert.deepEqual(groups.flatMap(it=>it.ids),assigned);
-    for(const tid of assigned) C.state.lessonsDone[tid]=1;
-    for(const group of groups){
-      let n=group.left;
-      assert.ok(n>=3*group.ids.length);
-      while(n>0){
-        const ids=Exam.lessonSet(C,group.part,group.ids,10);
-        assert.equal(ids.length,Math.min(n,10));
-        for (const id of ids) {
-          assert.equal(map[id].form,undefined);
-          assert.ok(group.ids.includes(map[id].topicId));
-          assert.ok(!C.state.qStats[id]);
-          C.state.qStats[id]={attempts:1};
-        }
-        n-=ids.length;
-        assert.equal(Exam.assignments(C,group.part,group.ids).reduce((a,m)=>a+m.needed,0),n);
+test('Matching exercises cover every topic and item without using mock questions',()=>{
+  const C=context();
+  Object.assign(C,{TOPICS:topics});
+  Object.assign(C.state,{mockHistory:[],lessonsDone:{},settings:{dailyGoalQ:10}});
+  // Work through each part in groups of three lessons.
+  for(const p of parts)for(let i=0;i<p.topicIds.length;i+=3){
+    const group=p.topicIds.slice(i,i+3);
+    const left=()=>Exam.assignments(C,p.part,group).reduce((a,m)=>a+m.needed,0);
+    let n=left();
+    assert.ok(n>=3*group.length);
+    while(n>0){
+      const ids=Exam.lessonSet(C,p.part,group,10);
+      assert.equal(ids.length,Math.min(n,10));
+      for(const id of ids){
+        assert.equal(map[id].form,undefined);
+        assert.ok(group.includes(map[id].topicId));
+        assert.ok(!C.state.qStats[id]);
+        C.state.qStats[id]={attempts:1};
       }
-      const extra=Exam.lessonSet(C,group.part,group.ids);
-      assert.ok(extra.every(id=>!map[id].form && group.ids.includes(map[id].topicId)));
+      n-=ids.length;
+      assert.equal(left(),n);
     }
+    const extra=Exam.lessonSet(C,p.part,group);
+    assert.ok(extra.every(id=>!map[id].form&&group.includes(map[id].topicId)));
   }
-  result=schedule(C);
-  assert.deepEqual(result.pending,[]);
-  for(const p of parts) assert.equal(Objectives.overview(C,p.part).attempted,Objectives.overview(C,p.part).total);
+  for(const p of parts)assert.equal(Objectives.overview(C,p.part).attempted,Objectives.overview(C,p.part).total);
 });
 
 test('Traditional outline vocabulary links to live skills and practice in every part',()=>{
