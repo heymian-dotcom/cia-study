@@ -223,7 +223,7 @@ withSite(async(browser,site)=>{
 
   await go('learn/exam?at=day');
   await p.waitForSelector('#guide-day');
-  assert.equal(await p.locator('.exam-guide').count(),5);
+  assert.equal(await p.locator('.exam-guide').count(),6);
   assert.ok(await p.locator('.exam-guide a[href^="https://"]').count()>10);
   assert.equal(await p.evaluate(()=>StudyLanguage.text('考试 30 天后重考，数天后公布')),'考試 30 天後重考，數天後公佈');
   await go('learn');

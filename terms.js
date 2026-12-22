@@ -112,7 +112,7 @@
 2B8a|專業上應有之判斷|职业判断|Professional judgment|专业判断, professional judgement|几项看似独立的差异若共用同一控制，需按综合影响评价，不能机械加总评级。|2.7|
 2B8b|專案結論|业务结论|Engagement conclusion|项目结论, 审计结论|结论须回答业务目标，考虑发现的综合重要性。确认工作还须评价相关流程成效。|2.7|3D2
 2C1a|專案督導|业务督导|Engagement supervision|审计督导, 督导人员, 督导人, 督导, supervision|从规划起持续指导，复核测试、证据和结论，按风险、工作复杂程度及经验确定深度。|2.8|
-2C1c|專案督導主管|业务督导|Engagement supervisor|项目督导, 业务督导人员, 审计督导, 督导主管, supervisor|复核程序、证据和结论是否支持目标，并记录重要复核问题如何解决。|2.8|
+2C1c|專案督導主管|业务督导人员|Engagement supervisor|项目督导, 业务督导, 审计督导, 督导主管, supervisor|复核程序、证据和结论是否支持目标，并记录重要复核问题如何解决。|2.8|
 2C2a|外勤|现场工作|Fieldwork|现场审计|取得证据和核实事实的阶段，重大风险有需要时应及时沟通。|2.8|
 2C2b|向上呈報|升级报告|Escalation|上报, 升级, 上呈, 向上汇报, 呈报流程, escalate|按问题性质、影响及授权层级及时告知有权处理的人。|2.8|3D8
 3A1d|內部稽核方法論|内部审计方法论|Internal audit methodologies|方法論, 方法论, Methodologies, 工作方法, 审计方法, 内审方法, methodology|把要求化为适用的政策、流程和指引。须定期评价成效，因应重大变化及时更新并培训。|3.1|
@@ -140,7 +140,7 @@
 3D1a|簡明|简洁|Concise|简洁性, 精简, 简明, conciseness|删除重复内容，但须保留支持结论所需的资料。|3.6|
 3D2a|最終溝通|最终沟通|Final communication|最终业务沟通, 最终报告, final engagement communication|包括目标、范围、结论和适用的建议或行动计划。说明负责处理发现的人和计划完成日。|3.7|3D4
 3D3b|行動計畫|行动计划|Action plan|整改计划, 补救计划, 管理层行动计划, 改进计划|明确负责人、期限、行动及可核实的完成条件。|3.6|3D2 3D7
-3D3b|成本效益|成本效益|Cost-effectiveness|成本收益, 成本效益分析, cost benefit|比较可避免的损失与新增控制成本，也要考虑法律责任、声誉、安全及风险容忍度。|3.7|
+3D3b|成本效益|成本效益|Cost-benefit analysis|成本收益, 成本效益分析, Cost-effectiveness, cost benefit|比较可避免的损失与新增控制成本，也要考虑法律责任、声誉、安全及风险容忍度。|3.7|
 3D4a|結案會議|结束会议|Closing meeting|末次会议, 结案会议, 离场会议, exit conference, exit meeting|与合适人员核对事实和分歧，商议行动，不把管理层同意当作报告前提。|3.7|2C2
 3D4c|主管機關|监管机构|Regulator|监管机关|对外提供资料先核实法定义务、保密限制及适当授权。|3.7|
 3D4e|重大錯誤和遺漏|重大错误和遗漏|Significant errors and omissions|重大错误或遗漏, 重大错误, 错误与遗漏, errors and omissions|按与董事会商定的标准判断重大性。最终沟通有重大差错，及时向所有原接收人更正。|3.7|
@@ -165,7 +165,7 @@
     for(const r of rows){
       const label=fold(r.official);
       if(label.length>2 && r.official!=='風險承受')names.set(label,r.local);
-      const keys=fold([r.id,...r.topics,label,r.local,r.en,r.alias].join(' '));
+      const keys=fold([r.id,...r.topics,label,r.local,r.en,r.alias,root.StudyJapanese?.reading(r)||''].join(' '));
       search.push({r,hay:keys+' '+fold(r.tip)});
       for(const id of [r.id,...r.topics])words.set(id,(words.get(id)||'')+' '+keys);
     }
@@ -227,6 +227,7 @@
       panel.querySelector('#term-rows').innerHTML=visible.map(({r})=>`<article class="skill-row" data-term="${r.id}">
         <div class="row"><span class="tag p${r.part}">${r.id}</span><b data-script="fixed" lang="zh-Hant">${r.official}</b><span class="muted">${r.local}</span></div>
         <span class="en" lang="en">${r.en}</span>
+        ${StudyJapanese.line(C,r)}
         <div class="row">${references(r)}</div>
         <details class="skill-tip"><summary>判断要点</summary><p>${r.tip}</p><div class="muted">相关用词 · ${r.alias.split(', ').filter((v,i,a)=>a.findIndex(w=>StudyLanguage.fold(w)===StudyLanguage.fold(v))===i).join('、')}</div>
           ${r.topics.length>1?`<div class="row">相关考点 ${r.topics.slice(1).map(k=>`<a class="btn sm" href="#/learn/${k}">${k}</a>`).join(' ')}</div>`:''}</details>

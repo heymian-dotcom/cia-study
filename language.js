@@ -144,11 +144,23 @@ window.StudyLanguage = (() => {
           `<button data-script="${key}" aria-pressed="${script===key}" class="btn ${script===key?'primary':''}">${name}</button>`).join('')}
       </div>
       <p class="muted" data-script="fixed">${text('例如，内部审计如何评价风险偏好？')}</p>
+      <p class="muted">日文用语</p>
+      <div class="row" style="justify-content:start">
+        ${[['on','显示'],['off','不显示']].map(([k,name])=>{
+          const active=(C.state.settings.ja==='off'?'off':'on')===k;
+          return `<button class="btn ${active?'primary':''}" data-japanese="${k}" aria-pressed="${active}">${name}</button>`;}).join('')}
+      </div>
       <p class="faint">考纲用词模式会把部分中文题干及选项换成繁体考纲常用词。解析仍用通用译法。题目由本站编写，繁简字形由 OpenCC 转换。</p>
       <div class="row"><button class="btn" id="lang-close">完成</button></div>`);
     root.querySelectorAll('[data-language]').forEach(b => b.onclick = () => {
       C.state.settings.lang = b.dataset.language;
       C.touchSettings(); C.saveState(); C.applyLangButtons();
+      C.rerender({preserveScroll:true}); dialog(C);
+    });
+    root.querySelectorAll('[data-japanese]').forEach(b => b.onclick = () => {
+      if(b.dataset.japanese==='off')C.state.settings.ja='off';
+      else delete C.state.settings.ja;
+      C.touchSettings(); C.saveState();
       C.rerender({preserveScroll:true}); dialog(C);
     });
     root.querySelectorAll('button[data-script]').forEach(b => b.onclick = () => {

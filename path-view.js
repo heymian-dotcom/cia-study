@@ -412,16 +412,19 @@ window.StudyPathView=(()=>{
     const lang=C.state.settings.lang,en=lang==='en',say=(zh,e)=>en?e:zh;
     const both=v=>StudyReader.pair(C,lang,...v);
     const official=url=>`<a class="source" href="${C.esc(url)}" target="_blank" rel="noopener noreferrer">${say('IIA 官网','IIA website')} ↗</a>`;
+    // The section on Japan quotes Japanese names, which keep their own characters.
+    const exam=G.exam.filter(g=>g.id!=='japan'||StudyJapanese.on(C));
+    const text=(g,v)=>g.id==='japan'?StudyReader.pair({inlineMd:StudyJapanese.mark},lang,...v):both(v);
     el.innerHTML=page(C,{lang,title:both(['报名与考试指南','Applying for and taking the exam']),
       crumb:`<a href="${home}">${say('学习路线','Learning route')}</a> / <b>${say('考试指南','Exam guide')}</b>`,
-      links:G.exam.map(g=>['guide-'+g.id,en?g.title[1]:g.title[0]]),
+      links:exam.map(g=>['guide-'+g.id,en?g.title[1]:g.title[0]]),
       action:`<a class="btn" href="#/plan">${say('设定考期','Set exam dates')}</a>${C.studyReturnLink?.()||''}`,
-      body:G.exam.map(g=>`<section class="card md exam-guide" id="guide-${g.id}" tabindex="-1"><h2><span>${both(g.title)}</span></h2>
-        <ul>${g.items.map((v,i)=>`<li data-passage id="guide-${g.id}-${i}">${both(v)}${v[2]?official(v[2]):''}</li>`).join('')}</ul></section>`).join(''),
+      body:exam.map(g=>`<section class="card md exam-guide" id="guide-${g.id}" tabindex="-1"><h2><span>${both(g.title)}</span></h2>
+        <ul>${g.items.map((v,i)=>`<li data-passage id="guide-${g.id}-${i}">${text(g,v)}${v[2]?official(v[2]):''}</li>`).join('')}</ul></section>`).join(''),
       foot:`<div class="row reading-end"><a class="btn" href="${home}">${say('回到学习路线','Back to the route')}</a></div>`});
     StudyReader.connect(el);
     const at=params.get('at');
-    if(G.exam.some(g=>g.id===at)){
+    if(exam.some(g=>g.id===at)){
       C.replaceHash('#/learn/exam');
       requestAnimationFrame(()=>document.getElementById('guide-'+at)?.scrollIntoView({block:'start',behavior:'instant'}));
     }

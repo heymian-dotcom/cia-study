@@ -148,6 +148,7 @@ function ring({rows,next,done}){
       ${StudyRounds.links(C,true)}
       <div class="start-grid">${start(C,a,I)}${status(C,a,I)}</div>
       ${StudyPathView.strip(C,I,a.plan,a.end)}
+      ${StudyJapanese.today(C,I)}
       <div class="shortcuts">
         ${jump('#/review?part='+k,'review','错题巩固',count+' 题待巩固 · '+due+' 题到期','amber-tone')}
         ${jump(mock(active,'sprint'),'clock','限时短测','P'+active+' · 25 题 · 30 分钟','blue-tone')}
@@ -195,6 +196,7 @@ function ring({rows,next,done}){
         <a href="#/plan?tab=stats" id="prefs-backup">${icon('save')} 进度备份及跨设备同步 ${arrow()}</a>
         <a href="#/learn?part=${StudyCoach.focus(C)}">${icon('book')} 教材与考纲 ${arrow()}</a>
         <a href="#/cards?tab=glossary">${icon('search')} 中英术语表 ${arrow()}</a>
+        <a href="${StudyJapanese.path(StudyCoach.focus(C))}">${icon('globe')} 日文用语 ${arrow()}</a>
       </div>
       <p><b data-copy-offline>${C.esc(document.getElementById('offline-state')?.textContent||'')}</b></p>
       <p class="faint">学习记录储存在本机。清除浏览器资料或换设备前，请先导出备份。</p>

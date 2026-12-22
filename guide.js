@@ -395,6 +395,7 @@
     const calc=params.get('tab')==='calc';
     const topical=params.get('tab')==='topical';
     const terms=params.get('tab')==='terms';
+    const japanese=params.get('tab')==='ja';
     const tid=C.TOPICS.find(t=>t.id===params.get('topic')&&t.part===part)?.id||'';
     const esc=C.esc,enMode=C.state.settings.lang==='en';
     const local=(zh,en)=>enMode?en:zh;
@@ -405,17 +406,19 @@
     el.innerHTML=`<div class="lesson lab fade-in">
       ${C.studyReturnLink?.() || ''}
       <div class="crumb"><a href="#/learn?part=${part}">大纲精讲</a> / 专项训练</div>
-      <div class="page-head"><div><h1>${terms?'繁体考纲用词':topical?'专题要求':calc?local('计算练习','Calculation practice'):'易混考点对照'}</h1>
-        <p>${terms?'粗体保留 IIA 繁体考纲原词，旁边列出常用译法和对应英文。可按考纲编号、繁简中文或英文搜索，再练相关细项。':topical?'每个专题有三个两选一判断，看看哪些证据最能回答问题。模拟考试另用四选一题。':calc?local('先列式再输入答案。只在最后一步四舍五入，保留两位小数即可。','Set up the calculation first. Round only the final result to two decimal places.'):'两种相似情境，先想清楚下一步，再展开对照。练习不占用模考题。'}</p>
+      <div class="page-head"><div><h1>${japanese?'日文用语':terms?'繁体考纲用词':topical?'专题要求':calc?local('计算练习','Calculation practice'):'易混考点对照'}</h1>
+        <p>${japanese?'考纲部分取自 IIA 日文版考纲和准则，附假名和页码。日本公司部分是职场常用说法。':terms?'粗体保留 IIA 繁体考纲原词，旁边列出常用译法和对应英文。可按考纲编号、繁简中文或英文搜索，再练相关细项。':topical?'每个专题有三个两选一判断，看看哪些证据最能回答问题。模拟考试另用四选一题。':calc?local('先列式再输入答案。只在最后一步四舍五入，保留两位小数即可。','Set up the calculation first. Round only the final result to two decimal places.'):'两种相似情境，先想清楚下一步，再展开对照。练习不占用模考题。'}</p>
       </div><div class="row">
-        <a class="btn sm ${calc||topical||terms?'':'primary'}" href="${path(part)}">情境对照</a>
+        <a class="btn sm ${calc||topical||terms||japanese?'':'primary'}" href="${path(part)}">情境对照</a>
         <a class="btn sm ${calc?'primary':''}" href="${path(part,'calc')}">计算练习</a>
         <a class="btn sm ${topical?'primary':''}" href="${StudyTopical.path(part)}">专题要求</a>
         <a class="btn sm ${terms?'primary':''}" href="${path(part,'terms')}">考纲用词</a>
+        ${japanese||StudyJapanese.on(C)?`<a class="btn sm ${japanese?'primary':''}" href="${path(part,'ja')}">日文用语</a>`:''}
       </div></div>
       <section id="lab-content"></section>
     </div>`;
     const panel=el.querySelector('#lab-content');
+    if(japanese)return StudyJapanese.render(C,panel);
     if(terms)return StudyTerms.render(C,panel,part,tid);
     if(topical)return StudyTopical.render(C,panel,part,params,bi);
     if(!calc){

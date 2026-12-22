@@ -54,7 +54,7 @@ withSite(async(browser,site)=>{
         if(lang==='en' && refs.some(el=>/\p{Script=Han}/u.test(el.textContent)))throw Error('ref label '+q.id);
         const links=root.querySelectorAll('.syllabus-source a'),id=q.objectiveId||q.topicId;
         const target=Objectives.syllabusPages(id);
-        if(links.length!==3||!root.querySelector('.syllabus-source summary').textContent.endsWith(id))throw Error('syllabus '+q.id);
+        if(links.length!==4||!root.querySelector('.syllabus-source summary').textContent.endsWith(id))throw Error('syllabus '+q.id);
         links.forEach((a,k)=>{
           if(a.href!==target[k].href||!a.relList.contains('noopener')||a.target!=='_blank')throw Error('source '+q.id);
         });

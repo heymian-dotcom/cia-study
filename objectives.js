@@ -222,23 +222,23 @@
   // The three official 2025 editions break pages at different item letters.
   // IDs sort in print order (each task number in these syllabi is one digit).
   const pageStarts={
-    1:{en:'1A1 1A5 1B1 1B5 1C3 1D1',hk:'1A1 1A4 1A6 1A8 1B3 1B4h 1C1 1C4a 1C8 1D3c',cn:'1A1 1A6 1B1 1B5 1C3 1D1'},
-    2:{en:'2A1 2A3d 2A6 2B3 2B7',hk:'2A1 2A3 2A4 2A6 2B1 2B4 2B6a 2C1',cn:'2A1 2A4 2A6 2B3 2B7'},
-    3:{en:'3A1 3A4 3B3 3C3c 3D4c',hk:'3A1 3A3 3A4e 3B2 3C1d 3C3d 3D3 3D5 3D8',cn:'3A1 3A4 3C1 3D2 3D6c'}
+    1:{en:'1A1 1A5 1B1 1B5 1C3 1D1',hk:'1A1 1A4 1A6 1A8 1B3 1B4h 1C1 1C4a 1C8 1D3c',cn:'1A1 1A6 1B1 1B5 1C3 1D1',ja:'1A1 1A8a 1B6b 1D1'},
+    2:{en:'2A1 2A3d 2A6 2B3 2B7',hk:'2A1 2A3 2A4 2A6 2B1 2B4 2B6a 2C1',cn:'2A1 2A4 2A6 2B3 2B7',ja:'2A1 2A5c 2B4e'},
+    3:{en:'3A1 3A4 3B3 3C3c 3D4c',hk:'3A1 3A3 3A4e 3B2 3C1d 3C3d 3D3 3D5 3D8',cn:'3A1 3A4 3C1 3D2 3D6c',ja:'3A1 3B1g 3D2b'}
   };
   function syllabusPages(id){
     if(!/^[123][A-D][1-9][a-z]?$/.test(id))return [];
     const part=id[0],base='https://www.theiia.org/globalassets/site/certifications/';
-    return [['hk','繁體','zh-Hant'],['cn','简体','zh-Hans'],['en','English','en']].map(([edition,name,lang])=>{
+    return [['hk','繁體','zh-Hant'],['cn','简体','zh-Hans'],['en','English','en'],['ja','日本語','ja']].map(([edition,name,lang])=>{
       const page=pageStarts[part][edition].split(' ').filter(first=>first<=id).length;
       const url=base+(edition==='en'
         ?'certified-internal-auditor/cia-exam-why-how-and-what-is-changing/cia-part-'+part+'-syllabus.pdf'
-        :'certifications/cia/cia-part-'+part+'-syllabus-'+(edition==='hk'?'cht':'chs')+'.pdf');
+        :'certifications/cia/cia-part-'+part+'-syllabus-'+({hk:'cht',cn:'chs',ja:'ja'})[edition]+'.pdf');
       return {edition,page,name,lang,href:url+'#page='+page};
     });
   }
   function syllabusLinks(id,mode,inline=false){
-    const en=mode==='en',pages=syllabusPages(id);
+    const en=mode==='en',pages=syllabusPages(id).filter(p=>p.edition!=='ja'||StudyJapanese.on(CIA));
     if(!pages.length)return '';
     const tag=inline?'div':'details',title=inline?'strong':'summary';
     return `<${tag} class="skill-tip syllabus-source">
@@ -271,6 +271,7 @@
       </details>
       ${StudyMethods.render(C,q,StudyGuide)}
       ${u?StudyTerms.note(u.id):''}
+      ${u?StudyJapanese.note(C,u.id):''}
       ${syllabusLinks(u?.id||q.topicId,mode)}
       ${StudyNotebook.note(C,q.id)}
       ${u?`<a class="btn sm" href="${href(u.part,u.id)}">${en?'View syllabus item and practice':'查看细项与练习'}</a>`:''}

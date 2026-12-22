@@ -53,9 +53,18 @@
 - WebKit 不會更新已加到主畫面的圖示（bugs.webkit.org 216197），主畫面應用的儲存空間也與 Safari 分開（181849）。換圖示前必須先備份或同步，說明已放在「學習設置」。
 - 版面以 Chromium 的 Pro Max 模擬及 WebKitGTK 核對過，未在實機測試。
 
+### 日文用語（2026-12-22）
+
+- 用戶在日本公司工作，希望必要的內容附日文。數據在 `content/japanese.js`，介面及自測在 `japanese.js`，格式說明寫在數據文件開頭。
+- 日文絕不可經過 OpenCC，否則「内部監査」會變成「內部監查」一類錯字。所有日文節點都要有 `lang="ja" data-script="fixed"`，中文注釋內的日文一律放在「」內，由 `StudyJapanese.mark()` 處理。`tests/japanese.test.cjs` 及 `tests/japanese.cjs` 會核對。
+- 考綱用語的 `at` 是日文考綱細項或準則頁碼，每個詞都在官方 PDF 該處找到原文，讀音用 SudachiPy 及兩名審校核對。帶 `*` 的詞由考綱措辭組合而成，介面會註明。
+- 日本實務用語由研究及覆核兩輪得出。日本政府及協會網站在當時環境無法直接打開，依據是搜尋摘錄。日圓費用及修法動向因此沒有寫入應用。《公司法》及 J-SOX 基準改動時須重新核對。
+- 新增設定 `settings.ja`，只在關閉時存 `off`。答錯的詞存在本機鍵 `cia_ja_v1`，不同步、不進備份，重設學習數據時清除。自測不寫入任何作答記錄。
+- `Objectives.syllabusPages` 加入日文版，考綱原文連結由三個版本增至四個，關閉日文時仍為三個。
+
 ### 用戶偏好
 
-三科一起準備，喜歡正常學習、每組 7 題的刷題及錯題複練。不做 WhatsApp 練習，不靠背閃卡。保留中英對照、繁簡切換、所有舊進度及 9 套獨立模考。日常練習不得抽用整卷。
+三科一起準備，喜歡正常學習、每組 7 題的刷題及錯題複練。不做 WhatsApp 練習，不靠背閃卡。保留中英對照、繁簡切換、所有舊進度及 9 套獨立模考。日常練習不得抽用整卷。在日本公司工作，必要的內容附日文。使用 iPhone Pro Max。
 
 ## 2　實作分佈
 
@@ -72,6 +81,7 @@
 | `plan-view.js`、`calendar.js` | 三科日程、題量估算、整卷預留時間及重考日期 |
 | `guide.js`、`content/methods.js`、`topical.js` | 35 組情境對照、40 個方法精解、42 組換數練習、4 項專題要求共 12 道判斷 |
 | `language.js`、`terms.js`、`reader.js`、`vendor/` | 內置 OpenCC、145 組繁體考綱用詞、中英精讀。保留授權文件 |
+| `japanese.js`、`content/japanese.js` | 日文用語、官方日文標題、每日三詞及自測 |
 | `content/standards.js`、`content/flashcards.js` | 52 項 GIAS 準則、9 個框架、460 個雙語詞條及延伸閱讀連結 |
 | `progress.js`、`notebook.js`、`offline.js`、`sw.js`、`scripts/release.cjs` | 舊進度相容、備份、離線快取及完整性。任何上線檔案變動都要重新產生清單 |
 | `scripts/icon.svg`、`scripts/make-icons.cjs`、`icon-512.png`、`icon-192.png`、`apple-touch-icon.png`、`splash/` | App 圖示及 iPhone 啟動畫面。三段圓弧代表三科，顏色與應用內三科一致，勾代表通過。源檔是 `icon.svg`，`board.js` 的 `logo()` 及首頁進度環用同一圖形。改圖後執行 `node scripts/make-icons.cjs`，再執行 `node scripts/release.cjs`。已裝到主畫面的圖示不會自動更新，見下方「iPhone 版面」 |
@@ -117,7 +127,7 @@ set -e
 node scripts/release.cjs
 node scripts/release.cjs --check
 node --test tests/*.test.cjs
-for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods route phone; do node "tests/$t.cjs"; done
+for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods route phone japanese; do node "tests/$t.cjs"; done
 git diff --check
 ```
 
