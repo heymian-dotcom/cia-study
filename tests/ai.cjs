@@ -42,7 +42,12 @@ const groups={
     api.delay=400;
     await p.locator('#key-openai').fill(KEYS.openai);await p.locator('#key-claude').fill(KEYS.claude);
     await p.locator('[data-join=openai] button').click();await p.waitForTimeout(120);await p.locator('[data-join=claude] button').click();
-    await p.waitForFunction(()=>document.querySelectorAll('[data-drop]').length===2);api.delay=0;
+    await p.waitForFunction(()=>document.querySelectorAll('[data-drop]').length===2);
+    // A key pasted while the other one is tested stays in its field.
+    for(const h of ['openai','claude'])await p.locator('[data-drop='+h+']').click();
+    await p.locator('#key-openai').fill(KEYS.openai);await p.locator('[data-join=openai] button').click();await p.locator('#key-claude').fill(KEYS.claude);
+    await p.waitForSelector('[data-drop=openai]');assert.equal(await p.locator('#key-claude').inputValue(),KEYS.claude);
+    await p.locator('[data-join=claude] button').click();await p.waitForSelector('[data-drop=claude]');api.delay=0;
     // A reset clears what the tutor knows about the learner, not the key.
     await p.evaluate(()=>{StudyTutor.note(v=>{v.misses.push({id:'1A1-01',day:'2026-01-01',at:1,why:'x',reason:0,second:0});});CIA.resetAllState();});
     assert.deepEqual(await p.evaluate(()=>[localStorage.getItem('cia_ai_log_v1'),StudyAI.on()]),[null,true]);
@@ -349,8 +354,9 @@ const groups={
     await p.waitForFunction(()=>navigator.mediaSession.metadata);
     const title=await p.evaluate(()=>navigator.mediaSession.metadata.title);assert.match(title,/聽練/);
     // Coming back does not start the sound by itself, and the place is kept.
-    await go('home');await go('learn/ai?do=listen');await p.waitForSelector('#listen-audio');await p.waitForTimeout(500);
-    assert.deepEqual(await p.evaluate(()=>{const a=document.querySelector('#listen-audio');return [a.paused,a.currentTime>8];}),[true,true]);
+    await go('home');await go('learn/ai?do=listen');await p.waitForSelector('#listen-audio');
+    await p.waitForFunction(()=>document.querySelector('#listen-audio').currentTime>8);await p.waitForTimeout(400);
+    assert.equal(await p.evaluate(()=>document.querySelector('#listen-audio').paused),true);
     // The key is refused after some lines.
     const day=await p.locator('.listen-set h2').innerText(),before=api.log.length;
     let count=0;api.misread=t=>{if(++count===11)api.fail.push({path:'chat/completions',status:401,body:{error:{code:'invalid_api_key',message:'x'}}});return t;};
@@ -441,6 +447,73 @@ const groups={
     assert.ok(!(await p.locator('.tutor').innerText()).includes('最后决定资源'));
   },
   // A reply that comes late finds its own question or stays away; drafts survive a reload.
+  // Nothing the learner has said, written or paid for is lost or used unseen.
+  async keep({page,go,p,api,keys,ctx,base}){
+    await keys(['openai']);
+    const talk=async()=>{await p.locator('[data-mic]').click();await p.waitForSelector('[data-mic][data-state=on]');await p.waitForTimeout(1100);};
+    const count=path=>api.log.filter(r=>r.path===path).length;
+    const inside=async q=>{const b=await p.locator(q).boundingBox(),bar=await p.locator('#tabbar').boundingBox();assert.ok(b.y>=0&&b.y+b.height<=bar.y+1,q+' '+JSON.stringify([b.y,b.height,bar.y]));};
+    const said='这一节讲内部审计怎样看风险，先看目标，再看会出什么问题。';
+    api.heard='最后决定资源放在哪里。';
+    // A recording without text is named once, then left out, and goes only after an answer.
+    await go('learn/ai?do=explain&t=1A1');await p.locator('#tell-text').fill(said);
+    for(let i=0;i<3;i++)api.fail.push({path:'audio/transcriptions',status:500,body:{}});
+    await talk();await p.locator('#tell-done').click();await p.waitForSelector('[data-mic-again]',{timeout:15000});
+    await p.waitForFunction(()=>!document.querySelector('#tell-done').disabled);
+    await p.locator('#tell-done').click();await p.waitForFunction(()=>/還沒有轉成文字/.test(document.getElementById('toast').textContent));
+    assert.equal(count('responses'),0);
+    api.fail.push({path:'responses',status:401,body:{error:{message:'x'}}});
+    await p.locator('#tell-done').click();await p.waitForSelector('.ai-error');await inside('.ai-error');
+    assert.equal(await p.locator('[data-mic-again]').count(),1);
+    await p.locator('[data-mic-again]').click();await p.waitForFunction(()=>/最后决定资源/.test(document.querySelector('#tell-text').value));
+    assert.equal(await p.locator('[data-mic-again]').count(),0);
+    // The reply to the follow-up answer is in sight.
+    api.reply.explanation=r=>{const n=JSON.parse(r.turns[0].text.match(/<material>\n(.*)\n/)[1]).points.length;
+      return {points:Array.from({length:n},(_,i)=>({n:i+1,quote:'',fix:'补一句。',mark:'missing'})),question:'遇到目标不清楚怎么办？',about:2};};
+    await p.locator('#tell-done').click();await p.waitForSelector('#tell-more');await p.locator('#tell-more').fill('先跟管理层把目标说清楚');
+    await p.locator('#tell-add').click();await p.waitForSelector('#tell-reply');await inside('#tell-reply');delete api.reply.explanation;
+    // The result survives a reload on the same day. The next day starts from memory.
+    await p.reload();await p.waitForSelector('.tell-result');
+    await p.goto(base+'icon-192.png');
+    await p.evaluate(()=>{
+      const d=JSON.parse(localStorage.cia_ai_draft_v1),l=JSON.parse(localStorage.cia_ai_log_v1),t=new Date(d.day+'T12:00:00');
+      t.setDate(t.getDate()-1);d.day=t.toISOString().slice(0,10);l.explain['1A1'].at-=864e5;
+      localStorage.cia_ai_draft_v1=JSON.stringify(d);localStorage.cia_ai_log_v1=JSON.stringify(l);
+    });
+    await p.goto(base+'#/home');await p.waitForSelector('.today-view');await go('learn/ai?do=explain&t=1A1');
+    assert.equal(await p.locator('.tell-result').count(),0);assert.equal(await p.locator('#tell-text').inputValue(),'');
+    // Another tab in which nothing was written leaves these words alone.
+    const other=await ctx.newPage();await other.goto(base+'#/home');await other.waitForSelector('.today-view');
+    await p.locator('#tell-text').fill(said);await p.evaluate(()=>StudyTutor.saveDraft());
+    await other.evaluate(()=>StudyTutor.saveDraft());await other.evaluate(()=>StudyTutor.saveDraft());await other.close();
+    await p.reload();await p.waitForSelector('#tell-text');assert.equal(await p.locator('#tell-text').inputValue(),said);
+    // An interview: all that were begun are kept, and so is the review.
+    for(const id of ['S2','S1','S3','S4','S5']){
+      await go('learn/ai?do=scene&s='+id);if(id==='S2')await p.locator('[data-scene-lang=ja]').click();
+      await p.locator('#scene-start').click();
+      for(let i=1;i<=(id==='S2'?3:1);i++){await p.locator('#scene-text').fill('第 '+i+' 问');await p.locator('#scene-send').click();await p.waitForFunction(n=>document.querySelectorAll('#scene-lines>.tutor-say').length===n,i+1);}
+    }
+    await go('learn/ai?do=scene&s=S2');await p.locator('#scene-text').fill('最后请给我看这十笔的批准记录，以及谁在事后核对了价格、供应商和收货情况');
+    api.fail.push({path:'responses',status:401,body:{error:{message:'x'}}});
+    await p.locator('#scene-end').click();await p.waitForSelector('.ai-error');await inside('.ai-error');
+    await p.locator('#scene-text').fill('还想问急单有几笔');await p.reload();await p.waitForSelector('#scene-text');
+    assert.match(await p.locator('#scene-text').inputValue(),/批准记录[^]*急单有几笔/);
+    await p.locator('#scene-end').click();await p.waitForSelector('.tell-result');
+    await p.reload();await p.waitForSelector('.tell-result');assert.match(await p.locator('.tell-result h2').innerText(),/做到 2 \/ 5/);
+    await p.locator('#scene-again').click();assert.equal(await p.locator('[data-scene-lang=ja]').getAttribute('aria-pressed'),'true');
+    await go('learn/ai?do=scene');assert.equal((await p.locator('.ai-row').allInnerTexts()).filter(t=>/進行中/.test(t)).length,4);
+    // One press on the button for the note ends the recording and keeps its words.
+    await page.drill('1C5',2);const q=await page.miss();await p.locator('[data-tutor-reason="0"]').click();await p.locator('[data-tutor-hint]').click();
+    await p.waitForSelector('.tutor .tutor-say');await p.waitForTimeout(470);await p.locator('[data-tutor-pass]').click();await p.waitForSelector('[data-tutor-keep]');
+    await talk();await p.locator('[data-tutor-keep]').click();await p.waitForFunction(()=>/已存/.test(document.querySelector('[data-tutor-keep]').textContent));
+    assert.match(await p.evaluate(id=>CIA.state.notes[id].value,q.id),/最后决定资源/);
+    // A question spoken in a sheet that was closed meanwhile waits in its field.
+    await go('learn/1C5');await p.locator('[data-ask-lesson]').click();await talk();api.delay=900;const n=count('responses');
+    await p.locator('#ask-send').click();await p.waitForTimeout(150);await p.locator('#ask-close').click();await p.locator('[data-ask-lesson]').click();
+    await p.waitForTimeout(1500);api.delay=0;
+    assert.equal(count('responses'),n);
+    assert.ok(/最后决定资源/.test(await p.locator('#ask-text').inputValue())||await p.locator('[data-mic-again]').count()===1);
+  },
   async late({page,go,p,api,keys}){
     await keys(['openai']);await p.evaluate(()=>StudyAI.set({ask:99}));
     const hint=async()=>{await p.locator('#tutor-why').fill('我以为都查得到');await p.locator('[data-tutor-hint]').click();await p.waitForSelector('.tutor-wait');};

@@ -40,9 +40,11 @@ window.StudyAIPage=(()=>{
   const land=(el,q)=>{const n=el.querySelector(q);if(n){if(!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(n.tagName))n.tabIndex=-1;n.focus({preventScroll:true});}};
   // A redraw removes the control that had the focus. Go to the first of these that is there.
   const settle=(el,...where)=>{
-    if(document.activeElement&&document.activeElement!==document.body)return;
     const q=where.find(q=>el.querySelector(q));
-    if(q)land(el,q);
+    if(!q)return;
+    if(!document.activeElement||document.activeElement===document.body)land(el,q);
+    // What has just arrived must not stand behind the tab bar.
+    if(/error|reply/.test(q))el.querySelector(q).scrollIntoView({block:'nearest',behavior:'instant'});
   };
   const page=(title,lead,body,crumb=true)=>`<div class="ai-page fade-in"><div class="page-head"><div>
       ${crumb?`<div class="crumb"><a href="${home}">AI 老师</a> / <b>${title}</b></div>`:''}<h1>${title}</h1>${lead?`<p>${lead}</p>`:''}</div></div>${body}</div>`;
@@ -121,7 +123,13 @@ window.StudyAIPage=(()=>{
         await A.connect(h,input.value);
         input.value='';
         C.toast(A.houses[h].name+' 已接入');
-        if(C.getHash()===home||form.isConnected){C.rerender({preserveScroll:true});land(document,`[data-house="${h}"] h2`);}
+        if(C.getHash()===home||form.isConnected){
+          // The other card keeps a pasted key and a test that is still running.
+          const rest=[...document.querySelectorAll('[data-join]')].find(f=>f!==form)?.closest('[data-house]');
+          C.rerender({preserveScroll:true});
+          if(rest)document.querySelector(`[data-house="${rest.dataset.house}"]`)?.replaceWith(rest);
+          land(document,`[data-house="${h}"] h2`);
+        }
       }catch(err){
         // The learner may have left the page while the key was tested.
         if(!form.isConnected)C.toast(err.message);
@@ -225,7 +233,7 @@ window.StudyAIPage=(()=>{
       if(s.busy||!await T.heard($('#tell-done')))return;
       if(flat(s.text).length<20){C.toast('再多讲几句，老师才能核对。');return;}
       s.busy=true;const said=s.text;
-      T.sent(id);draw();settle(el,'.tutor-wait');window.scrollTo({top:0,behavior:'instant'});
+      const done=T.sent(id);draw();settle(el,'.tutor-wait');window.scrollTo({top:0,behavior:'instant'});
       const ok=await run(C,async signal=>{
         const {data}=await A.ask({level:'deep',signal,system:T.rules(C)+`
 Task: the learner explained a lesson from memory. Compare it with every numbered point in "points", one by one. For each point give:
@@ -247,7 +255,7 @@ Then choose the weakest important point and write one follow-up question about a
           s.result.marks[p.n]=unsure?'partly':p.mark;
         }
         s.ask=data.question?.trim()&&s.result.marks[data.about]&&s.result.marks[data.about]!=='said'?{question:data.question.trim(),n:data.about}:null;
-        store();
+        done();store();
       });
       s.busy=false;T.saveDraft();
       if(C.getHash().includes('t='+id)){draw();if(ok){window.scrollTo({top:0,behavior:'instant'});land(el,'.tell-result h2');}else settle(el,'.ai-error','h1');}
@@ -262,13 +270,14 @@ Then choose the weakest important point and write one follow-up question about a
       if(s.busy||!await T.heard($('#tell-add')))return;
       if(flat(s.more).length<4){C.toast('先写一两句你的回答。');return;}
       const old=s.result.points[s.ask.n]||{},first=s.result.marks[s.ask.n]==='wrong'||s.result.marks[s.ask.n]==='partly'?old.quote:'';
-      s.busy=true;T.sent(id);draw();settle(el,'.tutor-wait');
+      const done=T.sent(id);
+      s.busy=true;draw();settle(el,'.tutor-wait');
       await run(C,async signal=>{
         const {data}=await A.ask({signal,system:T.rules(C)+`
 Task: you asked the learner a follow-up question about point ${s.ask.n} and they answered. "first" is what they said about it before, "now" is the answer. In at most three short sentences say what in the answer is right, and add what is still lacking. If nothing in the answer is right, say so instead of looking for something right. "solid" is true only if the answer applies the point to the situation in the question. Repeating the rule is not enough.`,
           turns:[{role:'user',text:wrap('material',material())+'\n'+wrap('question',s.ask.question)+'\n'+wrap('learner',{first,now:s.more})}],
           ...shape({reply:text,solid:{type:'boolean'}},'reply'),check:d=>typeof d.reply==='string'&&d.reply.trim().length>3});
-        s.ask.reply=data.reply.trim();
+        done();s.ask.reply=data.reply.trim();
         // The point now rests on the new answer. What was wrong before stays in sight.
         if(data.solid&&s.result.marks[s.ask.n]&&s.result.marks[s.ask.n]!=='said'){s.ask.was=first;s.ask.fix=old.fix||'';s.result.points[s.ask.n]={quote:plain(s.more).slice(0,120),fix:''};s.result.marks[s.ask.n]='said';store();}
       });
@@ -335,7 +344,7 @@ Task: you asked the learner a follow-up question about point ${s.ask.n} and they
       if(t.busy||!await T.heard($('#scene-send')))return;
       const said=t.draft.trim();
       if(!said){C.toast('先说一句。');return;}
-      T.sent('s'+id);
+      const done=T.sent('s'+id);
       t.turns.push({role:'user',text:said});t.draft='';t.busy='对方在想怎么回答';draw();
       const before=t.turns.length;
       await run(C,async signal=>{
@@ -351,6 +360,7 @@ Rules:
           turns:[{role:'user',text:'(The auditor enters. You speak first.)'},...t.turns.map(m=>({role:m.role,text:m.text}))],
           ...shape(jp?{say:text,kana:text,zh:text,told:{type:'array',items:{type:'integer'}}}:{say:text,told:{type:'array',items:{type:'integer'}}},'turn'),
           check:d=>typeof d.say==='string'&&d.say.trim().length>0&&Array.isArray(d.told)});
+        done();
         t.turns.push({role:'assistant',text:data.say.trim(),kana:data.kana||'',zh:data.zh||''});
         data.told.filter(n=>n>=1&&n<=s.hidden.length).forEach(n=>t.told.add(n));
       });
@@ -375,6 +385,7 @@ Rules:
       if(asked<3){open.delete(id);T.saveDraft();return C.go(to('scene'));}
       // The last line counts, also when it was only typed.
       if(t.draft.trim()&&asked<TURNS){t.turns.push({role:'user',text:t.draft.trim()});t.draft='';}
+      const done=T.sent('s'+id);
       t.busy='老师在逐项点评';draw();
       const marks=Object.keys(labels);
       const ok=await run(C,async signal=>{
@@ -393,13 +404,13 @@ Then pick the auditor's one line that would gain most from a change: "line" is t
           return {id:c.id,quote:real?plain(c.quote):'',mark:unsure?'partly':c.mark,note:unsure?'没有找到对应的原话，请自己对照上面的对话。':c.note};
         });
         data.line=stands(data.line,all)?plain(data.line):'';data.better=plain(data.better);
-        t.result=data;
+        done();t.result=data;
         T.note(v=>{v.scenes.push({id,at:Date.now(),lang:t.lang,yes:data.checks.filter(c=>c.mark==='yes').length});});
       });
       t.busy='';T.saveDraft();
       if(here()&&open.get(id)===t){draw();if(!ok)settle(el,'.ai-error','h1');if(ok){$('.tell-result')?.scrollIntoView({block:'start',behavior:'instant'});land(el,'.tell-result h2');}}
     };
-    if($('#scene-again'))$('#scene-again').onclick=()=>{open.set(id,begin());T.saveDraft();draw();settle(el,'h1');window.scrollTo({top:0,behavior:'instant'});};
+    if($('#scene-again'))$('#scene-again').onclick=()=>{T.sent('s'+id)();open.set(id,{...begin(),lang:t.lang});T.saveDraft();draw();settle(el,'h1');window.scrollTo({top:0,behavior:'instant'});};
   }
 
   // ---------- The week ----------
@@ -628,7 +639,10 @@ Use only what the item says. Write numbers and abbreviations so that they can be
       mine.rate=player.playbackRate=player.defaultPlaybackRate=+b.dataset.speed;
       el.querySelectorAll('[data-speed]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
     });
-    el.querySelectorAll('[data-from]').forEach(b=>b.onclick=()=>{player.currentTime=+b.dataset.from;player.play().catch(()=>{});});
+    el.querySelectorAll('[data-from]').forEach(b=>b.onclick=()=>{
+      // Note the place at once: the player reports it only a few times a second.
+      mine.at=player.currentTime=+b.dataset.from;player.play().catch(()=>{});
+    });
     el.querySelectorAll('[data-set-id]').forEach(b=>b.onclick=()=>{heard={id:+b.dataset.setId,at:0,rate:mine.rate,on:true};draw();});
   }
   const urls=[];
@@ -636,7 +650,15 @@ Use only what the item says. Write numbers and abbreviations so that they can be
   function render(C,el,params){
     const what=params.get('do'),at=C.getHash();
     // A new page ends what the last one was doing. A redraw for a new language does not.
-    if(at!==route){if(!making)stop();problem=null;if(heard)heard.on=false;}
+    if(at!==route){
+      if(!making)stop();
+      problem=null;if(heard)heard.on=false;
+      // A finished result is for its own day. After that the exercise starts empty,
+      // or the answers would be read just before they are to be recalled.
+      const log=T.log(),old=x=>x&&StudyProgress.day(x.at)<C.todayStr();
+      for(const [id,s] of told)if(s.result&&old(log.explain[id]))told.delete(id);
+      for(const [id,t] of open)if(t.result&&old(log.scenes.filter(d=>d.id===id).at(-1)))open.delete(id);
+    }
     route=at;
     if(!what||!A.on()||!['explain','scene','week','listen'].includes(what))return hub(C,el);
     if(what==='explain')return explain(C,el,params.get('t'));
@@ -648,7 +670,7 @@ Use only what the item says. Write numbers and abbreviations so that they can be
   function init(C){
     const str=v=>typeof v==='string'?v:'',obj=v=>v&&typeof v==='object'?v:{};
     const lessons=T.draft('told',()=>{
-      const v=[...told].filter(([,s])=>s.text||s.result).slice(-6).map(([id,s])=>[id,{text:s.text,more:s.more,result:s.result,ask:s.ask}]);
+      const v=[...told].filter(([,s])=>s.text||s.result).slice(-20).map(([id,s])=>[id,{text:s.text,more:s.more,result:s.result,ask:s.ask}]);
       return v.length?v:null;
     },7);
     if(Array.isArray(lessons))for(const e of lessons){
@@ -660,7 +682,7 @@ Use only what the item says. Write numbers and abbreviations so that they can be
         ask:str(a.question)&&nums.includes(a.n)?{question:a.question,n:a.n,...(str(a.reply)?{reply:a.reply,was:str(a.was),fix:str(a.fix)}:{})}:null});
     }
     const talks=T.draft('talks',()=>{
-      const v=[...open].filter(([,t])=>!t.result&&t.turns.length).slice(-4).map(([id,t])=>({id,lang:t.lang,turns:t.turns,draft:t.draft,told:[...t.told]}));
+      const v=[...open].filter(([,t])=>t.turns.length).map(([id,t])=>({id,lang:t.lang,turns:t.turns,draft:t.draft,told:[...t.told],result:t.result}));
       return v.length?v:null;
     },7);
     if(Array.isArray(talks))for(const x of talks){
@@ -668,8 +690,10 @@ Use only what the item says. Write numbers and abbreviations so that they can be
       if(!s||!Array.isArray(t.turns))continue;
       const turns=t.turns.filter(m=>['user','assistant'].includes(m?.role)&&str(m.text)).map(m=>({role:m.role,text:m.text,kana:str(m.kana),zh:str(m.zh)}));
       let draft=str(t.draft);
-      if(turns.at(-1)?.role==='user'){const last=turns.pop();draft||=last.text;}
-      if(turns.length)open.set(s.id,{lang:t.lang==='ja'?'ja':'zh',turns,draft,told:new Set((Array.isArray(t.told)?t.told:[]).filter(n=>n>=1&&n<=s.hidden.length)),result:null});
+      const v=obj(t.result),marked=(Array.isArray(v.checks)?v.checks:[]).filter(c=>['yes','partly','no'].includes(c?.mark)).map(c=>({id:c.id,mark:c.mark,quote:str(c.quote),note:str(c.note)}));
+      const result=s.checks.every(c=>marked.some(x=>x.id===c.id))?{checks:marked,line:str(v.line),better:str(v.better),why:str(v.why)}:null;
+      if(!result&&turns.at(-1)?.role==='user')draft=[turns.pop().text,draft].filter(Boolean).join('\n');
+      if(turns.length)open.set(s.id,{lang:t.lang==='ja'?'ja':'zh',turns,draft,told:new Set((Array.isArray(t.told)?t.told:[]).filter(n=>n>=1&&n<=s.hidden.length)),result});
     }
   }
   function forget(){

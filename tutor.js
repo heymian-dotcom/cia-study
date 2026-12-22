@@ -38,11 +38,15 @@ window.StudyTutor=(()=>{
   // Unfinished words survive a reload, which iOS does to an app in the background.
   // Each part gives what it wants kept; nothing here is study progress.
   const DRAFT='cia_ai_draft_v1',parts={};
-  let waiting=0,wrote=false;
+  let waiting=0,mine='{}';
+  const gather=()=>Object.fromEntries(Object.entries(parts).map(([k,f])=>[k,f()]).filter(([,x])=>x));
   function saveDraft(){
     clearTimeout(waiting);waiting=0;
-    const v=Object.fromEntries(Object.entries(parts).map(([k,f])=>[k,f()]).filter(([,x])=>x));
-    try{if(Object.keys(v).length)localStorage.setItem(DRAFT,JSON.stringify({...v,day:CIA.todayStr()}));else if(wrote)localStorage.removeItem(DRAFT);wrote=true;}catch{}
+    const v=gather(),now=JSON.stringify(v);
+    // A tab in which nothing changed leaves the words of another tab alone.
+    if(now===mine)return;
+    mine=now;
+    try{if(Object.keys(v).length)localStorage.setItem(DRAFT,JSON.stringify({...v,day:CIA.todayStr()}));else localStorage.removeItem(DRAFT);}catch{}
   }
   const later=()=>{waiting||=setTimeout(saveDraft,900);};
   // A held answer is for the same day. Longer texts wait for a week.
@@ -324,9 +328,11 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     const settle=second=>{stopMic();reveal(C,k,()=>{redraw();StudyWorkbook.showFeedback(el);},second);};
     if($('[data-tutor-pass]'))$('[data-tutor-pass]').onclick=()=>settle(-1);
     el.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>settle(+b.dataset.try));
-    if($('[data-tutor-keep]'))$('[data-tutor-keep]').onclick=e=>{
+    if($('[data-tutor-keep]'))$('[data-tutor-keep]').onclick=async e=>{
+      const b=e.currentTarget;
+      if(!await heard(b))return;
       if(!s.rule.trim()){C.toast(say(C,'先写一句你自己的规则。','Write your own rule first.'));rule.focus();return;}
-      if(keep(C,s.id,s.rule)){s.kept=true;e.currentTarget.textContent=say(C,'已存进笔记','Saved');}
+      if(keep(C,s.id,s.rule)){s.kept=true;b.textContent=say(C,'已存进笔记','Saved');}
     };
   }
   function land(el){
@@ -369,17 +375,25 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   async function heard(b){
     if(rec&&spot(rec))stopMic(false);
     const n=last;
-    if(!n||!spot(n))return true;
+    if(!n||!spot(n))return !kept();
     // A second press while the words are on their way does nothing more.
     if(n.asked)return false;
     n.asked=true;
     const name=b?.textContent;
     if(b){b.disabled=true;b.textContent=say(CIA,'正在转成文字…','Turning speech into text…');}
-    try{return await n.text;}
+    try{return await n.text&&!kept();}
     finally{if(b?.isConnected){b.disabled=false;b.textContent=name;}}
   }
-  // Once words have been sent, an older recording of the same place is out of date.
-  const sent=place=>{if(saved?.place===place)saved=null;};
+  // A recording that has not become text is never passed over in silence.
+  // The next press goes on without it.
+  function kept(){
+    if(!saved||saved.told||!spot(saved))return false;
+    saved.told=true;
+    CIA.toast(say(CIA,'有一段录音还没有转成文字。请先按“再转一次”；不需要它，就再按一次。','A recording has not become text yet. Tap "Try again" first, or press once more to go on without it.'));
+    return true;
+  }
+  // Once the words of a place have been answered, the recording it had before is out of date.
+  const sent=place=>{const old=saved?.place===place&&saved;return()=>{if(old&&saved===old)saved=null;};};
   function face(r,state){
     const b=spot(r)?.querySelector('.mic');
     if(!b)return;
@@ -392,8 +406,8 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     try{
       const said=await A.hear(blob,about),box=spot(r)?.querySelector('textarea');
       if(!box){saved={...r,blob,about};return false;}
-      if(saved?.id===r.id&&saved.place===r.place)saved=null;
-      spot(r).querySelector('[data-mic-again]')?.remove();
+      if(saved?.blob===blob)saved=null;
+      if(!saved||!spot(saved))spot(r).querySelector('[data-mic-again]')?.remove();
       box.value=(box.value.trim()?box.value.trimEnd()+'\n':'')+said;
       if(box.maxLength>0)box.value=box.value.slice(0,box.maxLength);
       box.dispatchEvent(new Event('input',{bubbles:true}));
@@ -411,7 +425,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     const id=b.dataset.mic,place=b.closest('.talk-field').dataset.place;
     if(!rec&&quiet(C))return C.toast(new A.AIError('exam').message);
     if(rec){if(rec.id===id&&rec.place===place)return stopMic(false);stopMic();}
-    if(last&&spot(last))return;
+    if(last&&spot(last)||kept())return;
     const r=rec={id,place,drop:false,media:null};
     let stream,limit,watch;
     const end=()=>{clearTimeout(limit);clearInterval(watch);stream?.getTracks().forEach(t=>t.stop());};
@@ -510,7 +524,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
       if(preset)stopMic();
       const said=value.trim();
       if(!said||busy()||t.left<=0)return;
-      if(!preset)sent(k);
+      const done=preset?()=>{}:sent(k);
       t.turns.push({role:'user',text:said,preset});t.left--;
       $('#ask-text').value='';t.draft='';
       const live={role:'assistant',text:'',live:true};
@@ -530,6 +544,7 @@ ${wrap('material',t.material)}`,
             }});
           if(t.turns.at(-1)!==live)t.turns.push(live);
           Object.assign(live,{text,by,live:false});
+          done();
         }catch(e){
           // A cut or refused answer is not kept; the question can be sent again.
           if(t.turns.at(-1)===live)t.turns.pop();
@@ -554,7 +569,7 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
     $('#ask-close').onclick=C.closeModal;
     $('#ask-send').onclick=async()=>{
       if(busy())return s.abort.abort();
-      if(await heard($('#ask-send'))&&root.querySelector('#ask-text'))send($('#ask-text').value);
+      if(await heard($('#ask-send'))&&sheet===s&&root.querySelector('#ask-text'))send($('#ask-text').value);
     };
     $('#ask-text').oninput=e=>{t.draft=e.target.value;};
     // Leaving the sheet, going to another page or a paper in any tab ends it all.
@@ -581,6 +596,7 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
         after:s.after==='…'?'':str(s.after),rule:str(s.rule),kept:s.kept===true});
     }
     window.StudyAIPage?.init(C);
+    mine=JSON.stringify(gather());
     window.addEventListener('pagehide',saveDraft);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft();});
     document.addEventListener('click',e=>{
