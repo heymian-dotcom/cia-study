@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta name="cia-build" content="86a4905753e80038" />
+<meta name="cia-build" content="f7648f4c38a204c0" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f2f7f6" />
 <script>
@@ -319,7 +319,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; 
 }
 .kp { display: grid; gap: 8px; margin-top: 10px; }
 .kp-item { display: flex; gap: 12px; padding: 12px 14px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line-2); }
-.kp-item .n { font-family: var(--mono); font-weight: 700; color: var(--primary); font-size: 13px; padding-top: 2px; }
+.kp-item .n { flex: none; font-family: var(--mono); font-weight: 700; color: var(--primary); font-size: 13px; padding-top: 2px; }
 .kp-item .en { display: block; margin-top: 2px; }
 .tips li { margin: 6px 0; }
 .lesson-actions { position: sticky; bottom: 16px; z-index: 5; margin-top: 28px; padding: 10px; border-radius: 14px; background: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
@@ -443,9 +443,9 @@ table.simple td { padding: 10px; border-bottom: 1px solid var(--line-2); }
 /* ---------- Review list ---------- */
 .wq { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
 .wq + .wq { margin-top: 8px; }
-.wq summary { cursor: pointer; list-style: none; display: flex; gap: 12px; align-items: flex-start; }
-.wq summary::-webkit-details-marker { display: none; }
-.wq summary .s { flex: 1; min-width: 0; font-size: 14.5px; }
+.wq > summary { cursor: pointer; list-style: none; display: flex; gap: 12px; align-items: flex-start; }
+.wq > summary::-webkit-details-marker { display: none; }
+.wq > summary .s { flex: 1; min-width: 0; font-size: 14.5px; }
 .wq .body { margin-top: 12px; font-size: 14px; }
 .wq .body .o { padding: 6px 10px; border-radius: 8px; margin: 4px 0; }
 .wq .body .o.right { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
@@ -655,9 +655,9 @@ window.addEventListener('error',function(event){
 },true);
 </script>
 <link rel="stylesheet" href="./exam.css?v=2a3a0eacaad189d7" integrity="sha256-KjoOrKrRidcKih89BBgXVAUAvz3p1byheDIz0FNJLGQ=">
-<link rel="stylesheet" href="./study.css?v=715afdfef51282a9" integrity="sha256-cVr9/vUSgqkcWr7H3ROv8v0hXVTr+bpDmoRfFplI3qk=">
+<link rel="stylesheet" href="./study.css?v=6b2ad06bdb366749" integrity="sha256-ayrQa9s2Z0n8Y95j43pEl+Eh58YttnBLJBc1Ts+lmfw=">
 <link rel="stylesheet" href="./exam-room.css?v=aa50105c4e2c95d3" integrity="sha256-qlAQXE4sldM3ivlCe261RLtZ4yEIE2wVoblR47ftD/8=">
-<link rel="stylesheet" href="./phone.css?v=16a1f27b912e31c0" integrity="sha256-FqHye5EuMcDEb8lQoEL9NwkbAKWZglqDsuthPjmQg8Q=">
+<link rel="stylesheet" href="./phone.css?v=f8d370c870222322" integrity="sha256-+NNwyHAiIyKmIU5p9S7HIdRtI0TX/DJBulMdSCKcR2g=">
 </head>
 <body>
 <a class="skip-nav" href="#view">跳到主要内容</a>
@@ -714,9 +714,9 @@ window.addEventListener('error',function(event){
 <script src="./content/path.js?v=3fc81471c9c10751" integrity="sha256-P8gUccnBB1FG7VMKtmCPQPn2aY/D0j7cfSufNVRP2Wo="></script>
 <script src="./content/japanese.js?v=a59b9f2b0fd436af" integrity="sha256-pZufKw/UNq+4lF+yxkAU4E2VGuFQBPj0cwtEvC4UK8E="></script>
 <script src="./vendor/opencc.js?v=95b04abf136d9c28" integrity="sha256-lbBKvxNtnCgmN3O7fTV+rIC3lU0QHv0jxNCcc309N54="></script>
-<script src="./language.js?v=71cefe7607e52c30" integrity="sha256-cc7+dgflLDBUyUexatxwWrnAY+JXlnW1n+75EiJWOtk="></script>
-<script src="./terms.js?v=264cae13f9ed1c4f" integrity="sha256-JkyuE/ntHE99v16o5V5D01XuvVqxGpIYp4izLcqTEbo="></script>
-<script src="./japanese.js?v=26d8d4cb4daa25dd" integrity="sha256-JtjUy02qJd10lfEtfBWf9DhJiw90U0AVYEU1VGoBm1M="></script>
+<script src="./language.js?v=cd6099a03d31b700" integrity="sha256-zWCZoD0xtwD0WwK5FOsiXRy71rVsyaR9vgTzLuIdVK4="></script>
+<script src="./terms.js?v=2d7419c2dd505ef7" integrity="sha256-LXQZwt1QXveOvj7DQL3IHUkGMxrE/zGWTSZEvlWhNW0="></script>
+<script src="./japanese.js?v=042e0686bb52d317" integrity="sha256-BC4GhrtS0xfsHm5+GodXzMuEo8xjo2/0OPsu7703l2Q="></script>
 <script src="./exam.js?v=d774cb3e62cb82d8" integrity="sha256-13TLPmLLgtgIyJihf/WW8IX1WEOYTJvFus4mVKlH0FM="></script>
 <script src="./progress.js?v=63b3dbb3d3db567a" integrity="sha256-Y7Pbs9PbVnpWy7Q9iiOMqqg2svnIZX+xOxTfhJ04dKY="></script>
 <script src="./notebook.js?v=2755de46384bd4f7" integrity="sha256-J1XeRjhL1PdK2PVnknSsy8ajAhV5p93ttBlX5pWB4DE="></script>
@@ -736,12 +736,12 @@ window.addEventListener('error',function(event){
 <script src="./guide.js?v=70a5dbbb1bd1268d" integrity="sha256-cKXbuxvRJo3FaLw3HylvGQH2PQmLi1Bdd8jSj8n+r94="></script>
 <script src="./coach.js?v=2d541aaae6348fa8" integrity="sha256-LVQaquY0j6jYC1l4eT7VDiu5d61Gr1Fg9wdf9q5Sz5Q="></script>
 <script src="./board.js?v=edcc4aa2cb5ca2d7" integrity="sha256-7cxKostcotcenYS8DI5tN3MIgj4HyGoLDpLC//DeFKs="></script>
-<script src="./path-view.js?v=6c91ec87a4684627" integrity="sha256-bJHsh6RoRieVm/eQzIErYxi2KWYSHoR+/94WbqxmIqE="></script>
+<script src="./path-view.js?v=a830ff32f04416a6" integrity="sha256-qDD/MvBEFqZCHP6Ep+SmgymBxlzYS9ge6b2tMarUv7A="></script>
 <script src="./plan-view.js?v=34c4b4416d24b55c" integrity="sha256-NMS0QW0ktVweLNjyOXW885vFBD883VhXB/SxbdKGesE="></script>
 <script src="./calculator.js?v=b7ebe1d8984767a4" integrity="sha256-t+vh2JhHZ6S2TAltL9wI6gwVrirpQKqJj/dV+eK1Y10="></script>
 <script src="./exam-room.js?v=632c89f0d51c151f" integrity="sha256-YyyJ8NUcFR+2hubpMRuCPI1rJdolQd2D4eNuaxkvUWE="></script>
 <script src="./review.js?v=2c493d4fb72fc205" integrity="sha256-LEk9T7cvwgVsQUL+1euGbVaKRWMOyEo4s/xbMbja+Hs="></script>
-<script src="./workbook.js?v=f9706af09ae5afa6" integrity="sha256-+XBq8Jrlr6aJKceY2bgtcBry1EFYhixbR/OqOqe90Jk="></script>
+<script src="./workbook.js?v=929911c731f2854a" integrity="sha256-kpkRxzHyhUoGeyDcxjUQo21D9m1qnCqAxwcYNrVwzWk="></script>
 <script src="./training.js?v=1421e96a6c63ee75" integrity="sha256-FCHpamxj7nU+2tSUNpCk8/VEuLNlBoSPCHemvVmd6DY="></script>
 <script>
 window.__CIA_BOOT__ = function () {
@@ -2172,9 +2172,10 @@ window.__CIA_BOOT__ = function () {
     const lUpd = Number(L.meta.updatedAt || 0);
     const rUpd = Number(R.meta.updatedAt || 0);
     if (rReset > 0 && rReset >= lUpd && rReset >= lReset) {
-      return { ...R, settings: { ...R.settings, theme: L.settings.theme } };
+      return { ...R, settings: { ...(L.settings.ja && { ja: L.settings.ja }), ...R.settings, theme: L.settings.theme } };
     }
     if (lReset > 0 && lReset >= rUpd && lReset >= rReset) {
+      if (!L.settings.ja && R.settings.ja) L.settings.ja = R.settings.ja;
       return L;
     }
 
@@ -3624,7 +3625,8 @@ window.installTraining(window.CIA);
     const h = (hash && hash.startsWith('#/')) ? hash : '#/home';
     currentHash = h;
     try {
-      if (location.hash !== h) history.pushState(null, '', h);
+      // "open" only clears the Japanese page. It is no new place in the history.
+      if (location.hash !== h.replace('&open=1', '')) history.pushState(null, '', h);
     } catch {
       try { if (location.hash !== h) location.hash = h; } catch {}
     }

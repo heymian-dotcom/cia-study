@@ -56,6 +56,8 @@ withSite(async(browser,site)=>{
     assert.ok(await p.locator('[data-ja="'+want+'"]').count()===1,q);
     assert.ok(await rows.count()<all/3,q);
   }
+  await search.fill('監査役');
+  assert.equal(await rows.first().getAttribute('data-ja'),'監査役');
   await search.fill('IT');
   assert.deepEqual(await rows.evaluateAll(n=>n.map(e=>e.dataset.ja).sort()),['IT全般統制','IT業務処理統制','情報セキュリティ']);
   for(const odd of ['zzzz','(',')','[a','\\','*+?'])
@@ -131,6 +133,19 @@ withSite(async(browser,site)=>{
     assert.equal(await p.locator('.ja-verdict').count(),0);
   }
   await p.locator('#ja-stop').click();
+  // At the end of a set the tab bar returns under the finger. It must not react.
+  await p.locator('#ja-quiz').click();
+  for(let i=0;i<30&&!await p.locator('#ja-result').count();i++){
+    await p.waitForTimeout(460);
+    await p.evaluate(()=>{const ja=document.querySelector('.ja-ask [lang=ja]').textContent,ens=StudyJapanese.all().list.filter(e=>e.ja===ja).map(e=>e.en);
+      [...document.querySelectorAll('[data-ja-opt]')].find(b=>ens.includes(b.querySelector('.en').textContent)).click();});
+    const b=await p.locator('#ja-next').boundingBox(),x=b.x+b.width*.3,y=b.y+b.height/2;
+    for(let n=0;n<4;n++){await p.touchscreen.tap(x,y);await p.waitForTimeout(120);}
+  }
+  assert.equal(await p.locator('#ja-result').count(),1);
+  assert.match(await p.evaluate(()=>location.hash),/tab=ja/);
+  await p.waitForTimeout(460);
+  await p.locator('#ja-back').click();
   // At the limit of repeats the text no longer promises another one.
   await p.locator('#ja-quiz').click();
   let turns=0;
@@ -203,6 +218,13 @@ withSite(async(browser,site)=>{
   assert.equal(await p.evaluate(()=>CIA.state.settings.ja),'off');
   for(const h of ['home','learn','learn/1C5','learn/guide?part=1&tab=terms','learn/exam','plan'])
     {await go(h);assert.equal(await p.locator('.ja-word,.ja-today,.ja-lesson,[lang=ja],#guide-japan').count(),0,h);}
+  // Words that are not shown give no results either.
+  await go('learn/guide?part=1&tab=terms');
+  for(const [word,n] of [['監査',0],['上申',0],['稽核',1]]){
+    await p.locator('#term-search').fill(word);
+    assert.equal(!!await p.locator('[data-term]').count(),!!n,word);
+  }
+  await go('home');
   await p.locator('.prefs-link').click();
   assert.equal(await p.locator('.preferences a[href*="tab=ja"]').count(),0);
   await p.locator('#prefs-close').click();
@@ -224,6 +246,9 @@ withSite(async(browser,site)=>{
     const later=JSON.parse(JSON.stringify(old));later.meta.settingsAt=8000;later.plan.routes[1].updated=8000;later.settings.lang='zh';
     const chosen=JSON.parse(JSON.stringify(full));chosen.settings.ja='on';chosen.settings.path='all';chosen.meta.settingsAt=9000;
     const m=CIA.mergeStates;
+    // A reset on the older device does not bring the hidden words back.
+    const gone=JSON.parse(JSON.stringify(old));gone.meta.resetAt=99000;gone.meta.updatedAt=99000;
+    if(m(full,gone).settings.ja!=='off'||m(gone,full).settings.ja!=='off')throw new Error('reset lost the choice');
     return {tie:[pick(m(full,old)),pick(m(old,full))],later:[pick(m(full,later)),pick(m(later,full)),m(full,later).settings.lang],chosen:[pick(m(full,chosen)),pick(m(chosen,full))]};
   });
   assert.deepEqual(kept,{tie:[['off','fast','2026-12-19'],['off','fast','2026-12-19']],later:[['off','fast','2026-12-19'],['off','fast','2026-12-19'],'zh'],
@@ -250,5 +275,20 @@ withSite(async(browser,site)=>{
   await q.goto(site.base+'#/home');await q.waitForSelector('.ja-today');
   assert.equal(await q.locator('.ja-say').count(),0);
   assert.equal(await q.locator('.ja-today li').count(),3);
-  console.log('OK six widths, larger text and a browser without speech');
+  // On a computer, a tablet or a turned phone the verdict and the button come into view.
+  await p.evaluate(()=>{CIA.state.settings.scale='normal';CIA.applyTheme();});
+  for(const [width,height] of [[1366,768],[1024,768],[956,440]]){
+    await p.setViewportSize({width,height});
+    await go('learn/guide?part=1&tab=ja&open=1');
+    await p.locator('#ja-quiz').click();
+    for(let i=0;i<4;i++){
+      await p.waitForSelector('[data-ja-opt]:not([disabled])');
+      await p.evaluate(i=>document.querySelector('[data-ja-opt="'+i+'"]').click(),i);
+      const [top,end]=await p.evaluate(()=>[document.querySelector('.ja-verdict').getBoundingClientRect().top,document.querySelector('#ja-next').getBoundingClientRect().bottom]);
+      assert.ok(top>60&&end<=height,[width,height,top,end].join(' '));
+      await p.evaluate(()=>document.querySelector('#ja-next').click());
+    }
+    await p.evaluate(()=>document.querySelector('#ja-stop').click());
+  }
+  console.log('OK every width, larger text and a browser without speech');
 }).catch(error=>{console.error(error);process.exit(1);});

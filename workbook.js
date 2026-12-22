@@ -296,16 +296,23 @@ window.StudyWorkbook=(()=>{
       window.scrollBy({top:Math.max(0,panel.getBoundingClientRect().top-Math.min(155,innerHeight*.22)),behavior:'instant'});
     }
   }
-  // The second tap of a double tap on "next" must not answer the question that
-  // appears under the same finger. Keyboard clicks have no position and pass.
+  // After a step to another question the same finger rests on something else.
+  // Until 450 ms after the last tap there, nothing but the same button reacts:
+  // no option, rating, tab or link. After an answer only the rating and "next" wait.
+  // A click by keyboard has no detail and passes.
+  const control='a,button,summary,label,input,select';
+  const option='[data-opt],[data-ropt],[data-mopt],[data-ja-opt]';
+  const step='#q-next,#q-prev,#m-next,#m-prev,#ja-next,#rs-remove,#review-list,#next-empty,#next-flag,[data-jump],[data-rrate]';
+  const name=n=>n.id||['opt','ropt','mopt','jaOpt','jump','rrate'].map(k=>k in n.dataset?k+n.dataset[k]:'').join('');
   let last;
   document.addEventListener('click',e=>{
     if(!e.detail||!e.target.closest)return;
-    if(e.target.closest('#q-next,#m-next,#ja-next,[data-rrate]'))last={at:e.timeStamp,x:e.clientX,y:e.clientY};
-    else if(last&&e.timeStamp-last.at<450&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<32&&
-      e.target.closest('[data-opt],[data-ropt],[data-mopt],[data-ja-opt]')){
+    const hit=e.target.closest(control),id=hit?name(hit):'';
+    if(last&&e.timeStamp-last.at<450&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<32&&
+      (last.step||hit?.matches(option)||last.answer&&hit?.matches(step))&&!(id&&id===last.id)){
+      last.at=e.timeStamp;
       e.preventDefault();e.stopPropagation();
-    }
+    }else last=hit&&{at:e.timeStamp,x:e.clientX,y:e.clientY,id,step:hit.matches(step),answer:hit.matches(option)};
   },true);
   return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary,reviewStem,stem,options,showFeedback,land};
 })();

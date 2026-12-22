@@ -10,8 +10,8 @@ window.StudyLanguage = (() => {
   let toHK, toCN;
   const han = /[\u3400-\u9fff]/;
   function fold(value) {
-    // A Japanese or Chinese keyboard may give full-width letters, digits and spaces.
-    const raw = value.replace(/[\uff10-\uff19\uff21-\uff3a\uff41-\uff5a]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0))
+    // A Japanese or Chinese keyboard may give full-width letters, digits, spaces and % - . /
+    const raw = value.replace(/[\uff05\uff0d-\uff19\uff21-\uff3a\uff41-\uff5a]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0))
       .replace(/\u3000/g,' ').trim().toLowerCase();
     if (!han.test(raw) || !window.OpenCC) return raw;
     toCN ||= OpenCC.Converter({ from: 'hk', to: 'cn' });
@@ -81,19 +81,55 @@ window.StudyLanguage = (() => {
     '信息系统':'資訊系統','合约合规审计':'契約遵循稽核','合同合规审计':'契約遵循稽核'
   };
   const phrases=new RegExp(Object.keys(vocabulary).sort((a,b)=>b.length-a.length).join('|'),'g');
-  // 天后 is also a name, so the converter leaves "30 天后" as it is.
-  // 签 in 会签 and 传签 is a signature, never a bamboo slip.
-  const days=s=>s.replace(/([\d十幾數] ?)天后/g,'$1天後').replace(/([會傳])籤/g,'$1簽');
+  // The converter matches phrases without knowing where words begin, so 清单只
+  // became 清單隻, and 虚假发票 false hair. These are the words it gets wrong in
+  // this app; tests/language.test.cjs converts all content and checks them.
+  const words={
+    '沖突':'衝突','沖擊':'衝擊','衝銷':'沖銷','題乾':'題幹','幹預':'干預','幹擾':'干擾','盡快':'儘快',
+    '專傢俱':'專家具','傢俬人':'家私人','嚮應':'向應','繫統':'系統','聯系合':'聯繫合',
+    '相關係統':'相關系統','就係統':'就系統','曆史':'歷史','瞭解':'了解','列明瞭':'列明了','回復':'回覆',
+    '例外匯報':'例外彙報','例外匯總':'例外彙總','併合並':'並合併','統一併不':'統一並不','覆制':'複製','覆算':'復算',
+    '不準帶':'不准帶','迴答':'回答','周期':'週期','固定制造':'固定製造','授權制作':'授權製作','嚐試':'嘗試',
+    '裏程':'里程','几乎':'幾乎','推广':'推廣','公有云':'公有雲','項鍊接':'項鏈接','借此':'藉此','摺合':'折合',
+    '蔘':'參','箇':'個','釦':'扣','呈報復核':'呈報複核','回複數':'回覆數','元后':'元後','報廢后':'報廢後'
+  };
+  const wrong=new RegExp(Object.keys(words).sort((a,b)=>b.length-a.length).join('|'),'g');
+  // No lookbehind here: iPhones before iOS 16.4 cannot read it.
+  const rules=[
+    [/([\d十幾數] ?)天后/g,'$1天後'],
+    [/([^標抽書竹牙]|^)籤/g,'$1簽'],
+    [/([^頭染]|^)髮(?![型店師廊])/g,'$1發'],
+    [/(之一|[^一兩幾每數]|^)隻/g,'$1只'],
+    [/([^手鐘懷]|^)錶(?![帶盤])/g,'$1表'],
+    [/([^鬍]|^)鬚/g,'$1須'],
+    [/麪(?=[價對臨談向試積額])/g,'面'],
+    [/([^符組結融整綜聯集配適混場吻契複聚切])合並/g,'$1合併'],
+    [/([^合兼一歸吞]|^)併(?=發[揮出放布佈起送生]|購買(?![家方])|[^購入發吞案])/g,'$1並'],
+    [/發布(?![料匹])/g,'發佈'],
+    [/([^恢修回康反報收])復制(?!度)/g,'$1複製'],
+    [/([^恢修回康反報收])復(?=[核雜審測印查])/g,'$1複'],
+    [/([^答回反])覆(?=[核審測查])/g,'$1複'],
+    [/([獲核])準(?![確則備時繩])/g,'$1准'],
+    [/([^標基水校])準入/g,'$1准入'],
+    [/([^批核獲])准(?=[確備])/g,'$1準'],
+    [/采(?=[購用取納集樣信訪])/g,'採'],
+    [/回避(?!免)/g,'迴避'],
+    [/([同一兩三四五六七八九十幾數每各按曆\d] ?)周(?![邊圍全密到詳轉])/g,'$1週'],
+    [/([^外]|^)匯(?=[總報])/g,'$1彙'],
+    [/([^複繪印研監編調])製(?=[定度裁])/g,'$1制']
+  ];
+  const mend=s=>rules.reduce((s,[from,to])=>s.replace(from,to),s.replace(wrong,w=>words[w]));
+  const convertHK=s=>mend(toHK(s));
   function text(value, mode=script) {
     if (mode==='cn' || !han.test(value) || !window.OpenCC) return value;
     toHK ||= OpenCC.Converter({from:'cn',to:'hk'});
-    if(mode!=='outline')return days(toHK(value));
+    if(mode!=='outline')return convertHK(value);
     let result='',i=0;
     for(const m of value.matchAll(phrases)){
-      result+=toHK(value.slice(i,m.index))+vocabulary[m[0]];
+      result+=convertHK(value.slice(i,m.index))+vocabulary[m[0]];
       i=m.index+m[0].length;
     }
-    return result+toHK(value.slice(i));
+    return result+convertHK(value.slice(i));
   }
   // Restore from the literal text node, never from a lossy back-conversion.
   // Do not touch input values, IDs, grading keys or candidate records.

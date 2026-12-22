@@ -979,6 +979,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .ja-quiz .opt .en{font-size:calc(14.5px * var(--size))}
 .ja-quiz .opt.dim{opacity:.7}
 .ja-quiz .opt[disabled]{cursor:default;color:inherit}
+.ja-quiz .opt.dim[disabled]{border-color:var(--line)}
 .ja-quiz .opt .en{color:var(--ink-2)}
 .ja-verdict{margin:16px 0 4px;font-weight:650}
 .ja-verdict.ok{color:var(--ok)}

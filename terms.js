@@ -161,13 +161,16 @@
   function dictionary() {
     if(index)return index;
     const fold=StudyLanguage.fold;
-    const names=new Map(),words=new Map(),search=[];
+    const names=new Map(),words=new Map(),japanese=new Map(),search=[];
     for(const r of rows){
       const label=fold(r.official);
       if(label.length>2 && r.official!=='風險承受')names.set(label,r.local);
-      const keys=fold([r.id,...r.topics,label,r.local,r.en,r.alias,root.StudyJapanese?.reading(r)||''].join(' '));
-      search.push({r,hay:keys+' '+fold(r.tip)});
-      for(const id of [r.id,...r.topics])words.set(id,(words.get(id)||'')+' '+keys);
+      const keys=fold([r.id,...r.topics,label,r.local,r.en,r.alias].join(' ')),ja=' '+fold(root.StudyJapanese?.reading(r)||'');
+      search.push({r,hay:keys+' '+fold(r.tip),ja});
+      for(const id of [r.id,...r.topics]){
+        words.set(id,(words.get(id)||'')+' '+keys);
+        japanese.set(id,(japanese.get(id)||'')+ja);
+      }
     }
     for(const [a,b] of Object.entries({
       '稽核規程':'审计章程','稽核權責':'审计授权','稽核專案':'审计业务',
@@ -176,13 +179,15 @@
       '專案督導主管':'业务督导',
       '預防性控制':'预防性控制','偵測性控制':'发现性控制','矯正性控制':'纠正性控制','確信':'确认',
     }))names.set(fold(a),b);
-    return index={names,words,search};
+    return index={names,words,japanese,search};
   }
   function common(raw) {
     if(!/[\u3400-\u9fff]/.test(raw))return raw;
     return dictionary().names.get(raw) || raw.replaceAll('稽核','审计').replaceAll('确信','确认');
   }
-  const words=id=>dictionary().words.get(id)||'';
+  // Hidden Japanese must not give results that nothing on the page explains.
+  const ja=()=>!!root.StudyJapanese?.shown();
+  const words=id=>(dictionary().words.get(id)||'')+(ja()&&dictionary().japanese.get(id)||'');
   const has=id=>rows.some(r=>r.id===id||r.topics.includes(id));
   const references=r=>r.pages.map(([p,n])=>`<a class="term-source" href="${source(p)}#page=${n}" target="_blank" rel="noopener noreferrer">IIA · Part ${p} · p. ${n} ↗</a>`).join(' · ');
   function note(id) {
@@ -217,7 +222,7 @@
         const alias=common(t);
         return hay=>hay.includes(t)||hay.includes(alias);
       });
-      const matches=dictionary().search.filter(({hay})=>checks.every(test=>test(hay)));
+      const matches=dictionary().search.filter(e=>checks.every(test=>test(e.hay+(ja()?e.ja:''))));
       const visible=matches.filter(({r})=>!scope || r.topics.some(k=>Number(k[0])===scope));
       for(const b of buttons){
         const active=+b.dataset.termsPart===scope;

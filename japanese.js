@@ -36,6 +36,7 @@
     return book={list,byRow};
   }
   const on=C=>C.state.settings.ja!=='off';
+  const shown=()=>!root.CIA?.state||on(root.CIA);
   const fixed=(s,tag='span',cls='')=>`<${tag} lang="ja" data-script="fixed"${cls?` class="${cls}"`:''}>${esc(s)}</${tag}>`;
   const canSpeak=()=>typeof root.speechSynthesis==='object'&&typeof root.SpeechSynthesisUtterance==='function';
   const speaker='<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></svg>';
@@ -68,7 +69,7 @@
   };
   // For searching: the word and its reading.
   const reading=r=>{const e=row(r);return e?e.ja+' '+e.kana:'';};
-  const words=id=>all().list.filter(e=>e.topics.includes(id)||e.items.includes(id)).map(e=>e.ja+' '+e.kana).join(' ');
+  const words=id=>!shown()?'':all().list.filter(e=>e.topics.includes(id)||e.items.includes(id)).map(e=>e.ja+' '+e.kana).join(' ');
   const items=(list,id)=>`<ul class="ja-list">${list.map(e=>{
     const [zh,en]=e.names[id]||[e.zh,e.en];
     return `<li>${word(e)}<span class="ja-mean">${esc(zh)}<small lang="en">${esc(en)}</small></span>${say(e.ja)}</li>`;
@@ -104,7 +105,7 @@
       ${items(daily(I.today,topic,part))}</section>`;
   }
   // Official titles of the Standards.
-  const title=(kind,id)=>D[kind]?.[id]?.[0]||'';
+  const title=(kind,id)=>!shown()?'':D[kind]?.[id]?.[0]||'';
   const heading=(C,kind,id)=>on(C)&&title(kind,id)?fixed(title(kind,id),'div','std-title-ja'):'';
   const page=(C,id)=>on(C)&&D.standards[id]?{label:'日本語',page:D.standards[id][1],url:GIAS}:null;
 
@@ -187,6 +188,8 @@
       const talk=memory.mode==='talk',hit=finder(input.value);
       memory.query=input.value;
       const list=talk?lines(D.talk).filter(v=>hit(v)):scope().filter(e=>hit([e.ja,e.kana,e.find,e.tip,e.compare||'',...e.topics,...e.items]));
+      // The word itself comes before entries that only mention it.
+      if(!talk&&input.value.trim())list.sort((a,b)=>hit([b.ja,b.kana,b.find])-hit([a.ja,a.kana,a.find]));
       panel.querySelector('#ja-count').textContent=(talk?'句子 ':'用语 ')+list.length+(talk?' 句':' 条')+
         (memory.mode==='work'||talk?'。日本实务用语，不属于 CIA 考试范围。':'');
       panel.querySelector('#ja-rows').innerHTML=(talk?list.map(([ja,kana,zh,when])=>`<article class="ja-row ja-talk">
@@ -248,8 +251,10 @@
       if(q.again)s.queue.push(question(q.e));
       quiz(C,panel);
       panel.querySelector('#ja-next').focus({preventScroll:true});
+      // Show the verdict and the button, also on a low window or a turned phone.
       const said=panel.querySelector('[role=status]').getBoundingClientRect(),foot=panel.querySelector('.ja-foot').getBoundingClientRect();
-      if(said.bottom>foot.top)root.scrollBy({top:said.bottom-foot.top+24,behavior:'instant'});
+      const under=Math.max(said.bottom-foot.top+24,foot.bottom-root.innerHeight+24);
+      if(under>24)root.scrollBy({top:under,behavior:'instant'});
     });
     const next=panel.querySelector('#ja-next');
     if(next)next.onclick=()=>{s.idx++;quiz(C,panel);panel.querySelector('.ja-ask')?.focus({preventScroll:true});root.scrollTo({top:0,behavior:'instant'});};
@@ -261,7 +266,7 @@
     e.preventDefault();e.stopPropagation();
     speak(b.dataset.say);
   },true);
-  const api={all,on,line,reading,words,note,lesson,today,daily,heading,title,page,render,path,question,begin,forget,mark,GIAS};
+  const api={all,on,shown,line,reading,words,note,lesson,today,daily,heading,title,page,render,path,question,begin,forget,mark,GIAS};
   if(typeof module!=='undefined')module.exports=api;
   root.StudyJapanese=api;
 })(typeof window==='undefined'?globalThis:window);

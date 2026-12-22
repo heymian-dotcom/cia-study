@@ -411,7 +411,7 @@ window.StudyPathView=(()=>{
   function guide(C,el,params){
     const lang=C.state.settings.lang,en=lang==='en',say=(zh,e)=>en?e:zh;
     const both=v=>StudyReader.pair(C,lang,...v);
-    const official=url=>`<a class="source" href="${C.esc(url)}" target="_blank" rel="noopener noreferrer">${url.includes('iiajapan.com')?'IIA-Japan':say('IIA 官网','IIA website')} ↗</a>`;
+    const official=url=>` <a class="source" href="${C.esc(url)}" target="_blank" rel="noopener noreferrer">${url.includes('iiajapan.com')?'IIA-Japan':say('IIA 官网','IIA website')} ↗</a>`;
     // The section on Japan quotes Japanese names, which keep their own characters.
     const exam=G.exam.filter(g=>g.id!=='japan'||StudyJapanese.on(C));
     const text=(g,v)=>g.id==='japan'?StudyReader.pair({inlineMd:StudyJapanese.mark},lang,...v):both(v);

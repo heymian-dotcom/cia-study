@@ -223,9 +223,9 @@
   .question-tools #q-doubt{min-height:40px}
 }
 /* The Japanese quiz: only the question, and its button within reach of the thumb */
+.lab:has(.ja-quiz[data-running]) .page-head,.lab:has(.ja-quiz[data-running])>.crumb{display:none}
 @media(max-width:860px){
-  body:has(.ja-quiz[data-running]) .tabbar,body:has(.ja-quiz[data-running]):after,body:has(.ja-quiz[data-running]) .app-info,
-  .lab:has(.ja-quiz[data-running]) .page-head,.lab:has(.ja-quiz[data-running])>.crumb{display:none}
+  body:has(.ja-quiz[data-running]) .tabbar,body:has(.ja-quiz[data-running]):after,body:has(.ja-quiz[data-running]) .app-info{display:none}
   body:has(.ja-quiz[data-running]) .main{padding-bottom:calc(14px + var(--safe))}
   .ja-quiz[data-running]{margin-top:4px}
   .ja-quiz .opts{margin-top:14px}
