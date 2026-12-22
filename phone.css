@@ -175,6 +175,7 @@
   .tool-grid .btn.primary{font-size:15px;min-height:48px}
   .tool-grid .btn.primary:first-child{grid-column:1/span 2}
   .tool-grid .btn.primary:first-child:not(:has(+.primary)){grid-column:1/-1}
+  .tool-grid .ai-link{grid-column:1/-1}
 
   /* The three parts, one above another, each across the full width */
   .part-tabs{display:grid;width:100%}

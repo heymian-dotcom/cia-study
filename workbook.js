@@ -247,6 +247,7 @@ window.StudyWorkbook=(()=>{
             ${Objectives.feedback(C,q)}
             <div class="row practice-remedy">
               <a class="btn sm" href="#/learn/${q.topicId}">回看 ${q.topicId} 精讲</a>
+              ${StudyTutor.button(C,q.id,{order:s.orders[i],chosen})}
               ${reason(q,!certain)}
             </div>
           </div>
@@ -303,8 +304,8 @@ window.StudyWorkbook=(()=>{
   // A click by keyboard has no detail and passes.
   const control='a,button,summary,label,input,select';
   const option='[data-opt],[data-ropt],[data-mopt],[data-ja-opt]';
-  const step='#q-next,#q-prev,#m-next,#m-prev,#ja-next,#rs-remove,#review-list,#next-empty,#next-flag,[data-jump],[data-rrate]';
-  const name=n=>n.id||['opt','ropt','mopt','jaOpt','jump','rrate'].map(k=>k in n.dataset?k+n.dataset[k]:'').join('');
+  const step='#q-next,#q-prev,#m-next,#m-prev,#ja-next,#rs-remove,#review-list,#next-empty,#next-flag,[data-jump],[data-rrate],[data-try]';
+  const name=n=>n.id||['opt','ropt','mopt','jaOpt','try','jump','rrate'].map(k=>k in n.dataset?k+n.dataset[k]:'').join('');
   let last;
   document.addEventListener('click',e=>{
     if(!e.detail||!e.target.closest)return;

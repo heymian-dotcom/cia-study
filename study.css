@@ -997,3 +997,88 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .ja-quiz .ja-ask{font-size:calc(24px * var(--size))}
   .ja-foot .btn{width:100%;min-height:50px;font-size:16.5px}
 }
+
+/* AI tutor: beside a question, in its sheet and on its own pages */
+.tutor{--t:color-mix(in srgb,var(--p3) 9%,var(--card));margin-top:18px;padding:18px;border-radius:var(--r);background:var(--t);border:1px solid color-mix(in srgb,var(--p3) 22%,var(--card))}
+.tutor>label,.ai-key label{display:block;margin:14px 0 6px;font-weight:650;font-size:calc(15.5px * var(--size))}
+.tutor p,.tutor-sheet p,.ai-page p{font-size:calc(15px * var(--size));line-height:1.7}
+.tutor-title{display:flex;align-items:center;gap:8px;margin:0;font-size:calc(17px * var(--size));color:var(--ink)}
+.tutor-title svg,.tutor-sheet h2 svg{flex:none;color:var(--p3)}
+.tutor-title:focus{outline:none}
+.talk-field{position:relative}
+.talk-field textarea{display:block;box-sizing:border-box;width:100%;min-height:92px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:max(16px,calc(16px * var(--size)));line-height:1.6;resize:vertical}
+.talk-field:has(.mic) textarea{padding-right:64px}
+.talk-field textarea:focus{outline:2px solid var(--primary);outline-offset:1px}
+.mic{position:absolute;right:9px;bottom:9px;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--primary-soft);color:var(--primary)}
+.mic[data-state=on]{background:var(--bad);color:var(--card);animation:mic 1.4s ease-in-out infinite}
+.mic[data-state=wait]{opacity:.55}
+@keyframes mic{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--bad) 20%,transparent)}}
+.tutor-reasons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tutor-reasons:empty{display:none}
+.tutor .chip,.tutor-sheet .chip{background:var(--card);text-align:left}
+.tutor .chip.on{background:var(--primary);color:var(--primary-ink)}
+.tutor .row,.ai-page .card>.row,.ai-key form .row{gap:10px;margin-top:14px}
+.tutor-say{margin:12px 0;color:var(--ink);overflow-wrap:anywhere}
+.tutor-say p,.tutor-say li{margin:0;font-size:calc(16px * var(--size));line-height:1.75}
+.tutor-say p+p,.tutor-say ul,.tutor-say ol{margin-top:8px}
+.tutor-say ul,.tutor-say ol{padding-left:22px}
+.tutor-mine{width:fit-content;max-width:92%;margin:12px 0 12px auto;padding:10px 15px;border-radius:18px 18px 5px 18px;background:var(--primary-soft);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.tutor-wait{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--ink-2)}
+.tutor-wait i{width:26px;height:8px;background:radial-gradient(circle,var(--p3) 3px,transparent 3.6px) 0 0/9px 8px;animation:wait 1.2s steps(3) infinite}
+@keyframes wait{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.tutor-check{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--bg-2)}
+.tutor-check.ok b{color:var(--ok)}
+.tutor-check.bad b{color:var(--bad)}
+.tutor-sheet #ask-log{margin:14px 0}
+.tutor-sheet #ask-log .tutor-say{padding:2px 2px 0}
+.tutor-sheet #ask-form .row{margin-top:10px;justify-content:space-between;align-items:center}
+.ask-tutor svg{color:var(--p3)}
+.opt[data-try]{border-style:dashed}
+.ai-today{padding:20px 24px 10px;margin-top:20px}
+.ai-row{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 0;color:var(--ink)}
+.ai-row:hover{text-decoration:none}
+.ai-row+.ai-row{border-top:1px solid var(--line-2)}
+.ai-row .tile-badge{background:linear-gradient(145deg,#a48aff,#5b41cb)}
+.ai-row>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.ai-row b,.ai-row small{display:block}
+.ai-row b{font-size:calc(16px * var(--size));font-weight:650}
+.ai-row small{font-size:calc(13.5px * var(--size));line-height:1.5;color:var(--ink-2)}
+.ai-row .chev{margin-left:auto;font-size:23px;color:var(--ink-3)}
+.ai-page{max-width:760px;margin:auto}
+.ai-page .card{padding:20px 24px;margin:0}
+.ai-page .card+.card,.ai-page #ai-connect,.ai-page .card+.row{margin-top:16px}
+.ai-page .ai-tools{padding-block:8px}
+.ai-page h2{margin:0 0 8px;font-size:calc(19px * var(--size))}
+.ai-page h3{margin:16px 0 8px;font-size:calc(16px * var(--size))}
+.ai-page .tutor{border:1px solid color-mix(in srgb,var(--p3) 22%,var(--card))}
+.ai-key input{width:100%;box-sizing:border-box;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px}
+.ai-key code{padding:8px 12px;border-radius:10px;background:var(--bg-2)}
+.ai-error{color:var(--bad);font-weight:600}
+.ai-notes li,.ai-key li{margin:8px 0;font-size:calc(15px * var(--size));line-height:1.7}
+.ai-notes ul,.ai-key ol{padding-left:20px;margin:6px 0}
+.ai-set .seg{display:flex;max-width:420px}
+.ai-set .seg button{flex:1}
+.tell-points,.listen-lines,.scene-phrases,.week-items{list-style:none;margin:8px 0 0;padding:0}
+.tell-points>li{padding:16px 0;border-top:1px solid var(--line-2);font-size:calc(15.5px * var(--size));line-height:1.65;overflow-wrap:anywhere}
+.tell-points>li>.badge+div,.tell-points>li>.row+div{margin-top:8px}
+.tell-points .row.between{min-height:40px;margin:0}
+.scene-info p{margin:6px 0}
+.scene-info .seg{margin-top:12px}
+.scene-phrases li,.week-items li{padding:10px 0;border-top:1px solid var(--line-2);font-size:calc(15px * var(--size));line-height:1.6}
+.scene-phrases small{display:block;color:var(--ink-2)}
+.scene-log .ja-say,.scene-phrases .ja-say{display:inline-grid;vertical-align:middle;width:40px;height:40px;margin:-8px 0}
+.listen-set audio{display:block;width:100%;margin:12px 0}
+.listen-lines li{display:flex;gap:10px;padding:14px 0;border-top:1px solid var(--line-2)}
+.listen-lines .btn{flex:none;min-width:58px}
+.listen-lines b{font-weight:600;font-size:calc(15.5px * var(--size));line-height:1.6}
+.listen-lines p{margin:4px 0}
+.listen-lines small{color:var(--ink-2)}
+@media(max-width:740px){
+  .tutor{margin-top:16px;padding:17px 16px}
+  .tutor-foot .btn{flex:1 1 auto}
+  .ai-today{padding:18px 20px 6px;margin-top:13px}
+  .ai-page .card{padding:18px 18px}
+  .ai-page .ai-tools{padding-block:6px}
+  .ai-page .card>.row>.btn,.ai-end .btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){.mic[data-state=on],.tutor-wait i{animation:none}}

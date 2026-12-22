@@ -157,6 +157,8 @@ window.StudyReader = (() => {
             <button class="btn" id="toggle-done" aria-pressed="${done}">
               ${IC.check} ${done?local('已读 · 取消','Read · Undo'):local('标记为已读','Mark as read')}
             </button>
+            ${done&&StudyTutor.ready(C)?`<a class="btn" href="${StudyAIPage.home}?do=explain&t=${id}">${local('讲给老师听','Explain it')}</a>`:''}
+            ${StudyTutor.lessonButton(C,t)}
           </div>
           <div class="row">
             ${prev ? `<a class="btn sm" href="#/learn/${prev.id}" title="${esc(local(prev.titleZh,prev.titleEn))}">${IC.arrowL} ${prev.id}</a>` : ''}

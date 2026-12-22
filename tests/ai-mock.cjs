@@ -1,0 +1,94 @@
+// A stand-in for both services. It answers by the name or keys of the schema and
+// keeps every request, so that tests can see exactly what left the device.
+'use strict';
+const wav=(n=4800)=>{
+  const b=Buffer.alloc(44+n*2);
+  b.write('RIFF',0);b.writeUInt32LE(0xffffffff,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);
+  b.writeUInt32LE(24000,24);b.writeUInt32LE(48000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(0xffffffff,40);
+  for(let i=0;i<n;i++)b.writeInt16LE(Math.round(Math.sin(i/8)*4000),44+i*2);
+  return b;
+};
+const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-expose-headers':'*'};
+const between=(s,tag)=>{const m=[...s.matchAll(new RegExp('<'+tag+'>\\n([\\s\\S]*?)\\n</'+tag+'>','g'))].at(-1);return m?m[1]:'';};
+const parse=s=>{try{return JSON.parse(s);}catch{return null;}};
+async function mock(ctx,options={}){
+  const state={log:[],fail:[],reply:{},delay:0,models:{
+    openai:['gpt-6.3-astra','gpt-6.2-sol','gpt-transcribe','gpt-audio-1.5','other-model'],claude:['claude-opus-5-6','claude-haiku-5-5']},...options};
+  // Default answers. A test may replace one by schema name in state.reply.
+  function answer(req){
+    const keys=Object.keys(req.schema?.properties||{}).join();
+    const custom=state.reply[req.name||keys]||state.reply[keys];
+    if(custom)return typeof custom==='function'?custom(req):custom;
+    const last=req.turns.at(-1).text,all=req.system+last,m=parse(between(last,'material'))||parse(between(req.system,'material'));
+    if(!req.schema)return /Reply with the single word OK/.test(req.system)?'OK':'关键在起点。**查遗漏**要从来源查到目标，日文叫 <ja>網羅性</ja>。\n\n1. 先看来源\n2. 再看目标\n\n你会先拿哪一份清单？';
+    if(keys==='question')return {question:'你手上的清单，会不会一开始就少了那些单？'};
+    if(keys==='comment,doubt')return {comment:'关键在起点。你查的是已经入账的单，漏掉的单不会在里面。下次先问清单从哪里来。',doubt:''};
+    if(keys==='points,question,about'){
+      const said=between(last,'learner');
+      return {points:m.points.map((p,i)=>({n:p.n,quote:i<2?said.slice(i*6,i*6+6):'',fix:i<2?'':'还没有说到这一点。',mark:i===0?'said':i===1?'partly':'missing'})),question:'如果老板自己带头不守规矩，制度还有用吗？',about:3};
+    }
+    if(keys==='reply,solid')return {reply:'说对了一半。再想想由谁监督。',solid:true};
+    if(keys==='say,told')return {say:'急单啊……那个是先打电话说一声，后面再补。',told:[1]};
+    if(keys==='say,kana,zh,told')return {say:'急ぎの場合は、先に電話で承認しています。',kana:'いそぎの ばあいは、さきに でんわで しょうにんして います。',zh:'急的时候会先打电话批准。',told:[1]};
+    if(keys==='checks,line,better,why'){
+      const talk=parse(between(last,'interview')),line=talk.find(t=>t.auditor).auditor;
+      return {checks:m.checks.map((c,i)=>({id:c.id,quote:i<2?line:'',note:i<2?'':'可以直接要求看记录。',mark:i<2?'yes':'no'})),line,better:/business Japanese/.test(req.system)?'承認記録を拝見できますか。':'能让我看这 10 笔的批准记录吗？',why:'说清要看哪些记录。'};
+    }
+    if(keys==='pattern,change,items')return {pattern:'你常常从已经入账的清单出发去查遗漏。',change:'看到“遗漏”先圈出起点。',items:m.slice(0,4).map(r=>r.id)};
+    if(keys==='lines')return {lines:m.map(i=>({ask:'情境 '+i.id+' 应该先查什么？',answer:'先查来源，再查目标。',id:i.id}))};
+    if(keys==='note,agree')return {note:'第二句说反了。',agree:false};
+    throw new Error('No answer for '+keys);
+  }
+  const sse=list=>list.map(([name,v])=>(name?'event: '+name+'\n':'')+'data: '+JSON.stringify(v)+'\n\n').join('');
+  const pieces=s=>s.match(/[\s\S]{1,7}/g)||[''];
+  async function handle(route){
+    const r=route.request(),url=new URL(r.url()),house=url.hostname==='api.openai.com'?'openai':'claude';
+    if(r.method()==='OPTIONS')return route.fulfill({status:204,headers:cors});
+    const path=url.pathname.replace('/v1/',''),form=/multipart/.test(r.headers()['content-type']||''),body=form?null:parse(r.postData()||'null');
+    const entry={house,path,headers:r.headers(),body,raw:form?r.postDataBuffer()?.toString('latin1'):r.postData()||''};
+    state.log.push(entry);
+    if(state.delay)await new Promise(f=>setTimeout(f,state.delay));
+    const i=state.fail.findIndex(f=>(!f.path||f.path===path)&&(!f.house||f.house===house));
+    if(i>=0){
+      const f=state.fail[i];
+      if(!f.always)state.fail.splice(i,1);
+      if(f.abort)return route.abort('failed');
+      if(f.raw!==undefined)return route.fulfill({status:200,headers:{...cors,'content-type':'text/event-stream'},body:f.raw});
+      return route.fulfill({status:f.status,headers:{...cors,...f.headers},contentType:'application/json',body:JSON.stringify(f.body||{})});
+    }
+    const json=v=>route.fulfill({status:200,headers:cors,contentType:'application/json',body:JSON.stringify(v)});
+    const key=house==='openai'?r.headers().authorization?.slice(7):r.headers()['x-api-key'];
+    if(!/^sk-/.test(key||''))return route.fulfill({status:401,headers:cors,contentType:'application/json',body:JSON.stringify({error:{message:'Incorrect API key provided',type:'invalid_request_error',code:'invalid_api_key'}})});
+    if(path==='models')return json({object:'list',data:state.models[house].map(id=>({id}))});
+    if(path==='audio/transcriptions')return json({text:state.heard??'制度齐全，两个人合谋还是会失效。',languages:[{code:'yue'}]});
+    if(house==='openai'&&path==='chat/completions'&&body.modalities)
+      return json({choices:[{message:{audio:{data:wav().toString('base64'),transcript:state.misread?.(body.messages[1].content)??body.messages[1].content}}}]});
+    if(house==='openai'&&path==='responses'){
+      const f=body.text.format,out=answer({schema:f?.schema,name:f?.name,system:body.instructions,turns:body.input.map(t=>({role:t.role,text:t.content}))}),text=typeof out==='string'?out:JSON.stringify(out);
+      const done={status:'completed',output:[{type:'reasoning'},{type:'message',content:[{type:'output_text',text}]}]};
+      if(!body.stream)return json(done);
+      return route.fulfill({status:200,headers:{...cors,'content-type':'text/event-stream'},body:sse([['response.created',{type:'response.created'}],
+        ...pieces(text).map(delta=>['response.output_text.delta',{type:'response.output_text.delta',delta}]),['response.completed',{type:'response.completed',response:done}]])});
+    }
+    if(house==='openai'&&path==='chat/completions'){
+      const f=body.response_format?.json_schema,out=answer({schema:f?.schema,name:f?.name,system:body.messages[0].content,turns:body.messages.slice(1).map(t=>({role:t.role,text:t.content}))}),text=typeof out==='string'?out:JSON.stringify(out);
+      return route.fulfill({status:200,headers:{...cors,'content-type':'text/event-stream'},body:sse([...pieces(text).map(content=>['',{choices:[{delta:{content}}]}]),['',{choices:[{delta:{},finish_reason:'stop'}]}]])+'data: [DONE]\n\n'});
+    }
+    if(house==='claude'&&path==='messages'){
+      const out=answer({schema:body.output_config.format?.schema,system:body.system,turns:body.messages.map(t=>({role:t.role,text:t.content}))}),text=typeof out==='string'?out:JSON.stringify(out);
+      return route.fulfill({status:200,headers:{...cors,'content-type':'text/event-stream'},body:sse([['message_start',{type:'message_start',message:{}}],
+        ['content_block_start',{type:'content_block_start',index:0,content_block:{type:'thinking',thinking:''}}],['ping',{type:'ping'}],
+        ['content_block_start',{type:'content_block_start',index:1,content_block:{type:'text',text:''}}],
+        ...pieces(text).map(t=>['content_block_delta',{type:'content_block_delta',index:1,delta:{type:'text_delta',text:t}}]),
+        ['message_delta',{type:'message_delta',delta:{stop_reason:'end_turn'}}],['message_stop',{type:'message_stop'}]])});
+    }
+    return route.fulfill({status:404,headers:cors,body:'{}'});
+  }
+  await ctx.route(/^https:\/\/api\.(openai|anthropic)\.com\//,handle);
+  return state;
+}
+const KEYS={openai:'sk-proj-'+'a1B2'.repeat(8)+'WXYZ',claude:'sk-ant-'+'c3D4'.repeat(8)+'QRST'};
+// A page whose device already holds the keys, as after a successful connection.
+const joined=(houses=['openai'],more={})=>JSON.stringify({first:houses[0],ask:3,voice:'yue',...Object.fromEntries(houses.map(h=>[h,{key:KEYS[h],
+  models:h==='openai'?['gpt-6.3-astra','gpt-6.2-sol','gpt-transcribe','gpt-audio-1.5']:['claude-opus-5-6'],route:'',at:1}])),...more});
+module.exports={mock,KEYS,joined,wav};

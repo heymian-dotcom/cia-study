@@ -266,7 +266,7 @@
     e.preventDefault();e.stopPropagation();
     speak(b.dataset.say);
   },true);
-  const api={all,on,shown,line,reading,words,note,lesson,today,daily,heading,title,page,render,path,question,begin,forget,mark,GIAS};
+  const api={all,on,shown,say,line,reading,words,note,lesson,today,daily,heading,title,page,render,path,question,begin,forget,mark,GIAS};
   if(typeof module!=='undefined')module.exports=api;
   root.StudyJapanese=api;
 })(typeof window==='undefined'?globalThis:window);

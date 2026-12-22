@@ -131,6 +131,7 @@ window.StudyReview=(()=>{
       const repeat=s.idx>=s.total;
       const timing=['重来','没把握','记得','轻松'];
       const early=rec.due>C.todayStr();
+      const turn='R.'+attempt(s),held=answered&&StudyTutor.active(turn);
       const next=r=>early&&r>=2?{label:'原定 '+rec.due.slice(5)}:C.sm2Preview(r===1?{...rec,reps:0}:rec,r);
       el.innerHTML=`<div class="quiz review-run fade-in">
         <div class="quiz-top">
@@ -147,12 +148,14 @@ window.StudyReview=(()=>{
           </div>
           ${StudyWorkbook.stem(C,q,lang)}
           ${PracticeCalculator.markup()}
-          ${StudyWorkbook.options(C,q,s.chosen,lang,'ropt')}
-          ${answered?`
+          ${held?StudyTutor.options(C,q,turn,lang)+StudyTutor.panel(C,turn):StudyWorkbook.options(C,q,s.chosen,lang,'ropt')}
+          ${answered&&!held?`
             ${Objectives.explain(C,q,s.chosen,{review:true})}
+            ${StudyTutor.after(C,q,turn)}
             ${Objectives.feedback(C,q)}
             <div class="row between rate-help">
               <p>${ok?'猜对也请选「没把握」，明天再试。':repeat?'先看解析，今天仍可在错题本再试。':'先看解析，本轮末尾会再试一次。'}</p>
+              ${StudyTutor.button(C,id,{order:s.order,chosen:s.chosen})}
               ${ok?'<button class="btn sm ghost" id="rs-remove">移出错题本</button>':''}
             </div>
             <div class="rate review-rate">
@@ -162,6 +165,7 @@ window.StudyReview=(()=>{
         </div></div>`;
       if(!answered&&!s.since&&!document.hidden)s.since=Date.now();
       PracticeCalculator.bind(el,s);
+      StudyTutor.bind(C,el,turn,()=>{if(state.session===s&&C.getRouteKey()==='review')render(el);});
       $('rs-save').onclick=()=>{if(!still(s))return;pause();C.go('#/home');};
       $('rs-exit').onclick=()=>{if(!still(s))return;clear(false);render(el);};
       el.querySelectorAll('[data-ropt]').forEach(b=>b.onclick=()=>{
@@ -169,7 +173,10 @@ window.StudyReview=(()=>{
         track(s);
         s.chosen=Number(b.dataset.ropt);
         C.recordAnswer(id,s.order[s.chosen],{fromReview:true,session:attempt(s),spent:s.spent});
-        persist(s);render(el);StudyWorkbook.showFeedback(el);
+        persist(s);
+        const think=StudyTutor.begin(C,id,turn,{order:s.order,chosen:s.order[s.chosen]});
+        render(el);
+        if(think)StudyTutor.land(el);else StudyWorkbook.showFeedback(el);
       });
       let rated=false;
       function finish(rating){
@@ -332,6 +339,7 @@ window.StudyReview=(()=>{
           <div class="row review-tail">
             <button class="btn sm" data-redo-one="${id}">单题重练</button>
             <button class="btn sm" data-variant="${id}">换个情境练</button>
+            ${StudyTutor.button(C,id,{chosen:last?.lastAns})}
             <a class="btn sm ghost" href="#/learn/${q.topicId}">回看精讲</a>
             ${w&&['due','all'].includes(tab)?`<button class="btn sm ghost" data-rm-wrong="${id}">移出错题本</button>`:''}
             ${tab==='bookmarks'?`<button class="btn sm ghost" data-rm-bm="${id}">取消收藏</button>`:''}

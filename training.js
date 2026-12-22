@@ -285,6 +285,8 @@ window.installTraining = function(C) {
     if(!answered&&!s.since&&!document.hidden)s.since=Date.now();
     StudyRounds.persist(C,s);
     const lang = C.state.settings.lang;
+    // With the AI tutor the answer may wait until the learner has given a reason.
+    const turn=s.id+'.'+s.idx,held=answered&&StudyTutor.active(turn);
     const isBm = !!C.state.bookmarks[q.id];
     const diffNames = { 1: '基础', 2: '应用', 3: '分析' };
     const pct = Math.round(((s.idx + (answered ? 1 : 0)) / s.qids.length) * 100);
@@ -315,17 +317,18 @@ window.installTraining = function(C) {
             ${PracticeCalculator.markup()}
             ${!answered?`<button class="chip ${s.doubts[s.idx]?'on':''}" id="q-doubt" aria-pressed="${!!s.doubts[s.idx]}">${s.doubts[s.idx]?'已标没把握':'没把握'}</button>`:''}
           </div>
-          ${StudyWorkbook.options(C,q,chosen,lang)}
-          ${answered ? Objectives.explain(C,q,chosen,{doubt:s.doubts[s.idx]}) : ''}
-          ${answered ? Objectives.feedback(C,q) : ''}
-          ${answered ? `<div class="row practice-remedy">
+          ${held?StudyTutor.options(C,q,turn,lang)+StudyTutor.panel(C,turn):StudyWorkbook.options(C,q,chosen,lang)}
+          ${answered&&!held ? Objectives.explain(C,q,chosen,{doubt:s.doubts[s.idx]})+StudyTutor.after(C,q,turn) : ''}
+          ${answered&&!held ? Objectives.feedback(C,q) : ''}
+          ${answered&&!held ? `<div class="row practice-remedy">
             <a class="btn sm" href="#/learn/${q.topicId}">回看 ${q.topicId} 精讲</a>
+            ${StudyTutor.button(C,q.id,{order,chosen})}
             ${reasonPicker(q, chosen !== q.answer || s.doubts[s.idx])}
           </div>` : ''}
           <div class="quiz-foot">
             <button class="btn sm" id="q-prev" ${s.idx === 0 ? 'disabled' : ''}>${C.IC.arrowL} 上一题</button>
             <span class="faint keys" style="font-size:12.5px">键盘 <span class="kbd">A–D</span> 答题 · <span class="kbd">Enter</span> 下一题</span>
-            <button class="btn primary" id="q-next" ${answered ? '' : 'disabled'}>
+            <button class="btn primary" id="q-next" ${answered&&!held ? '' : 'disabled'}>
               ${s.idx === s.qids.length - 1 ? '查看练习总结' : '下一题'} ${C.IC.arrowR}
             </button>
           </div>
@@ -335,6 +338,7 @@ window.installTraining = function(C) {
 
     PracticeCalculator.bind(el,s);
     bindReasons(el);
+    StudyTutor.bind(C,el,turn,()=>{if(activeSession===s)renderPracticeSession(el);});
     $('q-save').onclick=()=>{
       if(!stillHere(s))return;
       s.paused=true;
@@ -359,8 +363,10 @@ window.installTraining = function(C) {
       s.answers[s.idx] = idx;
       C.recordAnswer(q.id, order[idx], {uncertain: !!s.doubts[s.idx], fresh:s.fresh[s.idx], session:s.id, spent:s.spent[s.idx]});
       window.CIA.updateNavBadges();
+      // A module check and a paper stay without help.
+      const think=!s.id.startsWith('G')&&StudyTutor.begin(C,q.id,turn,{order,chosen:order[idx]});
       renderPracticeSession(el);
-      StudyWorkbook.showFeedback(el);
+      if(think)StudyTutor.land(el);else StudyWorkbook.showFeedback(el);
     });
     document.getElementById('q-prev').onclick = () => { if (s.idx > 0&&stillHere(s)) { trackQuestion(s);s.idx--; renderPracticeSession(el); scrollTopFast(); StudyWorkbook.land(el,'.qstem'); } };
     document.getElementById('q-next').onclick = () => {
@@ -834,6 +840,7 @@ window.installTraining = function(C) {
               ${Objectives.feedback(C,q)}
               <div class="row"><a class="btn sm" href="#/learn/${q.topicId}">${q.topicId} · 回看精讲</a>
                 <button class="btn sm" data-similar="${q.id}">换题练</button>
+                ${StudyTutor.button(C,q.id,{order:s.orders?.[i],chosen})}
                 <button class="btn sm" data-save-q="${q.id}" aria-pressed="${!!C.state.bookmarks[q.id]}">${C.state.bookmarks[q.id]?'取消收藏':'收藏本题'}</button>
                 ${reasonPicker(q,!correct || doubt)}
               </div>

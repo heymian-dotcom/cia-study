@@ -148,6 +148,7 @@ function ring({rows,next,done}){
       ${StudyRounds.links(C,true)}
       <div class="start-grid">${start(C,a,I)}${status(C,a,I)}</div>
       ${StudyPathView.strip(C,I,a.plan,a.end)}
+      ${StudyAIPage.today(C)}
       ${StudyJapanese.today(C,I)}
       <div class="shortcuts">
         ${jump('#/review?part='+k,'review','错题巩固',count+' 题待巩固 · '+due+' 题到期','amber-tone')}
@@ -192,6 +193,7 @@ function ring({rows,next,done}){
       <hr class="sep">
       <div class="links-list">
         <a href="${StudyPathView.home}">${icon('goal')} 学习路线 ${arrow()}</a>
+        <a href="${StudyAIPage.home}">${icon('spark')} AI 老师 ${arrow()}</a>
         <a href="#/plan">${icon('plan')} 每周计划与考试日期 ${arrow()}</a>
         <a href="#/plan?tab=stats" id="prefs-backup">${icon('save')} 进度备份及跨设备同步 ${arrow()}</a>
         <a href="#/learn?part=${StudyCoach.focus(C)}">${icon('book')} 教材与考纲 ${arrow()}</a>
