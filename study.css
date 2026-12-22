@@ -31,7 +31,7 @@ html[data-theme="dark"]{
 }
 html[data-size="large"]{--size:1.13}
 html[data-size="xl"]{--size:1.28}
-html{scroll-padding:calc(var(--top) + 14px) 0 76px}
+html{scroll-padding:calc(var(--top) + env(safe-area-inset-top,0px) + 14px) 0 76px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);letter-spacing:0;line-height:1.6}
 ::selection{color:#102e34;background:#b3ebdb}

@@ -35,8 +35,8 @@
   root.addEventListener?.('storage',e=>{if(e.key===key||e.key===null)cfg=load();});
   const has=h=>!!cfg[h]?.key;
   // A key under test stands beside the saved ones until it has worked.
-  let trial=null;
-  const use=h=>trial?.[h]||cfg[h];
+  const trial={};
+  const use=h=>trial[h]||cfg[h];
   const on=()=>names.some(has);
   const first=()=>has(cfg.first)?cfg.first:names.find(has);
   const other=h=>names.find(n=>n!==h&&has(n));
@@ -102,6 +102,7 @@
     if(root.navigator?.onLine===false)throw new AIError('offline',h);
     if(signal?.aborted)throw new AIError('stopped',h);
     if(closed())throw new AIError('exam',h);
+    if(!use(h))throw new AIError('key',h);
     const control=new AbortController(),stop=()=>control.abort();
     let timer,late=false,reached=false,paper=false;
     const watch=setInterval(()=>{if(closed()){paper=true;stop();}},400);
@@ -129,7 +130,7 @@
       if(signal?.aborted)throw new AIError('stopped',h);
       if(paper)throw new AIError('exam',h);
       const lost=new AIError(late?'busy':'network',h,e?.message);
-      lost.unread=!late&&!reached;
+      lost.unread=!late&&!reached;lost.late=late;
       throw lost;
     }finally{
       clearTimeout(timer);clearInterval(watch);signal?.removeEventListener('abort',stop);
@@ -259,7 +260,7 @@
     o.effort||=level==='deep'?'high':'medium';
     let stream=true,busy=0,broken=0,plain=false;
     for(;;){
-      const model=models(h,level)[0],call=h==='claude'?api.claude:use(h).route==='chat'?api.chat:api.openai;
+      const model=models(h,level)[0],call=h==='claude'?api.claude:use(h)?.route==='chat'?api.chat:api.openai;
       try{
         const text=(await call({...o,schema,onText},model,stream)).trim();
         if(!text)throw new AIError('broken',h);
@@ -289,7 +290,7 @@
     const secret=clean(value);
     if(!secret)throw new AIError('key',h);
     const mine={key:secret,models:[],route:'',at:0};
-    trial={[h]:mine};
+    trial[h]=mine;
     try{
       const list=await send(h,h==='claude'?'models?limit=1000':'models',{signal,read:json,idle:30000});
       mine.models=(list.data||[]).map(m=>m.id).filter(id=>houses[h].quick.includes(id)||houses[h].deep.includes(id)||[HEAR,VOICE].includes(id));
@@ -302,7 +303,7 @@
         mine.route='chat';
         await ask(hello);
       }
-    }finally{trial=null;}
+    }finally{if(trial[h]===mine)delete trial[h];}
     mine.at=Date.now();
     cfg=load();
     const kept=JSON.stringify(cfg);
@@ -368,11 +369,11 @@
       for(let n=0;;n++)try{return await plan();}
       catch(x){
         const e=await explain('openai',x,signal);
-        if(n>1||!['busy','network'].includes(e.kind))throw e;
+        if(n>1||e.late||!['busy','network'].includes(e.kind))throw e;
         await wait(1000*(e.after||2+n*3),signal);
       }
     };
-    const plans=[()=>post(blob,['yue','zh','en','ja']),()=>post(blob,['zh','en','ja']),async()=>post(await toWav(blob),null)];
+    const plans=[()=>post(blob,['yue','zh','en','ja']),()=>post(blob,['zh','en','ja']),async()=>post(await toWav(blob).catch(()=>{throw error;}),null)];
     let error;
     for(const plan of plans){
       try{

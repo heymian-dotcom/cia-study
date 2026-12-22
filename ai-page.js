@@ -19,10 +19,14 @@ window.StudyAIPage=(()=>{
   // The controller is closed at the end, so nothing of the job can go on by itself.
   async function run(C,work){
     stop();problem=null;
-    const at=C.getHash(),c=job=new AbortController(),here=()=>C.getHash()===at&&!T.quiet(C);
+    const at=C.getHash(),c=job=new AbortController(),same=()=>C.getHash()===at,here=()=>same()&&!T.quiet(C);
     const watch=setInterval(()=>{if(!here())c.abort();},300);
     try{await work(c.signal);return true;}
-    catch(e){if(e.kind!=='stopped'&&here())problem={at,text:e.message};return false;}
+    catch(e){
+      if(same()&&T.quiet(C))problem={at,text:new A.AIError('exam').message};
+      else if(e.kind!=='stopped'&&same())problem={at,text:e.message};
+      return false;
+    }
     finally{clearInterval(watch);c.abort();if(job===c)job=null;}
   }
   // The reason stays beside the button until the next try.
@@ -33,7 +37,13 @@ window.StudyAIPage=(()=>{
     const parts=plain(q).split(/…+|\.{3,}|\n/).map(flat).filter(Boolean);
     return parts.join('').length>1&&parts.every(p=>all.includes(p));
   };
-  const land=(el,q)=>{const n=el.querySelector(q);if(n){n.tabIndex=-1;n.focus({preventScroll:true});}};
+  const land=(el,q)=>{const n=el.querySelector(q);if(n){if(!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(n.tagName))n.tabIndex=-1;n.focus({preventScroll:true});}};
+  // A redraw removes the control that had the focus. Go to the first of these that is there.
+  const settle=(el,...where)=>{
+    if(document.activeElement&&document.activeElement!==document.body)return;
+    const q=where.find(q=>el.querySelector(q));
+    if(q)land(el,q);
+  };
   const page=(title,lead,body,crumb=true)=>`<div class="ai-page fade-in"><div class="page-head"><div>
       ${crumb?`<div class="crumb"><a href="${home}">AI 老师</a> / <b>${title}</b></div>`:''}<h1>${title}</h1>${lead?`<p>${lead}</p>`:''}</div></div>${body}</div>`;
 
@@ -154,6 +164,7 @@ window.StudyAIPage=(()=>{
     connect(C,el.querySelector('#ai-connect'));
     el.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{
       A.set({[b.dataset.set]:b.dataset.set==='ask'?+b.dataset.value:b.dataset.value});C.rerender({preserveScroll:true});
+      land(document,`[data-set="${b.dataset.set}"][data-value="${b.dataset.value}"]`);
     });
     const test=el.querySelector('#ai-try');
     if(test)test.onclick=()=>{
@@ -195,12 +206,12 @@ window.StudyAIPage=(()=>{
             ${shut?'<div class="muted">先回答下面的追问，再看这一点。</div>':`<div>${StudyReader.pair(C,lang,p.zh,p.en)}</div>`}${r.quote?`<p class="tutor-mine" data-script="fixed">${C.esc(r.quote)}</p>`:''}${r.fix&&m!=='said'&&!shut?`<div class="tutor-say">${show(C,r.fix)}</div>`:''}</li>`;
         }).join('')}</ul></section>
       ${s.ask?`<section class="card tutor"><h2>追问一题</h2><div class="tutor-say">${show(C,s.ask.question)}</div>
-        ${s.ask.reply?`<p class="tutor-mine" data-script="fixed">${C.esc(s.more)}</p><div class="tutor-say">${show(C,s.ask.reply)}</div>`:
+        ${s.ask.reply?`<p class="tutor-mine" data-script="fixed">${C.esc(s.more)}</p>${s.ask.was&&s.ask.fix?`<p class="muted">第一次你说：“<span data-script="fixed">${C.esc(s.ask.was)}</span>”</p><div class="tutor-say">${show(C,s.ask.fix)}</div>`:''}<div class="tutor-say" id="tell-reply">${show(C,s.ask.reply)}</div>`:
           s.busy?waiting('老师在听你的补充'):`<label for="tell-more">你的回答</label>${field('tell-more',s.more,'用一两句话补上',3,800,id)}${trouble(C)}<div class="row"><button type="button" class="btn primary" id="tell-add">回答</button></div>`}</section>`:''}
       <div class="row ai-end"><a class="btn" href="#/learn/${id}">回看这一节</a><a class="btn primary" href="${StudyPathView.lesson(id)}">做本节 7 题</a><button type="button" class="btn ghost" id="tell-again">再讲一次</button></div>`:
       `<section class="card tutor"><h2>不看精讲，用自己的话讲一遍</h2>
         <p>像跟同事说明那样，讲两三分钟：这一节讲什么，为什么重要，遇到实际情况怎样判断，哪里容易弄错。</p>
-        ${s.busy?`<p class="tutor-mine" data-script="fixed">${C.esc(s.text)}</p>${waiting('老师在逐个要点核对')}<div class="row"><button type="button" class="btn ghost" id="tell-stop">停止</button></div>`:
+        ${s.busy?`${waiting('老师在逐个要点核对')}<div class="row"><button type="button" class="btn ghost" id="tell-stop">停止</button></div><p class="tutor-mine" data-script="fixed">${C.esc(s.text)}</p>`:
         `<label for="tell-text">你的讲解</label>${field('tell-text',s.text,T.canHear()?'按右下角的麦克风说话，或直接打字。转成文字后可以修改。':'想到什么就写什么，不用排版。',9,5000,id)}
         ${trouble(C)}
         <div class="row"><button type="button" class="btn primary" id="tell-done">讲完了，请老师核对</button></div>`}</section>`);
@@ -211,10 +222,10 @@ window.StudyAIPage=(()=>{
     const material=()=>({lesson:id+' '+t.titleZh+' / '+t.titleEn,points:points.map((p,i)=>({n:i+1,point:en?p.en:p.zh})),text:en?t.lesson.contentEn:t.lesson.content});
     if($('#tell-stop'))$('#tell-stop').onclick=stop;
     if($('#tell-done'))$('#tell-done').onclick=async()=>{
-      if(s.busy||!await T.heard())return;
+      if(s.busy||!await T.heard($('#tell-done')))return;
       if(flat(s.text).length<20){C.toast('再多讲几句，老师才能核对。');return;}
       s.busy=true;const said=s.text;
-      draw();
+      T.sent(id);draw();settle(el,'.tutor-wait');window.scrollTo({top:0,behavior:'instant'});
       const ok=await run(C,async signal=>{
         const {data}=await A.ask({level:'deep',signal,system:T.rules(C)+`
 Task: the learner explained a lesson from memory. Compare it with every numbered point in "points", one by one. For each point give:
@@ -239,45 +250,54 @@ Then choose the weakest important point and write one follow-up question about a
         store();
       });
       s.busy=false;T.saveDraft();
-      if(C.getHash().includes('t='+id)){draw();if(ok){window.scrollTo({top:0,behavior:'instant'});land(el,'.tell-result h2');}}
+      if(C.getHash().includes('t='+id)){draw();if(ok){window.scrollTo({top:0,behavior:'instant'});land(el,'.tell-result h2');}else settle(el,'.ai-error','h1');}
     };
-    el.querySelectorAll('[data-said]').forEach(b=>b.onclick=()=>{s.result.marks[b.dataset.said]='said';store();T.saveDraft();draw();});
+    el.querySelectorAll('[data-said]').forEach(b=>b.onclick=()=>{
+      const n=b.dataset.said;
+      // A wrong sentence is no proof of the point.
+      if(s.result.marks[n]==='wrong')s.result.points[n].quote='';
+      s.result.marks[n]='said';store();T.saveDraft();draw();settle(el,`.tell-points>li:nth-child(${n})`);
+    });
     if($('#tell-add'))$('#tell-add').onclick=async()=>{
-      if(s.busy||!await T.heard())return;
+      if(s.busy||!await T.heard($('#tell-add')))return;
       if(flat(s.more).length<4){C.toast('先写一两句你的回答。');return;}
-      s.busy=true;draw();
+      const old=s.result.points[s.ask.n]||{},first=s.result.marks[s.ask.n]==='wrong'||s.result.marks[s.ask.n]==='partly'?old.quote:'';
+      s.busy=true;T.sent(id);draw();settle(el,'.tutor-wait');
       await run(C,async signal=>{
         const {data}=await A.ask({signal,system:T.rules(C)+`
-Task: you asked the learner a follow-up question about point ${s.ask.n} and they answered. In at most three short sentences say what in the answer is right, and add what is still lacking. If nothing in the answer is right, say so instead of looking for something right. "solid" is true only if the answer applies the point to the situation in the question. Repeating the rule is not enough.`,
-          turns:[{role:'user',text:wrap('material',material())+'\n'+wrap('question',s.ask.question)+'\n'+wrap('learner',s.more)}],
+Task: you asked the learner a follow-up question about point ${s.ask.n} and they answered. "first" is what they said about it before, "now" is the answer. In at most three short sentences say what in the answer is right, and add what is still lacking. If nothing in the answer is right, say so instead of looking for something right. "solid" is true only if the answer applies the point to the situation in the question. Repeating the rule is not enough.`,
+          turns:[{role:'user',text:wrap('material',material())+'\n'+wrap('question',s.ask.question)+'\n'+wrap('learner',{first,now:s.more})}],
           ...shape({reply:text,solid:{type:'boolean'}},'reply'),check:d=>typeof d.reply==='string'&&d.reply.trim().length>3});
         s.ask.reply=data.reply.trim();
-        if(data.solid&&s.result.marks[s.ask.n]&&s.result.marks[s.ask.n]!=='said'){s.result.marks[s.ask.n]='said';store();}
+        // The point now rests on the new answer. What was wrong before stays in sight.
+        if(data.solid&&s.result.marks[s.ask.n]&&s.result.marks[s.ask.n]!=='said'){s.ask.was=first;s.ask.fix=old.fix||'';s.result.points[s.ask.n]={quote:plain(s.more).slice(0,120),fix:''};s.result.marks[s.ask.n]='said';store();}
       });
       s.busy=false;T.saveDraft();
-      if(C.getHash().includes('t='+id))draw();
+      if(C.getHash().includes('t='+id)){draw();settle(el,'.ai-error','#tell-reply');}
     };
-    if($('#tell-again'))$('#tell-again').onclick=()=>{told.delete(id);T.saveDraft();draw();window.scrollTo({top:0,behavior:'instant'});};
+    if($('#tell-again'))$('#tell-again').onclick=()=>{told.delete(id);T.saveDraft();draw();settle(el,'h1');window.scrollTo({top:0,behavior:'instant'});};
   }
 
   // ---------- Interview practice ----------
   const TURNS=8;
-  let talk=null;
+  const open=new Map();
+  let tongue='zh';
+  const begin=()=>({lang:tongue,turns:[],draft:'',told:new Set(),result:null});
   function pickScene(C,el){
     // Choosing from the list starts anew once an interview has been marked.
-    if(talk?.result)talk=null;
+    for(const [id,t] of open)if(t.result||!t.turns.length)open.delete(id);
     const done=T.log().scenes;
     el.innerHTML=page('审计访谈','你是内部审计师，AI 扮演被审部门的人。对方不会主动说出全部事实，要靠你问出来。最多问 8 次，之后逐项点评。',
       `<section class="card ai-tools">${scenes().map(s=>{
         const last=done.filter(d=>d.id===s.id).at(-1);
-        return row(to('scene','&s='+s.id),'stack',C.esc(s.title.zh),`${s.topic} · ${C.esc(s.role.zh)}${last?` · 上次 ${last.yes} / ${s.checks.length}`:''}`,last?.yes===s.checks.length);
+        return row(to('scene','&s='+s.id),'stack',C.esc(s.title.zh),`${s.topic} · ${C.esc(s.role.zh)}${open.has(s.id)?' · 进行中':last?` · 上次 ${last.yes} / ${s.checks.length}`:''}`,last?.yes===s.checks.length);
       }).join('')}</section>`);
   }
   function scene(C,el,id){
     const s=scenes().find(x=>x.id===id);
     if(!s)return pickScene(C,el);
-    if(talk?.id!==id)talk={id,lang:StudyJapanese.on(C)?talk?.lang||'zh':'zh',turns:[],draft:'',told:new Set(),result:null};
-    const t=talk;
+    if(!open.has(id))open.set(id,begin());
+    const t=open.get(id);
     // Before the first question the language follows the setting.
     if(!t.turns.length&&!StudyJapanese.on(C))t.lang='zh';
     const jp=t.lang==='ja',draw=()=>scene(C,el,id),asked=t.turns.filter(m=>m.role==='user').length;
@@ -302,19 +322,20 @@ Task: you asked the learner a follow-up question about point ${s.ask.n} and they
           return `<li class="${x.mark}"><span class="badge ${tone}">${name}</span><div>${C.esc(c.zh)}</div>${x.quote?`<p class="tutor-mine" data-script="fixed">${C.esc(x.quote)}</p>`:''}
             ${x.mark==='yes'?'':`<div class="tutor-say">${show(C,x.note)}</div><p class="muted">${C.esc(c.why)}</p>`}</li>`;
         }).join('')}</ul></section>
-        ${s.hidden.some((_,i)=>!t.told.has(i+1))?`<section class="card"><h2>对方没有说出来的事</h2><ul class="tips">${s.hidden.map((h,i)=>t.told.has(i+1)?'':`<li>${C.esc(h.fact)}<br><span class="muted">${C.esc(h.reveal.replaceAll('学员','你'))}</span></li>`).join('')}</ul></section>`:''}
+        ${s.hidden.some((_,i)=>!t.told.has(i+1))?`<section class="card"><h2>对方没有说出来的事</h2><ul class="tips">${s.hidden.map((h,i)=>t.told.has(i+1)?'':`<li>${C.esc(h.fact.replaceAll('学员','你'))}<br><span class="muted">${C.esc(h.reveal.replaceAll('学员','你'))}</span></li>`).join('')}</ul></section>`:''}
         ${r.better?`<section class="card"><h2>${jp?'这一句可以说得更自然':'这一句可以问得更好'}</h2>${r.line?`<p class="tutor-mine" data-script="fixed">${C.esc(r.line)}</p>`:''}
           <div class="tutor-say">${jp?`<p>${fixed(r.better)} ${speaker(r.better)}</p>`:`<p>${C.esc(r.better)}</p>`}${show(C,r.why)}</div></section>`:''}
         <div class="row ai-end"><a class="btn" href="#/learn/${s.topic}">回看 ${s.topic} 精讲</a><button type="button" class="btn primary" id="scene-again">再练一次</button><a class="btn ghost" href="${to('scene')}">换一个情境</a></div>`:''}`);
     const $=q=>el.querySelector(q),here=()=>C.getHash().includes('s='+id);
-    el.querySelectorAll('[data-scene-lang]').forEach(b=>b.onclick=()=>{t.lang=b.dataset.sceneLang;draw();});
+    el.querySelectorAll('[data-scene-lang]').forEach(b=>b.onclick=()=>{t.lang=tongue=b.dataset.sceneLang;draw();land(el,`[data-scene-lang=${t.lang}]`);});
     if($('#scene-start'))$('#scene-start').onclick=()=>{t.turns=[opening()];draw();$('#scene-text')?.focus();};
     if($('#scene-text'))$('#scene-text').oninput=e=>{t.draft=e.target.value;T.later();};
-    const facts=()=>({you_are:s.role.zh+' / '+s.role.ja,situation:s.setting.zh.replaceAll('你','审计师'),manner:s.manner.replaceAll('学员','审计师'),facts:s.hidden.map((h,i)=>({n:i+1,fact:h.fact,tell_only_if:h.reveal.replaceAll('学员','审计师')}))});
+    const facts=()=>({you_are:s.role.zh+' / '+s.role.ja,situation:s.setting.zh.replaceAll('你','审计师'),manner:s.manner.replaceAll('学员','审计师'),facts:s.hidden.map((h,i)=>({n:i+1,fact:h.fact.replaceAll('学员','审计师'),tell_only_if:h.reveal.replaceAll('学员','审计师')}))});
     if($('#scene-send'))$('#scene-send').onclick=async()=>{
-      if(t.busy||!await T.heard())return;
+      if(t.busy||!await T.heard($('#scene-send')))return;
       const said=t.draft.trim();
       if(!said){C.toast('先说一句。');return;}
+      T.sent('s'+id);
       t.turns.push({role:'user',text:said});t.draft='';t.busy='对方在想怎么回答';draw();
       const before=t.turns.length;
       await run(C,async signal=>{
@@ -326,7 +347,7 @@ Rules:
 - 审计师 in the role is the person who interviews you. You know only what someone in your position would know.
 - Do not invent other problems, numbers or documents. If asked about something not listed, say you do not know or would have to look it up.
 - Do not help the auditor with their method.
-"told" lists the numbers of the facts that your answer now states. ${jp?'"kana" is the whole answer in hiragana and katakana with spaces between phrases. "zh" is its Simplified Chinese translation.':''}`,
+"told" lists the numbers of the facts whose whole content has now been said, your earlier answers included. A fact of which you gave only the first part is not yet told. ${jp?'"kana" is the whole answer in hiragana and katakana with spaces between phrases. "zh" is its Simplified Chinese translation.':''}`,
           turns:[{role:'user',text:'(The auditor enters. You speak first.)'},...t.turns.map(m=>({role:m.role,text:m.text}))],
           ...shape(jp?{say:text,kana:text,zh:text,told:{type:'array',items:{type:'integer'}}}:{say:text,told:{type:'array',items:{type:'integer'}}},'turn'),
           check:d=>typeof d.say==='string'&&d.say.trim().length>0&&Array.isArray(d.told)});
@@ -337,7 +358,7 @@ Rules:
       if(t.turns.length===before){t.draft=t.turns.pop().text;}
       t.busy='';
       T.saveDraft();
-      if(here()&&talk===t){
+      if(here()&&open.get(id)===t){
         draw();
         // Show the reply and, if there is room, the whole form above the tab bar.
         const reply=$('#scene-lines')?.lastElementChild,foot=($('#scene-send')||$('#scene-end'))?.getBoundingClientRect();
@@ -349,8 +370,11 @@ Rules:
       }
     };
     if($('#scene-end'))$('#scene-end').onclick=async()=>{
-      if(t.busy||!await T.heard())return;
-      if(t.turns.filter(m=>m.role==='user').length<3){talk=null;T.saveDraft();return C.go(to('scene'));}
+      if(t.busy||!await T.heard($('#scene-end')))return;
+      const asked=t.turns.filter(m=>m.role==='user').length;
+      if(asked<3){open.delete(id);T.saveDraft();return C.go(to('scene'));}
+      // The last line counts, also when it was only typed.
+      if(t.draft.trim()&&asked<TURNS){t.turns.push({role:'user',text:t.draft.trim()});t.draft='';}
       t.busy='老师在逐项点评';draw();
       const marks=Object.keys(labels);
       const ok=await run(C,async signal=>{
@@ -373,9 +397,9 @@ Then pick the auditor's one line that would gain most from a change: "line" is t
         T.note(v=>{v.scenes.push({id,at:Date.now(),lang:t.lang,yes:data.checks.filter(c=>c.mark==='yes').length});});
       });
       t.busy='';T.saveDraft();
-      if(here()&&talk===t){draw();if(ok){$('.tell-result')?.scrollIntoView({block:'start',behavior:'instant'});land(el,'.tell-result h2');}}
+      if(here()&&open.get(id)===t){draw();if(!ok)settle(el,'.ai-error','h1');if(ok){$('.tell-result')?.scrollIntoView({block:'start',behavior:'instant'});land(el,'.tell-result h2');}}
     };
-    if($('#scene-again'))$('#scene-again').onclick=()=>{talk={id,lang:t.lang,turns:[],draft:'',told:new Set(),result:null};draw();window.scrollTo({top:0,behavior:'instant'});};
+    if($('#scene-again'))$('#scene-again').onclick=()=>{open.set(id,begin());T.saveDraft();draw();settle(el,'h1');window.scrollTo({top:0,behavior:'instant'});};
   }
 
   // ---------- The week ----------
@@ -414,7 +438,7 @@ If there is no common habit, say so in "pattern", give the two most frequent sep
         T.note(v=>{v.week={at:Date.now(),wrong:rows.length,pattern:data.pattern.trim(),change:data.change.trim(),items:[...new Set(data.items)].filter(id=>rows.some(r=>r.id===id)).slice(0,8)};});
       });
       thinking=false;
-      if(C.getHash().includes('do=week')){draw();if(ok)land(el,'.week-result h2');}
+      if(C.getHash().includes('do=week')){draw();if(ok)land(el,'.week-result h2');else settle(el,'.ai-error','h1');}
     };
     if($('#week-set'))$('#week-set').onclick=()=>{
       // New questions on the same decisions first; a sealed paper is never a source.
@@ -449,7 +473,9 @@ If there is no common habit, say so in "pattern", give the two most frequent sep
       r.onupgradeneeded=()=>r.result.createObjectStore('sets',{keyPath:'id'});
       r.onerror=()=>fail(r.error);
       r.onsuccess=()=>{
-        const base=r.result,t=base.transaction('sets','readwrite'),q=work(t.objectStore('sets'));
+        const base=r.result;
+        let t,q;
+        try{t=base.transaction('sets','readwrite');q=work(t.objectStore('sets'));}catch(e){base.close();return fail(e);}
         t.oncomplete=()=>{base.close();done(q?.result);};
         t.onerror=t.onabort=()=>{base.close();fail(t.error);};
       };
@@ -554,13 +580,15 @@ Use only what the item says. Write numbers and abbreviations so that they can be
     });
     making=null;
     if(made)heard={id:made,at:0,rate:1,on:false};
-    if(C.getHash().includes('do=listen')){draw();}
+    if(C.getHash().includes('do=listen')){await draw();settle(el,'.ai-error',made?'.listen-set h2':'h1');}
   }
   async function listening(C,el){
     if(!A.sound()){el.innerHTML=page('听练','',`<section class="card"><p>朗读需要 OpenAI 密钥。</p><a class="btn primary" href="${home}">去接入</a></section>`);return;}
     const draw=()=>listening(C,el),all=making?[]:await sets();
     if(!C.getHash().includes('do=listen'))return;
     const now=all.find(x=>x.id===heard?.id)||all[0],{items}=source(C),time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+    // Only a redraw of this page plays on. After any other page the learner presses play.
+    if(heard&&!document.getElementById('listen-audio'))heard.on=false;
     if(now&&heard?.id!==now.id)heard={id:now.id,at:0,rate:1,on:false};
     const twice=all.some((x,i)=>all.some((y,k)=>i!==k&&x.day===y.day)),name=x=>x.day.slice(5)+(twice?' '+new Date(x.id).toTimeString().slice(0,5):'');
     el.innerHTML=page('听练','先听问题，停顿时自己在心里回答，再听答案。内容来自你最近的错题和读过的精讲。',`
@@ -587,7 +615,7 @@ Use only what the item says. Write numbers and abbreviations so that they can be
     };
     if(mine.at||mine.on)start(mine.at,mine.on);
     player.ontimeupdate=()=>{if(player.isConnected&&player.currentTime)mine.at=player.currentTime;};
-    player.onpause=()=>{if(player.isConnected)mine.on=false;};
+    player.onpause=()=>{if(player.isConnected||!C.getHash().includes('do=listen'))mine.on=false;};
     player.onended=()=>{mine.at=0;mine.on=false;};
     player.onplay=()=>{
       mine.on=true;
@@ -608,7 +636,7 @@ Use only what the item says. Write numbers and abbreviations so that they can be
   function render(C,el,params){
     const what=params.get('do'),at=C.getHash();
     // A new page ends what the last one was doing. A redraw for a new language does not.
-    if(at!==route){if(!making)stop();problem=null;}
+    if(at!==route){if(!making)stop();problem=null;if(heard)heard.on=false;}
     route=at;
     if(!what||!A.on()||!['explain','scene','week','listen'].includes(what))return hub(C,el);
     if(what==='explain')return explain(C,el,params.get('t'));
@@ -622,26 +650,30 @@ Use only what the item says. Write numbers and abbreviations so that they can be
     const lessons=T.draft('told',()=>{
       const v=[...told].filter(([,s])=>s.text||s.result).slice(-6).map(([id,s])=>[id,{text:s.text,more:s.more,result:s.result,ask:s.ask}]);
       return v.length?v:null;
-    });
+    },7);
     if(Array.isArray(lessons))for(const e of lessons){
       const id=Array.isArray(e)&&str(e[0]),v=obj(Array.isArray(e)&&e[1]);
       if(!id||!Object.hasOwn(C.TOPIC_MAP,id))continue;
       const n=C.TOPIC_MAP[id].lesson.keyPoints.length,r=obj(v.result),marks=obj(r.marks),points=obj(r.points),a=obj(v.ask),nums=Array.from({length:n},(_,i)=>i+1);
       told.set(id,{text:str(v.text),more:str(v.more),
         result:nums.every(k=>Object.hasOwn(MARK,marks[k]))?{marks:Object.fromEntries(nums.map(k=>[k,marks[k]])),points:Object.fromEntries(nums.map(k=>[k,{quote:str(obj(points[k]).quote),fix:str(obj(points[k]).fix)}]))}:null,
-        ask:str(a.question)&&nums.includes(a.n)?{question:a.question,n:a.n,...(str(a.reply)?{reply:a.reply}:{})}:null});
+        ask:str(a.question)&&nums.includes(a.n)?{question:a.question,n:a.n,...(str(a.reply)?{reply:a.reply,was:str(a.was),fix:str(a.fix)}:{})}:null});
     }
-    const t=obj(T.draft('talk',()=>talk&&!talk.result&&talk.turns.length?{id:talk.id,lang:talk.lang,turns:talk.turns,draft:talk.draft,told:[...talk.told]}:null));
-    const s=scenes().find(x=>x.id===t.id);
-    if(s&&Array.isArray(t.turns)){
+    const talks=T.draft('talks',()=>{
+      const v=[...open].filter(([,t])=>!t.result&&t.turns.length).slice(-4).map(([id,t])=>({id,lang:t.lang,turns:t.turns,draft:t.draft,told:[...t.told]}));
+      return v.length?v:null;
+    },7);
+    if(Array.isArray(talks))for(const x of talks){
+      const t=obj(x),s=scenes().find(v=>v.id===t.id);
+      if(!s||!Array.isArray(t.turns))continue;
       const turns=t.turns.filter(m=>['user','assistant'].includes(m?.role)&&str(m.text)).map(m=>({role:m.role,text:m.text,kana:str(m.kana),zh:str(m.zh)}));
       let draft=str(t.draft);
       if(turns.at(-1)?.role==='user'){const last=turns.pop();draft||=last.text;}
-      if(turns.length)talk={id:s.id,lang:t.lang==='ja'?'ja':'zh',turns,draft,told:new Set((Array.isArray(t.told)?t.told:[]).filter(n=>n>=1&&n<=s.hidden.length)),result:null};
+      if(turns.length)open.set(s.id,{lang:t.lang==='ja'?'ja':'zh',turns,draft,told:new Set((Array.isArray(t.told)?t.told:[]).filter(n=>n>=1&&n<=s.hidden.length)),result:null});
     }
   }
   function forget(){
-    told.clear();talk=null;loose=null;heard=null;stop();
+    told.clear();open.clear();loose=null;heard=null;stop();
     try{indexedDB.deleteDatabase(DB);}catch{}
   }
   return {render,today,home,init,forget,lessons,nextLesson,week,alike,source,stands};

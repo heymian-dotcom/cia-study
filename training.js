@@ -1009,7 +1009,12 @@ window.installTraining = function(C) {
     const k = e.key.toLowerCase();
     const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
     // While an answer is held back, the letters choose again.
-    if(Object.hasOwn(map,k)&&document.querySelector('[data-try]')){document.querySelector(`[data-try="${map[k]}"]`)?.click();return;}
+    if(k.length===1&&document.querySelector('[data-try]')){
+      // Before the hint a character may be the start of a typed reason, so it does nothing.
+      const hinted=document.querySelector('[data-tutor-turn] .tutor-say');
+      if(Object.hasOwn(map,k)){if(hinted)document.querySelector(`[data-try="${map[k]}"]`)?.click();return;}
+      if(!hinted)return;
+    }
     if(route==='review'){
       if(Object.hasOwn(map,k))document.querySelector(`[data-ropt="${map[k]}"]`)?.click();
       return;

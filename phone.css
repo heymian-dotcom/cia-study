@@ -6,7 +6,7 @@
     --dock:calc(var(--bar) + var(--lift));
     --glass:color-mix(in srgb,var(--card) 80%,transparent);
   }
-  html{scroll-padding:calc(var(--top) + 14px) 0 calc(var(--dock) + 16px)}
+  html{scroll-padding:calc(var(--top) + env(safe-area-inset-top,0px) + 14px) 0 calc(var(--dock) + 16px)}
   .main{padding:14px var(--side) calc(var(--dock) + 30px)}
 
   /* Top bar */
@@ -64,7 +64,7 @@
   .icon-btn{min-width:40px;min-height:40px}
   input[type="date"],input[type="number"],input[type="text"],input[type="search"],input[type="password"],select{border-radius:12px;min-height:46px}
   /* Below 16px iOS zooms the page on tap */
-  :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]){font-size:16px}
+  :is(input,select,textarea:not(.talk-field *)):not([type="checkbox"]):not([type="radio"]){font-size:16px}
   .line-title>a{min-height:44px;margin-block:-11px;padding-inline:2px}
   .ref-jump-chip,.reading-links .ref-jump-chip{min-height:38px;padding:7px 12px;font-size:13px;border-radius:11px}
   .ref-jump-chips,.reading-links{gap:8px}

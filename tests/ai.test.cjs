@@ -163,6 +163,9 @@ test('Nothing leaves the device while a paper is running, not even a repeat, and
     assert.equal((await ask({level:'deep'})).text,'换了');
   }
   A.reload();serve({status:403,json:{error:{message:'x'}}});await kind(ask(),'scope');
+  // The last word of the service, not a program error, and no endless waiting.
+  serve({status:400,json:{error:{message:'x'}}});await kind(A.hear(new Blob(['x'])),'bad');
+  serve({status:503,json:{error:{message:'x'}}});const gone=ask();await new Promise(f=>real(f,1));A.remove('openai');await kind(gone,'key');join('openai');
   A.guard(()=>false);
 });
 

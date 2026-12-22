@@ -38,14 +38,19 @@ window.StudyTutor=(()=>{
   // Unfinished words survive a reload, which iOS does to an app in the background.
   // Each part gives what it wants kept; nothing here is study progress.
   const DRAFT='cia_ai_draft_v1',parts={};
-  let waiting=0;
+  let waiting=0,wrote=false;
   function saveDraft(){
     clearTimeout(waiting);waiting=0;
     const v=Object.fromEntries(Object.entries(parts).map(([k,f])=>[k,f()]).filter(([,x])=>x));
-    try{if(Object.keys(v).length)localStorage.setItem(DRAFT,JSON.stringify({...v,day:CIA.todayStr()}));else localStorage.removeItem(DRAFT);}catch{}
+    try{if(Object.keys(v).length)localStorage.setItem(DRAFT,JSON.stringify({...v,day:CIA.todayStr()}));else if(wrote)localStorage.removeItem(DRAFT);wrote=true;}catch{}
   }
   const later=()=>{waiting||=setTimeout(saveDraft,900);};
-  function draft(name,give){parts[name]=give;const v=read(DRAFT);return v.day===CIA.todayStr()?v[name]:undefined;}
+  // A held answer is for the same day. Longer texts wait for a week.
+  function draft(name,give,days=0){
+    parts[name]=give;
+    const v=read(DRAFT),day=str(v.day);
+    return /^\d{4}-\d\d-\d\d$/.test(day)&&StudyProgress.addDay(day,days)>=CIA.todayStr()?v[name]:undefined;
+  }
 
   // ---------- When the tutor may help ----------
   // Another tab may hold a running paper, so its draft counts as well.
@@ -146,15 +151,18 @@ Rules:
   const LEAK=/[正確确]{2}(?:答案|[选選][項项]|的是)|答案.{0,4}[是為为]|[应應]该?該?[选選] ?[A-D](?![A-Za-z])|第[一二三四][个個]?[选選][项項]|最[后後]一?[个個]?[选選][项項]|(?:correct|right) (?:answer|option|choice)|answer is|(?:first|second|third|fourth|last) (?:option|choice)/i;
   // A hint must not name the right option or use words that only this option has.
   // Words of the question and of the other options are free: a good hint quotes them.
+  // What the learner worked out may be named: "your answer is a saving".
   function leaks(C,s,hint){
+    hint=hint.replace(/你的答案|\byour answer(?: is)?\b/gi,'');
     const raw=C.Q_MAP[s.id],q=Exam.display(raw,s.order),right=q.options[q.answer],rest=q.options.filter(o=>o!==right);
     if(LEAK.test(hint))return true;
     // No letter but that of the learner's own choice, unless it stands in the question.
     // The English article is no letter of an option.
-    const lone=(v,x)=>new RegExp('(^|[^A-Za-z])'+x+'([^A-Za-z]|$)').test(v.replace(/(^|[^A-Za-z])A (?!is\b|or\b|and\b|was\b)(?=[a-z])/g,'$1'));
+    const lone=(v,x)=>x==='A'&&/\b(?:at|with|than|about|why|might|could|is|to|option) A\b(?! [a-z])|\bA (?:again|with|instead|be|better|closer)\b/.test(v)||
+      new RegExp('(^|[^A-Za-z])'+x+'(?!-[a-z])([^A-Za-z]|$)').test(v.replace(/(^|[^A-Za-z])A (?!is\b|or\b|and\b|was\b)(?=[a-z])/g,'$1'));
     if(C.LETTERS.slice(0,4).some((x,i)=>i!==s.chosen&&lone(hint,x)&&!lone(raw.stemZh,x)&&!lone(raw.stemEn,x)))return true;
     const flat=x=>StudyLanguage.fold(x).normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,''),spaced=x=>' '+x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
-    const numbers=x=>x.normalize('NFKC').match(/\d[\d,]*(?:\.\d+)?/g)||[];
+    const numbers=x=>(x.normalize('NFKC').match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(n=>n.replace(/,/g,''));
     const free=[raw.stemZh,...rest.map(o=>o.zh)],known=new Set(numbers(free.join(' ; '))),said=numbers(hint);
     if(numbers(right.zh).some(n=>!known.has(n)&&said.includes(n)))return true;
     const h=flat(hint),t=flat(right.zh),z=free.map(flat).join('|');
@@ -163,14 +171,18 @@ Rules:
       for(let i=0,n=Math.min(4,t.length);i+n<=t.length;i++){const w=t.slice(i,i+n);if(h.includes(w)&&!z.includes(w))return true;}
     }
     const he=spaced(hint),w=spaced(right.en).trim().split(' '),e=[raw.stemEn,...rest.map(o=>o.en)].map(spaced).join('|');
-    if(right.en.length>9&&he.includes(spaced(right.en)))return true;
+    if(spaced(right.en).trim()&&he.includes(spaced(right.en))&&!spaced(raw.stemEn).includes(spaced(right.en)))return true;
     // An option that is only a name, such as COBIT or 1:10.
     if(!/\p{Script=Han}/u.test(right.zh)&&spaced(right.zh).trim()&&he.includes(spaced(right.zh))&&!spaced(raw.stemZh).includes(spaced(right.zh)))return true;
     for(let i=0,n=Math.min(3,w.length);i+n<=w.length;i++){const v=' '+w.slice(i,i+n).join(' ')+' ';if(v.length>=12&&he.includes(v)&&!e.includes(v))return true;}
-    return false;
+    // Two or more short pieces that only the right option has give it away as well.
+    const own=new Set();
+    if(/\p{Script=Han}/u.test(t))for(let i=0;i+2<=t.length;i++){const w=t.slice(i,i+2);if(/^\p{Script=Han}{2}$/u.test(w)&&h.includes(w)&&!z.includes(w))own.add(w);}
+    if(own.size>1)return true;
+    return w.filter((v,i)=>v.length>4&&w.indexOf(v)===i&&he.includes(' '+v+' ')&&!e.includes(' '+v+' ')).length>1;
   }
   // The rule of the lesson often states the answer, so the spare hint only says how to look.
-  const spare=(C,s)=>s.reason>=0&&C.state.settings.lang!=='en'?StudyCoach.reasons[s.reason][1]:
+  const spare=(C,s)=>s.reason>=0&&s.reason!==6&&C.state.settings.lang!=='en'?StudyCoach.reasons[s.reason][1]:
     say(C,`重读问句，圈出谁、什么时候、问的是哪一步。${C.LETTERS[s.chosen]} 要成立，题目里必须写明哪一个条件？找找看有没有这一句。`,
       `Read the question again and mark who, when and every limit. Which fact would it have to state for ${C.LETTERS[s.chosen]} to be right? Look for it.`);
   const cause=(C,s)=>[s.reason>=0?StudyCoach.reasons[s.reason][C.state.settings.lang==='en'?2:0]:'',s.why.trim()].filter(Boolean).join('。');
@@ -180,8 +192,11 @@ Rules:
     const n=shown(k);
     if(!n)return;
     const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
+    // The calculator stays open, or the next digit would choose an option.
+    const pad=document.getElementById('keypad'),open=pad?.open,typed=pad?.dataset.typing;
     C.rerender({preserveScroll:true});
-    if(!typing)shown(k)?.querySelector('.tutor-title')?.focus({preventScroll:true});
+    if(open){const n=document.getElementById('keypad');if(n){n.open=true;if(typed)n.dataset.typing='1';}}
+    if(!typing&&!open)shown(k)?.querySelector('.tutor-title')?.focus({preventScroll:true});
   }
   async function hint(C,k){
     const s=held.get(k);
@@ -277,7 +292,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   }
   function after(C,q,k){
     const s=held.get(k);
-    if(!s||s.stage!=='after'||s.after===''&&!s.failed&&s.second<0)return '';
+    if(!s||s.stage!=='after'||s.after===''&&!s.failed&&!s.rule&&s.second<0&&!cause(C,s))return '';
     const right=s.second===q.answer;
     return `<section class="tutor after"><h3 class="tutor-title">${icon('spark',19)} ${s.second<0?say(C,'老师的点评','Tutor'):right?say(C,'第二次选对了','Right the second time'):say(C,`第二次选了 ${C.LETTERS[s.second]}，还差一步`,`${C.LETTERS[s.second]} is not it either`)}</h3>
       <div data-tutor-note="${C.esc(k)}">${comment(C,s)}</div>
@@ -302,7 +317,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
       el.querySelectorAll('[data-tutor-reason]').forEach(x=>{const on=+x.dataset.tutorReason===s.reason;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
     });
     if($('[data-tutor-hint]'))$('[data-tutor-hint]').onclick=async()=>{
-      if(!await heard())return;
+      if(!await heard($('[data-tutor-hint]')))return;
       if(!s.why.trim()&&s.reason<0){C.toast(say(C,'先写一句理由，或点一个错因。','Give a reason first.'));why?.focus();return;}
       hint(C,k);
     };
@@ -332,8 +347,14 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   // A text field with a microphone. One id at a time stands on a page.
   function field(id,value,hint,rows=3,max=600,place=''){
     return `<div class="talk-field" data-place="${CIA.esc(place)}"><textarea id="${id}" rows="${rows}" maxlength="${max}" placeholder="${CIA.esc(hint)}" spellcheck="false">${CIA.esc(value)}</textarea>
-      ${canHear()?`<button type="button" class="mic" data-mic="${id}" aria-label="按一下开始说话" title="按一下开始说话">${mic}</button>${saved?.id===id&&saved.place===place?again():''}`:''}</div>`;
+      ${canHear()?`<button type="button" class="mic" data-mic="${id}" ${micState(id,place)}>${mic}</button>${saved?.id===id&&saved.place===place?again():''}`:''}</div>`;
   }
+  const micNames={'':'按一下开始说话',on:'说完了，按一下停止',wait:'正在转成文字'};
+  // A redraw keeps the look of a recording that goes on.
+  const micState=(id,place)=>{
+    const own=x=>x?.id===id&&x.place===place,s=own(rec)&&rec.media?'on':own(last)?'wait':'';
+    return `data-state="${s}" aria-label="${micNames[s]}" title="${micNames[s]}"${s==='wait'?' disabled':''}`;
+  };
   const spot=r=>{
     const b=document.getElementById(r.id)?.closest('.talk-field');
     return b?.dataset.place===r.place?b:null;
@@ -345,68 +366,84 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   }
   // Pressing the main button while speaking means "I have finished". The words are
   // put in first. False if they could not be read, so that nothing is sent without them.
-  async function heard(){
-    if(rec)stopMic(false);
-    return last?await last:true;
+  async function heard(b){
+    if(rec&&spot(rec))stopMic(false);
+    const n=last;
+    if(!n||!spot(n))return true;
+    // A second press while the words are on their way does nothing more.
+    if(n.asked)return false;
+    n.asked=true;
+    const name=b?.textContent;
+    if(b){b.disabled=true;b.textContent=say(CIA,'正在转成文字…','Turning speech into text…');}
+    try{return await n.text;}
+    finally{if(b?.isConnected){b.disabled=false;b.textContent=name;}}
   }
+  // Once words have been sent, an older recording of the same place is out of date.
+  const sent=place=>{if(saved?.place===place)saved=null;};
   function face(r,state){
     const b=spot(r)?.querySelector('.mic');
     if(!b)return;
     b.dataset.state=state;
-    const name={'':'按一下开始说话',on:'说完了，按一下停止',wait:'正在转成文字'}[state];
+    const name=micNames[state];
     b.setAttribute('aria-label',name);b.title=name;b.disabled=state==='wait';
   }
   async function turnToText(C,r,blob,about){
     face(r,'wait');
     try{
       const said=await A.hear(blob,about),box=spot(r)?.querySelector('textarea');
-      saved=null;spot(r)?.querySelector('[data-mic-again]')?.remove();
-      if(!box)return false;
+      if(!box){saved={...r,blob,about};return false;}
+      if(saved?.id===r.id&&saved.place===r.place)saved=null;
+      spot(r).querySelector('[data-mic-again]')?.remove();
       box.value=(box.value.trim()?box.value.trimEnd()+'\n':'')+said;
       if(box.maxLength>0)box.value=box.value.slice(0,box.maxLength);
       box.dispatchEvent(new Event('input',{bubbles:true}));
       return true;
     }catch(e){
+      if(e.kind!=='sound')saved={...r,blob,about};
       if(spot(r)){
         C.toast(e.message);
-        if(e.kind!=='sound'){
-          saved={...r,blob,about};
-          if(!spot(r).querySelector('[data-mic-again]'))spot(r).insertAdjacentHTML('beforeend',again());
-        }
+        if(e.kind!=='sound'&&!spot(r).querySelector('[data-mic-again]'))spot(r).insertAdjacentHTML('beforeend',again());
       }
       return false;
-    }finally{face(r,'');last=null;}
+    }finally{face(r,'');}
   }
   async function listen(C,b,about){
     const id=b.dataset.mic,place=b.closest('.talk-field').dataset.place;
+    if(!rec&&quiet(C))return C.toast(new A.AIError('exam').message);
     if(rec){if(rec.id===id&&rec.place===place)return stopMic(false);stopMic();}
-    if(last)return;
+    if(last&&spot(last))return;
     const r=rec={id,place,drop:false,media:null};
+    let stream,limit,watch;
+    const end=()=>{clearTimeout(limit);clearInterval(watch);stream?.getTracks().forEach(t=>t.stop());};
     try{
-      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
-      const end=()=>stream.getTracks().forEach(t=>t.stop());
+      // WebKit refuses the microphone while the type is "playback".
+      try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch{}
+      stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
       if(r.drop||rec!==r||!spot(r)){end();if(rec===r)rec=null;return;}
       const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t)),parts=[];
       r.media=new MediaRecorder(stream,type?{mimeType:type}:undefined);
       r.media.ondataavailable=e=>{if(e.data.size)parts.push(e.data);};
-      const limit=setTimeout(()=>stopMic(false),300000);
+      limit=setTimeout(()=>stopMic(false),300000);
       // Leaving the field in any way, or a paper in any tab, ends it and sends nothing.
-      const watch=setInterval(()=>{if(!spot(r)||quiet(C))stopMic();},300);
+      watch=setInterval(()=>{if(rec===r&&(!spot(r)||quiet(C)))stopMic();},300);
       let finish;
-      r.text=new Promise(f=>{finish=f;});
+      const own={id,place,text:null};
+      own.text=new Promise(f=>{finish=ok=>{if(last===own)last=null;f(ok);};});
       r.media.onstop=()=>{
-        clearTimeout(limit);clearInterval(watch);end();
+        end();
         if(rec===r)rec=null;
-        if(r.drop||!parts.length||quiet(C)){face(r,'');last=null;return finish(true);}
+        if(r.drop||!parts.length||quiet(C)){face(r,'');return finish(true);}
+        // Also when the system ended the recording, the main button waits for the words.
+        last=own;
         turnToText(C,{id,place},new Blob(parts,{type:r.media.mimeType||type||'audio/mp4'}),about()).then(finish);
       };
-      last=null;
       r.media.start(1000);
       face(r,'on');
       // From here on "heard" waits for the text of this recording.
       const stop=r.media.stop.bind(r.media);
-      r.media.stop=()=>{if(!r.drop)last=r.text;stop();};
+      r.media.stop=()=>{if(!r.drop)last=own;stop();};
     }catch(e){
+      end();
       if(rec===r)rec=null;
       face(r,'');
       C.toast(e.name==='NotAllowedError'?'没有麦克风权限。请在系统设置里允许，或直接打字。':'这部设备暂时不能录音，请直接打字。');
@@ -463,8 +500,8 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     }
     async function run(job){
       const c=s.abort=new AbortController();
-      draw();
       s.trouble='';
+      draw();
       try{await job(c.signal);}
       catch(e){if(e.kind!=='stopped')s.trouble=e.message;}
       finally{s.abort=null;draw();}
@@ -473,6 +510,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
       if(preset)stopMic();
       const said=value.trim();
       if(!said||busy()||t.left<=0)return;
+      if(!preset)sent(k);
       t.turns.push({role:'user',text:said,preset});t.left--;
       $('#ask-text').value='';t.draft='';
       const live={role:'assistant',text:'',live:true};
@@ -516,7 +554,7 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
     $('#ask-close').onclick=C.closeModal;
     $('#ask-send').onclick=async()=>{
       if(busy())return s.abort.abort();
-      if(await heard()&&root.querySelector('#ask-text'))send($('#ask-text').value);
+      if(await heard($('#ask-send'))&&root.querySelector('#ask-text'))send($('#ask-text').value);
     };
     $('#ask-text').oninput=e=>{t.draft=e.target.value;};
     // Leaving the sheet, going to another page or a paper in any tab ends it all.
@@ -537,7 +575,7 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
     });
     if(Array.isArray(kept))for(const e of kept){
       const [k,s]=Array.isArray(e)?e:[],q=C.Q_MAP[s?.id];
-      if(typeof k!=='string'||!q||!Exam.isOrder(s.order)||!open(C,s.id)||!Number.isInteger(s.chosen)||s.order[s.chosen]===q.answer)continue;
+      if(typeof k!=='string'||!q||s.day!==C.todayStr()||!Exam.isOrder(s.order)||!open(C,s.id)||!Number.isInteger(s.chosen)||s.order[s.chosen]===q.answer)continue;
       held.set(k,{id:s.id,day:str(s.day),order:s.order,chosen:s.chosen,stage:s.stage==='wait'?'why':['why','hint','after'].includes(s.stage)?s.stage:'why',
         why:str(s.why),reason:[0,1,2,3,4,5,6].includes(s.reason)?s.reason:-1,hint:str(s.hint),second:[0,1,2,3].includes(s.second)?s.second:-1,
         after:s.after==='…'?'':str(s.after),rule:str(s.rule),kept:s.kept===true});
@@ -552,7 +590,8 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
       if('micAgain' in b.dataset){
         if(!saved||last||rec||!spot(saved))return;
         const {blob,about,id,place}=saved;
-        last=turnToText(C,{id,place},blob,about);
+        const own=last={id,place,text:null};
+        own.text=turnToText(C,{id,place},blob,about).then(ok=>{if(last===own)last=null;return ok;});
         return;
       }
       if(b.dataset.askLesson){
@@ -577,5 +616,5 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
     try{localStorage.removeItem(store);localStorage.removeItem(DRAFT);}catch{}
   }
   return {begin,active,options,panel,after,bind,land,button,lessonButton,ask,init,forget,log,note,ready,quiet,open,rules,facts,words,
-    wrap,shape,text,field,stopMic,heard,canHear,show,say,keep,leaks,spare,store,draft,saveDraft,later,state:k=>held.get(k)};
+    wrap,shape,text,field,stopMic,heard,sent,canHear,show,say,keep,leaks,spare,store,draft,saveDraft,later,state:k=>held.get(k)};
 })();
