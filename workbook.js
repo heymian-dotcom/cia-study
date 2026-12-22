@@ -304,8 +304,8 @@ window.StudyWorkbook=(()=>{
   // A click by keyboard has no detail and passes.
   const control='a,button,summary,label,input,select';
   const option='[data-opt],[data-ropt],[data-mopt],[data-ja-opt]';
-  const step='#q-next,#q-prev,#m-next,#m-prev,#ja-next,#rs-remove,#review-list,#next-empty,#next-flag,[data-jump],[data-rrate],[data-try]';
-  const name=n=>n.id||['opt','ropt','mopt','jaOpt','try','jump','rrate'].map(k=>k in n.dataset?k+n.dataset[k]:'').join('');
+  const step='#q-next,#q-prev,#m-next,#m-prev,#ja-next,#rs-remove,#review-list,#next-empty,#next-flag,[data-jump],[data-rrate],[data-try],.tutor button';
+  const name=n=>n.id||['opt','ropt','mopt','jaOpt','try','jump','rrate','tutorHint','tutorPass','tutorReason','tutorKeep','mic'].map(k=>k in n.dataset?k+n.dataset[k]:'').join('');
   let last;
   document.addEventListener('click',e=>{
     if(!e.detail||!e.target.closest)return;

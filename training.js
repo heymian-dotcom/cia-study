@@ -338,7 +338,7 @@ window.installTraining = function(C) {
 
     PracticeCalculator.bind(el,s);
     bindReasons(el);
-    StudyTutor.bind(C,el,turn,()=>{if(activeSession===s)renderPracticeSession(el);});
+    StudyTutor.bind(C,el,turn,()=>{if(C.getRouteKey()==='practice'&&activeSession?.id===s.id)renderPracticeSession(el);});
     $('q-save').onclick=()=>{
       if(!stillHere(s))return;
       s.paused=true;
@@ -1008,6 +1008,8 @@ window.installTraining = function(C) {
     if (PracticeCalculator.keyboard(e)) return;
     const k = e.key.toLowerCase();
     const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+    // While an answer is held back, the letters choose again.
+    if(Object.hasOwn(map,k)&&document.querySelector('[data-try]')){document.querySelector(`[data-try="${map[k]}"]`)?.click();return;}
     if(route==='review'){
       if(Object.hasOwn(map,k))document.querySelector(`[data-ropt="${map[k]}"]`)?.click();
       return;

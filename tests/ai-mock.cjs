@@ -21,7 +21,7 @@ async function mock(ctx,options={}){
     if(custom)return typeof custom==='function'?custom(req):custom;
     const last=req.turns.at(-1).text,all=req.system+last,m=parse(between(last,'material'))||parse(between(req.system,'material'));
     if(!req.schema)return /Reply with the single word OK/.test(req.system)?'OK':'关键在起点。**查遗漏**要从来源查到目标，日文叫 <ja>網羅性</ja>。\n\n1. 先看来源\n2. 再看目标\n\n你会先拿哪一份清单？';
-    if(keys==='question')return {question:'你手上的清单，会不会一开始就少了那些单？'};
+    if(keys==='question,gives_away')return {question:'你手上的清单，是从哪一边开始列的？',gives_away:false};
     if(keys==='comment,doubt')return {comment:'关键在起点。你查的是已经入账的单，漏掉的单不会在里面。下次先问清单从哪里来。',doubt:''};
     if(keys==='points,question,about'){
       const said=between(last,'learner');
@@ -32,7 +32,8 @@ async function mock(ctx,options={}){
     if(keys==='say,kana,zh,told')return {say:'急ぎの場合は、先に電話で承認しています。',kana:'いそぎの ばあいは、さきに でんわで しょうにんして います。',zh:'急的时候会先打电话批准。',told:[1]};
     if(keys==='checks,line,better,why'){
       const talk=parse(between(last,'interview')),line=talk.find(t=>t.auditor).auditor;
-      return {checks:m.checks.map((c,i)=>({id:c.id,quote:i<2?line:'',note:i<2?'':'可以直接要求看记录。',mark:i<2?'yes':'no'})),line,better:/business Japanese/.test(req.system)?'承認記録を拝見できますか。':'能让我看这 10 笔的批准记录吗？',why:'说清要看哪些记录。'};
+      const tagged=/business Japanese/.test(req.system)?'<ja>'+line+'</ja>':line;
+      return {checks:m.checks.map((c,i)=>({id:c.id,quote:i<2?tagged:'',note:i<2?'':'可以直接要求看记录。',mark:i<2?'yes':'no'})),line,better:/business Japanese/.test(req.system)?'承認記録を拝見できますか。':'能让我看这 10 笔的批准记录吗？',why:'说清要看哪些记录。'};
     }
     if(keys==='pattern,change,items')return {pattern:'你常常从已经入账的清单出发去查遗漏。',change:'看到“遗漏”先圈出起点。',items:m.slice(0,4).map(r=>r.id)};
     if(keys==='lines')return {lines:m.map(i=>({ask:'情境 '+i.id+' 应该先查什么？',answer:'先查来源，再查目标。',id:i.id}))};

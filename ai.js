@@ -34,6 +34,9 @@
   }
   root.addEventListener?.('storage',e=>{if(e.key===key||e.key===null)cfg=load();});
   const has=h=>!!cfg[h]?.key;
+  // A key under test stands beside the saved ones until it has worked.
+  let trial=null;
+  const use=h=>trial?.[h]||cfg[h];
   const on=()=>names.some(has);
   const first=()=>has(cfg.first)?cfg.first:names.find(has);
   const other=h=>names.find(n=>n!==h&&has(n));
@@ -46,25 +49,27 @@
 
   // ---------- Errors a learner can act on ----------
   const texts={
-    key:h=>`${h} 不接受这条密钥。请核对有没有贴漏，或在 ${h} 后台重新建立一条。`,
-    scope:h=>`这条密钥的权限不够。请在 ${h} 后台把权限改为 All，或允许模型请求。`,
-    credit:h=>`${h} 的额度已用完，或已到你设定的上限。请到 ${h} 后台查看。`,
-    busy:h=>`${h} 现在太忙，请稍后再试。`,
-    model:h=>`这条密钥用不到所需的模型。请在 ${h} 后台核对项目可用的模型。`,
-    refused:()=>'这一次 AI 没有作答。请换个说法，或直接看本站解析。',
-    long:()=>'回答没有写完，请再试一次。',
-    offline:()=>'现在没有网络。AI 功能要联网，其他功能照常可用。',
-    network:h=>`连不上 ${h}。请检查网络后再试。`,
-    broken:()=>'AI 的回答格式不完整，请再试一次。',
-    stopped:()=>'已停止。',
-    sound:()=>'听不到内容，请靠近麦克风再说一次。',
-    region:h=>`${h} 不支持现在的地区或网络。`,
-    verify:h=>`${h} 要求先核实账户身份，才能使用这个模型。请到 ${h} 后台的 Organization 设置里完成。`,
-    bad:h=>`${h} 没有接受这次请求，请稍后再试。`
+    exam:()=>['模考进行中，AI 已停用。交卷后再用。','AI is off while a paper is running.'],
+    key:h=>[`${h} 不接受这条密钥。请核对有没有贴漏，或在 ${h} 后台重新建立一条。`,`${h} does not accept this key. Check that it is complete, or create a new one.`],
+    scope:h=>[`这条密钥的权限不够。请在 ${h} 后台把权限改为 All，或允许模型请求。`,`This key lacks permission. Set it to All, or allow model requests, in the ${h} console.`],
+    credit:h=>[`${h} 的额度已用完，或已到你设定的上限。请到 ${h} 后台查看。`,`The ${h} credit is used up or your limit is reached. Please check the ${h} console.`],
+    busy:h=>[`${h} 现在太忙，请稍后再试。`,`${h} is busy. Please try again shortly.`],
+    model:h=>[`这条密钥用不到所需的模型。请在 ${h} 后台核对项目可用的模型。`,`This key cannot use the model it needs. Check the models allowed for the project in the ${h} console.`],
+    refused:()=>['这一次 AI 没有作答。请换个说法，或直接看本站解析。','The AI gave no answer this time. Try other words, or read the rationale.'],
+    long:()=>['回答没有写完，请再试一次。','The answer was cut off. Please try again.'],
+    offline:()=>['现在没有网络。AI 功能要联网，其他功能照常可用。','You are offline. The AI needs a connection. Everything else works.'],
+    network:h=>[`连不上 ${h}。请检查网络后再试。`,`${h} cannot be reached. Check the connection and try again.`],
+    hidden:h=>[`${h} 拒绝了这次请求，但浏览器看不到原因。最常见是额度用完、到了你设的上限，或密钥没有模型权限。请到 ${h} 后台查看。`,`${h} refused the request, and the browser cannot see why. Usually the credit or your limit is used up, or the key may not use the model. Please check the ${h} console.`],
+    broken:()=>['AI 的回答格式不完整，请再试一次。','The answer was incomplete. Please try again.'],
+    stopped:()=>['已停止。','Stopped.'],
+    sound:()=>['听不到内容，请靠近麦克风再说一次。','Nothing was heard. Please move closer and speak again.'],
+    region:h=>[`${h} 不支持现在的地区或网络。`,`${h} does not serve this region or network.`],
+    verify:h=>[`${h} 要求先核实账户身份，才能使用这个模型。请到 ${h} 后台的 Organization 设置里完成。`,`${h} asks you to verify the organization before using this model. You can do this in its console.`],
+    bad:h=>[`${h} 没有接受这次请求，请稍后再试。`,`${h} did not accept the request. Please try again later.`]
   };
   class AIError extends Error{
     constructor(kind,house,detail=''){
-      super((texts[kind]||texts.busy)(houses[house]?.name||'AI'));
+      super((texts[kind]||texts.busy)(houses[house]?.name||'AI')[root.CIA?.state?.settings.lang==='en'?1:0]);
       this.kind=kind;this.house=house;this.detail=String(detail).slice(0,300);
     }
   }
@@ -75,9 +80,9 @@
     if(/insufficient_quota|credit_balance|spend_limit|usage_limit|billing/.test(code)||status===402||
       /credit balance|usage limits|exceeded your current quota/i.test(text))return ['credit',text];
     if(status===401)return [/missing scopes|insufficient permissions/i.test(text)?'scope':'key',text];
-    if(status===403)return [/country|region|territory/i.test(text)?'region':'scope',text];
+    if(status!==401&&/must be verified|verify organization/i.test(text))return ['verify',text];
+    if(status===403&&!/model_not_found/.test(code))return [/country|region|territory/i.test(text)?'region':'scope',text];
     if(status===404||/model_not_found/.test(code))return ['model',text];
-    if(status===400&&/must be verified|verify organization/i.test(text))return ['verify',text];
     if(status===429||status>=500||/overloaded|slow_down|rate_limit|server_error|api_error|timeout/.test(code))return ['busy',text];
     return ['bad',text];
   }
@@ -87,14 +92,19 @@
     const t=setTimeout(done,ms);
     signal?.addEventListener('abort',()=>{clearTimeout(t);fail(new AIError('stopped'));},{once:true});
   });
-  const headers=h=>h==='openai'?{Authorization:'Bearer '+cfg.openai.key}:{
-    'x-api-key':cfg.claude.key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'};
+  // Set by the page: true while a paper is running in any tab. Every request and
+  // every repeat passes here, and one that is under way is ended.
+  let closed=()=>false;
+  const headers=h=>h==='openai'?{Authorization:'Bearer '+use(h).key}:{
+    'x-api-key':use(h).key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'};
   // One request. It stops when nothing arrives for three minutes.
   async function send(h,path,{body,form,signal,more={},read,idle=180000}={}){
     if(root.navigator?.onLine===false)throw new AIError('offline',h);
     if(signal?.aborted)throw new AIError('stopped',h);
+    if(closed())throw new AIError('exam',h);
     const control=new AbortController(),stop=()=>control.abort();
-    let timer,late=false;
+    let timer,late=false,reached=false,paper=false;
+    const watch=setInterval(()=>{if(closed()){paper=true;stop();}},400);
     const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>{late=true;stop();},idle);};
     signal?.addEventListener('abort',stop,{once:true});
     alive();
@@ -103,6 +113,7 @@
         cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
         headers:{...headers(h),...(body?{'Content-Type':'application/json'}:{}),...more},
         body:form||(body?JSON.stringify(body):undefined)});
+      reached=true;
       if(!res.ok){
         let data;
         try{data=await res.json();}catch{}
@@ -116,12 +127,23 @@
     }catch(e){
       if(e instanceof AIError)throw e;
       if(signal?.aborted)throw new AIError('stopped',h);
-      throw new AIError(late?'busy':'network',h,e?.message);
+      if(paper)throw new AIError('exam',h);
+      const lost=new AIError(late?'busy':'network',h,e?.message);
+      lost.unread=!late&&!reached;
+      throw lost;
     }finally{
-      clearTimeout(timer);signal?.removeEventListener('abort',stop);
+      clearTimeout(timer);clearInterval(watch);signal?.removeEventListener('abort',stop);
     }
   }
   const json=res=>res.json();
+  // OpenAI sends some refusals without the header a browser needs, and the page
+  // then sees only a failed connection (checked on 22 December 2026 with a wrong
+  // key). The model list is always readable, so it tells the two apart.
+  async function explain(h,e,signal){
+    if(!e.unread)return e;
+    try{await send(h,'models',{signal,read:json,idle:20000});return new AIError('hidden',h,e.detail);}
+    catch(x){return x.kind==='network'?e:x;}
+  }
   // Server-sent events: the JSON names its own type, so only data lines matter.
   async function events(res,alive,each){
     const reader=res.body.getReader(),decoder=new TextDecoder();
@@ -226,18 +248,18 @@
   };
   const lost=new Set();
   function models(h,level){
-    const known=cfg[h]?.models||[],list=houses[h][level].filter(m=>!lost.has(m)&&(!known.length||known.includes(m)));
+    const known=use(h)?.models||[],list=houses[h][level].filter(m=>!lost.has(m)&&(!known.length||known.includes(m)));
     return list.length?list:houses[h][level].slice(0,1);
   }
   // Ask once. turns: [{role:'user'|'assistant', text}]. With a schema the result
   // is parsed into "data" and has passed "check", which throws or returns false.
   async function ask({by,level='quick',schema,check,onText,...o}){
-    const h=by&&has(by)?by:first();
+    const h=by&&use(by)?by:first();
     if(!h)throw new AIError('key','openai');
     o.effort||=level==='deep'?'high':'medium';
     let stream=true,busy=0,broken=0,plain=false;
     for(;;){
-      const model=models(h,level)[0],call=h==='claude'?api.claude:cfg.openai.route==='chat'?api.chat:api.openai;
+      const model=models(h,level)[0],call=h==='claude'?api.claude:use(h).route==='chat'?api.chat:api.openai;
       try{
         const text=(await call({...o,schema,onText},model,stream)).trim();
         if(!text)throw new AIError('broken',h);
@@ -249,11 +271,15 @@
       }catch(e){
         if(!(e instanceof AIError))throw e;
         if(e.kind==='model'&&models(h,level).length>1){lost.add(model);continue;}
-        if(e.kind==='verify'&&stream&&h==='openai'){stream=false;continue;}
+        if(e.kind==='verify'&&stream&&h==='openai'&&e.status===400){stream=false;continue;}
+        if(e.kind==='verify'&&models(h,level).length>1){lost.add(model);continue;}
         if(e.kind==='busy'&&!busy++){await wait(1000*(e.after||2),o.signal);continue;}
         if(e.kind==='broken'&&!broken++)continue;
         if(e.kind==='bad'&&!plain&&o.effort!=='medium'){plain=true;o.effort='medium';continue;}
-        throw e;
+        const known=await explain(h,e,o.signal);
+        // The unseen reason may be the stream or the effort, so try once without both.
+        if(known.kind==='hidden'&&stream&&h==='openai'){stream=false;plain=true;o.effort='medium';continue;}
+        throw known;
       }
     }
   }
@@ -262,28 +288,28 @@
   async function connect(h,value,signal){
     const secret=clean(value);
     if(!secret)throw new AIError('key',h);
-    const before=cfg[h],kept=JSON.stringify(cfg);
-    cfg[h]={key:secret,models:[],route:'',at:0};
+    const mine={key:secret,models:[],route:'',at:0};
+    trial={[h]:mine};
     try{
       const list=await send(h,h==='claude'?'models?limit=1000':'models',{signal,read:json,idle:30000});
-      cfg[h].models=(list.data||[]).map(m=>m.id).filter(id=>houses[h].quick.includes(id)||houses[h].deep.includes(id)||[HEAR,VOICE].includes(id));
-      if(!cfg[h].models.some(id=>houses[h].quick.includes(id)))throw new AIError('model',h);
+      mine.models=(list.data||[]).map(m=>m.id).filter(id=>houses[h].quick.includes(id)||houses[h].deep.includes(id)||[HEAR,VOICE].includes(id));
+      if(!mine.models.some(id=>houses[h].quick.includes(id)))throw new AIError('model',h);
       const hello={by:h,system:'Reply with the single word OK.',turns:[{role:'user',text:'Hello'}],effort:'low',signal};
       try{await ask(hello);}
       catch(e){
         // The key works for the list, so a refusal by the browser is the route.
-        if(h!=='openai'||e.kind!=='network')throw e;
-        cfg.openai.route='chat';
+        if(h!=='openai'||!['network','hidden'].includes(e.kind))throw e;
+        mine.route='chat';
         await ask(hello);
       }
-      cfg[h].at=Date.now();
-      if(!has(cfg.first))cfg.first=h;
-      if(!save()){cfg=JSON.parse(kept);throw new Error('这部设备的储存空间不足，未能保存密钥。');}
-      return cfg[h].models;
-    }catch(e){
-      if(before)cfg[h]=before;else delete cfg[h];
-      throw e;
-    }
+    }finally{trial=null;}
+    mine.at=Date.now();
+    cfg=load();
+    const kept=JSON.stringify(cfg);
+    cfg[h]=mine;
+    if(!has(cfg.first))cfg.first=h;
+    if(!save()){cfg=JSON.parse(kept);throw new Error('这部设备的储存空间不足，未能保存密钥。');}
+    return mine.models;
   }
 
   // ---------- Sound ----------
@@ -335,16 +361,25 @@
         for(const w of words)if(!/[<>\r\n]/.test(w)&&w.length<80)form.append('keywords[]',w);
         for(const l of hints)form.append('languages[]',l);
       }
-      return send('openai','audio/transcriptions',{form,signal,read:json,idle:60000});
+      return send('openai','audio/transcriptions',{form,signal,read:json});
+    };
+    // Nobody should have to say it all again because a train entered a tunnel.
+    const patient=async plan=>{
+      for(let n=0;;n++)try{return await plan();}
+      catch(x){
+        const e=await explain('openai',x,signal);
+        if(n>1||!['busy','network'].includes(e.kind))throw e;
+        await wait(1000*(e.after||2+n*3),signal);
+      }
     };
     const plans=[()=>post(blob,['yue','zh','en','ja']),()=>post(blob,['zh','en','ja']),async()=>post(await toWav(blob),null)];
     let error;
     for(const plan of plans){
       try{
-        const text=String((await plan()).text||'').trim();
+        const text=String((await patient(plan)).text||'').trim();
         if(!text)throw new AIError('sound','openai');
         return text;
-      }catch(e){error=e;if(e.kind!=='bad')throw e;}
+      }catch(e){error=e;if(!['bad','hidden'].includes(e.kind))throw e;}
     }
     throw error;
   }
@@ -365,9 +400,10 @@
     for(let n=0;;n++){
       try{return await send('openai','chat/completions',{body,signal,read});}
       catch(e){
-        if(e.kind==='busy'&&n<2){await wait(1000*(e.after||2+n*3),signal);continue;}
-        if(e.kind==='bad'&&body.audio.voice==='marin'){body.audio.voice='alloy';continue;}
-        throw e;
+        const known=await explain('openai',e,signal);
+        if(['busy','network'].includes(known.kind)&&n<2){await wait(1000*(e.after||2+n*3),signal);continue;}
+        if(['bad','hidden'].includes(known.kind)&&body.audio.voice==='marin'){body.audio.voice='alloy';continue;}
+        throw known;
       }
     }
   }
@@ -399,7 +435,7 @@
     return out.join('');
   }
 
-  const StudyAI={houses,on,has,first,other,mask,set,remove,connect,ask,hear,speak,show,wav,samples,AIError,
+  const StudyAI={guard(f){closed=f;},houses,on,has,first,other,mask,set,remove,connect,ask,hear,speak,show,wav,samples,AIError,
     prefs:()=>({first:cfg.first,ask:cfg.ask,voice:cfg.voice}),sound:()=>has('openai'),reload(){cfg=load();lost.clear();},key};
   if(typeof module!=='undefined')module.exports=StudyAI;
   root.StudyAI=StudyAI;

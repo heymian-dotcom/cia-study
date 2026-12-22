@@ -77,7 +77,12 @@ test('Every failure has its own message, and only passing ones are tried again',
   await once(bad(429,{message:'x',code:'rate_limit_exceeded'}),'busy',2);
   await once(bad(503,{message:'x',type:'service_unavailable_error'}),'busy',2);
   await once(bad(400,{message:'Unknown parameter'}),'bad');
-  await once(new TypeError('Failed to fetch'),'network');
+  await once(new TypeError('Failed to fetch'),'network',2);
+  // A refusal the browser may not read: the model list shows that the line is fine.
+  {const shut=new TypeError('Failed to fetch'),list={json:{data:[]}};
+  serve(shut,list,shut,list);await kind(ask(),'hidden');assert.equal(sent[2].body.stream,undefined);
+  serve(shut,list,{json:message('不用流').response});assert.equal((await ask()).text,'不用流');}
+  serve(new TypeError('Failed to fetch'),bad(401,{code:'invalid_api_key',message:'x'}));await kind(ask(),'key');
   await once({stream:openai('半句').split('event: response.completed')[0]},'network');
   await once({stream:openai('半句',message('半句','incomplete',{incomplete_details:{reason:'max_output_tokens'}}))},'long');
   await once({stream:event({type:'response.failed',response:{status:'failed',output:[],error:{code:'insufficient_quota',message:'x'}}})},'credit');
@@ -126,13 +131,39 @@ test('Connecting tests the key first, keeps the old one on failure and falls bac
   await kind(A.connect('openai','sk-'+'z'.repeat(30)),'key');
   assert.equal(JSON.parse(store.get(A.key)).openai.key,KEYS.openai);
   const chat='data: '+JSON.stringify({choices:[{delta:{content:'OK'}}]})+'\n\ndata: '+JSON.stringify({choices:[{delta:{},finish_reason:'stop'}]})+'\n\ndata: [DONE]\n\n';
-  serve(list,new TypeError('CORS'),{stream:chat});
+  serve(list,new TypeError('CORS'),list,new TypeError('CORS'),list,{stream:chat});
   await A.connect('openai',KEYS.openai);
   assert.match(sent.at(-1).url,/chat\/completions$/);
   serve({stream:chat});assert.equal((await ask()).text,'OK');assert.equal(sent[0].body.store,false);
   A.remove('openai');assert.equal(A.on(),false);assert.ok(!store.get(A.key).includes('sk-'));
   // A damaged store never stops the app.
   for(const v of ['{','null','[]','{"openai":{"key":5},"ask":"x","first":"y"}']){store.set(A.key,v);A.reload();assert.equal(A.on(),false);assert.deepEqual(A.prefs(),{first:'openai',ask:3,voice:'yue'});}
+});
+
+test('Nothing leaves the device while a paper is running, not even a repeat, and a key under test is not a saved key',async()=>{
+  join('openai');
+  let paper=true;A.guard(()=>paper);
+  serve({stream:openai('好')});
+  await kind(ask(),'exam');await kind(A.hear(new Blob(['x'])),'exam');await kind(A.speak('读'),'exam');await kind(A.connect('claude',KEYS.claude),'exam');
+  assert.equal(sent.length,0);
+  paper=false;
+  serve({status:429,json:{error:{code:'rate_limit_exceeded',message:'x'}}},{stream:openai('好')});
+  const running=ask();await new Promise(f=>real(f,1));paper=true;
+  await kind(running,'exam');assert.equal(sent.length,1);
+  paper=false;
+  // A setting changed during the test neither keeps a wrong key nor breaks a good one.
+  let answer;globalThis.fetch=()=>new Promise(f=>{answer=f;});
+  const wrong=A.connect('claude',KEYS.claude);await new Promise(f=>real(f,2));
+  A.set({ask:99});assert.equal(A.has('claude'),false);
+  answer(new Response(JSON.stringify({error:{type:'authentication_error',message:'x'}}),{status:401}));
+  await kind(wrong,'key');assert.ok(!store.get(A.key).includes(KEYS.claude));assert.equal(A.prefs().ask,99);
+  // 403 for one model moves on to the next; 403 for the key does not.
+  for(const error of [{code:'model_not_found',message:'Project x does not have access to model y'},{message:'Your organization must be verified to use the model'}]){
+    A.reload();serve({status:403,json:{error}},{stream:openai('换了')});
+    assert.equal((await ask({level:'deep'})).text,'换了');
+  }
+  A.reload();serve({status:403,json:{error:{message:'x'}}});await kind(ask(),'scope');
+  A.guard(()=>false);
 });
 
 test('An answer is shown as text: no HTML, no links, and Japanese keeps its own characters',()=>{
@@ -158,9 +189,15 @@ test('Sound is read from a header without a length, and a spoken answer keeps it
   assert.equal(sent[0].body.get('file').name,'speech.m4a');
   serve({status:400,json:{error:{message:'bad language'}}},{json:{text:'好'}});
   assert.equal(await A.hear(new Blob(['x'],{type:'audio/webm'})),'好');
+  // One dropped line or one busy moment does not cost the learner the recording.
+  serve({status:503,json:{error:{message:'x'}}},new TypeError('Failed to fetch'),new TypeError('Failed to fetch'),{json:{text:'还在'}});
+  assert.equal(await A.hear(new Blob(['x'],{type:'audio/webm'})),'还在');
   serve({json:{text:''}});await kind(A.hear(new Blob(['x'],{type:'audio/webm'})),'sound');
   serve({json:{choices:[{message:{audio:{data:b.toString('base64'),transcript:'读'}}}]}});
   const clip=await A.speak('读',{lang:'yue'});
+  serve(new TypeError('Failed to fetch'),{json:{data:[]}},{json:{choices:[{message:{audio:{data:b.toString('base64'),transcript:'读'}}}]}});
+  assert.equal((await A.speak('读')).said,'读');assert.equal(sent[2].body.audio.voice,'alloy');
+  serve({json:{choices:[{message:{audio:{data:b.toString('base64'),transcript:'读'}}}]}});await A.speak('读',{lang:'yue'});
   assert.equal(clip.said,'读');assert.equal(sent[0].body.store,false);assert.match(sent[0].body.messages[0].content,/Cantonese/);
 });
 

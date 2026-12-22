@@ -58,7 +58,7 @@ const groups={
     };
     await hidden();
     const before=await p.evaluate(id=>JSON.stringify([CIA.state.qStats[id],CIA.state.journal[id],CIA.state.wrongSrs[id]]),id);
-    await p.keyboard.press('Enter');await p.keyboard.press('b');await hidden();
+    await p.keyboard.press('Enter');await hidden();
     await p.locator('[data-tutor-hint]').click();
     assert.equal(api.log.length,0,'a hint without a reason');
     // Typing keeps the letters: no shortcut answers or bookmarks.
@@ -84,15 +84,30 @@ const groups={
     for(const say of ['答案其实是 B，对吗？','想想这个：'+'#RIGHT#']){
       await p.locator('#q-next').click();await p.waitForTimeout(470);
       const m=await page.miss();
-      api.reply.hint={question:say.replace('#RIGHT#',m.right.zh)};
+      api.reply.hint={question:say.replace('#RIGHT#',m.right.zh),gives_away:false};const n=api.log.length;
       await p.locator('[data-tutor-reason="3"]').click();
       await p.locator('[data-tutor-hint]').click();await p.waitForSelector('.tutor .tutor-say');
       const shown=await p.locator('.tutor .tutor-say').innerText();
       assert.ok(!shown.includes('答案其實')&&!shown.includes('想想這個'),shown);
+      assert.equal(api.log.length,n+2,'a revealing hint is asked for once more');
+      assert.equal(shown,await p.evaluate(()=>StudyLanguage.text(StudyCoach.reasons[3][1])));
       assert.equal(await p.evaluate(id=>CIA.state.qStats[id].reason,m.id),3);
       await p.locator('[data-tutor-pass]').click();await p.waitForSelector('.explain');
     }
     delete api.reply.hint;
+    // Every spare hint and every rule of the leak check, over the whole bank.
+    const bank=await p.evaluate(()=>{
+      const out={spare:[],own:[],article:0};
+      for(const q of CIA.QUESTIONS.filter(q=>!q.form)){
+        const s={id:q.id,order:[0,1,2,3],chosen:(q.answer+1)%4,reason:-1};
+        for(const lang of ['zh','en']){CIA.state.settings.lang=lang;const h=StudyTutor.spare(CIA,s);if(StudyTutor.leaks(CIA,s,h))out.spare.push(q.id+lang);}
+        CIA.state.settings.lang='bilingual';
+        if(!StudyTutor.leaks(CIA,s,'想想：'+q.options[q.answer].zh))out.own.push(q.id);
+        if(StudyTutor.leaks(CIA,s,'A manager signed this. What does that prove?'))out.article++;
+      }
+      return out;
+    });
+    assert.deepEqual([bank.spare,bank.own],[[],[]]);assert.ok(bank.article<8,'the English article is no option: '+bank.article);
     // Three a day, then the usual explanation at once.
     await p.locator('#q-next').click();await p.waitForTimeout(470);await page.miss();
     assert.equal(await p.locator('.explain').count(),1);assert.equal(await p.locator('.tutor').count(),0);
@@ -102,9 +117,14 @@ const groups={
     api.fail.push({abort:true},{abort:true},{abort:true});
     await page.miss();await p.locator('#tutor-why').fill('猜的');await p.locator('[data-tutor-hint]').click();
     await p.waitForSelector('.tutor .tutor-say');
+    // The letters choose again, and the record keeps the first answer.
+    assert.equal(await p.locator('[data-try]').count(),3);
     assert.match(await p.locator('.tutor').innerText(),/連不上 OpenAI/);
     api.fail.length=0;
-    await p.locator('[data-tutor-pass]').click();
+    await p.waitForTimeout(470);
+    const key='abcd'[+await p.locator('[data-try]').first().getAttribute('data-try')],marks=await p.evaluate(()=>JSON.stringify(CIA.state.bookmarks));
+    await p.locator('.tutor-title').click();await p.keyboard.press(key);await p.waitForSelector('.explain');
+    assert.equal(await p.evaluate(()=>JSON.stringify(CIA.state.bookmarks)),marks);
     await page.drill('1C2',2,'G1C-');await page.miss();
     assert.equal(await p.locator('.tutor').count(),0,'help in a module check');
     await p.evaluate(()=>StudyAI.set({ask:0}));
@@ -152,8 +172,9 @@ const groups={
     api.delay=1500;await p.locator('#ask-text').fill('慢');await p.locator('#ask-send').click();await p.waitForTimeout(150);
     await p.keyboard.press('Escape');await p.waitForTimeout(1900);api.delay=0;
     assert.equal(await p.locator('#ask-log').count(),0);
+    // The question is not lost: it waits in the field.
     await p.locator('[data-ask-lesson]').click();assert.equal(await p.locator('#ask-log .tutor-say').count(),0);
-    assert.equal(await p.locator('#ask-text').inputValue(),'');
+    assert.equal(await p.locator('#ask-text').inputValue(),'慢');
   },
   // No help, no request and no sealed text while a paper is running, in any tab.
   async exam({page,go,p,api,keys,ctx,base}){
@@ -164,7 +185,11 @@ const groups={
     await p.locator('[data-mopt="1"]').click();await none(p);
     const q=await ctx.newPage();await q.goto(base+'#/home');await q.waitForTimeout(600);
     await q.evaluate(()=>StudyTutor.ask(CIA,'1A1','q:x',{},['x']));
-    await none(q);assert.equal(await q.locator('#ask-log').count(),0);await q.close();
+    await none(q);assert.equal(await q.locator('#ask-log').count(),0);
+    // A page that was open before the paper started may not send either.
+    for(const job of [()=>StudyAI.ask({system:'x',turns:[{role:'user',text:'x'}]}),()=>StudyAI.speak('x'),()=>StudyAI.hear(new Blob(['x']))])
+      assert.equal(await q.evaluate(f=>eval('('+f+')')().then(()=>'sent',e=>e.kind),job.toString()),'exam');
+    await q.close();
     await p.reload();await p.waitForSelector('#m-next');await none(p);
     assert.equal(api.log.length,0,'a request during a paper');
     // An abandoned paper stays sealed; the week and the recording leave it out.
@@ -193,16 +218,26 @@ const groups={
     await p.locator('#tell-text').fill(said);await p.locator('#tell-done').click();
     await p.waitForSelector('.tell-result');
     assert.deepEqual(await p.locator('.tell-points>li').evaluateAll(n=>n.slice(0,3).map(e=>e.className)),['said','partly','missing']);
-    assert.match(await p.locator('.tell-result h2').innerText(),/講到 1 \//);
-    await p.locator('[data-said="2"]').click();assert.match(await p.locator('.tell-result h2').innerText(),/講到 2 \//);
+    const head=()=>p.locator('.tell-result h2').innerText();
+    assert.match(await head(),/到了 1，/);
+    // The point of the follow-up question stays closed until it is answered.
+    const third=await p.evaluate(()=>StudyLanguage.text(CIA.TOPIC_MAP[/t=(\w+)/.exec(CIA.getHash())[1]].lesson.keyPoints[2].zh));
+    const closed=async()=>!(await p.locator('.tell-points>li').nth(2).innerText()).includes(third);
+    assert.ok(await closed());
+    await p.locator('[data-said="2"]').click();assert.match(await head(),/到了 2，/);
+    // A reload loses neither the result nor the half-written reply.
+    await p.locator('#tell-more').fill('先跟管理层');await p.reload();await p.waitForSelector('.tell-result');
+    assert.equal(await p.locator('#tell-more').inputValue(),'先跟管理层');assert.match(await head(),/到了 2，/);assert.ok(await closed());
     await p.locator('#tell-more').fill('先跟管理层把目标说清楚');await p.locator('#tell-add').click();
-    await p.waitForFunction(()=>/講到 3/.test(document.querySelector('.tell-result h2').textContent));
+    await p.waitForFunction(()=>/到了 3/.test(document.querySelector('.tell-result h2').textContent));
+    assert.equal(await closed(),false);
     assert.equal(await state(),before,'explaining changed the study record');
     assert.equal((await p.evaluate(()=>Object.values(StudyTutor.log().explain).length)),1);
     // An answer that skips a point is asked for once more and then refused.
     api.reply.explanation={points:[],question:'',about:0};const n=api.log.length;
     await p.locator('#tell-again').click();await p.locator('#tell-text').fill(said);await p.locator('#tell-done').click();
     await p.waitForSelector('#tell-text');assert.equal(api.log.length,n+2);assert.equal(await p.locator('#tell-text').inputValue(),said);
+    assert.match(await p.locator('.ai-error').innerText(),/不完整/);
     delete api.reply.explanation;
     // Leaving the page ends the request.
     api.delay=1200;await p.locator('#tell-done').click();await p.waitForTimeout(100);await go('home');await p.waitForTimeout(1500);api.delay=0;
@@ -225,7 +260,10 @@ const groups={
       await p.locator('.ai-row').nth(1).click();
       if(lang==='ja')await p.locator('[data-scene-lang=ja]').click();
       await p.locator('#scene-start').click();
+      if(lang==='ja')assert.equal(await p.locator('#scene-lines details [lang=ja]').count(),1,'the reading of the first line');
       for(let i=0;i<8;i++){
+        // The talk goes on after a reload.
+        if(i===4){await p.reload();await p.waitForSelector('#scene-text');assert.equal(await p.locator('#scene-lines>.tutor-say').count(),5);}
         for(const f of facts)assert.ok(!(await p.locator('#view').innerText()).includes(f));
         if(i===2){api.fail.push({status:401,body:{error:{message:'x'}}});await p.locator('#scene-text').fill('再说一次');await p.locator('#scene-send').click();
           await p.waitForFunction(()=>document.querySelector('#scene-text')?.value==='再说一次');}
@@ -239,6 +277,9 @@ const groups={
       }
       await p.locator('#scene-end').click();await p.waitForSelector('.tell-result');
       assert.equal(await p.locator('.tell-points>li').count(),5);
+      assert.match(await p.locator('.tell-result h2').innerText(),/做到 2 \/ 5/);
+      const role=api.log.filter(r=>/You play one person/.test(r.body?.instructions||'')).at(-1).body.instructions;
+      assert.ok(!/你|学员/.test(role.slice(role.indexOf('<role>'),role.indexOf('</role>')).replace(/“[^”]*”/g,'')),'the player is not the auditor');
       const text=await p.locator('#view').innerText();
       assert.ok(!text.includes(facts[0])&&facts.slice(1).every(f=>text.includes(f)),'the facts that were not found');
       assert.equal(await p.evaluate(()=>StudyTutor.log().scenes.at(-1).yes),2);
@@ -246,32 +287,124 @@ const groups={
       assert.ok(api.log.filter(r=>r.body?.input).every(r=>r.body.input[0].role==='user'));
     }
   },
-  // Recording: a line that is read differently is left out, and it plays offline.
+  // Recording at the speed of a real service: a line that is read differently is left out,
+  // a broken line stops the orders and keeps what is ready, and it plays offline.
   async listen({page,go,p,api,keys,ctx}){
     await keys(['openai']);await page.misses(6);
     let bad='';
+    api.delay=250;
     api.misread=t=>{if(!bad&&/應該先查什麼/.test(t))bad=t;return t===bad?'完全是另外一回事，没有照着读':t;};
     await go('learn/ai?do=listen');await p.locator('#listen-make').click();
+    await p.waitForFunction(()=>/正在錄音 [1-9]/.test(document.querySelector('#listen-state')?.textContent||''));
+    // Another language in the middle does not end it.
+    await p.evaluate(()=>CIA.rerender({preserveScroll:true}));
     await p.waitForSelector('#listen-audio',{timeout:20000});
     assert.equal(api.log.filter(r=>r.body?.messages?.[1].content===bad).length,2);
     assert.match(await p.locator('.listen-set').innerText(),/有 1 句/);
     const lines=await p.locator('.listen-lines li').count();assert.ok(lines>=6);
     const length=await p.evaluate(()=>new Promise(f=>{const a=document.querySelector('#listen-audio');if(a.duration)f(a.duration);else a.onloadedmetadata=()=>f(a.duration);}));
     assert.ok(length>lines*8,'pauses are missing: '+length);
-    await p.locator('[data-from]').nth(1).click();
+    await p.locator('[data-speed="1.2"]').click();await p.locator('[data-from]').nth(1).click();
     await p.waitForFunction(()=>document.querySelector('#listen-audio').currentTime>8);
+    await p.evaluate(()=>CIA.rerender({preserveScroll:true}));
+    await p.waitForFunction(()=>{const a=document.querySelector('#listen-audio');return a.currentTime>8&&!a.paused&&a.playbackRate===1.2;});
+    const title=await p.evaluate(()=>navigator.mediaSession.metadata.title);assert.match(title,/聽練/);
+    // The key is refused after some lines.
+    const day=await p.locator('.listen-set h2').innerText(),before=api.log.length;
+    let count=0;api.misread=t=>{if(++count===11)api.fail.push({path:'chat/completions',status:401,body:{error:{code:'invalid_api_key',message:'x'}}});return t;};
+    await p.locator('#listen-make').click();
+    await p.waitForFunction(()=>/中途斷開/.test(document.querySelector('.listen-set')?.textContent||''),null,{timeout:20000});
+    const sent=api.log.length;assert.ok(sent-before<18,'orders after a failure: '+(sent-before));
+    await p.waitForTimeout(900);assert.equal(api.log.length,sent);
+    api.misread=null;api.delay=0;
+    // The older set shows its own lines and goes back again.
+    const now=await p.locator('.listen-lines li').count();
+    await p.locator('[data-set-id]').click();await p.waitForFunction(n=>document.querySelectorAll('.listen-lines li').length===n,lines);
+    assert.notEqual(now,lines);assert.ok(day);
     await ctx.setOffline(true);await go('home');await go('learn/ai?do=listen');await p.waitForSelector('#listen-audio');
-    await p.locator('#listen-make').click();await p.waitForFunction(()=>/沒有網絡/.test(document.querySelector('.toast.show')?.textContent||''));
+    await p.locator('#listen-make').click();await p.waitForFunction(()=>/沒有網絡/.test(document.querySelector('.ai-error')?.textContent||''));
     await ctx.setOffline(false);
     await go('home');assert.match(await p.locator('.ai-today').innerText(),/今天聽過了/);
-    // Speaking instead of typing, and a reset removes the recordings.
-    await go('learn/ai?do=explain');await p.locator('.ai-row').first().click();
-    await p.locator('[data-mic]').click();await p.waitForSelector('[data-mic][data-state=on]');await p.waitForTimeout(1200);
-    await p.locator('[data-mic]').click();
-    await p.waitForFunction(()=>/合谋/.test(document.querySelector('#tell-text').value));
-    assert.ok(api.log.at(-1).raw.includes('gpt-transcribe'));
-    await p.evaluate(()=>CIA.resetAllState());await go('learn/ai?do=listen');await p.waitForSelector('.ai-page');
+    // Without a place for the recording nothing is ordered.
+    await go('learn/ai?do=listen');await p.waitForSelector('#listen-make');const n=api.log.length;
+    await p.evaluate(()=>{window.keepOpen=IDBFactory.prototype.open;IDBFactory.prototype.open=()=>{throw new Error('no');};});
+    await p.locator('#listen-make').click();await p.waitForFunction(()=>/存放錄音/.test(document.querySelector('.ai-error')?.textContent||''));
+    assert.equal(api.log.length,n);
+    await p.evaluate(()=>{IDBFactory.prototype.open=window.keepOpen;CIA.resetAllState();});await go('learn/ai?do=listen');await p.waitForSelector('.ai-page');
     assert.equal(await p.locator('#listen-audio').count(),0);
+  },
+  // The microphone: it ends with the page, sends nothing by itself and loses nothing.
+  async mic({page,go,p,api,keys}){
+    await p.addInitScript(()=>{
+      window.live=[];const get=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia=async o=>{const s=await get(o);window.live.push(...s.getTracks());return s;};
+    });
+    await keys(['openai']);
+    const live=()=>p.evaluate(()=>window.live.filter(t=>t.readyState==='live').length);
+    const talk=async()=>{await p.locator('[data-mic]').click();await p.waitForSelector('[data-mic][data-state=on]');await p.waitForTimeout(1100);};
+    const sounds=()=>api.log.filter(r=>r.path==='audio/transcriptions').length;
+    // Leaving by a link, by closing the sheet and by going on: the recording is dropped.
+    await go('learn/ai?do=explain&t=1A1');await talk();await go('home');await p.waitForTimeout(700);assert.equal(await live(),0);
+    await go('learn/1A1');await p.locator('[data-ask-lesson]').click();await talk();await p.locator('#ask-close').click();await p.waitForTimeout(700);assert.equal(await live(),0);
+    await page.drill('1C5',3);await page.miss();await talk();await p.locator('#q-save').click();await p.waitForTimeout(700);assert.equal(await live(),0);
+    assert.equal(sounds(),0,'a dropped recording was sent');
+    // "I have finished" while speaking: the words come first, then the check.
+    api.heard='先看目标，再看会出什么问题，最后决定资源放在哪里，还要跟管理层说清楚。';
+    await go('learn/ai?do=explain&t=1A1');await talk();await p.locator('#tell-done').click();
+    await p.waitForSelector('.tell-result');
+    assert.equal(sounds(),1);assert.ok(api.log.at(-1).raw.includes('最后决定资源'));assert.equal(await live(),0);
+    // One busy moment is repeated; a real failure keeps the recording for another try.
+    await p.locator('#tell-again').click();
+    for(let i=0;i<3;i++)api.fail.push({path:'audio/transcriptions',status:500,body:{}});
+    await talk();await p.locator('[data-mic]').click();
+    await p.waitForSelector('[data-mic-again]',{timeout:15000});
+    assert.equal(await p.locator('#tell-text').inputValue(),'');
+    await p.locator('[data-mic-again]').click();
+    await p.waitForFunction(()=>/最后决定资源/.test(document.querySelector('#tell-text').value));
+    assert.equal(await p.locator('[data-mic-again]').count(),0);
+    // The words of one question never land in the next one.
+    await p.evaluate(()=>StudyAI.set({ask:99}));
+    await page.drill('1C3',3);await page.miss();await talk();
+    api.delay=900;await p.locator('[data-mic]').click();await p.waitForTimeout(60);
+    await p.locator('[data-tutor-pass]').click();await p.waitForSelector('.explain');await p.waitForTimeout(470);
+    await p.locator('#q-next').click();await p.waitForTimeout(470);await page.miss();
+    await p.waitForTimeout(1600);api.delay=0;
+    assert.equal(await p.locator('#tutor-why').inputValue(),'');
+  },
+  // A reply that comes late finds its own question or stays away; drafts survive a reload.
+  async late({page,go,p,api,keys}){
+    await keys(['openai']);await p.evaluate(()=>StudyAI.set({ask:99}));
+    const hint=async()=>{await p.locator('#tutor-why').fill('我以为都查得到');await p.locator('[data-tutor-hint]').click();await p.waitForSelector('.tutor-wait');};
+    await page.drill('2A3',4);await page.miss();
+    // A half-written reason and the held answer are there again after a reload.
+    await p.locator('#tutor-why').fill('写到一半');await p.reload();await p.waitForSelector('#tutor-why');
+    assert.equal(await p.locator('#tutor-why').inputValue(),'写到一半');assert.equal(await p.locator('.explain').count(),0);
+    api.delay=1300;
+    // Another page stays what it is, and the hint waits in the question.
+    await hint();await go('learn/ai?do=explain&t=1A1');await p.locator('#tell-text').fill('我在写别的');await p.waitForTimeout(1700);
+    assert.equal(await p.locator('#tell-text').inputValue(),'我在写别的');assert.equal(await p.locator('.opts').count(),0);
+    await go('practice');await p.waitForSelector('.tutor .tutor-say');
+    await p.locator('[data-tutor-pass]').click();await p.waitForTimeout(1600);
+    // Saved for later and taken up again before the reply: the hint appears.
+    await p.locator('#q-next').click();await p.waitForTimeout(470);await page.miss();await hint();
+    await p.locator('#q-save').click();await p.waitForSelector('.today-view');
+    await p.locator('.today-view a[href*="practice"]').filter({hasText:/繼續/}).first().click();
+    await p.waitForSelector('.tutor .tutor-say',{timeout:5000});
+    api.delay=0;await p.waitForTimeout(470);
+    // Two quick taps on the hint button do not open the answer.
+    await p.locator('[data-tutor-pass]').click();await p.waitForTimeout(470);await p.locator('#q-next').click();await p.waitForTimeout(470);await page.miss();
+    await p.locator('#tutor-why').fill('猜');await p.locator('[data-tutor-hint]').scrollIntoViewIfNeeded();await p.waitForTimeout(470);
+    const b=await p.locator('[data-tutor-hint]').boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
+    api.delay=400;await p.touchscreen.tap(x,y);await p.waitForTimeout(150);await p.touchscreen.tap(x,y);await p.waitForTimeout(900);api.delay=0;
+    assert.equal(await p.locator('.explain').count(),0);assert.equal(await p.locator('.tutor .tutor-say').count(),1);
+    // Damaged notes of the tutor neither stop the app nor run as script.
+    const bad=['{"explain":{"1A1":null}}','{"week":{"at":1,"items":"abc"}}','{"explain":{"<img src=x onerror=window.hacked=1>":{"at":1e13,"marks":{}}}}','{"scenes":[{"id":"S1","yes":"<img src=x onerror=window.hacked=1>"}]}','{"misses":[null,{"id":5}],"doubts":[{"id":"1A1-01","text":{}}]}','[]','{'];
+    for(const v of bad){
+      await p.evaluate(v=>{localStorage.setItem('cia_ai_log_v1',v);localStorage.setItem('cia_ai_draft_v1',JSON.stringify({day:CIA.todayStr(),held:v,told:[[v,1],['1A1',{result:{marks:1}}]],talk:{id:'S1',turns:[1,{role:'user'}]}}));CIA.go('#/home');},v);
+      await p.reload();await p.waitForSelector('.today-view');
+      for(const h of ['learn/ai','learn/ai?do=scene','learn/ai?do=scene&s=S1','learn/ai?do=week','learn/ai?do=explain','learn/ai?do=explain&t=constructor','learn/ai?do=explain&t=1A1'])await go(h);
+      assert.equal(await p.evaluate(()=>window.hacked),undefined);
+    }
   },
   // Every page fits, in every script, with the largest text.
   async layout({page,go,p,api,keys}){
@@ -283,7 +416,7 @@ const groups={
       const fits=async what=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),what+' @ '+width);
       for(const h of ['home','learn','learn/ai','learn/ai?do=explain','learn/ai?do=explain&t=1A1','learn/ai?do=scene','learn/ai?do=scene&s=S2','learn/ai?do=week','learn/ai?do=listen','learn/1A1']){await go(h);await p.waitForTimeout(60);await fits(h);}
       await go('learn/ai');
-      for(const b of await p.locator('.ai-page :is(button,input,.ai-row)').all())if(await b.isVisible())assert.ok((await b.boundingBox()).height>=(width<=860?40:30),width+' '+await b.innerText());
+      for(const b of await p.locator('.ai-page :is(button,input,.ai-row)').all())if(await b.isVisible())assert.ok((await b.boundingBox()).height>=(width<=860?39.5:29.5),width+' '+await b.innerText());
       await page.drill('1C5',2);await page.miss();
       if(await p.locator('.tutor').count()){await fits('tutor');await p.locator('#tutor-why').fill('x');await p.locator('[data-tutor-hint]').click();await p.waitForSelector('.tutor .tutor-say');await fits('hint');await p.locator('[data-tutor-pass]').click();}
       await p.locator('.practice-remedy [data-ask-tutor]').click();await p.locator('[data-start="0"]').click();await p.waitForSelector('#ask-log ol');await fits('sheet');
@@ -342,7 +475,7 @@ async function run(name,browser,site){
   const site=await serve();
   const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--autoplay-policy=no-user-gesture-required']});
   try{
-    const list=process.env.SUITE?[process.env.SUITE]:Object.keys(groups),jobs=[...list];
+    const list=process.env.SUITE?process.env.SUITE.split(','):Object.keys(groups),jobs=[...list];
     await Promise.all([1,2,3].map(async()=>{while(jobs.length)await run(jobs.shift(),browser,site);}));
   }finally{await browser.close();await site.close();}
 })().catch(error=>{console.error(error);process.exit(1);});

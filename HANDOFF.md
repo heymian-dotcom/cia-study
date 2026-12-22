@@ -67,6 +67,16 @@
 - OpenCC 只按詞組轉換，不分詞，曾把「清单只」轉成「清單隻」、「虚假发票」轉成「虛假髮票」、「签批」轉成「籤批」。`language.js` 的 `words` 及 `rules` 在轉換後校正。`tests/language.test.cjs` 會轉換全部內容並核對，加入新內容後要執行。規則不可用 lookbehind，iOS 16.4 之前的 Safari 會無法載入整個檔案。
 - `workbook.js` 的點擊保護：換題按鈕按下後 450 毫秒內，同一位置的其他控制項不會反應，避免連點誤答下一題、改掉已存答案或離開總結頁。新增換題按鈕時，要把選擇器加進 `step`。`tests/taps.cjs` 會核對。
 
+### AI 老師（2026-12-22）
+
+- 密鑰在 `cia_ai_v1`，老師對學習者的記錄在 `cia_ai_log_v1`，未完成的草稿在 `cia_ai_draft_v1`（只保留當天），錄音在 IndexedDB `cia-ai-audio`。四者都不得放入 `C.state`，否則會進入備份和 Gist。重設學習數據會清除後三者，保留密鑰。
+- `ai.js` 的 `send()` 是唯一出口。`A.guard()` 在模考進行時擋下所有請求及重試，包括其他分頁。新功能不可繞過它自行 `fetch`。
+- AI 不寫入任何作答記錄。第二次選擇、講解及訪談都不影響掌握度。送出題目前要經 `StudyTutor.open()`，未交卷的整卷題目不可送出。
+- 提示要經 `leaks()` 核對，不合格會再問一次，再不行就用 `spare()` 的通用提示。不可改用細項規則作後備，該規則常常就是答案。`tests/ai.cjs` 的 `hold` 會以全題庫核對。
+- 模型名稱集中在 `ai.js` 的 `houses`。接入時讀取 `/v1/models`，只使用清單內存在的模型，找不到就用下一個。OpenAI 的 `/v1/audio/speech` 在 2027-01-06 停用，朗讀因此使用 `gpt-audio-1.5`。
+- 2026-12-22 由 GitHub Pages 網址實測，OpenAI 接受瀏覽器的預檢請求，但密鑰錯誤時的 401 沒有 CORS 標頭，瀏覽器只看到連線失敗。`explain()` 會再讀模型清單來分辨。未有密鑰，未測過真實回答、語音質素及 iPhone 上的錄音和鎖屏播放。
+- 日文在模型回答中以 `<ja>` 標示，由 `A.show()` 轉成固定字元的節點。模型回答一律當作文字，不可直接放入 `innerHTML`。
+
 ### 用戶偏好
 
 三科一起準備，喜歡正常學習、每組 7 題的刷題及錯題複練。不做 WhatsApp 練習，不靠背閃卡。保留中英對照、繁簡切換、所有舊進度及 9 套獨立模考。日常練習不得抽用整卷。在日本公司工作，必要的內容附日文。使用 iPhone Pro Max。
@@ -87,6 +97,7 @@
 | `guide.js`、`content/methods.js`、`topical.js` | 35 組情境對照、40 個方法精解、42 組換數練習、4 項專題要求共 12 道判斷 |
 | `language.js`、`terms.js`、`reader.js`、`vendor/` | 內置 OpenCC、145 組繁體考綱用詞、中英精讀。保留授權文件 |
 | `japanese.js`、`content/japanese.js` | 日文用語、官方日文標題、每日三詞及自測 |
+| `ai.js`、`tutor.js`、`ai-page.js`、`content/scenes.js` | AI 老師。`ai.js` 是 OpenAI 及 Claude 的請求、密鑰、錄音及顯示。`tutor.js` 是答錯先想、問老師及麥克風。`ai-page.js` 是 `#/learn/ai` 各頁。`scenes.js` 是訪談情境 |
 | `content/standards.js`、`content/flashcards.js` | 52 項 GIAS 準則、9 個框架、460 個雙語詞條及延伸閱讀連結 |
 | `progress.js`、`notebook.js`、`offline.js`、`sw.js`、`scripts/release.cjs` | 舊進度相容、備份、離線快取及完整性。任何上線檔案變動都要重新產生清單 |
 | `scripts/icon.svg`、`scripts/make-icons.cjs`、`icon-512.png`、`icon-192.png`、`apple-touch-icon.png`、`splash/` | App 圖示及 iPhone 啟動畫面。三段圓弧代表三科，顏色與應用內三科一致，勾代表通過。源檔是 `icon.svg`，`board.js` 的 `logo()` 及首頁進度環用同一圖形。改圖後執行 `node scripts/make-icons.cjs`，再執行 `node scripts/release.cjs`。已裝到主畫面的圖示不會自動更新，見下方「iPhone 版面」 |
@@ -94,7 +105,7 @@
 ### 資料不可混用的地方
 
 - `content/*.js` 的 `answer` 從零起算，`whyWrongZh` 與四個原始選項逐項對應。`bank/*.js` 每行為 `ID | 中文題幹 | 英文題幹 | 正解 | 干擾項 | 干擾項 | 干擾項`，每個選項是 `中文~英文~中文理由`。文字內不可使用分隔符。前端每次作答重新排列並記錄原始索引，解析不要引用固定答案字母。
-- 不要改穩定題號、原始正確索引及存儲鍵。本機進度 `cia_study_app_v1`，同步設定 `cia_study_sync_v1`，計時草稿 `cia_exam_v2`，繁簡偏好 `cia_script`。不要清空學習數據。若大幅改變已發佈題目所測能力，應保留在同一考點及判斷組內。
+- 不要改穩定題號、原始正確索引及存儲鍵。本機進度 `cia_study_app_v1`，同步設定 `cia_study_sync_v1`，計時草稿 `cia_exam_v2`，繁簡偏好 `cia_script`。AI 的三個鍵見「AI 老師」。不要清空學習數據。若大幅改變已發佈題目所測能力，應保留在同一考點及判斷組內。
 - 中文源為簡體，運行時轉繁體。整卷中文正解理由至少 30 字、干擾理由至少 14 字。英文理由至少 17 字符並以句末標點結束。
 
 ## 3　校對工作流程
@@ -132,7 +143,7 @@ set -e
 node scripts/release.cjs
 node scripts/release.cjs --check
 node --test tests/*.test.cjs
-for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods route phone japanese; do node "tests/$t.cjs"; done
+for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods route phone japanese taps ai; do node "tests/$t.cjs"; done
 git diff --check
 ```
 
