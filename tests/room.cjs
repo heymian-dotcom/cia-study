@@ -108,6 +108,8 @@ withSite(async(browser,site)=>{
   await click('#m-grid');
   for(const [width,height] of [[568,320],[320,509],[390,667],[768,952],[1366,880]]){
     await page.setViewportSize({width,height});
+    // The window slides in for a moment. Measure where it comes to rest.
+    await page.waitForFunction(()=>document.querySelector('.nav-dialog').getAnimations({subtree:true}).every(a=>a.playState==='finished'));
     await fits('review on '+width+' × '+height);
     const rect=await $('.nav-dialog .modal-scroll').boundingBox();
     assert.ok(rect.height>=65,JSON.stringify(rect));
