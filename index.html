@@ -2,13 +2,14 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta name="cia-build" content="37be32218dbec3c3" />
+<meta name="cia-build" content="86a4905753e80038" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f2f7f6" />
 <script>
 // Take the saved theme before the first paint, so a dark launch screen is not followed by a white page.
 try{
-  var ciaTheme=(JSON.parse(localStorage.getItem('cia_study_app_v1')||'{}').settings||{}).theme;
+  var ciaTheme;
+  try{ciaTheme=JSON.parse(localStorage.getItem('cia_study_app_v1')).settings.theme;}catch(e){}
   if(ciaTheme==='dark'||ciaTheme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches){
     document.documentElement.setAttribute('data-theme','dark');
     document.querySelector('meta[name="theme-color"]').setAttribute('content','#0b1519');
@@ -654,9 +655,9 @@ window.addEventListener('error',function(event){
 },true);
 </script>
 <link rel="stylesheet" href="./exam.css?v=2a3a0eacaad189d7" integrity="sha256-KjoOrKrRidcKih89BBgXVAUAvz3p1byheDIz0FNJLGQ=">
-<link rel="stylesheet" href="./study.css?v=4b105f58bc335f97" integrity="sha256-SxBfWLwzX5e/oUmlilL/owOcMsFGmDIMmYg4UVCuzrI=">
+<link rel="stylesheet" href="./study.css?v=715afdfef51282a9" integrity="sha256-cVr9/vUSgqkcWr7H3ROv8v0hXVTr+bpDmoRfFplI3qk=">
 <link rel="stylesheet" href="./exam-room.css?v=aa50105c4e2c95d3" integrity="sha256-qlAQXE4sldM3ivlCe261RLtZ4yEIE2wVoblR47ftD/8=">
-<link rel="stylesheet" href="./phone.css?v=64f2d3ff862658b0" integrity="sha256-ZPLT/4YmWLDXjwfent/Y0O1WUpnbrAXW+KfkrXx4Gxs=">
+<link rel="stylesheet" href="./phone.css?v=16a1f27b912e31c0" integrity="sha256-FqHye5EuMcDEb8lQoEL9NwkbAKWZglqDsuthPjmQg8Q=">
 </head>
 <body>
 <a class="skip-nav" href="#view">跳到主要内容</a>
@@ -710,12 +711,12 @@ window.addEventListener('error',function(event){
 <script src="./content/flashcards.js?v=f8fe421e2426a56d" integrity="sha256-+P5CHiQmpW1nJRfnW8DIi6vAn4OEox7ZGxNbY0dmTP4="></script>
 <script src="./content/standards.js?v=f20dc1c12849b612" integrity="sha256-8g3BwShJthJFxtS+0KjupBtheFPy+/JT0l9hUA21EOc="></script>
 <script src="./content/skills.js?v=69e52576f65427ff" integrity="sha256-aeUldvZUJ//7EUzWbYujKkGhrG/gtPFgiebeVEYF4jk="></script>
-<script src="./content/path.js?v=4c90323200e938a3" integrity="sha256-TJAyMgDpOKMtCr2ZO93D52IOmODsUeyeLa2EXgK4QKg="></script>
-<script src="./content/japanese.js?v=b53bf33c72010528" integrity="sha256-tTvzPHIBBSjr0yqQFSnfo0p0bEALgbPwxfjJSe7ehE4="></script>
+<script src="./content/path.js?v=3fc81471c9c10751" integrity="sha256-P8gUccnBB1FG7VMKtmCPQPn2aY/D0j7cfSufNVRP2Wo="></script>
+<script src="./content/japanese.js?v=a59b9f2b0fd436af" integrity="sha256-pZufKw/UNq+4lF+yxkAU4E2VGuFQBPj0cwtEvC4UK8E="></script>
 <script src="./vendor/opencc.js?v=95b04abf136d9c28" integrity="sha256-lbBKvxNtnCgmN3O7fTV+rIC3lU0QHv0jxNCcc309N54="></script>
-<script src="./language.js?v=d3f6d22345f282fe" integrity="sha256-0/bSI0Xygv5nefke/O8og9+E9SpJWQG/X6nFtuEjhCg="></script>
-<script src="./terms.js?v=2e4720de9c950473" integrity="sha256-Lkcg3pyVBHNRf1QHq0cT9h/7DUy6IMQf5RRBIf66Bzg="></script>
-<script src="./japanese.js?v=6da0ade4328032fe" integrity="sha256-baCt5DKAMv4toMl8QPapTFVNOoI99zDATUgENW4xfTM="></script>
+<script src="./language.js?v=71cefe7607e52c30" integrity="sha256-cc7+dgflLDBUyUexatxwWrnAY+JXlnW1n+75EiJWOtk="></script>
+<script src="./terms.js?v=264cae13f9ed1c4f" integrity="sha256-JkyuE/ntHE99v16o5V5D01XuvVqxGpIYp4izLcqTEbo="></script>
+<script src="./japanese.js?v=26d8d4cb4daa25dd" integrity="sha256-JtjUy02qJd10lfEtfBWf9DhJiw90U0AVYEU1VGoBm1M="></script>
 <script src="./exam.js?v=d774cb3e62cb82d8" integrity="sha256-13TLPmLLgtgIyJihf/WW8IX1WEOYTJvFus4mVKlH0FM="></script>
 <script src="./progress.js?v=63b3dbb3d3db567a" integrity="sha256-Y7Pbs9PbVnpWy7Q9iiOMqqg2svnIZX+xOxTfhJ04dKY="></script>
 <script src="./notebook.js?v=2755de46384bd4f7" integrity="sha256-J1XeRjhL1PdK2PVnknSsy8ajAhV5p93ttBlX5pWB4DE="></script>
@@ -732,15 +733,15 @@ window.addEventListener('error',function(event){
 <script src="./bank/part2.js?v=ba7b36773f8d6f07" integrity="sha256-uns2dz+NbwdTCxe5eV83r6S58+nqgpwnAilYnK8PL3Q="></script>
 <script src="./bank/part3.js?v=2059023b843a08f6" integrity="sha256-IFkCO4Q6CPaBcuWOIZCif5ubljYNO1jBVZECln/ofQA="></script>
 <script src="./topical.js?v=fa80a1358b3aeff3" integrity="sha256-+oChNYs67/MS36aHDDYMitNsIf1bCrkRXdNdKUfKuG8="></script>
-<script src="./guide.js?v=0c38c9affbd415b8" integrity="sha256-DDjJr/vUFbh+LbnbXyvexESV0ZkLlKZ0xM0mqE80Ztc="></script>
+<script src="./guide.js?v=70a5dbbb1bd1268d" integrity="sha256-cKXbuxvRJo3FaLw3HylvGQH2PQmLi1Bdd8jSj8n+r94="></script>
 <script src="./coach.js?v=2d541aaae6348fa8" integrity="sha256-LVQaquY0j6jYC1l4eT7VDiu5d61Gr1Fg9wdf9q5Sz5Q="></script>
-<script src="./board.js?v=6b9b8d2d97e03dbc" integrity="sha256-a5uNLZfgPbzY8MjGtL+iLOBYFH0zwQgB5ZRI5jlfmLE="></script>
-<script src="./path-view.js?v=c48348b47ab5fee8" integrity="sha256-xINItHq1/uj19j7boCpxGN4ItqThn6Es1gfHcFYDdJM="></script>
+<script src="./board.js?v=edcc4aa2cb5ca2d7" integrity="sha256-7cxKostcotcenYS8DI5tN3MIgj4HyGoLDpLC//DeFKs="></script>
+<script src="./path-view.js?v=6c91ec87a4684627" integrity="sha256-bJHsh6RoRieVm/eQzIErYxi2KWYSHoR+/94WbqxmIqE="></script>
 <script src="./plan-view.js?v=34c4b4416d24b55c" integrity="sha256-NMS0QW0ktVweLNjyOXW885vFBD883VhXB/SxbdKGesE="></script>
 <script src="./calculator.js?v=b7ebe1d8984767a4" integrity="sha256-t+vh2JhHZ6S2TAltL9wI6gwVrirpQKqJj/dV+eK1Y10="></script>
 <script src="./exam-room.js?v=632c89f0d51c151f" integrity="sha256-YyyJ8NUcFR+2hubpMRuCPI1rJdolQd2D4eNuaxkvUWE="></script>
 <script src="./review.js?v=2c493d4fb72fc205" integrity="sha256-LEk9T7cvwgVsQUL+1euGbVaKRWMOyEo4s/xbMbja+Hs="></script>
-<script src="./workbook.js?v=856989e3c0bb140c" integrity="sha256-hWmJ48C7FAyIdChgJCrux/6uacBOt7fDw91JM6pQ1fw="></script>
+<script src="./workbook.js?v=f9706af09ae5afa6" integrity="sha256-+XBq8Jrlr6aJKceY2bgtcBry1EFYhixbR/OqOqe90Jk="></script>
 <script src="./training.js?v=1421e96a6c63ee75" integrity="sha256-FCHpamxj7nU+2tSUNpCk8/VEuLNlBoSPCHemvVmd6DY="></script>
 <script>
 window.__CIA_BOOT__ = function () {
@@ -969,8 +970,8 @@ window.__CIA_BOOT__ = function () {
         focusPart:[1,2,3].includes(Number(s.settings?.focusPart)) ? Number(s.settings.focusPart) : 0,
         dailyGoalQ:whole(s.settings?.dailyGoalQ) || base.settings.dailyGoalQ,
         ...(['normal','large','xl'].includes(s.settings?.scale)?{scale:s.settings.scale}:{}),
-        ...(s.settings?.path==='fast'?{path:'fast'}:{}),
-        ...(s.settings?.ja==='off'?{ja:'off'}:{}),
+        ...(['fast','all'].includes(s.settings?.path)?{path:s.settings.path}:{}),
+        ...(['on','off'].includes(s.settings?.ja)?{ja:s.settings.ja}:{}),
         ...(['zh','en','bilingual','outline','follow'].includes(s.settings?.examLang)?{examLang:s.settings.examLang}:{}),
         ...(['cn','hk','outline'].includes(s.settings?.examScript)?{examScript:s.settings.examScript}:{}),
         ...([1,2,3].includes(s.settings?.examPart)?{examPart:s.settings.examPart}:{}),
@@ -2195,12 +2196,22 @@ window.__CIA_BOOT__ = function () {
     out.plan = { ...(rPlanNewer ? R.plan : L.plan) };
     if(L.plan.routes||R.plan.routes){
       const routes=out.plan.routes={...L.plan.routes};
-      for(const [k,v] of Object.entries(R.plan.routes||{}))if(!routes[k]||routes[k].updated<v.updated)routes[k]=v;
+      for(const [k,v] of Object.entries(R.plan.routes||{})){
+        const mine=routes[k];
+        if(!mine||mine.updated<v.updated)routes[k]=v;
+        // The same holds for a failed sitting, which an older version drops.
+        const kept=routes[k].retake||mine?.retake||v.retake;
+        if(kept)routes[k]={...routes[k],retake:kept};
+      }
     }
     const lSetAt = Number(L.meta.settingsAt || 0);
     const rSetAt = Number(R.meta.settingsAt || 0);
     const rSetNewer = rSetAt > lSetAt || (rSetAt === lSetAt && lUpd === 0 && rUpd > 0);
     out.settings = { ...(rSetNewer ? R.settings : L.settings), theme: L.settings.theme };
+    // An older version drops choices it does not know and keeps the time stamp.
+    // So a missing choice is unknown, and the other device's answer stays.
+    const spare = rSetNewer ? L.settings : R.settings;
+    for (const k of ['ja', 'path']) if (out.settings[k] === undefined && spare[k] !== undefined) out.settings[k] = spare[k];
 
     const les = mergeTimestampSet(L.lessonsDone, R.lessonsDone, L.tombstones.lessons, R.tombstones.lessons);
     out.lessonsDone = les.map;
@@ -2575,6 +2586,7 @@ window.__CIA_BOOT__ = function () {
       }
 
       if (pulledChanges) {
+        if (remoteResetApplied) StudyJapanese.forget();
         if (remoteResetApplied && window.CIA.clearStudySessions) {
           window.CIA.clearStudySessions();
         }

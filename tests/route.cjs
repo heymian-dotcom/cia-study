@@ -191,7 +191,7 @@ withSite(async(browser,site)=>{
   await p.waitForSelector('[data-path="fast"][aria-pressed="true"]');
   assert.equal(await p.evaluate(()=>CIA.state.settings.path),'fast');
   await p.locator('[data-path=""]').click();
-  assert.equal(await p.evaluate(()=>'path' in CIA.state.settings),false);
+  assert.equal(await p.evaluate(()=>CIA.state.settings.path),'all');
 
   // Exam results: one part failed and booked again, one passed.
   await p.locator('.route-result summary').click();
@@ -226,6 +226,7 @@ withSite(async(browser,site)=>{
   assert.equal(await p.locator('.exam-guide').count(),6);
   assert.ok(await p.locator('.exam-guide a[href^="https://"]').count()>10);
   assert.equal(await p.evaluate(()=>StudyLanguage.text('考试 30 天后重考，数天后公布')),'考試 30 天後重考，數天後公佈');
+  assert.equal(await p.evaluate(()=>StudyLanguage.text('会签、传签、抽签与签署')),'會簽、傳簽、抽籤與簽署');
   await go('learn');
   await p.locator('.route-shelf summary').click();
   assert.equal(await p.locator('.route-shelf [data-primer]').count(),8);

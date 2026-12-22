@@ -78,7 +78,7 @@ test('Chinese notes are Simplified, and Japanese inside them is always marked',(
     assert.equal(cn(zh.replace(quoted,'')),zh.replace(quoted,''),zh);
     assert.ok(!/[\u3041-\u30fa査]/.test(zh.replace(quoted,'')),zh);
     assert.ok(!/[\u3040-\u9fff]/.test(en),en);
-    assert.match(url,/^https:\/\/www\.theiia\.org\//);
+    assert.match(url,/^https:\/\/www\.(theiia\.org|iiajapan\.com)\//);
   }
   const html=J.mark('准则用「規準」译 criteria，<b>');
   assert.equal(html,'准则用「<span lang="ja" data-script="fixed">規準</span>」译 criteria，&lt;b&gt;');
@@ -102,6 +102,29 @@ test('The daily words are steady within a day, change the next day and are never
     assert.ok(a.every(Boolean)&&new Set(a.map(e=>e.ja)).size===3,topic+' '+day+' '+a.map(e=>e?.ja));
   }
   assert.notDeepEqual(J.daily('2027-02-01','1C5',1),J.daily('2027-02-02','1C5',1));
+});
+
+test('Words with nearly the same meaning never share a question, and every pair is spelt as in the data',()=>{
+  const src=require('node:fs').readFileSync(require('node:path').join(__dirname,'../japanese.js'),'utf8');
+  const groups=new Function('return '+/const alike=(\[\[[\s\S]*?\]\]);/.exec(src)[1])();
+  const by=ja=>list.filter(e=>e.ja===ja);
+  for(const g of groups)for(const ja of g){
+    assert.ok(by(ja).length,'unknown word '+ja);
+    for(const e of by(ja))for(let n=0;n<60;n++)
+      assert.ok(J.question(e).options.every(o=>o===e||!g.includes(o.ja)),ja);
+  }
+});
+
+test('A word that serves two items keeps both meanings',()=>{
+  const e=list.find(e=>e.ja==='個々の内部監査業務');
+  assert.deepEqual(e.items,['1B2a','2A1b']);
+  assert.match(J.note(on,'2A1b'),/内部审计业务<small lang="en">Internal audit engagement/);
+  assert.match(J.note(on,'1B2a'),/审计业务<small lang="en">Audit engagement/);
+  assert.match(e.find,/Internal audit engagement/);
+  const en={state:{settings:{lang:'en'}}};
+  assert.match(J.note(en,'1C5b'),/Japanese terms · 2/);
+  assert.match(J.lesson(en,TOPIC_MAP['1C5']),/Japanese terms in this lesson/);
+  assert.equal(list.filter(e=>e.at==='*').length,8);
 });
 
 test('Every quiz question has four clear options and one answer',()=>{

@@ -352,7 +352,9 @@ async function checklist(browser,base) {
   await search.fill('1A4c');
   assert.equal(await rows.count(),1);
   await rows.locator('summary').click();
-  assert.equal(await rows.locator('.syllabus-source a').count(),3);
+  // Traditional, Simplified, English and Japanese. Without Japanese there are three.
+  assert.equal(await rows.locator('.syllabus-source a').count(),4);
+  assert.equal(await rows.locator('.syllabus-source a[lang=ja]').count(),1);
   assert.ok(await rows.locator('.syllabus-source a').first().isVisible());
   await rows.locator('[data-practise-skill]').click();
   const ids=new Set();
@@ -545,7 +547,8 @@ async function glossary(browser,base){
   await p.locator('#mob-lang').click();
   await p.locator('[data-script=cn]').click();
   await p.locator('#lang-close').click();
-  assert.equal(await rows.locator('b').innerText(),'規範分析');
+  assert.equal(await rows.locator('b[lang=zh-Hant]').innerText(),'規範分析');
+  assert.equal(await rows.locator('.ja-line b').innerText(),'処方的分析');
   assert.match(await rows.innerText(),/处方性分析/);
   await rows.locator('summary').click();
   await fit(p,'terms');
@@ -670,7 +673,8 @@ async function references(browser,base){
   await p.locator('#mob-gias').click();
   const item=p.locator('#gias-scroll [data-ref-id="7.1"]');
   await item.locator('summary').click();
-  assert.equal(await item.locator('[href*="#page="]').count(),3);
+  assert.equal(await item.locator('[href*="#page="]').count(),4);
+  assert.match(await item.locator('[href*="japanese.pdf"]').getAttribute('href'),/#page=44$/);
   await item.locator('[data-reading-drill]').click();
   const id=await p.locator('.qmeta .mono').innerText();
   assert.ok(await p.evaluate(id=>!CIA.Q_MAP[id].form&&CIA.Q_MAP[id].readings.includes('7.1'),id));

@@ -296,5 +296,16 @@ window.StudyWorkbook=(()=>{
       window.scrollBy({top:Math.max(0,panel.getBoundingClientRect().top-Math.min(155,innerHeight*.22)),behavior:'instant'});
     }
   }
+  // The second tap of a double tap on "next" must not answer the question that
+  // appears under the same finger. Keyboard clicks have no position and pass.
+  let last;
+  document.addEventListener('click',e=>{
+    if(!e.detail||!e.target.closest)return;
+    if(e.target.closest('#q-next,#m-next,#ja-next,[data-rrate]'))last={at:e.timeStamp,x:e.clientX,y:e.clientY};
+    else if(last&&e.timeStamp-last.at<450&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<32&&
+      e.target.closest('[data-opt],[data-ropt],[data-mopt],[data-ja-opt]')){
+      e.preventDefault();e.stopPropagation();
+    }
+  },true);
   return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary,reviewStem,stem,options,showFeedback,land};
 })();

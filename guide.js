@@ -413,12 +413,12 @@
         <a class="btn sm ${calc?'primary':''}" href="${path(part,'calc')}">计算练习</a>
         <a class="btn sm ${topical?'primary':''}" href="${StudyTopical.path(part)}">专题要求</a>
         <a class="btn sm ${terms?'primary':''}" href="${path(part,'terms')}">考纲用词</a>
-        ${japanese||StudyJapanese.on(C)?`<a class="btn sm ${japanese?'primary':''}" href="${path(part,'ja')}">日文用语</a>`:''}
+        ${japanese||StudyJapanese.on(C)?`<a class="btn sm ${japanese?'primary':''}" href="${StudyJapanese.path(part)}">日文用语</a>`:''}
       </div></div>
       <section id="lab-content"></section>
     </div>`;
     const panel=el.querySelector('#lab-content');
-    if(japanese)return StudyJapanese.render(C,panel);
+    if(japanese)return StudyJapanese.render(C,panel,params.get('open')?path(part,'ja'):'');
     if(terms)return StudyTerms.render(C,panel,part,tid);
     if(topical)return StudyTopical.render(C,panel,part,params,bi);
     if(!calc){

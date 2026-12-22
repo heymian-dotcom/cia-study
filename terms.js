@@ -172,6 +172,8 @@
     for(const [a,b] of Object.entries({
       '稽核規程':'审计章程','稽核權責':'审计授权','稽核專案':'审计业务',
       '稽核策略':'审计战略','稽核準則':'审计准则','風險胃口':'风险偏好',
+      // The person is found where the activity is described.
+      '專案督導主管':'业务督导',
       '預防性控制':'预防性控制','偵測性控制':'发现性控制','矯正性控制':'纠正性控制','確信':'确认',
     }))names.set(fold(a),b);
     return index={names,words,search};

@@ -64,7 +64,7 @@ test('Primers, module guides and the exam guide are complete in both languages',
   assert.deepEqual(content.exam.map(g=>g.id),['apply','book','japan','twoweeks','day','after']);
   for(const g of content.exam)for(const [a,b,url] of g.items){
     assert.ok(han.test(a));assert.ok(b&&!han.test(b),b);
-    if(url)assert.equal(new URL(url).hostname,'www.theiia.org');
+    if(url)assert.ok(['www.theiia.org',...(g.id==='japan'?['www.iiajapan.com']:[])].includes(new URL(url).hostname),url);
   }
 });
 

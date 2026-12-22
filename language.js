@@ -10,7 +10,9 @@ window.StudyLanguage = (() => {
   let toHK, toCN;
   const han = /[\u3400-\u9fff]/;
   function fold(value) {
-    const raw = value.trim().toLowerCase();
+    // A Japanese or Chinese keyboard may give full-width letters, digits and spaces.
+    const raw = value.replace(/[\uff10-\uff19\uff21-\uff3a\uff41-\uff5a]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0))
+      .replace(/\u3000/g,' ').trim().toLowerCase();
     if (!han.test(raw) || !window.OpenCC) return raw;
     toCN ||= OpenCC.Converter({ from: 'hk', to: 'cn' });
     return toCN(raw);
@@ -80,7 +82,8 @@ window.StudyLanguage = (() => {
   };
   const phrases=new RegExp(Object.keys(vocabulary).sort((a,b)=>b.length-a.length).join('|'),'g');
   // 天后 is also a name, so the converter leaves "30 天后" as it is.
-  const days=s=>s.replace(/([\d十幾數] ?)天后/g,'$1天後');
+  // 签 in 会签 and 传签 is a signature, never a bamboo slip.
+  const days=s=>s.replace(/([\d十幾數] ?)天后/g,'$1天後').replace(/([會傳])籤/g,'$1簽');
   function text(value, mode=script) {
     if (mode==='cn' || !han.test(value) || !window.OpenCC) return value;
     toHK ||= OpenCC.Converter({from:'cn',to:'hk'});
@@ -158,8 +161,7 @@ window.StudyLanguage = (() => {
       C.rerender({preserveScroll:true}); dialog(C);
     });
     root.querySelectorAll('[data-japanese]').forEach(b => b.onclick = () => {
-      if(b.dataset.japanese==='off')C.state.settings.ja='off';
-      else delete C.state.settings.ja;
+      C.state.settings.ja=b.dataset.japanese;
       C.touchSettings(); C.saveState();
       C.rerender({preserveScroll:true}); dialog(C);
     });

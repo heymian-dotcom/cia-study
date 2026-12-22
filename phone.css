@@ -222,6 +222,15 @@
   body:not(.in-exam) .quiz-foot #q-next{flex:1;font-size:16.5px}
   .question-tools #q-doubt{min-height:40px}
 }
+/* The Japanese quiz: only the question, and its button within reach of the thumb */
+@media(max-width:860px){
+  body:has(.ja-quiz[data-running]) .tabbar,body:has(.ja-quiz[data-running]):after,body:has(.ja-quiz[data-running]) .app-info,
+  .lab:has(.ja-quiz[data-running]) .page-head,.lab:has(.ja-quiz[data-running])>.crumb{display:none}
+  body:has(.ja-quiz[data-running]) .main{padding-bottom:calc(14px + var(--safe))}
+  .ja-quiz[data-running]{margin-top:4px}
+  .ja-quiz .opts{margin-top:14px}
+  .ja-foot{position:sticky;bottom:calc(10px + var(--safe));z-index:6}
+}
 @media(max-width:440px){
   .board-title{margin-bottom:18px}
 }

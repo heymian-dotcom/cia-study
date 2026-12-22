@@ -66,6 +66,16 @@ withSite(async(browser,site)=>{
     await p.waitForSelector('[data-opt]');
     assert.ok(await p.evaluate(()=>document.activeElement.matches('.qstem')));
     assert.ok((await box('.qstem')).y>=(await box('.quiz-top')).y);
+    // Two quick taps on "next" must not answer the question that follows.
+    for(let i=0;i<4;i++){
+      await p.waitForTimeout(460);
+      await p.locator('[data-opt]').nth(i%4).click();
+      await p.waitForSelector('.explain');
+      const b=await box('#q-next'),x=b.x+b.width*(.2+.2*i),y=b.y+b.height/2;
+      await p.touchscreen.tap(x,y);await p.touchscreen.tap(x,y);
+      await p.waitForTimeout(80);
+      assert.equal(await p.locator('.explain').count(),0,'a double tap answered a question');
+    }
     await p.locator('#q-save').click();
     await p.waitForSelector('#begin-today');
     assert.equal(await p.locator('#tabbar').isVisible(),true);
@@ -152,13 +162,16 @@ withSite(async(browser,site)=>{
   }
   assert.deepEqual([size('apple-touch-icon.png'),size('icon-192.png'),size('icon-512.png')],[[180,180],[192,192],[512,512]]);
   {
-    // The saved theme applies before any script file has loaded.
+    // The saved theme applies before any script file has loaded, also with a damaged record.
+    for(const saved of [null,'{bro','null','{"settings":{"theme":"dark"}}']){
     const ctx=await browser.newContext({serviceWorkers:'block',colorScheme:'dark',viewport:{width:440,height:956}});
     const p=await ctx.newPage();
+    if(saved)await p.addInitScript(s=>localStorage.setItem('cia_study_app_v1',s),saved);
     await p.route('**/*.js*',r=>r.abort());
     await p.goto(site.base);
-    assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor+document.querySelector('meta[name=theme-color]').content),'rgb(11, 21, 25)#0b1519');
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor+document.querySelector('meta[name=theme-color]').content),'rgb(11, 21, 25)#0b1519',saved);
     await ctx.close();
+    }
   }
   console.log('OK status bar colour, launch screens and icons in light and dark');
 

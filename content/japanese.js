@@ -128,7 +128,7 @@ terms:`
 2C2a|Fieldwork|実地調査|じっちちょうさ||公司里也说「実地監査」。前往被审计的部门或据点进行现场审计，叫「往査」。
 2C2b|Escalation|上申|じょうしん||向上级正式报告。日常也说「エスカレーション」。
 3A1d|Internal audit methodologies|内部監査の手法|ないぶかんさのしゅほう
-3A2d|Retention of talent|保持|ほじ||考纲原文是「研修、育成及び保持」。公司里也说「人材の定着」。
+3A2d|Retention of talent|人材の保持|じんざいのほじ|*|考纲原文是「研修、育成及び保持」。公司里也说「人材の定着」。
 3A2e|Performance management|パフォーマンス管理|パフォーマンスかんり
 3A2g|Constructive feedback|建設的なフィードバック|けんせつてきなフィードバック
 3A3a|Internal audit strategy|内部監査の戦略|ないぶかんさのせんりゃく
@@ -190,7 +190,7 @@ extra:`
 3D2a|Audit report|审计报告|監査報告書|かんさほうこくしょ||
 3D2a|Recommendations|改善建议|改善のための提言|かいぜんのためのていげん||公司里也说「改善提案」。但「改善提案制度」通常指员工提合理化建议的制度。
 3D4c|External auditor|外部审计师|外部監査人|がいぶかんさにん||在日本的上市公司，通常指「会計監査人」。
-3D5a|Design adequacy|设计充分性|妥当性|だとうせい||指设计是否足以应对风险。准则日文版多用「適切性」，如「整備状況の適切性と有効性」。`,
+3D5a|Design adequacy|设计充分性|整備状況の妥当性|せいびじょうきょうのだとうせい||指控制的设计是否足以应对风险。准则日文版多用「適切性」，如「整備状況の適切性と有効性」。`,
 domains:{
 'I':['内部監査の目的',15],
 'II':['倫理と専門職としての気質',16],
@@ -281,7 +281,7 @@ gov|Company with nominating committee, etc.|设提名等三个委员会的公司
 gov|Audit committee|审计委员会|監査委員会|かんさいいんかい|「指名委員会等設置会社」的三个委员会之一，成员都是董事，过半数来自外部。|考试里的审计委员会用这个词。日本多数上市公司设的是「監査役会」或「監査等委員会」。|https://laws.e-gov.go.jp/law/417AC0000000086
 gov|Statutory external auditor|会计监查人（法定外部审计师）|会計監査人|かいけいかんさにん|由股东大会选任，审计公司的财务报表，必须是注册会计师或会计师事务所。|对应考试里的外部审计师，不是公司里的会计或内审人员。|https://laws.e-gov.go.jp/law/417AC0000000086
 gov|Three types of audit|三种审计的总称|三様監査|さんようかんさ|指「監査役」等、「会計監査人」和内部审计部门各自的审计，强调互相配合。|不是 IIA 的三线模型。三线模型还包括业务部门和风险管理部门。|https://www.fsa.go.jp/singi/follow-up/siryou/20210309/03.pdf
-gov|Ringi (written proposal circulated for approval)|禀议（书面传签审批）|稟議|りんぎ|起案人写好「稟議書」，依次送有关人员审批，最后由有权限的人决定。|在考试里属于授权批准控制。|https://www.kansa.or.jp/wp-content/uploads/2022/08/orange-all.pdf
+gov|Ringi (written proposal circulated for approval)|禀议（书面传阅审批）|稟議|りんぎ|提案人写好「稟議書」，依次送有关人员审批，最后由有权限的人决定。|在考试里属于授权批准控制。|https://www.kansa.or.jp/wp-content/uploads/2022/08/orange-all.pdf
 gov|Final approval by the authorized person|最终审批|決裁|けっさい|有权限的人对提案作出最终决定。|同音的「決済」是付款结算，不要混淆。|
 gov|Rules on duties and authority|职务权限规定|職務権限規程|しょくむけんげんきてい|写明各级职位的权限，以及每类事项由谁最终审批。|测试审批时，常用它作评价标准。|https://www.kansa.or.jp/wp-content/uploads/support/el005_130901.pdf
 gov|Internal whistleblowing system|内部举报制度|内部通報制度|ないぶつうほうせいど|常用劳动者超过三百人的企业有法定义务设立。|「通報」是举报，不是中文的通报。日文考纲写作「内部通報ホットライン」。|https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/overview/
@@ -289,21 +289,21 @@ jsox|Internal control reporting system (J-SOX)|内部控制报告制度|内部�
 jsox|Internal control over financial reporting (ICFR)|财务报告内部控制|財務報告に係る内部統制|ざいむほうこくにかかるないぶとうせい|J-SOX 只评价这一部分。|考试讲的内部控制范围更广，还包括运营和合规目标。|https://www.japaneselawtranslation.go.jp/ja/laws/view/4139
 jsox|Basic elements of internal control|内部控制的基本要素|内部統制の基本的要素|ないぶとうせいのきほんてきようそ|日本准则有六个：控制环境、风险的评估与应对、控制活动、信息与沟通、监督、信息技术应对。|考试用 COSO 的三类目标和五个要素。日本准则是四个目的和六个要素，不要混用。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
 jsox|Safeguarding of assets|资产保护|資産の保全|しさんのほぜん|日本准则把它单独列为内部控制的一个目的。|COSO 把保护资产放在运营目标里。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
-jsox|Company-level controls|公司层面控制|全社的な内部統制|ぜんしゃてきなないぶとうせい|经营者先评价它，再评价业务流程。|「全社的」原则上指整个企业集团，不只是一家公司。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
+jsox|Company-level controls|公司层面控制|全社的な内部統制|ぜんしゃてきなないぶとうせい|管理层「経営者」先评价它，再评价业务流程。|「全社的」原则上指整个企业集团，不只是一家公司。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
 jsox|Process-level controls|业务流程层面控制|業務プロセスに係る内部統制|ぎょうむプロセスにかかるないぶとうせい|嵌在业务流程里、随业务一起执行的控制。||https://jicpa.or.jp/specialized_field/2-24-nkh1-2-20240926.pdf
 jsox|Financial closing and reporting process|结账与财务报告流程|決算・財務報告プロセス|けっさん・ざいむほうこくプロセス|从试算表到合并报表的编制过程，主要由会计部门「経理部門」负责。|「決算」也指每月、每季的结账，不只是年度结账。|https://jicpa.or.jp/specialized_field/2-24-nkh1-2-20240926.pdf
 jsox|IT application controls (ITAC)|信息技术应用控制|IT業務処理統制|アイティーぎょうむしょりとうせい|嵌在业务系统里的控制，保证已批准的业务全部正确处理和记录。|与「IT全般統制」相对。|https://www.meti.go.jp/policy/netsecurity/docs/secgov/2024_ZaimuHoukokuNiKakaruITTouseiGuidance.pdf
-jsox|Assessment of design effectiveness|设计有效性评价|整備状況の評価|せいびじょうきょうのひょうか|判断控制照规定执行时，能否充分降低重要的错报风险。|「整備」在这里指控制的设计和落实。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20191206_naibutousei_kansa.pdf
-jsox|Assessment of operating effectiveness|运行有效性评价|運用状況の評価|うんようじょうきょうのひょうか|用抽样、询问、观察、查阅记录等方法，确认控制是否持续执行。|「運用」在这里指控制的运行。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20191206_naibutousei_kansa.pdf
-jsox|Control deficiency|内控缺陷|不備|ふび|分两类：设计上的「整備上の不備」和执行上的「運用の不備」。|意思是不完善，不是中文的不具备。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20191206_naibutousei_kansa.pdf
+jsox|Assessment of design effectiveness|设计有效性评价|整備状況の評価|せいびじょうきょうのひょうか|判断控制照规定执行时，能否充分降低重要的错报风险。|「整備」在这里指控制的设计和落实。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
+jsox|Assessment of operating effectiveness|运行有效性评价|運用状況の評価|うんようじょうきょうのひょうか|用抽样、询问、观察、查阅记录等方法，确认控制是否持续执行。|「運用」在这里指控制的运行。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
+jsox|Control deficiency|内控缺陷|不備|ふび|分两类：设计上的「整備上の不備」和执行上的「運用の不備」。|意思是不完善，不是中文的不具备。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
 jsox|Material weakness|应披露的重大缺陷|開示すべき重要な不備|かいじすべきじゅうようなふび|很可能对财务报告产生重大影响的缺陷。截至期末日已改正的，仍可评为有效。|旧称「重要な欠陥」，2011 年改称。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
 jsox|Process narrative|业务流程说明书|業務記述書|ぎょうむきじゅつしょ|用文字写明一项业务从头到尾的步骤和控制。||
 jsox|Process flowchart|业务流程图|業務フロー図|ぎょうむフローず|按部门画出业务和系统的流向。||https://www.fsa.go.jp/news/r5/sonota/20230831-2/03.pdf
 jsox|Three J-SOX process documents|内控三件套|3点セット|さんてんセット|流程说明书、流程图和风险控制矩阵的合称。||https://www.fsa.go.jp/news/r5/sonota/20230831-2/03.pdf
 jsox|Key control|关键控制|統制上の要点|とうせいじょうのようてん|对财务报告可靠性有重要影响的控制，也叫「キーコントロール」。|字面像控制的要点，实际就是指关键控制本身。|
-jsox|Scope of assessment|评价范围|評価範囲|ひょうかはんい|由经营者按对财务报告影响的重要性决定。||https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf
+jsox|Scope of assessment|评价范围|評価範囲|ひょうかはんい|由管理层「経営者」按对财务报告影响的重要性决定。||https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf
 jsox|Significant business unit|重要业务单位|重要な事業拠点|じゅうようなじぎょうきょてん|按销售额等指标选入评价范围的单位。|「拠点」也可以是总公司、子公司、分店或事业部。|https://www.fsa.go.jp/singi/singi_kigyou/siryou/naibu/20221208/3-2.pdf
-jsox|Internal control report|内部控制报告书|内部統制報告書|ないぶとうせいほうこくしょ|经营者写明评价的范围、基准日、程序和结果，随「有価証券報告書」一起提交。||https://www.fsa.go.jp/singi/singi_kigyou/siryou/naibu/20221013/1.pdf
+jsox|Internal control report|内部控制报告书|内部統制報告書|ないぶとうせいほうこくしょ|由管理层「経営者」写明评价的范围、基准日、程序和结果，随「有価証券報告書」一起提交。||https://www.fsa.go.jp/singi/singi_kigyou/siryou/naibu/20221013/1.pdf
 jsox|Audit of internal control over financial reporting|财务报告内控审计|内部統制監査|ないぶとうせいかんさ|由外部审计师对「内部統制報告書」发表意见。|不是公司内审部门做的「内部監査」。|https://www.fsa.go.jp/singi/singi_kigyou/kijun/20230407_naibutousei_kansa.pdf
 flow|Annual audit plan|年度审计计划|年度監査計画|ねんどかんさけいかく|写明本年度审哪些部门、何时审。年度指会计年度，不一定从一月开始。|准则日文版写作「内部監査の計画」。|
 flow|Audited department|被审计部门|被監査部門|ひかんさぶもん|接受审计的部门。|准则日文版用「レビューの対象となる活動」，范围更广。|
