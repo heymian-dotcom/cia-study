@@ -52,7 +52,25 @@ withSite(async (browser,site)=>{
     await tab.locator('#boot-retry').click();
     await tab.waitForSelector('#coach');
     assert.deepEqual(await tab.evaluate(()=>CIA.state.bookmarks),JSON.parse(prior).bookmarks);
+    // A front page kept from before a release opens the new one by itself.
+    site.stale='page';
+    await tab.goto(base+'?x=1#/learn/1C5');
+    await tab.waitForFunction(()=>window.CIA&&location.search==='?x=1'&&location.hash==='#/learn/1C5');
+    assert.deepEqual(await tab.evaluate(()=>CIA.state.bookmarks),JSON.parse(prior).bookmarks);
+    // If the newer page is no better, or there is none, it stops and says so.
+    for(const [stale,pages] of [['always',2],['moving',3]]){
+      site.stale=stale;site.log.length=0;
+      await tab.goto('about:blank');await tab.goto(base);
+      await tab.waitForTimeout(2500);
+      assert.ok(await tab.locator('#boot-retry').isVisible());
+      assert.equal(site.log.filter(f=>f==='index.html').length,pages,stale);
+      assert.ok(await tab.evaluate(()=>!window.CIA&&JSON.parse(localStorage.cia_study_app_v1).bookmarks['1A4-Sc1']>0),'progress');
+    }
+    site.stale='';
+    await tab.locator('#boot-retry').click();
+    await tab.waitForFunction(()=>window.CIA&&!location.search);
     await trial.close();
+    console.log('OK an outdated front page is replaced once, never in a loop');
     console.log('OK incomplete first load cannot overwrite progress, retry works after reconnection');
   }
   const ctx=await browser.newContext({locale:'zh-HK',viewport:{width:390,height:844}});

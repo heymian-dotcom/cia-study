@@ -13,7 +13,7 @@ const release6 = '73bc7476992f54998fb3d7b1918bfdabadf352b8';
 const prefix = '/cia-study/';
 
 async function serve() {
-  const state = { old: false, block: '', corrupt:'', revision:'', log: [] };
+  const state = { old: false, block: '', corrupt:'', revision:'', stale:'', log: [] };
   const server = http.createServer((req,res) => {
     const url = new URL(req.url,'http://localhost');
     const file = url.pathname.slice(prefix.length) || 'index.html';
@@ -30,6 +30,10 @@ async function serve() {
     res.writeHead(200,{'Content-Type':types[path.extname(file)]+'; charset=utf-8','Cache-Control':'no-cache'});
     if(!old && file==='sw.js' && state.revision){
       res.end(data.toString('utf8').replace(/const REVISION = '[^']+';/,"const REVISION = '"+state.revision+"';"));
+    } else if(file==='index.html' && state.stale && (state.stale!=='page' || !url.searchParams.has('fresh'))){
+      // A front page from before the release: another build, and a file that no longer matches.
+      const id=state.stale==='moving'?String(state.log.length).padStart(16,'0'):'0'.repeat(16);
+      res.end(data.toString('utf8').replace(/(name="cia-build" content=")\w+/,'$1'+id).replace(/(bank\/reinforcement\.js[^>]*integrity="sha256-)[^"]+/,'$1'+'A'.repeat(43)+'='));
     } else if(file===state.corrupt) res.end('/* wrong revision */');
     else res.end(data);
   });
