@@ -553,8 +553,17 @@ const groups={
     // The second key goes into the same lock.
     await p.locator('#key-claude').fill(KEYS.claude);await button('[data-join=claude] button');await p.waitForSelector('[data-drop=claude]');
     assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage))).includes('sk-'));assert.equal(await study(),before,'the login changed the study record');
+    // Another device: nothing stored, the same passkey through the keychain. The code brings the keys and the sync.
+    await p.evaluate(()=>localStorage.setItem('cia_study_sync_v1',JSON.stringify({enabled:true,provider:'github',token:'ghp_'+'t'.repeat(36)})));
+    await button('#gate-share');await p.waitForSelector('#gate-text:visible');const code=await p.locator('#gate-text').inputValue();
+    assert.match(code,/^CIA1\./);assert.ok(!Buffer.from(code.slice(5),'base64url').toString().match(/sk-|ghp_/));
+    const home=await p.evaluate(()=>{const v={};for(const k of ['cia_ai_lock_v1','cia_ai_v1'])v[k]=localStorage.getItem(k);localStorage.removeItem('cia_study_sync_v1');for(const k in v)localStorage.removeItem(k);sessionStorage.removeItem('cia_ai_open_v1');return v;});
+    await p.reload();await p.waitForSelector('#gate-new');await p.evaluate(()=>{CIA.enableGitHubSync=async t=>{window.token=t;return {ok:true};};});
+    await p.locator('#gate-other summary').click();await p.locator('#gate-code').fill(code.slice(0,-60));await p.locator('#gate-join-word').fill('kabutocho-2028');await button('#gate-join .primary');await error('登錄碼不完整');
+    await p.locator('#gate-code').fill(code);await button('#gate-join .primary');await p.waitForSelector('.ai-guard');
+    assert.equal(await p.locator('[data-drop]').count(),2);assert.equal(await p.evaluate(()=>window.token),'ghp_'+'t'.repeat(36));assert.ok(home.cia_ai_lock_v1);
     // Reset in another tab: this one closes, and nothing but the login and the keys is gone.
-    await other.reload();await other.evaluate(()=>CIA.go('#/learn/ai'));await other.locator('.ai-gate summary').click();await other.locator('#gate-drop').click();
+    await other.reload();await other.evaluate(()=>CIA.go('#/learn/ai'));await other.locator('.ai-gate summary').last().click();await other.locator('#gate-drop').click();
     assert.ok(await other.evaluate(()=>localStorage.cia_ai_lock_v1),'one press deletes nothing');
     await other.waitForTimeout(470);await other.locator('#gate-drop').click();await other.waitForSelector('#gate-new');
     await p.waitForSelector('#gate-new');assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage)+JSON.stringify(sessionStorage))).includes('sk-'));

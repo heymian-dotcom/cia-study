@@ -28,13 +28,18 @@
     secret:'这个 passkey 没有给出加密用的值。请用当初建立它的设备或钥匙串再试一次。',
     storage:'这部设备的储存空间不足，未能保存。',
     broken:'保存的密钥已损坏，请重设后再贴一次。',
-    closed:'已经上锁，请先登录。'
+    closed:'已经上锁，请先登录。',
+    code:'这段登录码不完整。请在原来的设备重新复制，再整段贴上。',
+    away:'没有完成 passkey 验证。请再试一次。如果这部设备找不到 passkey，请确认两部设备用同一个 Apple 账号，并已打开 iCloud 密码同步。'
   };
   class LockError extends Error{constructor(kind,detail=''){super(texts[kind]);this.kind=kind;this.detail=String(detail).slice(0,200);}}
 
+  // The box may also hold the token for the progress sync, which is no key to show.
+  const houses=keys=>Object.keys(keys).filter(k=>k!=='sync');
+
   // ---------- The record on this device ----------
-  function record(){
-    const r=read('localStorage',LOCK);
+  const record=()=>valid(read('localStorage',LOCK));
+  function valid(r){
     if(r?.v!==1||!['both','gate','password'].includes(r.mode)||![r.tag,r.salt].every(text)||!sealed(r.wrap)||!sealed(r.box)||
       !(Number.isInteger(r.rounds)&&r.rounds>=100000&&r.rounds<=5000000)||r.mode!=='password'&&![r.id,r.prf].every(text))return null;
     return {...r,minutes:MINUTES.includes(r.minutes)?r.minutes:30,houses:Array.isArray(r.houses)?r.houses.filter(text):[]};
@@ -163,7 +168,7 @@
     if(!same())throw new LockError('closed');
     // A new data key as well, so that no copy of the old lock opens what comes later.
     const dek=random(32),keys=before?await box(before,bytes(live.dek)):old;
-    const r={v:1,tag:b64(random(12)),mode,salt:b64(random(16)),rounds:ROUNDS,minutes:before?.minutes||30,made:Date.now(),houses:Object.keys(keys),
+    const r={v:1,tag:b64(random(12)),mode,salt:b64(random(16)),rounds:ROUNDS,minutes:before?.minutes||30,made:Date.now(),houses:houses(keys),
       ...(mode==='password'?{}:{id,name,transports,prf})};
     const outer=await wrapper(password,r,secret);
     r.wrap=await seal(outer,dek,r.tag,'wrap');r.box=await fill(r.tag,dek,keys);
@@ -175,8 +180,32 @@
   }
 
   // ---------- Log in and change ----------
-  async function open(password){
+  // The encrypted record as text, for another device of the same person. It opens only
+  // with the password and the same passkey, which the system's keychain carries over.
+  // A record that the password alone would open is never handed out.
+  const CODE='CIA1.';
+  function code(){
     const r=record();
+    if(!check()||!r)throw new LockError('closed');
+    if(r.mode!=='both')throw new LockError('secret');
+    return CODE+b64(new TextEncoder().encode(JSON.stringify(r))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function decode(s){
+    try{
+      const t=String(s).replace(/\s+/g,'');
+      if(!t.startsWith(CODE)||t.length>20000)return null;
+      const r=valid(JSON.parse(new TextDecoder().decode(bytes(t.slice(CODE.length).replace(/-/g,'+').replace(/_/g,'/')))));
+      return r?.mode==='both'?r:null;
+    }catch{return null;}
+  }
+  // It takes the place of what is here only after the login with it has worked.
+  async function join(value,password){
+    const r=decode(value);
+    if(!r)throw new LockError('code');
+    try{await open(password,r);}catch(e){throw e.kind==='cancel'?new LockError('away'):e;}
+  }
+  async function open(password,from=null){
+    const r=from||record();
     if(!r)throw new LockError('broken');
     let secret=null;
     if(r.mode!=='password'){
@@ -188,7 +217,9 @@
     const outer=await wrapper(password,r,secret);
     let dek;
     try{dek=await unseal(outer,r.wrap,r.tag,'wrap');}catch{throw new LockError('password');}
-    enter(r,dek,await box(r,dek));tell('open');
+    const keys=await box(r,dek);
+    if(from){write(r);known=true;}
+    enter(r,dek,keys);tell('open');
   }
   // Changes run one after the other and start from what is stored, so that another tab
   // cannot be undone.
@@ -199,7 +230,7 @@
       if(!check()||!r)throw new LockError('closed');
       const dek=bytes(live.dek),keys=await box(r,dek);
       edit(keys);
-      write({...r,box:await fill(r.tag,dek,keys),houses:Object.keys(keys)});
+      write({...r,box:await fill(r.tag,dek,keys),houses:houses(keys)});
       if(live)live.keys=keys,keep();
     });
     line=job.catch(()=>{});
@@ -237,7 +268,7 @@
     root.setInterval(check,15000);
   }
 
-  const StudyLock={state,make,finish,plain,open,shut:shutAll,change,drop,touch,check,reload,setMinutes,tooWeak,fits,LockError,
+  const StudyLock={state,make,finish,plain,open,code,join,shut:shutAll,change,drop,touch,check,reload,setMinutes,tooWeak,fits,LockError,
     keys:()=>check()?live.keys:{},info(){const r=record();return r&&{mode:r.mode,minutes:r.minutes,houses:r.houses,name:text(r.name)?r.name:''};},mobile,
     watch(f){watchers.push(f);},MINUTES,SHORTEST,LOCK,OPEN};
   if(typeof module!=='undefined')module.exports=StudyLock;

@@ -108,6 +108,11 @@ window.StudyAIPage=(()=>{
   // No hint for password managers: a password saved beside the passkey would open with
   // the same passcode, and then there is only one lock.
   const field2=(id,label)=>`<label for="${id}">${label}</label><input type="password" id="${id}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128">`;
+  // The same login on another device: its record is brought over as a text.
+  const joinForm=()=>redo?'':`<details class="skill-tip" id="gate-other"><summary>已在另一部设备设好？用登录码登录</summary>
+        <p>在那部设备打开 AI 老师，到最底“登录和上锁”按“加到另一部设备”，复制登录码，再贴到这里。密码和 passkey 用回同一个。</p>
+        <form id="gate-join" autocomplete="off"><label for="gate-code">登录码</label><textarea id="gate-code" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="CIA1."></textarea>
+        ${field2('gate-join-word','密码')}<div class="row"><button class="btn primary">用 passkey 登录</button></div></form></details>`;
   function gate(){
     const state=A.lock.state(),info=A.lock.info(),kept=A.lock.waiting().map(h=>A.houses[h].name).join('、');
     if(state==='locked')return `<section class="card ai-key ai-gate"><h2>登录</h2>
@@ -115,6 +120,7 @@ window.StudyAIPage=(()=>{
       <form id="gate-in" autocomplete="off">${field2('gate-word','密码')}
         <label class="ai-show"><input type="checkbox" id="gate-show"> 显示密码</label>
         <div class="row"><button class="btn primary">${info.mode==='password'?'登录':'用 passkey 登录'}</button>${redo?'<button type="button" class="btn ghost" id="gate-back">不改了</button>':''}</div></form>
+      ${joinForm()}
       <p class="ai-error" role="alert" hidden></p>
       <details class="skill-tip"><summary>忘记密码，或 passkey 不见了</summary>
         <p>没有人能替你解开。重设会删除这部设备上的密钥和登录设定，之后要在后台建立一条新密钥再贴一次，旧的那条记得停用。学习进度、笔记和 AI 的记录都会保留。</p>
@@ -129,6 +135,7 @@ window.StudyAIPage=(()=>{
       <form id="gate-make" autocomplete="off">${field2('gate-new',`密码（至少 ${A.lock.SHORTEST} 个字符）`)}${field2('gate-again','再输入一次')}
         <label class="ai-show"><input type="checkbox" id="gate-show"> 显示密码</label>
         <div class="row"><button class="btn primary">建立 passkey</button><button type="button" class="btn" id="gate-plain" ${A.lock.fits()?'hidden':''}>只用密码</button>${redo?'<button type="button" class="btn ghost" id="gate-back">不改了</button>':''}</div></form>
+      ${joinForm()}
       <p class="ai-error" role="alert" hidden></p>
       <p class="ai-warn" id="gate-weak" ${A.lock.fits()?'hidden':''}>真的用不到 passkey，才选“只用密码”。那样只有一重保护。</p>
       <p class="muted">请自己记住密码，不要让手机保存。保存了，知道手机密码的人就能同时拿到两样。</p>
@@ -170,6 +177,16 @@ window.StudyAIPage=(()=>{
       if(!input.value){input.focus();return;}
       step(e.target.querySelector('button'),'正在登录…',()=>A.lock.open(input.value),()=>{if(!redo)ready();});
     };
+    if($('#gate-join'))$('#gate-join').onsubmit=e=>{
+      e.preventDefault();
+      const code=$('#gate-code'),input=$('#gate-join-word');
+      if(!code.value.trim()||!input.value){(code.value.trim()?input:code).focus();return;}
+      step(e.target.querySelector('button'),'正在登录…',()=>A.lock.join(code.value,input.value),()=>{
+        ready();
+        const token=A.lock.token();
+        if(token&&!C.getSyncInfo().enabled)C.enableGitHubSync(token).then(r=>{if(!r?.ok)C.toast('已登录，但学习进度未能同步。请到“学习报告与备份”检查。');}).catch(()=>C.toast('已登录，但学习进度未能同步。请到“学习报告与备份”检查。'));
+      });
+    };
     const chosen=()=>{
       const a=$('#gate-new'),b=$('#gate-again');
       if(!a.value||a.value&&!b.value){
@@ -207,7 +224,13 @@ window.StudyAIPage=(()=>{
       <p class="muted">${note}${info.name?` 现在用的 passkey：<span data-script="fixed">${C.esc(info.name)}</span>`:''}</p>
       <div><h3>多久没有操作就上锁</h3>${seg('minutes',A.lock.MINUTES.map(n=>[n,n<60?n+' 分钟':n/60+' 小时']),info.minutes)}
         <p class="muted">${A.lock.mobile()?'完全关闭应用后，也要重新登录。':'在电脑上，重新载入页面后也要重新登录。'}</p></div>
-      <div class="row"><button type="button" class="btn" id="gate-shut">现在上锁</button><button type="button" class="btn ghost" id="gate-change">更改密码或 passkey</button></div></section>`;
+      <div class="row"><button type="button" class="btn" id="gate-shut">现在上锁</button><button type="button" class="btn ghost" id="gate-change">更改密码或 passkey</button></div>
+      <div><h3>在另一部设备使用</h3>${info.mode==='both'?`<p class="muted">把加密的登录码带到另一部设备，用同一个密码和 passkey 登录，就能用同一条密钥，不用再贴。${C.getSyncInfo().enabled?'学习进度的同步也会一起设好。':'现在没有打开学习进度同步。想一起带过去，请先在“学习报告与备份”打开。'}</p>
+        <div class="row"><button type="button" class="btn" id="gate-share">加到另一部设备</button></div>
+        <div id="gate-shared" hidden><textarea id="gate-text" class="ai-code" rows="4" readonly aria-label="登录码"></textarea>
+          <div class="row"><button type="button" class="btn primary" id="gate-copy">复制登录码</button></div>
+          <p class="muted">两部设备要用同一个 Apple 账号，并打开 iCloud 密码同步。单有登录码解不开，但用完请删除，不要公开。以后换了密钥或密码，要重新复制一次。</p></div>`:
+        '<p class="muted">只有“密码 + passkey”一起加密时，才可以安全地带到另一部设备。</p>'}</div></section>`;
   }
 
   // ---------- Connect ----------
@@ -294,6 +317,19 @@ window.StudyAIPage=(()=>{
       ${open?`<div id="ai-connect"></div>${guardCard(C,seg)}`:''}`,false);
     if(open)connect(C,el.querySelector('#ai-connect'));else bindGate(C,el);
     if(open){
+      const share=el.querySelector('#gate-share'),out=el.querySelector('#gate-text');
+      if(share){
+        share.onclick=async()=>{
+          let token='';
+          try{const v=JSON.parse(localStorage.getItem('cia_study_sync_v1'));if(v?.enabled&&v.provider!=='netlify'&&typeof v.token==='string')token=v.token;}catch{}
+          try{out.value=await A.lock.code(token);el.querySelector('#gate-shared').hidden=false;el.querySelector('#gate-shared').scrollIntoView({block:'nearest',behavior:'instant'});}
+          catch(e){C.toast(e.message);}
+        };
+        el.querySelector('#gate-copy').onclick=async()=>{
+          try{await navigator.clipboard.writeText(out.value);C.toast('已复制登录码');}
+          catch{out.focus();out.select();C.toast('请长按选取，再复制。');}
+        };
+      }
       el.querySelector('#gate-shut').onclick=()=>{T.saveDraft();A.lock.shut();C.toast('已上锁');};
       el.querySelector('#gate-change').onclick=()=>{T.saveDraft();redo=true;passkey=null;A.lock.shut();};
     }

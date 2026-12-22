@@ -74,6 +74,13 @@
     async finish(draft){await L.finish(draft,bare());strip();},
     async plain(password){await L.plain(password,bare());strip();},
     async open(password){await L.open(password);await sweep();strip();},touch:L.touch,mobile:L.mobile,
+    async join(code,password){await L.join(code,password);await sweep();strip();},
+    // The token of the progress sync travels inside the encrypted part.
+    async code(token){
+      if((L.keys().sync?.token||'')!==token)await L.change(k=>{if(token)k.sync={token};else delete k.sync;});
+      return L.code();
+    },
+    token:()=>L.keys().sync?.token||'',
     drop(){L.drop();strip();}};
   L.watch(()=>{cfg=load();lost.clear();});
 

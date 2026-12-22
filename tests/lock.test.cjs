@@ -136,6 +136,22 @@ test('A full or damaged store loses nothing that was there and never opens by mi
   L.drop();assert.equal(L.state(),'new');assert.equal(local.size+tab.size,0);
 });
 
+test('A login code opens on another device with the same password and passkey only',async()=>{
+  clear();passkeys();await L.finish(await L.make(word),old);await L.change(k=>{k.sync={token:'ghp_secret'};});
+  const code=L.code();assert.deepEqual(L.info().houses,['openai']);
+  assert.ok(!Buffer.from(code.slice(5),'base64url').toString().match(/sk-|ghp_/));
+  local.clear();tab.clear();L.reload();
+  for(const bad of ['','CIA1.x',code.slice(0,-40)])await kind(L.join(bad,word),'code');
+  await kind(L.join(code,'nihonbashi-2028'),'password');refuse='NotAllowedError';await kind(L.join(code,word),'away');refuse='';
+  assert.equal(L.state(),'new');assert.equal(local.size,0);
+  await L.join(' '+code.slice(0,80)+'\n'+code.slice(80),word);
+  assert.equal(L.keys().openai.key,KEYS.openai);assert.equal(L.keys().sync.token,'ghp_secret');L.shut();await L.open(word);assert.equal(L.state(),'open');
+  // A failed code leaves the lock that is here alone.
+  L.shut();const good=local.get(L.LOCK);await kind(L.join(code,'nihonbashi-2028'),'password');assert.equal(local.get(L.LOCK),good);
+  assert.throws(()=>L.code(),{kind:'closed'});
+  clear();await L.plain(word,old);assert.throws(()=>L.code(),{kind:'secret'});
+});
+
 test('A lock made by other code in the described format opens',async()=>{
   clear();const s=sealed(['openai','claude']);local.set(L.LOCK,s.lock);
   await L.open(s.password);assert.equal(L.keys().claude.key,KEYS.claude);
