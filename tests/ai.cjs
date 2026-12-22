@@ -418,6 +418,10 @@ const groups={
     await go('learn/ai?do=explain&t=1A1');await talk();await go('home');await p.waitForTimeout(700);assert.equal(await live(),0);
     await go('learn/1A1');await p.locator('[data-ask-lesson]').click();await talk();await p.locator('#ask-close').click();await p.waitForTimeout(700);assert.equal(await live(),0);
     await page.drill('1C5',3);await page.miss();await talk();await p.locator('#q-save').click();await p.waitForTimeout(700);assert.equal(await live(),0);
+    // The same after an impatient second tap, before the microphone is ready.
+    await p.evaluate(()=>{const get=navigator.mediaDevices.getUserMedia;navigator.mediaDevices.getUserMedia=async o=>{navigator.mediaDevices.getUserMedia=get;await new Promise(f=>setTimeout(f,700));return get(o);};});
+    await go('learn/ai?do=explain&t=1A1');await p.locator('[data-mic]').click();await p.waitForTimeout(200);await p.locator('[data-mic]').click();await p.waitForTimeout(1600);
+    await go('home');await p.waitForTimeout(700);assert.equal(await live(),0);
     assert.equal(sounds(),0,'a dropped recording was sent');
     // "I have finished" while speaking: the words come first, then the check.
     api.heard='先看目标，再看会出什么问题，最后决定资源放在哪里，还要跟管理层说清楚。';
@@ -527,14 +531,18 @@ const groups={
     await p.locator('#tell-text').fill('这一节讲内部审计怎样看风险，先看目标，再看会出什么问题。');api.delay=900;await button('#tell-done');await p.waitForTimeout(200);
     await p.evaluate(()=>StudyAI.lock.shut());await p.waitForSelector('#gate-word');await p.locator('#gate-word').fill('nihon');await p.waitForTimeout(1300);api.delay=0;
     assert.equal(await p.locator('#gate-word').inputValue(),'nihon');await login();await p.waitForSelector('.tell-result, #tell-text');
+    // A request that failed because of the lock does not go on asking for the login after it.
+    if(await p.locator('#tell-again').count())await button('#tell-again');await p.locator('#tell-text').fill('这一节讲内部审计怎样看风险，先看目标，再看会出什么问题。');
+    await later(31*6e4+31*6e4);await button('#tell-done');await p.waitForSelector('#gate-in');await login();await p.waitForSelector('#tell-text');
+    assert.equal(await p.locator('.ai-error:visible').count(),0);assert.match(await p.locator('#tell-text').inputValue(),/先看目标/);
     // What is being said when the lock closes is kept as a recording.
     if(await p.locator('#tell-again').count())await button('#tell-again');await p.locator('#tell-text').fill('');
     await button('[data-mic]');await p.waitForSelector('[data-mic][data-state=on]');await p.waitForTimeout(1100);await p.evaluate(()=>StudyAI.lock.shut());await p.waitForSelector('#gate-in');await p.waitForTimeout(400);
     await login();await p.waitForSelector('[data-mic-again]');await button('[data-mic-again]');await p.waitForFunction(()=>document.querySelector('#tell-text').value.length>5);
     api.log.length=0;
     await go('learn/ai');const before=await study();await p.waitForSelector('.ai-guard');
-    await later(31*6e4+9*6e4);await p.mouse.click(5,300);await later(31*6e4+38*6e4);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));assert.equal(await p.evaluate(()=>StudyAI.on()),true,'use puts the lock off');
-    await button('[data-set=minutes][data-value="10"]');await later(31*6e4+49*6e4);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForSelector('#gate-in');
+    await later(62*6e4+9*6e4);await p.mouse.click(5,300);await later(62*6e4+38*6e4);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));assert.equal(await p.evaluate(()=>StudyAI.on()),true,'use puts the lock off');
+    await button('[data-set=minutes][data-value="10"]');await later(62*6e4+49*6e4);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForSelector('#gate-in');
     await login();await p.waitForSelector('.ai-guard');assert.equal(await p.locator('[data-set=minutes][data-value="10"]').getAttribute('aria-pressed'),'true');
     // A new password and passkey: first the old login, then the new one. The key stays.
     // Browsers create a passkey only in the tab in front.

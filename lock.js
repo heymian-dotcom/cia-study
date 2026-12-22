@@ -79,6 +79,8 @@
   function reload(){
     const s=mobile()?read('sessionStorage',OPEN):null;
     live=fresh(s,record())?s:null;
+    // What is out of date, or stands where it should not, goes at once.
+    if(!live)try{root.sessionStorage.removeItem(OPEN);}catch{}
     known=!!record();
   }
   const state=()=>check()?'open':record()?'locked':'new';

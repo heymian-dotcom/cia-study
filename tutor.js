@@ -405,7 +405,8 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   function stopMic(drop=true){
     if(!rec)return;
     // Once it has been ended on purpose, leaving the field no longer throws it away.
-    if(!drop)rec.kept=true;else if(!rec.kept)rec.drop=true;
+    // Before the microphone is ready there is nothing to keep.
+    if(drop?!rec.kept:!rec.media)rec.drop=true;else if(!drop)rec.kept=true;
     try{if(rec.media?.state!=='inactive')rec.media?.stop();}catch{}
   }
   // Pressing the main button while speaking means "I have finished". The words are

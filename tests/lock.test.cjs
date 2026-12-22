@@ -81,6 +81,8 @@ test('A reload of the tab keeps the login, a new tab does not have it, and chang
   const session=tab.get(L.OPEN);
   L.reload();assert.equal(L.state(),'open');
   tab.clear();L.reload();assert.equal(L.state(),'locked');
+  // An entry whose time is over does not stay behind with the opened keys.
+  tab.set(L.OPEN,JSON.stringify({...JSON.parse(session),until:Date.now()-1}));L.reload();assert.equal(L.state(),'locked');assert.equal(tab.size,0);
   tab.set(L.OPEN,session);L.reload();
   await Promise.all([L.change(k=>{k.claude={key:KEYS.claude};}),L.change(k=>{k.openai.route='chat';})]);
   assert.equal(L.keys().openai.route,'chat');assert.equal(L.keys().claude.key,KEYS.claude);assert.ok(!plainText());
@@ -115,7 +117,8 @@ test('A lock that is closed is never written over, and a lapse while the sheet i
 test('On a computer the opened keys stay out of the session store, which would be on disk',async()=>{
   clear();device='Windows';passkeys();
   await L.plain(word,old);assert.equal(L.state(),'open');assert.equal(tab.size,0);
-  L.reload();assert.equal(L.state(),'locked');await L.open(word);assert.equal(tab.size,0);
+  tab.set(L.OPEN,'left by an earlier version');
+  L.reload();assert.equal(L.state(),'locked');assert.equal(tab.size,0);await L.open(word);assert.equal(tab.size,0);
   device='iPhone';passkeys();
 });
 

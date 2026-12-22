@@ -24,7 +24,7 @@ window.StudyAIPage=(()=>{
     try{await work(c.signal);return true;}
     catch(e){
       if(same()&&T.quiet(C))problem={at,text:new A.AIError('exam').message};
-      else if(e.kind!=='stopped'&&same())problem={at,text:e.message};
+      else if(e.kind!=='stopped'&&same())problem={at,text:e.message,shut:['locked','setup'].includes(e.kind)};
       return false;
     }
     finally{clearInterval(watch);c.abort();if(job===c)job=null;}
@@ -37,7 +37,8 @@ window.StudyAIPage=(()=>{
     return false;
   }
   // The reason stays beside the button until the next try.
-  const trouble=C=>problem?.at===C.getHash()?`<p class="ai-error" role="alert">${C.esc(problem.text)}</p>`:'';
+  // One about the lock is over once the learner has logged in.
+  const trouble=C=>problem?.at===C.getHash()&&!(problem.shut&&A.on())?`<p class="ai-error" role="alert">${C.esc(problem.text)}</p>`:'';
   // A quote must really stand in what was said. It may be joined from several places.
   const plain=v=>String(v||'').replace(/<\/?ja>/g,'').trim();
   const stands=(q,all)=>{
@@ -805,7 +806,10 @@ Use only what the item says. Write numbers and abbreviations so that they can be
       if(why==='open')return;
       // What is being said is kept as a recording and can be turned into text after the login.
       T.stopMic(false);T.saveDraft();
-      setTimeout(()=>{const h=C.getHash();if(h.startsWith(home)||h.startsWith('#/home'))C.rerender({preserveScroll:!h.startsWith(home)});if(h.startsWith(home))land(document,'.ai-page h1');},0);
+      setTimeout(()=>{
+        // A redraw after a request may have put the login there already.
+        if(['late','shut'].includes(why)&&document.querySelector('#gate-in'))return;
+        const h=C.getHash();if(h.startsWith(home)||h.startsWith('#/home'))C.rerender({preserveScroll:!h.startsWith(home)});if(h.startsWith(home))land(document,'.ai-page h1');},0);
     });
     const str=v=>typeof v==='string'?v:'',obj=v=>v&&typeof v==='object'?v:{};
     const lessons=T.draft('told',()=>[...told].filter(([,s])=>s.text||s.result).slice(-20).map(([id,s])=>[id,{text:s.text,more:s.more,result:s.result,ask:s.ask}]),7);
