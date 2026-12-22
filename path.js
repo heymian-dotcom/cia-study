@@ -23,7 +23,7 @@
   const SET=7,EACH=1.8;
   const cost={primer:6,read:12,sprint:45,review:n=>n*EACH,items:n=>n*EACH};
   // Coaching thresholds. None of them predicts an official score.
-  const rule={first:7,firstPct:70,set:5,cap:14,recent:10,known:8,pass:80,near:70,sprint:18,strong:20};
+  const rule={first:7,firstPct:70,set:5,cap:14,recent:10,known:8,pass:80,sprint:18,strong:20};
 
   const checkSize=sec=>sec.topicIds.length<=5?14:21;
   const unseen=(C,id)=>!C.state.exposed[id]&&!C.state.qStats[id]?.attempts&&!C.state.qStats[id]?.lastAt;
@@ -44,7 +44,7 @@
           if(review)day.review.add(id);
           else if(timed)day.timed++;
           else day.items++;
-          if(/^[SG]\d[A-D]/.test(e[4])||timed)day.learn=true;
+          if(timed)day.learn=true;
         }
         if(/^D\d/.test(e[4])){
           const m=mixed[e[4]]||={n:0,date:e[1]};
@@ -65,6 +65,9 @@
     }
     const sets={},checks={};
     for(const r of runs.values()){
+      // A lesson set or module check counts for the day once it is finished.
+      const step=/^([SG])(\d[A-D])/.exec(r.id),of=step&&C.SECTION_MAP[step[2]];
+      if(of&&r.date===today&&r.rows.length>=(step[1]==='G'?checkSize(of):SET))day.learn=true;
       const topics={};
       for(const [q,ok] of r.rows){
         const v=topics[q.topicId]||=[0,0];
@@ -119,8 +122,7 @@
     const sec=C.SECTION_MAP[id],size=checkSize(sec);
     const topics=sec.topicIds.map(t=>topic(C,I,t,fast));
     const checks=(I.checks[id]||[]).filter(r=>!since||r.date>since);
-    const passed=checks.some(r=>r.ok*100>=r.n*rule.pass||
-      r.ok*100>=r.n*rule.near&&Object.keys(r.miss).every(t=>C.state.lessonsDone[t]));
+    const passed=checks.some(r=>r.ok*100>=r.n*rule.pass);
     const first=topics.reduce((n,t)=>n+t.first,0),right=topics.reduce((n,t)=>n+t.right,0);
     // Someone who has already drilled most of a module can prove it first.
     const early=fast&&!checks.length&&topics.some(t=>!t.done)&&
@@ -165,7 +167,9 @@
       // The preset length of a plan is not an exam date.
       const date=own||(shared&&c.end===shared&&shared>=today?shared:'');
       const done=!!c.done,waiting=!done&&!!own&&own<today;
-      return {k,done,waiting,date,left:date?K.span(today,date):null,
+      // Only a real exam day changes the order of study. A shared target date
+      // sorts the parts and feeds the pace warning.
+      return {k,done,waiting,date,own:!!own,left:own?K.span(today,own):null,
         retake:done?null:C.state.plan?.routes?.[k]?.retake||null};
     });
   }
@@ -206,7 +210,8 @@
       cost.items(I.day.items)+cost.review(I.day.review.size)+I.day.timed*EACH;
     const learned=I.day.learn||readToday.length>0;
     const near=live.filter(x=>x.left!==null&&x.left<=7);
-    const tests=(st.mockHistory||[]).filter(r=>r.detail);
+    // A record from a wrong device clock must not hold back later steps.
+    const tests=(st.mockHistory||[]).filter(r=>r.detail&&r.date<=today);
     const lastTest=test=>tests.filter(test).map(r=>r.date).sort().at(-1)||'';
     const since=d=>d?K.span(d,today):Infinity;
     const full=r=>E.forms.includes(r.mode);
@@ -228,14 +233,14 @@
         if(again)return {type:'set',topic:again,part:m.part,cost:cost.items(SET),why:'repair'};
       }else if(m.early){
         return {type:'check',section:m.id,part:m.part,cost:cost.items(m.size),why:'early'};
-      }else{
-        const t=m.topics.find(x=>!x.done);
-        if(t){
-          const need=!t.practised&&!t.read&&(NEEDS[t.id]||[]).find(id=>!st.lessonsDone[id]);
-          if(need)return {type:'primer',primer:need,part:m.part,cost:cost.primer,why:t.id};
-          if(!t.read)return {type:'read',topic:t.id,part:m.part,cost:cost.read,why:t.practised?'practised':''};
-          return {type:'set',topic:t.id,part:m.part,cost:cost.items(Math.max(SET,t.missing)),why:'read'};
-        }
+      }
+      // A failed check never replaces the lessons that are still open.
+      const t=m.topics.find(x=>!x.done);
+      if(t){
+        const need=!t.practised&&!t.read&&(NEEDS[t.id]||[]).find(id=>!st.lessonsDone[id]);
+        if(need)return {type:'primer',primer:need,part:m.part,cost:cost.primer,why:t.id};
+        if(!t.read)return {type:'read',topic:t.id,part:m.part,cost:cost.read,why:t.practised?'practised':''};
+        return {type:'set',topic:t.id,part:m.part,cost:cost.items(Math.max(SET,t.missing)),why:'read'};
       }
       // A module is checked on a later day than its last lesson or set.
       return touched(m)?null:{type:'check',section:m.id,part:m.part,cost:cost.items(m.size),why:c?'again':''};
@@ -306,21 +311,25 @@
       if(sat)return {type:'sat',part:sat.part,mode:sat.mode,id:sat.id};
       const a=K.build(C,model||Seven.analyze(C,today),focus);
       info.calendar=a;
+      // One long timed sitting a day is enough.
+      if(I.day.timed)return null;
       if(a.now.type==='mock'){
         const x=live.find(x=>x.k===a.now.part);
         if(x&&(x.stage>=3||x.left!==null&&x.left<=21))return {type:'paper',part:x.k,mode:a.now.mode};
         if(x)info.held={part:x.k,mode:a.now.mode};
       }
       if(near.length)return null;
-      const rested=since(lastTest(full))>=2;
-      const x=rested&&live.find(x=>x.stage===3&&x.left===null&&x.papers.unseen.length&&
+      const rested=since(lastTest(full))>=2&&used<=minutes;
+      // With every form opened but none finished, one is taken again.
+      const x=rested&&live.find(x=>x.stage===3&&(x.papers.unseen.length?x.left===null:!x.papers.reports.length)&&
         since(lastTest(r=>full(r)&&r.part===x.k))>=5);
-      return x?{type:'paper',part:x.k,mode:x.papers.unseen[0]}:null;
+      return x?{type:'paper',part:x.k,mode:x.papers.unseen[0]||E.forms[0]}:null;
     }
-    // Read a paper's report on the next day of study, once.
+    // Read a paper's report on the next day of study, once. The report page
+    // leaves a mark in memory only, so no progress is written.
     function debrief(){
       const r=tests.filter(full).sort((a,b)=>b.date.localeCompare(a.date))[0];
-      if(!r||r.date>=today||since(r.date)>7||used||!inLive.has(r.part))return null;
+      if(!r||r.date>=today||since(r.date)>7||used||!inLive.has(r.part)||C.reportRead===r.id+today)return null;
       for(let d=P.addDay(r.date,1);d<today;d=P.addDay(d,1)){
         const act=st.activity?.[d];
         if(act?.q||act?.lessons)return null;
@@ -365,7 +374,7 @@
     for(const k of C.shuffle(t.objectiveIds)){
       const base=C.OBJECTIVES[k].base;
       if(base.some(q=>st.qStats[q]?.attempts))continue;
-      add(C.shuffle(free(base)).sort((a,b)=>Number(isNew(b))-Number(isNew(a))||easy(a,b)),1);
+      add(C.shuffle(free(base).length?free(base):base).sort((a,b)=>Number(isNew(b))-Number(isNew(a))||easy(a,b)),1);
     }
     const missed=q=>{
       const s=st.qStats[q];

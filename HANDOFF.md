@@ -33,6 +33,15 @@
   - 以「他／她」泛指的題目全部改用職稱，刪去選項中的英文括注及「題干」「本題」等說法，改用通用寫法。少數過弱的干擾項改為易混淆的正式概念，例如 COSO ERM 的「績效」要素。
   - 全部日常練習題（包括情境題）的「有否、電郵、索償、押後、頻密」已改為「是否、郵件、索賠、延後、頻繁」。第一科整卷另有 10 題的「他」改用職稱。
 
+### 學習路線（2026-12-22）
+
+- 路線不另存進度，每次由現有記錄推算，所以舊進度直接生效。新增的資料只有三項，都放在原有存儲鍵內。`lessonsDone` 接受 N1 至 N8，`settings.path` 只在選擇「按記錄加速」時存 `fast`，`plan.routes[科目].retake` 存放沒有通過的考試日期及要加強的模組。
+- 作答記錄以題組編號前綴分辨來源。`S<考點>-` 是本節練習，`G<模組>-` 是模組檢測，`D<科目>` 是綜合或 7 題練習。改動 `StudyProgress.key` 的格式時要同步更新 `path.js` 的 `scan`。
+- 本節練習、模組檢測及綜合練習只從日常題抽取，不會用到整卷及診斷題。
+- 錯題當天不會排入複習，隔天起才到期。路線每天最多排 7 題複習。
+- 舊的 `planner.js`（按日平均分配章節及積壓清單）已移除，由路線取代。首頁的自測記錄移到「學習報告與備份」。
+- 考試指南的事實按 IIA 網頁在 2026-12-22 核對，每項附官方連結。更新內容時同步修改 `content/path.js` 的 `checked`。
+
 ### 用戶偏好
 
 三科一起準備，喜歡正常學習、每組 7 題的刷題及錯題複練。不做 WhatsApp 練習，不靠背閃卡。保留中英對照、繁簡切換、所有舊進度及 9 套獨立模考。日常練習不得抽用整卷。
@@ -48,7 +57,8 @@
 | `content/explanations.js` | 全部 3,307 題四個選項的英文解析，由交接包 `integration/editor.py emit` 產生 |
 | `exam.js`、`exam-room.js`、`training.js`、`calculator.js` | 組卷、作答、重新排列選項、計時、標記、計算器、草稿恢復及交卷分析 |
 | `adaptive.js`、`workbook.js`、`rounds.js`、`review.js`、`coach.js` | 每組 7 題刷題、錯題及不確定題間隔換題、閉卷複習及今日建議 |
-| `planner.js`、`plan-view.js`、`calendar.js` | 三科日程、按考期分配精講及練習、整卷預留時間 |
+| `path.js`、`path-view.js`、`content/path.js` | 學習路線。`path.js` 只放規則（可在 Node 測試），由作答記錄推算階段、下一步及題組。`path-view.js` 是首頁下一步、路線頁、入門短文及考試指南的介面。`content/path.js` 是 8 篇短文、11 個模組導讀及考試指南的雙語內容 |
+| `plan-view.js`、`calendar.js` | 三科日程、題量估算、整卷預留時間及重考日期 |
 | `guide.js`、`content/methods.js`、`topical.js` | 35 組情境對照、40 個方法精解、42 組換數練習、4 項專題要求共 12 道判斷 |
 | `language.js`、`terms.js`、`reader.js`、`vendor/` | 內置 OpenCC、145 組繁體考綱用詞、中英精讀。保留授權文件 |
 | `content/standards.js`、`content/flashcards.js` | 52 項 GIAS 準則、9 個框架、460 個雙語詞條及延伸閱讀連結 |
@@ -96,7 +106,7 @@ set -e
 node scripts/release.cjs
 node scripts/release.cjs --check
 node --test tests/*.test.cjs
-for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods; do node "tests/$t.cjs"; done
+for t in browser full offline migration progress rounds sync calendar room review workbook bilingual reading methods route; do node "tests/$t.cjs"; done
 git diff --check
 ```
 

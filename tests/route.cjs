@@ -101,6 +101,17 @@ withSite(async(browser,site)=>{
   await p.locator('[data-module="1D"] summary').click();
   await p.locator('[data-module="1D"] a[href*="step=check"]').click();
   await p.waitForSelector('#q-next');
+  // One answer is not a day's lesson. The check is continued later.
+  s=await current();
+  await p.locator('[data-opt="0"]').click();
+  await p.evaluate(()=>{for(const id of Object.keys(CIA.state.lessonsDone))CIA.state.lessonsDone[id]-=864e5;});
+  await go('practice?mode=path&step=check&section=1D');
+  await p.waitForSelector('#q-next');
+  assert.equal((await current()).id,s.id);
+  await p.evaluate(()=>{localStorage.removeItem('cia_practice_v1');});
+  await p.reload();
+  await go('practice?mode=path&step=check&section=1D');
+  await p.waitForSelector('#q-next');
   s=await answer(6);
   assert.match(s.id,/^G1D-/);
   assert.match(await p.locator('#route-outcome').innerText(),/離通過還差 \d+ 題/);
@@ -110,6 +121,15 @@ withSite(async(browser,site)=>{
   s=await answer(0);
   assert.match(await p.locator('#route-outcome').innerText(),/2C 模塊檢測已通過/);
   assert.equal(await p.evaluate(()=>StudyPath.build(CIA).mods['2C'].passed),true);
+  // A weaker second try says so, and keeps the earlier pass.
+  await go('practice?mode=path&step=check&section=2C');
+  await p.waitForSelector('#q-next');
+  await answer(7);
+  assert.match(await p.locator('#route-outcome').innerText(),/未達八成。之前已通過/);
+  await go('practice?mode=path&step=lesson&topic=1C1');
+  await p.waitForSelector('#q-next');
+  await answer(6);
+  assert.match(await p.locator('#route-outcome').innerText(),/這組有把握答對 1 \/ 7/);
   await go('practice?mode=path&step=lesson&topic=9Z9');
   await p.waitForSelector('#start-seven,.training-page');
   console.log('OK eleven modules in route order, failed and passed checks, and an unknown step');
@@ -123,6 +143,14 @@ withSite(async(browser,site)=>{
   assert.equal(n.type,'review');
   await p.locator('#begin-today').click();
   await p.waitForSelector('.quiz-top');
+  // An unfinished round is continued from the same button.
+  const round=await p.evaluate(()=>JSON.parse(localStorage.getItem('cia_review_v1')).id);
+  await go('home');
+  await p.reload();
+  await p.waitForSelector('#begin-today');
+  await p.locator('#begin-today').click();
+  await p.waitForSelector('.quiz-top');
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('cia_review_v1')).id),round);
   for(let i=0;i<n.n;i++){
     const at=await p.evaluate(()=>{
       const d=JSON.parse(localStorage.getItem('cia_review_v1'));
@@ -143,6 +171,10 @@ withSite(async(browser,site)=>{
   assert.equal(s.qids.length,7);
   assert.match(s.id,/^D0/);
   assert.ok(await p.evaluate(ids=>ids.every(id=>!CIA.Q_MAP[id].form),s.qids));
+  await go('home');
+  await go('practice?mode=path&step=mix');
+  await p.waitForSelector('#q-next');
+  assert.equal((await current()).id,s.id);
   await answer(1);
   await p.waitForSelector('#path-next');
   assert.equal(await p.evaluate(()=>StudyPath.build(CIA).mixed),1);
@@ -164,6 +196,9 @@ withSite(async(browser,site)=>{
   // Exam results: one part failed and booked again, one passed.
   await p.locator('.route-result summary').click();
   await p.locator('#result-part').selectOption('1');
+  assert.equal(await p.locator('#result-date').inputValue(),'');
+  await p.locator('#result-again').click();
+  assert.equal(await p.evaluate(()=>!!CIA.state.plan.routes?.[1]?.retake),false);
   await p.locator('[name=weak][value="1B"]').check();
   await p.locator('#result-date').fill(await p.evaluate(()=>CIA.todayStr(-9)));
   await p.locator('#result-again').click();
@@ -190,6 +225,7 @@ withSite(async(browser,site)=>{
   await p.waitForSelector('#guide-day');
   assert.equal(await p.locator('.exam-guide').count(),5);
   assert.ok(await p.locator('.exam-guide a[href^="https://"]').count()>10);
+  assert.equal(await p.evaluate(()=>StudyLanguage.text('考试 30 天后重考，数天后公布')),'考試 30 天後重考，數天後公佈');
   await go('learn');
   await p.locator('.route-shelf summary').click();
   assert.equal(await p.locator('.route-shelf [data-primer]').count(),8);

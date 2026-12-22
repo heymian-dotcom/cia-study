@@ -1,10 +1,6 @@
 .coach-heading { margin: 0 0 14px; }
 .target-date { display:inline-flex; align-items:center; gap:4px; font-size:13px; color:var(--ink-2); }
 .target-date svg { width:16px; }
-.guide .eyebrow { color:#f6d893; }
-.guide h1 { margin-top:8px; font-size:clamp(22px, 3vw, 31px); }
-.guide .row { margin-top:20px; }
-.guide::after { pointer-events:none; }
 .evidence { margin-top:18px; }
 .signals, .paper-options { display:grid; gap:12px; margin:16px 0; }
 .signals { grid-template-columns:repeat(4, minmax(0,1fr)); color:var(--ink-2); font-size:13px; }
@@ -71,10 +67,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
   .paper-options small { display:none; }
   .paper-options [aria-pressed=true] small { display:block; margin-top:3px; }
   .paper-options .fresh { display:block; }
-  .guide { padding:20px 16px; }
-  .guide .row,.weak-list>div,.exam-tools .row,.in-exam .exam-bar,.exam-bar .row { gap:6px; }
-  .guide .row .btn.light { width:100%; }
-  .guide .row .outline { flex:1; }
+  .weak-list>div,.exam-tools .row,.in-exam .exam-bar,.exam-bar .row { gap:6px; }
   .history-entry { gap:8px; }
   .weak-list>div { font-size:13px; }
   .weak-list small { font-size:11px; }
@@ -96,7 +89,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 @media(max-width:370px) {
   .mob-top .brand-mark,.in-exam .btn svg { display:none; }
   .in-exam .qcard { padding:12px; }
-  .guide .row .btn,.history-entry .btn,.weak-list .btn { padding:7px 8px; }
+  .history-entry .btn,.weak-list .btn { padding:7px 8px; }
   .signals b { font-size:18px; }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -220,9 +213,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
   .pace-table th,.pace-table td {padding:9px 3px;}
 }
 
-.arrears {margin:14px 0; padding:12px; border:1px solid var(--line); border-radius:12px;}
-.arrears .row { margin-top:12px; }
-.arrears a { max-width:100%; white-space:normal; }
 
 .terms .seg button {min-height:38px}
 .terms .skill-tip[open], .term-note[open] {line-height:1.7}

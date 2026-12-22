@@ -79,10 +79,12 @@ window.StudyLanguage = (() => {
     '信息系统':'資訊系統','合约合规审计':'契約遵循稽核','合同合规审计':'契約遵循稽核'
   };
   const phrases=new RegExp(Object.keys(vocabulary).sort((a,b)=>b.length-a.length).join('|'),'g');
+  // 天后 is also a name, so the converter leaves "30 天后" as it is.
+  const days=s=>s.replace(/([\d十幾數] ?)天后/g,'$1天後');
   function text(value, mode=script) {
     if (mode==='cn' || !han.test(value) || !window.OpenCC) return value;
     toHK ||= OpenCC.Converter({from:'cn',to:'hk'});
-    if(mode!=='outline')return toHK(value);
+    if(mode!=='outline')return days(toHK(value));
     let result='',i=0;
     for(const m of value.matchAll(phrases)){
       result+=toHK(value.slice(i,m.index))+vocabulary[m[0]];

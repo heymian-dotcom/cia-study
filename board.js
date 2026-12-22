@@ -144,7 +144,7 @@ function illustration(){
       <h3><a href="#/learn?part=${k}">${C.esc(p.titleZh)}</a></h3>
       <a class="syllabus-progress" href="${Objectives.href(k)}"><span>已练考纲细项</span><b>${t.objectives} / ${count}</b>
       <span class="board-meter"><i style="width:${100*t.objectives/count}%"></i></span></a>
-      <p class="metrics">新题首答 <b>${percent(t.confident,t.first)}</b><span>精讲 <b>${StudyPathView.readIn(C,x)}/${n}</b></span><span>模块 <b>${StudyPathView.moved(x)}/${x.mods.length}</b></span></p>
+      <p class="metrics">新题首答 <b>${percent(t.confident,t.first)}</b><span>精讲 <b>${StudyPathView.readIn(C,x)}/${n}</b></span><span>通过检测 <b>${StudyPathView.passed(x)}/${x.mods.length}</b></span></p>
       <div class="row"><a class="btn sm tone-button" href="${StudySeven.practiceLink(k)}">练 7 题</a>
         <a class="btn sm ghost" href="${mock(k)}">限时模考</a></div></section>`;
   }
@@ -162,7 +162,7 @@ function illustration(){
       ${StudyReview.link(C)}
       ${StudyRounds.links(C,true)}
       <div class="start-grid">${start(C,a,I)}${status(C,a,I)}</div>
-      ${StudyPathView.strip(C,I,`<a class="target-date" href="#/plan">${a.plan.preset?'预设 ':''}目标 · ${C.esc(a.end)} ${arrow()}</a>`)}
+      ${StudyPathView.strip(C,I,a.plan,a.end)}
       <div class="shortcuts">
         ${jump('#/review?part='+k,'review','错题巩固',count+' 题待巩固 · '+due+' 题到期','amber-tone')}
         ${jump(mock(active,'sprint'),'clock','限时短测','P'+active+' · 25 题 · 30 分钟','blue-tone')}

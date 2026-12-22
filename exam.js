@@ -46,7 +46,7 @@
   }
 
   const forms = ['A','B','C'];
-  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '限时短练', sprint:'30 分钟练习', archive:'旧版计时记录' };
+  const modeName = { A: '模拟卷 A', B: '模拟卷 B', C: '模拟卷 C', T: '考点诊断', quick: '50 题练习', sprint:'限时短测', archive:'旧版计时记录' };
   const isPractice = mode => mode === 'quick' || mode === 'sprint';
   function paperSize(part,mode) {
     if (mode === 'T') return part.topicIds.length;

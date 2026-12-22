@@ -98,7 +98,8 @@ window.StudyPlanView=(()=>{
     if(a.tight)warnings.push(`到 ${a.tight.d} 前的题量不足。至少还要练 ${a.tight.need} 道不同的基础题，按当前安排约能再做 ${a.tight.cap} 题。优先补齐未练细项。`);
     if(a.shortfall)warnings.push(`因考期或学习日限制，${a.shortfall} 场整卷和复盘未能配对。可考虑增加学习日。`);
     if(stock.length)warnings.push(stock.map(e=>'Part '+e.part).join('、')+' 剩余全新试卷不足以再验证两套达标。重考可以练节奏。');
-    if(a.route.held)warnings.push(`今天排了 Part ${a.route.held.part} 的整卷。学习路线建议先学完全科并练好节奏，再用全新试卷。`);
+    if(a.route.held)warnings.push(`Part ${a.route.held.part} 的整卷会等学完全科并练好节奏才做，今天照常学习。`);
+    warnings.push(...StudyPathView.warnings(C,a.route));
     if(plan.goal&&pace.planned>plan.minutes)warnings.push(`按目前练习速度，${pace.goal} 题约需 ${pace.planned} 分钟，超过每天 ${plan.minutes} 分钟的安排。`);
     return `<section class="card plan-summary">
       <div class="line-title"><h2>${label(k)}</h2><span class="label-green">${remaining>0?'余 '+remaining+' 天':'待更新'}</span></div>
@@ -118,16 +119,22 @@ window.StudyPlanView=(()=>{
     </section>`;
   }
 
+  // A full paper booked before the part has been learnt. The route holds it.
+  const early=(a,x)=>{
+    const y=x.type==='mock'&&a.route.parts[x.part-1];
+    return !!y&&y.stage<3&&!(y.own&&K.span(x.d,y.date)<=21);
+  };
   function row(C,a,x){
     const {k}=a,now=x.d===a.today;
+    if(now&&early(a,x))x={...x,type:'practice',parts:a.active.map(t=>t.part),goal:a.pace.goal};
     let title='',detail='',action='';
     const course='Part '+x.part;
     if(x.type==='exam'){title='考试日';detail=x.tests.map(x=>'Part '+x).join('、')+' · 不排练习';}
     else if(x.type==='mock'){
       title=course+' · 全卷 '+x.mode;
       const p=C.PART_MAP[x.part];
-      detail=p.questions+' 题 · '+p.minutes+' 分钟';
-      action=link(B.mock(x.part,x.mode),'查看试卷');
+      detail=early(a,x)?'学完全科并练好节奏后才做，未准备好会顺延':p.questions+' 题 · '+p.minutes+' 分钟';
+      action=early(a,x)?'':link(B.mock(x.part,x.mode),'查看试卷');
     }else if(x.type==='report'||x.type==='finished'){
       title=course+' · '+x.mode+' 卷复盘';
       detail='先看漏答、猜对和错题，再做换题练习';
@@ -136,12 +143,13 @@ window.StudyPlanView=(()=>{
       const left=Math.max(0,x.goal-(now?a.studied:0));
       const size=Math.min(left||StudySeven.SIZE,StudySeven.SIZE);
       const scope=x.parts.length===1?x.parts[0]:k;
-      title=(now&&!left?'已达目标':B.byPart(scope))+' · 约 '+x.goal+' 题';
+      title=B.byPart(scope)+' · 约 '+x.goal+' 题';
       detail='复习、学习、综合练习';
       if(now){
         // The route decides what comes next. Extra sets fit the time left.
         const done=a.route.now.type==='done',next=done?null:StudyPathView.describe(C,a.route.now,a.route);
-        detail='今天已答 '+a.studied+' 题 · '+(done?'今天的学习已完成':'下一步：'+C.esc(next.brief));
+        title=done?'今天的学习已完成':B.byPart(scope);
+        detail='今天已答 '+a.studied+(a.plan.goal?' / '+a.plan.goal:'')+' 题'+(done?'':' · 下一步：'+C.esc(next.brief));
         action=done?link(StudySeven.practiceLink(scope)+(size===7?'':'&n='+size),'加练 '+size+' 题'):
           link(next.href,next.button,'btn primary sm');
       }

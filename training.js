@@ -110,6 +110,8 @@ window.installTraining = function(C) {
     const drafts=StudyRounds.list(C),held=drafts.flatMap(s=>s.qids);
     setup.tab='practice';
     if(step==='mix'){
+      const open=drafts.find(s=>s.title==='综合练习'&&s.subject===(C.state.settings.focusPart||0));
+      if(open&&(activeSession=StudyRounds.resume(C,open.id)))return;
       const info=StudyPath.build(C),ids=StudyPath.mixSet(C,info,held);
       if(ids.length)return startPractice(ids,'综合练习',{subject:info.focus,skipRerender:true});
       return C.toast('先读几节精讲，再做综合练习。');
@@ -913,6 +915,7 @@ window.installTraining = function(C) {
         const r = C.state.mockHistory.find(m=>m.id===reportId);
         if (r && Object.hasOwn(Exam.modeName,r.mode) && validDetail(r.detail,r.part,r.mode) &&
             C.PART_MAP[r.part].sections.every(sec=>r.bySection?.[sec.id])) {
+          C.reportRead=r.id+C.todayStr();
           activeSession = {...r.detail, part:r.part, mode:r.mode, result:r, kind:'mock', finished:true, reviewFilter:'needs'};
           setup.tab='mock'; setup.mockPart=r.part;
         } else C.toast('此记录没有可复盘的答题明细');

@@ -96,7 +96,7 @@ h3{font-size:17px;line-height:1.5}
 .links-list .chev{margin-left:auto}
 .chev{font:normal 21px/1 system-ui;color:inherit;display:inline-block;vertical-align:-1px}
 .line-title,.board-title,.resume-line,.seven-panel{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.line-title h2,.line-title h3,.day-main p,.board-title h1{margin:0}
+.line-title h2,.line-title h3,.board-title h1{margin:0}
 .line-title>a{font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .line-title .chev{margin-top:-4px}
 .board-title{margin:0 0 20px}
@@ -124,9 +124,6 @@ h3{font-size:17px;line-height:1.5}
 .start-controls .jump:hover{color:#092f28;background:#ddffb0}
 .start-controls .white-link{color:white;font-size:14px;font-weight:600;padding:10px 0;white-space:nowrap}
 .day-card{display:flex;flex-direction:column;justify-content:space-between;padding:26px;border-radius:20px;margin:0;gap:20px}
-.day-main{display:flex;align-items:center;gap:14px}
-.day-main b{display:block;font-size:17px;line-height:1.45}
-.day-main p{font-size:14px;color:var(--ink-3);margin-top:1px}
 .week-row{display:flex;justify-content:space-between;gap:4px}
 .week-row span{display:grid;justify-items:center;gap:7px;color:var(--ink-2);font-size:13px}
 .week-row small{color:var(--ink-3);font-size:12px}
@@ -162,13 +159,6 @@ h3{font-size:17px;line-height:1.5}
 .tone-button:hover{color:var(--tint);background:var(--light);border-color:currentColor}
 .metric-key{font-size:12.5px;color:var(--ink-3);margin-top:10px}
 #coach-detail .evidence-picker{margin:0 0 16px}
-#coach-detail .guide{background:var(--primary-soft);color:var(--ink);padding:20px 24px;border-radius:16px;box-shadow:none}
-#coach-detail .guide:after{display:none}
-#coach-detail .guide p{font-size:14px;color:var(--ink-2)}
-#coach-detail .guide .row{margin-top:12px}
-#coach-detail .guide .light{background:var(--primary);color:var(--primary-ink);border:none}
-#coach-detail .guide .outline{background:var(--card);color:var(--primary);border:none}
-#coach-detail .guide h3{color:var(--ink)}
 #coach-detail .card:first-child{margin:0}
 #coach-detail .card+.card{margin-top:16px}
 
@@ -253,9 +243,6 @@ input[type="checkbox"]{accent-color:var(--primary)}
   .start-copy h2{font-size:27px}
   .hero-art{width:44%;right:-5%}
   .day-card{padding:16px}
-  .day-main{gap:10px}
-  .day-main b{font-size:16px}
-  .day-main p{font-size:13px}
   .line-title>a{font-size:13px}
   .tile-badge{width:37px;height:37px;border-radius:12px}
   .course-grid .course{padding:14px}
@@ -281,7 +268,6 @@ input[type="checkbox"]{accent-color:var(--primary)}
   .hero-art{right:-2%;width:44%;height:96%;top:2%}
   .day-card{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
   .day-card .line-title{grid-column:1/-1}
-  .day-main b{font-size:16px}
   .shortcuts{background:var(--card);border:1px solid var(--line);border-radius:16px;gap:0;box-shadow:var(--shadow)}
   .shortcuts .shortcut{min-height:70px;gap:12px;padding:14px 18px;border-radius:0;box-shadow:none;background:none;border:none}
   .shortcuts .shortcut+.shortcut{border-top:1px solid var(--line-2)}
@@ -309,7 +295,6 @@ input[type="checkbox"]{accent-color:var(--primary)}
   body:not(.in-exam) .quiz-foot:has(#q-next:enabled){position:sticky;bottom:calc(61px + var(--safe));background:var(--card);z-index:4;box-shadow:0 -6px 10px rgb(14 47 44 / .035);margin:16px -12px -10px;padding:10px 12px}
   .quiz-foot .btn{min-height:43px}
   .quiz .practice-remedy{padding-bottom:4px}
-  #coach-detail .guide{padding:18px}
   #coach-detail .btn{font-size:13px}
 }
 @media(max-width:555px){
@@ -429,7 +414,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .done-check{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;margin-left:auto}
 .done-check input{height:17px;width:17px;margin:0}
 .reset-plan{padding-top:12px;border-top:1px solid var(--line-2);margin-bottom:6px!important;flex-wrap:wrap}
-.plan-board .method,.plan-board .chapter,.plan-board .week-list,.plan-board .arrears{font-size:14px}
+.plan-board .method,.plan-board .chapter,.plan-board .week-list{font-size:14px}
 .day-line{display:flex;align-items:center;gap:15px;padding:14px 0;border-top:1px solid var(--line-2);min-height:69px}
 .day-line.today{padding:14px;background:var(--primary-soft);border-radius:12px;border:0}
 .day-line.today+.day-line{border-top:0}
@@ -446,7 +431,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .cal-week summary,.chapter summary{font-weight:600;line-height:1.65;list-style-position:inside;padding:13px 0;color:var(--primary)}
 .cal-week summary span,.chapter summary span{font-size:13px;color:var(--ink-3);font-weight:500;margin-left:8px}
 .chapter summary{font-size:15px}
-.chapter .row,.arrears .row{margin:8px 0 16px}
+.chapter .row{margin:8px 0 16px}
 .agenda-topics h3{font-size:15px;margin:14px 0 8px}
 .agenda-topic{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line-2)}
 .agenda-topic a{font-weight:550}
@@ -936,4 +921,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .route-steps{margin:14px 0 12px}
   .route-steps li{font-size:13px}
   .day-ticks{gap:7px;width:100%}
+}
+@media(max-width:345px){
+  .start-breakdown{max-width:14em}
 }

@@ -336,11 +336,107 @@ test('After a failed part its weak modules are checked again and old papers stop
   assert.equal(x.mods.find(m=>m.id==='1C').passed,false);
   assert.equal(x.mods.find(m=>m.id==='1A').passed,true);
   assert.deepEqual([Path.build(C).step.type,Path.build(C).step.section],['check','1C']);
-  // Old answers and papers are untouched, and a pass closes the record.
+  // Old answers and papers are untouched. A pass sets the record aside, and
+  // undoing a mistaken tap brings it back.
   assert.equal(C.state.mockHistory.filter(r=>r.mode==='A').length,1);
   K.set(C,1,{done:true},false);
-  assert.equal(P.plans(C.state.plan.routes)[1].retake,undefined);
+  assert.equal(Path.build(C).parts[0].retake,null);
+  assert.equal(Path.build(C).parts[0].papers.eligible,2);
   assert.equal(Path.build(C).now.type,'finished');
+  K.set(C,1,{done:false},false);
+  const again=Path.build(C).parts[0];
+  assert.deepEqual([again.retake,again.stage,again.papers.eligible],[{date,sections:['1C']},1,0]);
+});
+
+test('A failed check taken early never removes the lessons that are still open',()=>{
+  for(const seed of [17,68,85,119,204,442]){
+    const C=learner({seed});
+    C.state.settings.focusPart=1;
+    C.read(...Path.CORE);
+    C.go(1);
+    C.sit(Path.checkSet(C,'1C'),'G1C-',()=>C.rnd()>.6);
+    let m=Path.build(C).mods['1C'];
+    if(m.passed)continue;
+    for(let i=0;i<60&&!m.moved;i++,C.go(1)){
+      for(let j=0;j<6;j++){
+        const a=Path.build(C).step;
+        if(!a||a.section&&a.section!=='1C')break;
+        if(a.type==='read'||a.type==='primer')C.read(a.topic||a.primer);
+        else if(a.type==='set')C.sit(Path.lessonSet(C,a.topic),'S'+a.topic+'-',1);
+        else if(a.type==='check')C.sit(Path.checkSet(C,a.section),'G'+a.section+'-',()=>C.rnd()>.8);
+      }
+      m=Path.build(C).mods['1C'];
+    }
+    assert.ok(m.moved,'seed '+seed);
+    assert.ok(m.topics.every(t=>t.read&&t.practised),'seed '+seed);
+  }
+});
+
+test('Only 80 percent passes a module check, and a check counts for the day when finished',()=>{
+  const C=learner();
+  C.read(...Path.CORE,...SECTION_MAP['1D'].topicIds);
+  C.go(3);
+  const ids=Path.checkSet(C,'1D');
+  C.sit(ids.slice(0,1),'G1D-');
+  assert.equal(Path.build(C).learned,false);
+  C.go(1);
+  C.sit(Path.checkSet(C,'1D'),'G1D-',4);
+  let info=Path.build(C);
+  assert.deepEqual([info.mods['1D'].checks[0].ok,info.mods['1D'].passed,info.learned],[10,false,true]);
+  C.go(1);
+  C.sit(Path.checkSet(C,'1D'),'G1D-',2);
+  assert.equal(Path.build(C).mods['1D'].passed,true);
+});
+
+test('A shared target date sorts and warns, but it is not an exam day',()=>{
+  const C=learner(),on=P.addDay(C.today,20);
+  C.read(...Path.CORE,'1C1');
+  K.set(C,0,{exam:on});
+  for(let i=0;i<=21;i++,C.go(1)){
+    const info=Path.build(C);
+    assert.ok(!['paper','exam','waiting'].includes(info.now.type),info.now.type+' '+C.today);
+    assert.ok(info.parts.every(x=>x.left===null&&!x.own));
+  }
+});
+
+test('A report is read once, one timed sitting fills a day, and lost papers are replaced',()=>{
+  const ready=()=>{
+    const C=learner();
+    C.state.settings.focusPart=1;
+    part(C,1);
+    C.paper(1,'T');C.go(2);
+    C.paper(1,'sprint',3);C.go(3);
+    return C;
+  };
+  let C=ready();
+  C.paper(1,'sprint',3);
+  assert.equal(Path.build(C).parts[0].stage,3);
+  assert.notEqual(Path.build(C).now.type,'paper');
+  C.go(6);
+  assert.equal(Path.build(C).now.type,'paper');
+  C.paper(1,'A',30);C.go(1);
+  const id=Path.build(C).now.id;
+  assert.equal(Path.build(C).now.type,'debrief');
+  C.reportRead=id+P.addDay(C.today,-1);
+  assert.equal(Path.build(C).now.type,'debrief');
+  C.reportRead=id+C.today;
+  assert.notEqual(Path.build(C).now.type,'debrief');
+  // Every form was opened and abandoned. One of them is offered again.
+  C=ready();
+  C.paper(1,'sprint',3);C.go(6);
+  for(const q of Object.values(Q_MAP))if(q.part===1&&['A','B','C'].includes(q.form))C.state.exposed[q.id]=1;
+  assert.deepEqual([Path.build(C).parts[0].papers.unseen.length,Path.build(C).now.type,Path.build(C).now.mode],[0,'paper','A']);
+  // A record dated in the future does not hold back the next sprint.
+  C=ready();
+  C.state.mockHistory.at(-1).date=P.addDay(C.today,200);
+  assert.equal(Path.build(C).step.type,'sprint');
+});
+
+test('A held question never leaves a syllabus item without practice',()=>{
+  const C=learner(),k=TOPIC_MAP['1A2'].objectiveIds[2],held=OBJECTIVES[k].base;
+  C.read('1A2');
+  C.sit(Path.lessonSet(C,'1A2',held),'S1A2-');
+  assert.deepEqual(missing(C,'1A2'),[]);
 });
 
 test('Saved resit details accept only a real date and that part\'s modules',()=>{

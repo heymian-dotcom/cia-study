@@ -124,7 +124,7 @@
       if(!obj(p)||!validDay(p.start))continue;
       const days=[1,2,3,4,5,6,7].filter(n=>Array.isArray(p.days)&&p.days.includes(n));
       // A failed sitting and the domains named on its score report.
-      const again=k&&!p.done&&validDay(p.retake?.date)?p.retake:null;
+      const again=k&&validDay(p.retake?.date)?p.retake:null;
       result[k]={
         start:p.start,exam:validDay(p.exam)?p.exam:'',
         minutes:Number.isInteger(p.minutes)?Math.min(600,Math.max(5,p.minutes)):25,

@@ -5,7 +5,7 @@ window.StudyPathView=(()=>{
   const R=StudyPath,K=StudyCalendar,P=StudyProgress,G=window.__CIA_PATH__;
   const home='#/plan?tab=path';
   const stages=['入门','学懂','贯通','模考','应考'];
-  const stageHelp=['读四篇背景短文','逐节读精讲、练题，再过模块检测','诊断漏洞，练考试节奏','用全新整卷检验','定考期，保持手感'];
+  const stageHelp=['读四篇背景短文','逐节读精讲、练题，再过模块检测','诊断漏洞，练考试节奏','用全新整卷检验，并准备报名','报名并定考期，保持手感'];
   const lesson=id=>'#/practice?mode=path&step=lesson&topic='+id;
   const check=id=>'#/practice?mode=path&step=check&section='+id;
   const mock=(k,mode)=>'#/practice?mode=mock&part='+k+'&paper='+mode;
@@ -23,7 +23,8 @@ window.StudyPathView=(()=>{
       case 'primer':{
         const i=R.CORE.indexOf(a.primer),name=G.primers[a.primer].titleZh;
         return {kicker:(i<0?'先补背景':'入门 '+(i+1)+' / '+R.CORE.length)+time,title:name,brief:'读「'+name+'」',
-          sub:i<0?'接下来的 '+a.why+' 会用到，先花几分钟读懂。':'不需要任何基础。读完有 4 道小题自查。',
+          sub:i<0?'接下来的「'+a.why+' '+C.TOPIC_MAP[a.why].titleZh+'」会用到。':I.attempted>=50?
+            '先补齐背景，再把做过的题连成体系。都懂的话，可以在文末跳过。':'不需要任何基础。读完有 4 道小题自查。',
           href:'#/learn/'+a.primer,button:'开始阅读'};
       }
       case 'read':return {kicker:part+' · 学懂'+time,title:a.topic+' '+T.titleZh,brief:'读 '+a.topic+' 精讲',
@@ -33,18 +34,21 @@ window.StudyPathView=(()=>{
         const n=Math.max(7,I.topics.find(t=>t.id===a.topic)?.missing||0);
         return {kicker:part+' · '+(a.why==='weak'?'补弱':'学懂')+time,title:'练 '+a.topic+' · '+n+' 题',brief:'练 '+a.topic,
           sub:T.titleZh+'。'+({repair:'模块检测在这一节失分，换题再练。',weak:'这里还不稳，换题再练。'}[a.why]||
-            '有把握答对 5 题，本节就算练好。'),href:lesson(a.topic),button:'开始练习'};
+            '有把握答对 '+Math.ceil(n*R.rule.set/7)+' 题，本节就算练好。'),href:lesson(a.topic),button:'开始练习'};
       }
       case 'check':return {kicker:part+' · '+(a.why==='spare'?'模考':'学懂')+time,title:a.section+' 模块检测',brief:a.section+' 模块检测',
         sub:I.mods[a.section].size+' 题。'+({early:'这个模块你已练过大部分。先检测，通过后不用逐节重读。',
           again:'弱项已经补过，再测一次。',spare:'新试卷已用完，用检测确认弱项已补好。'}[a.why]||
-          S.titleZh+'各节都会考到，答对八成算通过。'),href:check(a.section),button:'开始检测'};
+          S.titleZh+'各节都会考到，有把握答对八成算通过。'),href:check(a.section),button:'开始检测'};
       case 'mix':return {kicker:'综合'+time,title:'综合练习 7 题',brief:'综合练习 7 题',
         sub:'把学过的考点混在一起，练习分辨每题在考什么。',href:'#/practice?mode=path&step=mix',button:'开始 7 题'};
       case 'diagnose':return {kicker:part+' · 贯通'+time,title:'考点诊断 '+p.topicIds.length+' 题',brief:part+' 考点诊断',
         sub:'每个考点一题。学完全科后，用它找出漏洞。',href:mock(a.part,'T'),button:'查看诊断'};
-      case 'sprint':return {kicker:part+' · 考试节奏',title:'限时短测 25 题',brief:part+' 限时短测',
-        sub:'30 分钟内做完。有把握答对 '+R.rule.sprint+' 题算达标。',href:mock(a.part,'sprint'),button:'查看短测'};
+      case 'sprint':{
+        const x=I.parts[a.part-1],need=x.stage===3&&x.spare?R.rule.strong:R.rule.sprint;
+        return {kicker:part+' · 考试节奏',title:'限时短测 25 题',brief:part+' 限时短测',
+        sub:'30 分钟内做完。有把握答对 '+need+' 题算达标。',href:mock(a.part,'sprint'),button:'查看短测'};
+      }
       case 'paper':return {kicker:part+' · 模考',title:'模拟卷 '+a.mode,brief:'模拟卷 '+a.mode,
         sub:p.questions+' 题 · '+p.minutes+' 分钟。留一段不受打扰的时间。',href:mock(a.part,a.mode),button:'查看试卷'};
       case 'sat':return {kicker:part+' · 模考',title:'模拟卷 '+a.mode+' 已做完',brief:'看成绩',
@@ -68,8 +72,10 @@ window.StudyPathView=(()=>{
 
   // ---------- Home ----------
   function ticks(C,I){
+    // Exams, papers and reports have the day to themselves.
+    const alone={exam:'考试',paper:'模考',sat:'模考',debrief:'复盘'}[I.now.type];
     const r=I.review,open=r.ids.length,rest=I.lastMix&&K.span(I.lastMix,I.today)<4;
-    const rows=[
+    const rows=alone?[[alone,I.now.type==='sat',describe(C,I.now,I).title]]:[
       ['复习',!open,open?(r.done?'还有 ':'')+open+' 题':r.done?r.done+' 题':'没有到期题'],
       ['学习',I.learned,I.learned?'已学':I.step?describe(C,I.step,I).brief:'今天不排新内容'],
       ['综合',I.mixed>0,I.mixed?'已练':I.open.length<3?'学过 3 节后开始':rest?'可选':'7 题'],
@@ -82,23 +88,28 @@ window.StudyPathView=(()=>{
   const partOf=a=>a&&(+(a.topic||a.section||'')[0]||a.part);
   const lead=I=>I.live.find(x=>x.k===partOf(I.now))||I.live.find(x=>x.k===partOf(I.step))||I.live[0];
   const readIn=(C,x)=>x.p.topicIds.filter(id=>reads(C,id)).length;
-  const moved=x=>x.mods.filter(m=>m.moved).length;
-  function strip(C,I,target){
+  const passed=x=>x.mods.filter(m=>m.passed).length;
+  function strip(C,I,plan,end){
     const x=lead(I);
     if(!x)return '';
-    const now=x.stage;
+    const now=x.stage,date=x.own?'考期 · '+x.date:(plan.preset?'预设 ':'')+'目标 · '+end;
+    const help=now===4&&x.own?'保持手感，按清单准备考试':stageHelp[now];
+    // Earlier drilling counts, although the first stages ask for reading.
+    const drilled=x.mods.flatMap(m=>m.topics).filter(t=>t.practised&&!t.read).length;
     return `<section class="card route-strip">
-      <div class="line-title"><h2>学习路线 · Part ${x.k}</h2>${target}</div>
+      <div class="line-title"><h2>学习路线 · Part ${x.k}</h2><a class="target-date" href="#/plan">${C.esc(date)} ${StudyBoard.arrow()}</a></div>
       <ol class="route-steps">${stages.map((name,i)=>`<li class="${i<now?'done':i===now?'now':''}" ${i===now?'aria-current="step"':''}>
         <span>${i<now?StudyBoard.icon('check',14):i+1}</span><b>${name}</b></li>`).join('')}</ol>
-      <div class="line-title"><p>${stageHelp[now]}。精讲 ${readIn(C,x)} / ${x.p.topicIds.length} 节，模块 ${moved(x)} / ${x.mods.length} 个已过。</p>
+      <div class="line-title"><p>${help}。精讲 ${readIn(C,x)} / ${x.p.topicIds.length} 节，通过 ${passed(x)} / ${x.mods.length} 个模块检测。${
+          now<2&&drilled?`另有 ${drilled} 节已经练过，在完整路线选择读精讲还是加速。`:''}</p>
         <a href="${home}">看完整路线 ${StudyBoard.arrow()}</a></div>
     </section>`;
   }
   function notice(C,I){
-    if(!I.waiting.length||I.now.type==='waiting')return '';
-    return `<a class="resume-line route-notice" href="${home}"><span>${I.waiting.map(x=>'Part '+x.k).join('、')} 已考，等成绩
-      <small>收到结果后登记，路线会接着安排</small></span><b>登记结果 ${C.IC.arrowR}</b></a>`;
+    const names=a=>a.map(x=>'Part '+x.k).join('、'),ready=I.live.filter(x=>x.stage===4&&!x.own);
+    const line=(href,title,small,go)=>`<a class="resume-line route-notice" href="${href}"><span>${title}<small>${small}</small></span><b>${go} ${C.IC.arrowR}</b></a>`;
+    return (ready.length?line('#/learn/exam?at=book',names(ready)+' 已达本站目标，可以约考','约好后，在学习计划填上考试日期','约考步骤'):'')+
+      (I.waiting.length&&I.now.type!=='waiting'?line(home,names(I.waiting)+' 已考，等成绩','收到结果后登记，路线会接着安排','登记结果'):'');
   }
 
   // ---------- After a set, a check or a report ----------
@@ -114,18 +125,21 @@ window.StudyPathView=(()=>{
     const I=R.build(C);
     let text='',good=false;
     if(s.id[0]==='G'&&I.mods[id]){
-      const m=I.mods[id],need=Math.ceil(total*R.rule.pass/100),c=m.checks.at(-1);
-      good=m.passed;
-      const weak=c?Object.keys(c.miss).sort((a,b)=>c.miss[b]-c.miss[a]).slice(0,2):[];
+      // Judge this attempt. An earlier pass is mentioned, never repeated.
+      const m=I.mods[id],need=Math.ceil(total*R.rule.pass/100),c=m.checks.find(r=>r.id===s.id);
+      good=!!c&&c.ok*100>=c.n*R.rule.pass;
+      const weak=c?Object.keys(c.miss).sort((a,b)=>c.miss[b]-c.miss[a]).slice(0,2).join('、'):'';
+      const all=s.qids.every((_,i)=>s.answers[i]!==undefined);
       text=good?id+' 模块检测已通过，可以进入下一个模块。':
-        m.moved?'第二次检测已记录。先往下学，弱项会继续排进练习。':
-        !c?'这次检测没有做完，不计入结果。':
-        '离通过还差 '+(need-confident)+' 题。先补 '+weak.join('、')+'，再测一次。';
+        !c?(all?'这次检测与登记的考试在同一天，不计入结果。':'这次检测没有做完，不计入结果。'):
+        m.passed?'这次有把握答对 '+c.ok+' / '+c.n+'，未达八成。之前已通过，先补 '+weak+'。':
+        m.moved?'检测已记录。先往下学，弱项会继续排进练习。':
+        '离通过还差 '+(need-confident)+' 题。先补 '+weak+'，再测一次。';
     }else if(C.TOPIC_MAP[id]){
-      const t=I.topics.find(x=>x.id===id);
-      good=t.done;
-      text=good?id+' 已学完。':t.practised?'练习已达标。读一遍 '+id+' 精讲，这一节就学完了。':
-        t.missing?'还有 '+t.missing+' 个细项没练到，再练一组。':'有把握答对 5 题，本节才算练好。换题再练一组。';
+      const t=I.topics.find(x=>x.id===id),low=confident*7<total*R.rule.set;
+      good=t.done&&!low;
+      text=good?id+' 已学完。':t.done?'这组有把握答对 '+confident+' / '+total+'。错题隔天会排进复习，之后换题再练。':t.practised?'练习已达标。读一遍 '+id+' 精讲，这一节就学完了。':
+        t.missing?'还有 '+t.missing+' 个细项没练到，再练一组。':'有把握答对 '+Math.ceil(Math.max(7,total)*R.rule.set/7)+' 题，本节才算练好。换题再练一组。';
     }
     return text&&`<p class="route-outcome ${good?'good':''}" id="route-outcome">${text}</p>`;
   }
@@ -136,40 +150,47 @@ window.StudyPathView=(()=>{
     const all=x.done?5:x.stage;
     const rows=[
       core===R.CORE.length?'四篇已读':I.primed?'已有基础，可随时补读':core+' / '+R.CORE.length+' 篇已读',
-      `精讲 ${readIn(C,x)} / ${p.topicIds.length} 节 · 模块 ${moved(x)} / ${x.mods.length}`,
+      `精讲 ${readIn(C,x)} / ${p.topicIds.length} 节 · 通过检测 ${passed(x)} / ${x.mods.length}`,
       (x.probe?'诊断已做':'诊断未做')+' · 短测达标 '+Math.min(2,x.good)+' / 2',
       x.spare&&!x.ready?'新卷已用完，改用模块检测和短测':`新卷达标 ${Math.min(x.target,x.papers.eligible)} / ${x.target}`,
-      x.done?'已通过':x.stage===4?'已达本站目标，可以应考':'达到前面的目标后应考',
+      x.done?'已通过':x.stage<4?'达到前面的目标后应考':x.own?'已达本站目标，可以应考':'已达本站目标，可以约考',
     ];
     return rows.map((text,i)=>({text,state:i<all?'done':i===all?'now':'',name:stages[i]}));
   }
   function partCard(C,I,x,open){
-    const date=x.done?'已通过':x.waiting?'等成绩':x.date?'考期 '+x.date:'未定考期';
+    const date=x.done?'已通过':x.waiting?'等成绩':[x.stage===4?'可以应考':'',x.own?'考期 '+x.date:x.date?'目标 '+x.date:'未定考期'].filter(Boolean).join(' · ');
     return `<details class="card route-part p${x.k}" ${open?'open':''}>
       <summary><span class="part-label">Part ${x.k}</span><b>${C.esc(x.p.titleZh)}</b><small>${date}</small></summary>
       <ol class="route-list">${cells(C,I,x).map((c,i)=>`<li class="${c.state}">
         <span aria-hidden="true">${c.state==='done'?StudyBoard.icon('check',14):i+1}</span>
         <div><b>${c.name}</b><small>${c.text}</small></div></li>`).join('')}</ol></details>`;
   }
+  // Plain warnings when the time left cannot hold the work left.
+  function warnings(C,I,f=R.forecast(C,I)){
+    const n=I.live.length,plan=K.config(C,I.focus,I.today);
+    const warn=f.late.map(r=>`Part ${r.k} 的${I.parts[r.k-1].own?'考期':'目标日'} ${r.date} 偏紧，按现在的进度约 ${r.finish} 才准备好。可以增加每天的学习时间，或把日期延后。`);
+    if(n&&!warn.length&&!I.live.some(x=>x.date)&&f.finish>plan.end&&!I.live.every(x=>x.stage===4))
+      warn.push(`目前的计划到 ${plan.end} 为止，不够学完${n>1?' '+n+' 科':'全科'}。${n>1?'可以延长备考周数，再按每科所需的时间错开考期，学完一科考一科。':'可以延长备考周数，或增加每天的学习时间。'}`);
+    return warn;
+  }
   function pace(C,I,f){
     if(!I.live.length)return '';
-    const lines=[],late=f.late;
-    lines.push(`按每周 ${f.days} 天、每天 ${f.minutes} 分钟，准备好${I.live.length>1?' '+I.live.length+' 科':' Part '+I.live[0].k}大约还要 <b>${f.weeks} 至 ${f.most} 周</b>。`);
-    if(I.minutes<f.minutes)lines.push(`复习加学一节约需 ${f.minutes} 分钟，每天 ${I.minutes} 分钟不够完成一步，所以按 ${f.minutes} 分钟估算。`);
-    const warn=late.map(r=>`Part ${r.k} 的考期 ${r.date} 偏紧，按现在的进度约 ${r.finish} 才准备好。可以增加每天的时间，或改后考期。`);
-    const plan=K.config(C,I.focus,I.today);
-    if(!late.length&&!I.live.some(x=>x.date)&&f.finish>plan.end)
-      warn.push(`目前的计划到 ${plan.end} 为止，不够学完${I.live.length>1?'三科':'全科'}。${I.live.length>1?'可以延长备考周数，再把各科考期错开五周左右，学完一科考一科。':'可以延长备考周数或增加每天的时间。'}`);
-    return `<p>${lines.join('')}</p>${warn.map(t=>`<p class="warning">${t}</p>`).join('')}
+    const lines=[];
+    if(I.live.every(x=>x.stage===4))lines.push('已达本站目标，可以应考。每天复习和做综合练习，保持手感。');
+    else lines.push(`按每周 ${f.days} 天、每天 ${f.minutes} 分钟，准备好${I.live.length>1?' '+I.live.length+' 科':' Part '+I.live[0].k}大约还要 <b>${f.weeks} 至 ${f.most} 周</b>。`);
+    if(I.minutes<f.minutes&&lines[0][0]==='按')lines.push(`复习加学一节约需 ${f.minutes} 分钟，每天 ${I.minutes} 分钟不够完成一步，所以按 ${f.minutes} 分钟估算。`);
+    return `<p>${lines.join('')}</p>${warnings(C,I,f).map(t=>`<p class="warning">${t}</p>`).join('')}
       <p class="tiny">这是按剩余工作量作的粗略估计。达标只是练习目标，不能换算成官方分数，也不保证通过。</p>
       <a class="btn sm" href="#/plan">调整时间和考期</a>`;
   }
   const topicState={done:['已学完','ok'],set:['已读，待练','amber'],read:['已练，待读','amber'],new:['未学','']};
+  // Drilled, but a syllabus item or a steady score is still missing.
+  const label=t=>t.state==='new'&&t.n?['练过，未齐','amber']:topicState[t.state];
   function moduleRow(C,I,m,current){
     const S=C.SECTION_MAP[m.id],guide=G.modules[m.id],lang=C.state.settings.lang;
     const both=v=>StudyReader.pair(C,lang,...v);
     const [text,kind]=m.passed?['已通过','ok']:m.moved?['先往下学，继续补弱','amber']:
-      m.done===m.topics.length?['待检测','pri']:m.done?[`已学 ${m.done} / ${m.topics.length} 节`,'pri']:m.topics.some(t=>t.state!=='new')?['已开始','pri']:['未开始',''];
+      m.done===m.topics.length?['待检测','pri']:m.done?[`已学 ${m.done} / ${m.topics.length} 节`,'pri']:m.topics.some(t=>t.state!=='new'||t.n)?['已开始','pri']:['未开始',''];
     const c=m.checks.at(-1);
     return `<details class="route-module" data-module="${m.id}" ${current?'open':''}>
       <summary><span class="tag p${S.part}">${m.id}</span><b>${C.esc(S.titleZh)}</b><span class="badge ${kind}">${text}</span></summary>
@@ -177,11 +198,11 @@ window.StudyPathView=(()=>{
       <h4>学完后你应该能够</h4>
       <ul>${guide.focus.map(v=>`<li>${both(v)}</li>`).join('')}</ul>
       <div class="route-topics">${m.topics.map(t=>{
-        const [label,tone]=topicState[t.state];
-        return `<a href="#/learn/${t.id}"><b>${t.id}</b><span>${C.esc(C.TOPIC_MAP[t.id].titleZh)}</span><small class="${tone}">${label}</small></a>`;
+        const [text,tone]=label(t);
+        return `<a href="#/learn/${t.id}"><b>${t.id}</b><span>${C.esc(C.TOPIC_MAP[t.id].titleZh)}</span><small class="${tone}">${text}</small></a>`;
       }).join('')}</div>
       <div class="row"><a class="btn sm" href="${check(m.id)}">${c?'再做模块检测':m.done===m.topics.length?'做模块检测':'已经会了？直接检测'} · ${m.size} 题</a>
-        <small>${c?`上次有把握答对 ${c.ok} / ${c.n}。`:''}${m.passed?'':'答对八成算通过，可以跳到下一个模块。'}</small></div>
+        <small>${c?`上次有把握答对 ${c.ok} / ${c.n}。`:''}${m.passed?'':'有把握答对八成算通过，可以跳到下一个模块。'}</small></div>
     </details>`;
   }
   function results(C,I){
@@ -192,12 +213,12 @@ window.StudyPathView=(()=>{
     const form=`<form id="result-form">
       <div class="plan-fields">
         <label class="field">科目<select id="result-part">${open.map(y=>`<option value="${y.k}" ${y===x?'selected':''}>Part ${y.k} ${C.esc(y.p.titleZh)}</option>`).join('')}</select></label>
-        <label class="field">考试日期<input type="date" id="result-date" max="${I.today}" value="${x.waiting?x.date:I.today}"></label>
+        <label class="field">考试日期<input type="date" id="result-date" max="${I.today}" value="${x.waiting?x.date:''}"></label>
       </div>
       <fieldset><legend>没有通过时，勾选成绩报告列出要加强的领域</legend><div id="result-weak">${box(x.k)}</div></fieldset>
       <div class="row"><button type="button" class="btn primary" id="result-pass">通过了</button>
         <button type="button" class="btn" id="result-again">没有通过，重新安排</button></div>
-      <p class="tiny">登记后，作答记录和旧成绩都会保留。没有通过的科目最早可在考试日 30 天后重考。</p>
+      <p class="tiny">登记后，作答记录和旧成绩都会保留。没有通过的科目，考试日起满 30 天才可重考。</p>
     </form>`;
     return waiting.length?`<section class="card route-result"><h2>${waiting.map(y=>'Part '+y.k).join('、')} 已考，等成绩</h2>
       <p>正式成绩一般在考试日起三周内公布。等成绩时可以先学下一科。</p>${form}</section>`:
@@ -242,9 +263,9 @@ window.StudyPathView=(()=>{
         ${order.map(id=>moduleRow(C,I,I.mods[id],id===current)).join('')}
       </section>
       <details class="card method route-rules"><summary>每个阶段怎样算完成？</summary>
-        <p>学懂：读过精讲，每个考纲细项至少练过一题，并在一组 7 题里有把握答对 5 题。整个模块隔天检测，答对八成算通过。第二次检测后可以先往下学，弱项继续补。</p>
-        <p>贯通：做一次考点诊断，再在不同日子完成两次达标的 25 题限时短测。</p>
-        <p>模考：两套全新整卷各有把握答对八成，各模块七成。没有新卷时，用模块检测和短测代替。</p>
+        <p>学懂：读过精讲，每个考纲细项至少练过一题，并在一组 7 题里有把握答对 5 题。整个模块隔天检测，有把握答对八成算通过。第二次检测后可以先往下学，弱项继续补。</p>
+        <p>贯通：做一次考点诊断，再在不同日子完成两次达标的 25 题限时短测。做满四次后，未达标也可以先往下走。</p>
+        <p>模考：两套全新整卷各有把握答对八成，各模块七成。没有新卷时，最近一次整卷未达标的模块，检测须达八成，并在两天各做一次短测，每次有把握答对 20 题。</p>
         <p>每天的次序是复习、学习、综合。路线里的练习不会用到模拟卷的题。</p>
       </details>
       ${urgent?'':register}
@@ -252,7 +273,17 @@ window.StudyPathView=(()=>{
     bind(C,el,I);
   }
   function bind(C,el,I){
-    const $=id=>el.querySelector('#'+id),again=()=>{const y=scrollY;draw(C,el);scrollTo(0,y);};
+    const $=id=>el.querySelector('#'+id);
+    // Keep the open modules and the reading position. After a result, start
+    // from the new next step.
+    const again=top=>{
+      const y=scrollY,open=[...el.querySelectorAll('.route-module[open]')].map(n=>n.dataset.module);
+      draw(C,el);
+      el.querySelectorAll('.route-module').forEach(n=>{if(open.includes(n.dataset.module))n.open=true;});
+      scrollTo(0,top?0:y);
+      const head=el.querySelector('.route-head h2');
+      head.tabIndex=-1;head.focus({preventScroll:true});
+    };
     el.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{
       if(b.getAttribute('aria-pressed')==='true')return;
       if(b.dataset.path)C.state.settings.path='fast';
@@ -266,18 +297,18 @@ window.StudyPathView=(()=>{
     const x=()=>I.parts[+$('result-part').value-1];
     $('result-part').onchange=()=>{
       $('result-weak').innerHTML=x().p.sections.map(s=>`<label class="done-check"><input type="checkbox" name="weak" value="${s.id}">${s.id} ${C.esc(s.titleZh)}</label>`).join('');
-      if(x().waiting)$('result-date').value=x().date;
+      $('result-date').value=x().waiting?x().date:'';
     };
     $('result-pass').onclick=()=>{
       const k=x().k;
-      K.set(C,k,{done:true,retake:null},false);again();scrollTo(0,0);
+      K.set(C,k,{done:true},false);again(true);
       C.toast('恭喜！Part '+k+' 已标记通过。');
     };
     $('result-again').onclick=()=>{
       const date=$('result-date').value,k=x().k;
       if(!P.validDay(date)||date>I.today){C.toast('请填写正确的考试日期。');$('result-date').focus();return;}
       const sections=[...el.querySelectorAll('[name=weak]:checked')].map(b=>b.value);
-      K.set(C,k,{done:false,exam:'',start:I.today,weeks:6,retake:{date,sections}},false);again();scrollTo(0,0);
+      K.set(C,k,{done:false,exam:'',start:I.today,weeks:6,retake:{date,sections}},false);again(true);
       C.toast('已重新安排 Part '+k+'。最早可在 '+P.addDay(date,30)+' 重考。');
     };
   }
@@ -390,5 +421,5 @@ window.StudyPathView=(()=>{
       requestAnimationFrame(()=>document.getElementById('guide-'+at)?.scrollIntoView({block:'start',behavior:'instant'}));
     }
   }
-  return {home,lesson,check,stages,describe,ticks,strip,notice,after,outcome,draw,shelf,background,primer,guide,moved,readIn};
+  return {home,lesson,describe,ticks,strip,notice,after,outcome,warnings,draw,shelf,background,primer,guide,passed,readIn};
 })();

@@ -48,7 +48,7 @@ window.StudyCoach = (() => {
       <div class="signals">${trial.map(({lang,count,total,right,avg})=>`<div data-trial="${lang}">
         ${Exam.languageLabel(lang)} · ${count} 组<b>${count?pct(right,total):'未完成'}</b>
         <small>${count?`${right} / ${total} 题 · 平均 ${avg} 秒`:'每组 30 分钟'}</small></div>`).join('')}</div>
-      <small>仅比较此科近三组全新、全部作答且全程使用同一种语言的 30 分钟练习，猜对不计。题目难度可能不同，结果只供参考。</small>
+      <small>仅比较此科近三组全新、全部作答且全程使用同一种语言的限时短测，猜对不计。题目难度可能不同，结果只供参考。</small>
     </div>`;
   }
 

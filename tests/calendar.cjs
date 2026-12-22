@@ -34,7 +34,7 @@ withSite(async(browser,site)=>{
   await p.locator('#pl-minutes').fill('10');
   await p.locator('#pl-minutes').press('Tab');
   assert.equal(await p.locator('.day-line.today a').getAttribute('href'),'#/learn/N1');
-  assert.match(await p.locator('.day-line.today').innerText(),/約 5 題/);
+  assert.match(await p.locator('.plan-counts').innerText(),/5 題/);
   await p.locator('#pl-minutes').fill('26');
   await p.locator('#pl-minutes').press('Tab');
   for(let i=1;i<=3;i++)await p.locator('[data-cal-exam="'+i+'"]').fill(end[i-1]);
