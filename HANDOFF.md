@@ -73,8 +73,10 @@ GitHub Pages 的首頁可在瀏覽器留存十分鐘。發佈後，未安裝離�
 
 ## AI 老師（2026-12-22）
 
-- 登入及加密在 `lock.js`。隨機金鑰加密 API 密鑰（`box`），該金鑰再由「密碼（PBKDF2-SHA-256，60 萬次）＋ passkey 的 PRF 值」經 HKDF 得出的金鑰包住（`wrap`），都用 AES-GCM，存於 `cia_ai_lock_v1`。登入後的內容在記憶體及該分頁的 `sessionStorage`（`cia_ai_open_v1`），逾時、上鎖或關閉後清除。沒有伺服器，保護來自加密，不是畫面。passkey 不支援 PRF 時 `mode` 為 `gate`，只由密碼加密，畫面會照實說明；完全沒有 passkey 才可只用密碼。
-- 建立 passkey 後要再登入一次，成功才寫入，並清除舊版的明文密鑰。Safari 只接受點擊時直接呼叫 passkey，`make`、`finish`、`open` 之前不可有 `await`。passkey 綁定 `heymian-dotcom.github.io`，換網址要重設。未有真 iPhone，只以 Chromium 的虛擬 passkey 測過（`SUITE=lock`、`tests/lock.test.cjs`）。
+- 登入及加密在 `lock.js`。隨機金鑰加密 API 密鑰（`box`），該金鑰再由「密碼（PBKDF2-SHA-256，60 萬次）＋ passkey 的 PRF 值」經 HKDF 得出的金鑰包住（`wrap`），都用 AES-GCM，存於 `cia_ai_lock_v1`。登入後的內容在記憶體。iPhone 及 iPad 另放在該分頁的 `sessionStorage`（`cia_ai_open_v1`），因為 iOS 會在背景重新載入應用，而 WebKit 只把它放在記憶體；電腦的 Chromium 會寫入硬碟，所以不放。逾時或上鎖後清除，手動上鎖會通知其他分頁。沒有伺服器，保護來自加密，不是畫面。passkey 不支援 PRF 時 `mode` 為 `gate`，只由密碼加密，畫面會照實說明；用不到 passkey 或系統視窗被取消後，才會出現「只用密碼」，並寫明只有一重保護。
+- 建立 passkey 後要再登入一次，成功才寫入，並移除應用內舊版的明文密鑰（瀏覽器的檔案可能仍有殘留，所以畫面建議換一條新的）。更改登入會換新的隨機金鑰。已有鎖而未登入時，`store()` 不會覆寫。
+- 已知限制：`heymian-dotcom.github.io` 下的其他網頁屬同一來源，可以讀取這裡的儲存並使用同一個 passkey，所以另一個應用不可載入第三方腳本。時限只看裝置時鐘，把時鐘調回去可以延長。
+- Safari 只接受點擊時直接呼叫 passkey，`make`、`finish`、`open` 之前不可有 `await`。passkey 綁定 `heymian-dotcom.github.io`，換網址要重設。未有真 iPhone，只以 Chromium 的虛擬 passkey 測過（`SUITE=lock`、`tests/lock.test.cjs`）。
 - AI 的選項在 `cia_ai_v1`（不再含密鑰），老師對學習者的記錄在 `cia_ai_log_v1`，未完成的草稿在 `cia_ai_draft_v1`（逐項儲存並各有日期：答錯待想的題只保留當天，講解及訪談保留 7 天；分頁只寫自己改過的項目），錄音在 IndexedDB `cia-ai-audio`。以上都不得放入 `C.state`，否則會進入備份和 Gist。重設學習數據會清除後三者，保留登入及密鑰。
 - `ai.js` 的 `send()` 是唯一出口。`A.guard()` 在模考進行時擋下所有請求及重試，包括其他分頁。新功能不可繞過它自行 `fetch`。
 - AI 不寫入任何作答記錄。第二次選擇、講解及訪談都不影響掌握度。送出題目前要經 `StudyTutor.open()`，未交卷的整卷題目不可送出。

@@ -1,5 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const store=new Map();
+// The session outlives a reload only on an iPhone or iPad.
+Object.defineProperty(globalThis,'navigator',{configurable:true,value:{userAgent:'iPhone',onLine:true}});
 for(const [name,at] of [['localStorage',''],['sessionStorage','tab ']])Object.defineProperty(globalThis,name,{configurable:true,
   value:{getItem:k=>store.get(at+k)??null,setItem:(k,v)=>store.set(at+k,String(v)),removeItem:k=>store.delete(at+k)}});
 const A=require('../ai.js'),{KEYS,joined,sealed,wav}=require('./ai-mock.cjs'),L=require('../lock.js');
@@ -100,6 +102,17 @@ test('Every failure has its own message, and only passing ones are tried again',
   assert.equal((await ask()).text,'好了');
 });
 
+test('Without a login or while locked the message says so, and the later of two keys counts',async()=>{
+  store.clear();A.reload();await kind(ask(),'setup');
+  store.set(A.key,joined(['openai']));A.reload();assert.equal(A.on(),false);await kind(ask(),'setup');assert.deepEqual(A.lock.waiting(),['openai']);
+  join('openai');A.lock.shut();await kind(ask(),'locked');
+  // A tab with the earlier version stored another key in the meantime.
+  const plain=JSON.parse(joined(['openai']));plain.openai.key=KEYS.openai.replace('WXYZ','NEWK');plain.openai.at=Date.now();store.set(A.key,JSON.stringify(plain));
+  await A.lock.open(sealed().password);
+  assert.match(L.keys().openai.key,/NEWK$/);assert.ok(!store.get(A.key).includes('sk-'));
+  await none();await kind(ask(),'key');
+});
+
 test('Structured answers are checked, and a missing model or a blocked stream finds another way',async()=>{
   join('openai');
   serve({stream:openai('{"a":"x"}')});
@@ -121,7 +134,7 @@ test('Structured answers are checked, and a missing model or a blocked stream fi
 
 test('Connecting tests the key first, keeps the old one on failure and falls back to the older route',async()=>{
   store.clear();A.reload();
-  await kind(A.connect('openai',KEYS.openai),'locked');
+  await kind(A.connect('openai',KEYS.openai),'setup');
   await none();
   await kind(A.connect('openai','  '),'key');
   serve({status:401,json:{error:{code:'invalid_api_key',message:'x'}}});

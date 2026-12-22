@@ -5,7 +5,10 @@
 //
 // A random key encrypts the API keys ("box"). That key is wrapped by one made from the
 // password and the passkey ("wrap"). While logged in, the opened keys stand in memory
-// and in the session store of this one tab, until the time without use is over.
+// until the time without use is over. On an iPhone or iPad they also stand in the
+// session store of this one tab, because iOS reloads apps in the background and keeps
+// that store in memory. Browsers on a computer write it to disk, so there a reload ends
+// the login.
 (function(root){
   'use strict';
   const LOCK='cia_ai_lock_v1',OPEN='cia_ai_open_v1',ROUNDS=600000,SHORTEST=10,MINUTES=[10,30,120];
@@ -45,13 +48,15 @@
   }
 
   // ---------- Logged in, in this tab ----------
-  let live=null,noted=0;
+  // "known" is whether this tab last saw a lock in the store.
+  let live=null,noted=0,known=false;
   const watchers=[];
   const tell=why=>{for(const f of watchers)f(why);};
   const fresh=(s,r)=>!!r&&!!s&&s.tag===r.tag&&text(s.dek)&&s.until>Date.now()&&s.until-Date.now()<=r.minutes*6e4+2000&&s.keys&&typeof s.keys==='object';
+  const mobile=()=>/iPhone|iPad|iPod/.test(root.navigator?.userAgent||'')||/Macintosh/.test(root.navigator?.userAgent||'')&&root.navigator.maxTouchPoints>1;
   function keep(){
     noted=Date.now();
-    // Without a session store the login simply ends with the page.
+    if(!mobile())return;
     try{root.sessionStorage.setItem(OPEN,JSON.stringify(live));}catch{}
   }
   function enter(r,dek,keys){live={tag:r.tag,dek:b64(dek),keys,until:Date.now()+r.minutes*6e4};keep();}
@@ -72,8 +77,9 @@
     if(Date.now()-noted>20000)keep();
   }
   function reload(){
-    const s=read('sessionStorage',OPEN);
+    const s=mobile()?read('sessionStorage',OPEN):null;
     live=fresh(s,record())?s:null;
+    known=!!record();
   }
   const state=()=>check()?'open':record()?'locked':'new';
 
@@ -124,7 +130,8 @@
     const bad=tooWeak(password);
     if(bad)throw new LockError(bad);
     if(!fits())throw new LockError('unfit');
-    const day=new Date(),name='CIA AI · '+[day.getFullYear(),day.getMonth()+1,day.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+    // The time tells two passkeys of one day apart in the system's list.
+    const now=new Date(),two=n=>String(n).padStart(2,'0'),name='CIA AI · '+[now.getFullYear(),two(now.getMonth()+1),two(now.getDate())].join('-')+' '+two(now.getHours())+':'+two(now.getMinutes())+':'+two(now.getSeconds());
     let c;
     try{
       c=await root.navigator.credentials.create({publicKey:{challenge:random(32),timeout:120000,attestation:'none',
@@ -132,7 +139,7 @@
         pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
         authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},extensions:{prf:{}}}});
     }catch(e){throw refused(e);}
-    return {password,id:b64(c.rawId),transports:c.response.getTransports?.()||[],prf:b64(random(32))};
+    return {password,name,id:b64(c.rawId),transports:c.response.getTransports?.()||[],prf:b64(random(32))};
   }
   // Step 2 logs in once with the new passkey. Only a login that works is stored.
   async function finish(draft,old={}){
@@ -147,16 +154,21 @@
     if(bad)throw new LockError(bad);
     return store(password,'password',{},null,old);
   }
-  async function store(password,mode,{id,transports,prf},secret,old){
-    // While logged in this only changes the login, and the stored keys stay.
-    const before=check()?record():null,dek=before?bytes(live.dek):random(32),keys=before?await box(before,dek):old;
-    const r={v:1,tag:before?.tag||b64(random(12)),mode,salt:b64(random(16)),rounds:ROUNDS,minutes:before?.minutes||30,made:Date.now(),houses:Object.keys(keys),
-      ...(mode==='password'?{}:{id,transports,prf})};
+  async function store(password,mode,{id,name,transports,prf},secret,old){
+    // While logged in this only changes the login, and the stored keys stay. A lock that
+    // is closed, or that another tab has just made, is never written over.
+    const before=record(),same=()=>{const r=record();return before?!!r&&r.tag===before.tag&&check():!r;};
+    if(!same())throw new LockError('closed');
+    // A new data key as well, so that no copy of the old lock opens what comes later.
+    const dek=random(32),keys=before?await box(before,bytes(live.dek)):old;
+    const r={v:1,tag:b64(random(12)),mode,salt:b64(random(16)),rounds:ROUNDS,minutes:before?.minutes||30,made:Date.now(),houses:Object.keys(keys),
+      ...(mode==='password'?{}:{id,name,transports,prf})};
     const outer=await wrapper(password,r,secret);
     r.wrap=await seal(outer,dek,r.tag,'wrap');r.box=await fill(r.tag,dek,keys);
     const back=await unseal(outer,r.wrap,r.tag,'wrap');
     if(b64(back)!==b64(dek)||JSON.stringify(await box(r,back))!==JSON.stringify(keys))throw new LockError('broken');
-    write(r);
+    if(!same())throw new LockError('closed');
+    write(r);known=true;
     enter(r,dek,keys);tell('open');
   }
 
@@ -199,24 +211,32 @@
   }
   function drop(){
     try{root.localStorage.removeItem(LOCK);}catch{}
+    known=false;
     shut('drop');
   }
 
   reload();
   root.addEventListener?.('storage',async e=>{
-    if(e.key!==LOCK&&e.key!==null||!live)return;
-    const r=record();
+    if(e.key!==LOCK&&e.key!==null)return;
+    const r=record(),was=known;
+    known=!!r;
+    // A form that is waiting here must follow a login made or removed in another tab.
+    if(!live){if(was!==known)tell('other');return;}
     if(!r||r.tag!==live.tag)return shut('drop');
     try{const keys=await box(r,bytes(live.dek));if(live){live.keys=keys;keep();tell('open');}}catch{shut('drop');}
   });
+  // Locking by hand counts for every tab.
+  let others=null;
+  if(root.document&&root.BroadcastChannel){others=new root.BroadcastChannel('cia-ai-lock');others.onmessage=()=>shut();}
+  const shutAll=()=>{shut();others?.postMessage('shut');};
   if(root.document){
     for(const name of ['pointerdown','keydown'])root.document.addEventListener(name,touch,{capture:true,passive:true});
     root.document.addEventListener('visibilitychange',()=>{if(!root.document.hidden)check();});
     root.setInterval(check,15000);
   }
 
-  const StudyLock={state,make,finish,plain,open,shut:()=>shut(),change,drop,touch,check,reload,setMinutes,tooWeak,fits,LockError,
-    keys:()=>check()?live.keys:{},info(){const r=record();return r&&{mode:r.mode,minutes:r.minutes,houses:r.houses};},
+  const StudyLock={state,make,finish,plain,open,shut:shutAll,change,drop,touch,check,reload,setMinutes,tooWeak,fits,LockError,
+    keys:()=>check()?live.keys:{},info(){const r=record();return r&&{mode:r.mode,minutes:r.minutes,houses:r.houses,name:text(r.name)?r.name:''};},mobile,
     watch(f){watchers.push(f);},MINUTES,SHORTEST,LOCK,OPEN};
   if(typeof module!=='undefined')module.exports=StudyLock;
   root.StudyLock=StudyLock;

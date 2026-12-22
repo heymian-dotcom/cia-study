@@ -49,7 +49,7 @@ window.StudyTutor=(()=>{
   }));
   function saveDraft(start=false){
     clearTimeout(waiting);waiting=0;
-    const now=gather(),all=stored();
+    const now=gather(),all=stored(),raw=JSON.stringify(read(DRAFT));
     if(start){mine=now;seen=Object.fromEntries(Object.entries(all).map(([k,e])=>[k,JSON.stringify(e.v)]));}
     const next={...seen};
     for(const k of new Set([...Object.keys(now),...Object.keys(mine)]))if(now[k]!==mine[k]){
@@ -58,7 +58,9 @@ window.StudyTutor=(()=>{
       else{if(JSON.stringify(all[k]?.v)===seen[k])delete all[k];delete next[k];}
     }
     try{
-      if(Object.keys(all).length)localStorage.setItem(DRAFT,JSON.stringify(all));else localStorage.removeItem(DRAFT);
+      // Nothing is written without a change, so an idle tab can never put an old state back.
+      const words=JSON.stringify(all);
+      if(words==='{}')localStorage.removeItem(DRAFT);else if(words!==raw)localStorage.setItem(DRAFT,words);
       mine=now;seen=next;
     }catch{}
   }
@@ -220,7 +222,7 @@ Rules:
   async function hint(C,k){
     const s=held.get(k);
     if(!s||s.stage!=='why')return;
-    s.stage='wait';refresh(C,k);
+    s.shut='';s.stage='wait';refresh(C,k);
     try{
       const {data}=await A.ask({system:rules(C)+`
 Task: the learner chose a wrong option and does not know the right one yet. Find the one step in their reason that goes wrong and ask ONE short open question (what, which, who, when) that sends them back to a fact of this case to test that step. At most 45 Chinese characters or 30 English words, one question mark.
@@ -234,6 +236,11 @@ Task: the learner chose a wrong option and does not know the right one yet. Find
         check:d=>typeof d.question==='string'&&d.question.trim().length>3&&d.gives_away!==true&&!leaks(C,s,d.question)});
       s.hint=data.question.trim();
     }catch(e){
+      // Without a login the question waits: the same button works after it.
+      if(['locked','setup'].includes(e.kind)){
+        if(s.stage==='wait'){s.stage='why';s.shut=e.message;saveDraft();refresh(C,k);}
+        return;
+      }
       s.hint=spare(C,s);
       // An unusable hint needs no message: the spare one stands in for it.
       s.error=e.kind==='broken'?'':e.message;
@@ -260,7 +267,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
         ...shape({comment:text,doubt:text},'comment'),check:d=>typeof d.comment==='string'&&d.comment.trim().length>5});
       s.after=data.comment.trim();
       if(data.doubt?.trim())doubt(C,s.id,data.doubt);
-    }catch(e){s.after='';s.failed=e.message;}
+    }catch(e){s.after='';s.failed=['locked','setup'].includes(e.kind)?say(C,'AI 老师已上锁，所以这题没有点评。','The tutor was locked, so there is no comment on this one.'):e.message;}
     saveDraft();paint(C,k);
   }
   function doubt(C,id,value){
@@ -299,6 +306,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
       <label for="tutor-why">${say(C,`你为什么选 ${letter}？`,`Why did you choose ${letter}?`)}</label>
       ${field('tutor-why',s.why,say(C,'写或说一句你的理由','One sentence is enough'),3,600,k)}
       <div class="tutor-reasons" role="group" aria-label="${say(C,'错因','Cause')}">${reasons.map(r=>r[C.state.settings.lang==='en'?2:0]).map((name,i)=>`<button type="button" class="chip ${s.reason===i?'on':''}" aria-pressed="${s.reason===i}" data-tutor-reason="${i}">${name}</button>`).join('')}</div>
+      ${s.shut&&!A.on()?`<p class="ai-error" role="alert">${C.esc(s.shut)} <a href="#/learn/ai">${say(C,'去登录','Log in')}</a></p>`:''}
       <div class="row tutor-foot"><button type="button" class="btn primary" data-tutor-hint>${say(C,'给我一个提示','Give me a hint')}</button>${pass}</div></section>`;
     if(s.stage==='wait')return `${box}<p class="tutor-wait" role="status">${say(C,'老师在看你的理由','Reading your reason')}<i></i></p>
       <div class="row tutor-foot">${pass}</div></section>`;
@@ -396,7 +404,8 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   };
   function stopMic(drop=true){
     if(!rec)return;
-    rec.drop||=drop;
+    // Once it has been ended on purpose, leaving the field no longer throws it away.
+    if(!drop)rec.kept=true;else if(!rec.kept)rec.drop=true;
     try{if(rec.media?.state!=='inactive')rec.media?.stop();}catch{}
   }
   // Pressing the main button while speaking means "I have finished". The words are
@@ -517,7 +526,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     return ready(C)?`<button type="button" class="btn sm ask-tutor" data-ask-lesson="${t.id}">${icon('spark',17)} ${say(C,'问这一节','Ask about this lesson')}</button>`:'';
   }
   function ask(C,topic,k,material,starts){
-    if(!ready(C))return;
+    if(!ready(C)){if(!quiet(C))C.toast(new A.AIError(A.lock.state()==='new'?'setup':A.lock.state()==='locked'?'locked':'key','openai').message);return;}
     const day=C.todayStr();
     // Six questions a day on one thing. A new day starts a new talk.
     if(talks.get(k)?.day!==day){talks.delete(k);talks.set(k,{day,turns:[],material,left:MAX,draft:''});if(talks.size>20)talks.delete(talks.keys().next().value);}

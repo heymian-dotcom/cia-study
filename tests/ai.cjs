@@ -369,6 +369,10 @@ const groups={
     await p.waitForFunction(()=>{const a=document.querySelector('#listen-audio');return a.currentTime>8&&!a.paused&&a.playbackRate===1.2;});
     await p.waitForFunction(()=>navigator.mediaSession.metadata);
     const title=await p.evaluate(()=>navigator.mediaSession.metadata.title);assert.match(title,/聽練/);
+    // Listening for longer than the time without use does not lock it.
+    await p.evaluate(()=>{window.realNow=Date.now.bind(Date);});
+    for(const m of [20,40]){await p.evaluate(m=>{Date.now=()=>window.realNow()+m*6e4;},m);await p.waitForTimeout(700);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));}
+    assert.ok(await p.evaluate(()=>StudyAI.on()&&!document.querySelector('#listen-audio').paused));
     // Coming back does not start the sound by itself, and the place is kept.
     await go('home');await go('learn/ai?do=listen');await p.waitForSelector('#listen-audio');
     await p.waitForFunction(()=>document.querySelector('#listen-audio').currentTime>8);await p.waitForTimeout(400);
@@ -485,12 +489,17 @@ const groups={
     await page.drill('1C5',2);await page.miss();assert.equal(await p.locator('.explain').count(),1);await none();
     const study=()=>p.evaluate(()=>{const {meta,...s}=CIA.state;return JSON.stringify(s);});
     await go('home');await p.locator('.ai-today .ai-row').click();await p.waitForSelector('#gate-new');await none();
+    await button('#gate-make .primary');await error('請先輸入密碼');assert.equal(await p.evaluate(()=>document.activeElement.id),'gate-new');
+    // A form that waits in another tab follows, and cannot write over the login made here.
+    const wait=await ctx.newPage();await wait.goto(at+'#/learn/ai');await wait.waitForSelector('#gate-new');await p.bringToFront();
     // A refusal by the system leaves everything as it was.
     await cancel('create');
     await p.locator('#gate-new').fill(word);await p.locator('#gate-again').fill(word);await button('#gate-make .primary');await error('passkey');
     assert.equal(await p.evaluate(()=>localStorage.getItem('cia_ai_lock_v1')),null);
     await setup(word);
     assert.match(await p.locator('.ai-guard .badge').innerText(),/^密碼 \+ passkey$/);
+    assert.match(await p.locator('.ai-guard').innerText(),/CIA AI · \d{4}-\d\d-\d\d \d\d:\d\d:\d\d/);
+    await wait.waitForSelector('#gate-in');await wait.close();
     assert.ok(!(await p.evaluate(()=>JSON.stringify(localStorage))).includes('sk-'),'a key in plain text');
     assert.equal(await p.locator('[data-drop=openai]').count(),1);assert.equal(api.log.length,0);
     // Locked in the middle of a text: the same page and the same words after the login.
@@ -506,9 +515,24 @@ const groups={
     // Time without use. A question that is being thought over stays, and says what to do.
     await p.evaluate(()=>StudyAI.set({ask:99}));await page.drill('1A1',2);await page.miss();await p.waitForSelector('#tutor-why');await p.locator('#tutor-why').fill('因为写着备份');
     const later=ms=>p.evaluate(ms=>{const now=window.realNow||=Date.now.bind(Date);Date.now=()=>now()+ms;},ms);
-    await later(31*6e4);await button('[data-tutor-hint]');await p.waitForSelector('.tutor .tutor-say');
-    assert.match(await p.locator('.tutor').innerText(),/已上鎖/);assert.equal(api.log.length,0);
-    await go('learn/ai');const before=await study();await login();await p.waitForSelector('.ai-guard');
+    await later(31*6e4);await button('[data-tutor-hint]');await p.waitForFunction(()=>/已上鎖/.test(document.querySelector('.tutor .ai-error')?.textContent||''));
+    assert.equal(await p.locator('#tutor-why').inputValue(),'因为写着备份');assert.equal(api.log.length,0);
+    await p.locator('.tutor .ai-error a').click();await login();await p.waitForSelector('.ai-guard');
+    await p.evaluate(()=>CIA.go('#/practice'));await p.waitForSelector('#tutor-why');assert.equal(await p.locator('.tutor .ai-error').count(),0);
+    await button('[data-tutor-hint]');await p.waitForSelector('.tutor .tutor-say');assert.ok(api.log.length>0);
+    // A button that was drawn before the lock says why nothing opens.
+    await go('learn/1A1');await p.evaluate(()=>StudyAI.lock.shut());await button('[data-ask-lesson]');await p.waitForFunction(()=>/已上鎖/.test(document.getElementById('toast').textContent));
+    // An answer that comes after the lock leaves the login and the half typed password alone.
+    await go('learn/ai');await login();await p.waitForSelector('.ai-guard');await go('learn/ai?do=explain&t=1A1');
+    await p.locator('#tell-text').fill('这一节讲内部审计怎样看风险，先看目标，再看会出什么问题。');api.delay=900;await button('#tell-done');await p.waitForTimeout(200);
+    await p.evaluate(()=>StudyAI.lock.shut());await p.waitForSelector('#gate-word');await p.locator('#gate-word').fill('nihon');await p.waitForTimeout(1300);api.delay=0;
+    assert.equal(await p.locator('#gate-word').inputValue(),'nihon');await login();await p.waitForSelector('.tell-result, #tell-text');
+    // What is being said when the lock closes is kept as a recording.
+    if(await p.locator('#tell-again').count())await button('#tell-again');await p.locator('#tell-text').fill('');
+    await button('[data-mic]');await p.waitForSelector('[data-mic][data-state=on]');await p.waitForTimeout(1100);await p.evaluate(()=>StudyAI.lock.shut());await p.waitForSelector('#gate-in');await p.waitForTimeout(400);
+    await login();await p.waitForSelector('[data-mic-again]');await button('[data-mic-again]');await p.waitForFunction(()=>document.querySelector('#tell-text').value.length>5);
+    api.log.length=0;
+    await go('learn/ai');const before=await study();await p.waitForSelector('.ai-guard');
     await later(31*6e4+9*6e4);await p.mouse.click(5,300);await later(31*6e4+38*6e4);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));assert.equal(await p.evaluate(()=>StudyAI.on()),true,'use puts the lock off');
     await button('[data-set=minutes][data-value="10"]');await later(31*6e4+49*6e4);await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.waitForSelector('#gate-in');
     await login();await p.waitForSelector('.ai-guard');assert.equal(await p.locator('[data-set=minutes][data-value="10"]').getAttribute('aria-pressed'),'true');
@@ -590,7 +614,13 @@ const groups={
     // Another tab in which nothing was written leaves these words alone.
     const other=await ctx.newPage();await other.goto(base+'#/home');await other.waitForSelector('.today-view');
     await p.locator('#tell-text').fill(said);await p.evaluate(()=>StudyTutor.saveDraft());
-    await other.evaluate(()=>StudyTutor.saveDraft());
+    // It does not even write what it has read, for that may be out of date by then.
+    assert.equal(await other.evaluate(()=>{
+      const set=Storage.prototype.setItem;let n=0;
+      Storage.prototype.setItem=function(k,v){if(k==='cia_ai_draft_v1')n++;return set.call(this,k,v);};
+      try{StudyTutor.saveDraft();StudyTutor.saveDraft();}finally{Storage.prototype.setItem=set;}
+      return n;
+    }),0);
     // Not even when it stores something of its own.
     await other.evaluate(()=>{const q=CIA.QUESTIONS.find(q=>!q.form);CIA.go('#/practice');CIA.startPractice([q.id],'测试',{});});await other.waitForSelector('[data-opt]:not([disabled])');
     await other.evaluate(()=>CIA.go('#/learn/ai?do=explain&t=1A2'));await other.waitForSelector('#tell-text');await other.locator('#tell-text').fill('另一页写的');await other.close({runBeforeUnload:true});await p.waitForTimeout(300);
@@ -654,6 +684,9 @@ const groups={
     const m=count('responses');await p.locator('#ask-text').press('Control+Enter');await p.waitForTimeout(200);assert.equal(count('responses'),m);
     await p.locator('#ask-text').press('Control+Enter');await p.waitForFunction(()=>document.querySelector('#ask-log .tutor-say')&&!document.querySelector('#ask-log .tutor-wait'));
     assert.equal(count('responses'),m+1);assert.equal(await p.locator('[data-mic-again]').count(),0);
+    // Locking by hand counts for every tab.
+    const last=await ctx.newPage();await last.goto(base+'#/home');await last.waitForSelector('.ai-today');assert.equal(await last.evaluate(()=>StudyAI.on()),true);
+    await p.evaluate(()=>StudyAI.lock.shut());await last.waitForFunction(()=>!StudyAI.on());await last.close();
   },
   async late({page,go,p,api,keys}){
     await keys(['openai']);await p.evaluate(()=>StudyAI.set({ask:99}));
@@ -713,7 +746,8 @@ const groups={
   }
 };
 async function run(name,browser,site){
-  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width:440,height:894},locale:'zh-HK',isMobile:true,hasTouch:true,permissions:['microphone'],acceptDownloads:true});
+  // The learner's phone. Only there does a login outlive a reload.
+  const ctx=await browser.newContext({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1',serviceWorkers:'block',viewport:{width:440,height:894},locale:'zh-HK',isMobile:true,hasTouch:true,permissions:['microphone'],acceptDownloads:true});
   const api=await mock(ctx),p=await ctx.newPage(),errors=[];
   p.setDefaultTimeout(9000);
   p.on('pageerror',e=>errors.push(e.message));

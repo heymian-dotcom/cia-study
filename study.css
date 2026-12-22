@@ -1054,8 +1054,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .ai-key input{width:100%;box-sizing:border-box;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px}
 .ai-key .ai-show{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0;font-weight:500}
 .ai-key .ai-show input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--primary)}
-.ai-key input.ai-who{position:absolute;width:1px;min-height:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
-.ai-gate{position:relative}
+.ai-warn{color:var(--amber)}
 .ai-page [hidden]{display:none}
 #ai-connect+.card{margin-top:14px}
 .ai-key code{padding:8px 12px;border-radius:10px;background:var(--bg-2)}

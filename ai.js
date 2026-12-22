@@ -38,7 +38,7 @@
     const {first,ask,voice}=cfg;
     try{root.localStorage.setItem(key,JSON.stringify({first,ask,voice,...bare()}));return true;}catch{return false;}
   }
-  root.addEventListener?.('storage',e=>{if(e.key===key||e.key===null)cfg=load();});
+  root.addEventListener?.('storage',e=>{if(e.key===key||e.key===null){cfg=load();sweep().catch(()=>{});}});
   const has=h=>!!cfg[h]?.key;
   // A key under test stands beside the saved ones until it has worked.
   const trial={};
@@ -61,16 +61,19 @@
     try{root.localStorage.setItem(key,JSON.stringify({first,ask,voice}));}catch{try{root.localStorage.removeItem(key);}catch{}}
     cfg=load();lost.clear();
   }
+  // A tab that still runs the earlier version may have stored a key in plain text. The
+  // later one of two counts.
+  async function sweep(){
+    const old=bare();
+    if(!Object.keys(old).length||L.state()!=='open')return;
+    await L.change(k=>{for(const h in old)if(!k[h]||old[h].at>k[h].at)k[h]=old[h];});
+    strip();
+  }
   const lock={state:L.state,info:L.info,make:L.make,fits:L.fits,shut:L.shut,setMinutes:L.setMinutes,watch:L.watch,MINUTES:L.MINUTES,SHORTEST:L.SHORTEST,
     waiting:()=>Object.keys(bare()),
     async finish(draft){await L.finish(draft,bare());strip();},
     async plain(password){await L.plain(password,bare());strip();},
-    async open(password){
-      await L.open(password);
-      const old=bare();
-      if(Object.keys(old).length)await L.change(k=>{for(const h in old)k[h]||=old[h];});
-      strip();
-    },
+    async open(password){await L.open(password);await sweep();strip();},touch:L.touch,mobile:L.mobile,
     drop(){L.drop();strip();}};
   L.watch(()=>{cfg=load();lost.clear();});
 
@@ -78,6 +81,7 @@
   const texts={
     exam:()=>['模考进行中，AI 已停用。交卷后再用。','AI is off while a paper is running.'],
     locked:()=>['AI 老师已上锁。请到“教材 → AI 老师”登录后再试。','The AI tutor is locked. Log in under Lessons, AI tutor, and try again.'],
+    setup:()=>['请先到“教材 → AI 老师”设定登录，然后再试。','Set up the login under Lessons, AI tutor, first.'],
     key:h=>[`${h} 不接受这条密钥。请核对有没有贴漏，或在 ${h} 后台重新建立一条。`,`${h} does not accept this key. Check that it is complete, or create a new one.`],
     scope:h=>[`这条密钥的权限不够。请在 ${h} 后台把权限改为 All，或允许模型请求。`,`This key lacks permission. Set it to All, or allow model requests, in the ${h} console.`],
     credit:h=>[`${h} 的额度已用完，或已到你设定的上限。请到 ${h} 后台查看。`,`The ${h} credit is used up or your limit is reached. Please check the ${h} console.`],
@@ -101,6 +105,8 @@
       this.kind=kind;this.house=house;this.detail=String(detail).slice(0,300);
     }
   }
+  // Why there is no key to use: locked, no login yet, or none connected.
+  const closedBy=()=>({locked:'locked',new:'setup'})[L.state()]||'key';
   // Decide by code and type first. A message is only the last resort.
   function reason(status,body){
     const e=body?.error&&typeof body.error==='object'?body.error:{message:typeof body?.error==='string'?body.error:body?.message};
@@ -131,7 +137,7 @@
     if(signal?.aborted)throw new AIError('stopped',h);
     if(closed())throw new AIError('exam',h);
     L.check();
-    if(!use(h))throw new AIError(L.state()==='locked'?'locked':'key',h);
+    if(!use(h))throw new AIError(closedBy(),h);
     L.touch();
     const control=new AbortController(),stop=()=>control.abort();
     let timer,late=false,reached=false,paper=false;
@@ -286,7 +292,7 @@
   // is parsed into "data" and has passed "check", which throws or returns false.
   async function ask({by,level='quick',schema,check,onText,...o}){
     const h=by&&use(by)?by:first();
-    if(!h)throw new AIError(L.state()==='locked'?'locked':'key','openai');
+    if(!h)throw new AIError(closedBy(),'openai');
     o.effort||=level==='deep'?'high':'medium';
     let stream=true,busy=0,broken=0,plain=false;
     for(;;){
@@ -318,7 +324,7 @@
   // ---------- Connect a key ----------
   async function connect(h,value,signal){
     const secret=clean(value);
-    if(L.state()!=='open')throw new AIError('locked',h);
+    if(L.state()!=='open')throw new AIError(closedBy(),h);
     if(!secret)throw new AIError('key',h);
     const mine={key:secret,models:[],route:'',at:0};
     trial[h]=mine;

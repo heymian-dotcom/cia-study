@@ -7,10 +7,10 @@ const word='nihonbashi-2027',old={openai:{key:KEYS.openai,models:['gpt-6.2-sol']
 const kind=(job,k)=>assert.rejects(job,e=>{assert.equal(e.kind,k,e.message);assert.ok(/[\u4e00-\u9fff]/.test(e.message));return true;});
 // A stand-in for the system's passkeys. Each has its own secret, as with PRF.
 const keys=new Map();
-let prf=true,refuse='',calls=[];
+let prf=true,refuse='',calls=[],device='iPhone';
 function passkeys(){
   const {createHmac,randomBytes}=require('node:crypto');
-  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{credentials:{
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{userAgent:device,credentials:{
     async create({publicKey:o}){calls.push(['create',o]);if(refuse)throw Object.assign(new Error('x'),{name:refuse});const id=randomBytes(16);keys.set(id.toString('base64'),randomBytes(32));return {rawId:id.buffer.slice(id.byteOffset,id.byteOffset+16),response:{getTransports:()=>['internal']}};},
     async get({publicKey:o}){calls.push(['get',o]);if(refuse)throw Object.assign(new Error('x'),{name:refuse});
       const s=keys.get(Buffer.from(o.allowCredentials[0].id).toString('base64'));if(!s)throw Object.assign(new Error('x'),{name:'NotAllowedError'});
@@ -92,8 +92,31 @@ test('A new password or passkey keeps the keys, and the old ones stop working',a
   clear();passkeys();await L.finish(await L.make(word),old);
   const first=local.get(L.LOCK);
   await L.finish(await L.make('kabutocho-2028'),{});assert.deepEqual(L.keys(),old);
+  await L.change(k=>{k.claude={key:KEYS.claude};});await L.change(k=>{delete k.claude;});
   L.shut();await kind(L.open(word),'password');await L.open('kabutocho-2028');assert.deepEqual(L.keys(),old);
-  assert.notEqual(JSON.parse(first).id,JSON.parse(local.get(L.LOCK)).id);
+  const [a,b]=[JSON.parse(first),JSON.parse(local.get(L.LOCK))];
+  assert.notEqual(a.id,b.id);assert.match(b.name,/^CIA AI · \d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/);
+  // A copy of the old lock is of no use for what is stored now.
+  L.shut();local.set(L.LOCK,JSON.stringify({...b,id:a.id,prf:a.prf,salt:a.salt,wrap:a.wrap}));await kind(L.open(word),'password');
+  local.set(L.LOCK,JSON.stringify({...a,box:b.box}));await kind(L.open(word),'broken');
+});
+
+test('A lock that is closed is never written over, and a lapse while the sheet is up loses nothing',async()=>{
+  clear();passkeys();await L.finish(await L.make(word),old);const good=local.get(L.LOCK);
+  L.shut();
+  await kind(L.plain('kabutocho-2028'),'closed');await kind(L.finish(await L.make('kabutocho-2028')),'closed');assert.equal(local.get(L.LOCK),good);
+  await L.open(word);const d=await L.make('kabutocho-2028'),now=Date.now;
+  try{const job=L.finish(d);Date.now=()=>now()+31*6e4;await kind(job,'closed');}finally{Date.now=now;}
+  assert.equal(local.get(L.LOCK),good);L.shut();await L.open(word);assert.deepEqual(L.keys(),old);
+  // Two tabs at the form: the second finds the lock of the first and stops.
+  clear();passkeys();const slow=L.plain(word,old);local.set(L.LOCK,good);await kind(slow,'closed');assert.equal(local.get(L.LOCK),good);
+});
+
+test('On a computer the opened keys stay out of the session store, which would be on disk',async()=>{
+  clear();device='Windows';passkeys();
+  await L.plain(word,old);assert.equal(L.state(),'open');assert.equal(tab.size,0);
+  L.reload();assert.equal(L.state(),'locked');await L.open(word);assert.equal(tab.size,0);
+  device='iPhone';passkeys();
 });
 
 test('A full or damaged store loses nothing that was there and never opens by mistake',async()=>{
