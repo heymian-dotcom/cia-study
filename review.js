@@ -205,7 +205,7 @@ window.StudyReview=(()=>{
           persist(s);
         }
         C.updateNavBadges();render(el);
-        window.scrollTo({top:0,behavior:'instant'});
+        window.scrollTo({top:0,behavior:'instant'});StudyWorkbook.land(el,'.qstem');
       }
       el.querySelectorAll('[data-rrate]').forEach(b=>b.onclick=()=>finish(+b.dataset.rrate));
       if($('rs-remove'))$('rs-remove').onclick=()=>finish(-1);

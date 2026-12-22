@@ -324,7 +324,7 @@ window.installTraining = function(C) {
           </div>` : ''}
           <div class="quiz-foot">
             <button class="btn sm" id="q-prev" ${s.idx === 0 ? 'disabled' : ''}>${C.IC.arrowL} 上一题</button>
-            <span class="faint" style="font-size:12.5px">键盘 <span class="kbd">A–D</span> 答题 · <span class="kbd">Enter</span> 下一题</span>
+            <span class="faint keys" style="font-size:12.5px">键盘 <span class="kbd">A–D</span> 答题 · <span class="kbd">Enter</span> 下一题</span>
             <button class="btn primary" id="q-next" ${answered ? '' : 'disabled'}>
               ${s.idx === s.qids.length - 1 ? '查看练习总结' : '下一题'} ${C.IC.arrowR}
             </button>
@@ -362,14 +362,14 @@ window.installTraining = function(C) {
       renderPracticeSession(el);
       StudyWorkbook.showFeedback(el);
     });
-    document.getElementById('q-prev').onclick = () => { if (s.idx > 0&&stillHere(s)) { trackQuestion(s);s.idx--; renderPracticeSession(el); scrollTopFast(); } };
+    document.getElementById('q-prev').onclick = () => { if (s.idx > 0&&stillHere(s)) { trackQuestion(s);s.idx--; renderPracticeSession(el); scrollTopFast(); StudyWorkbook.land(el,'.qstem'); } };
     document.getElementById('q-next').onclick = () => {
       if(!stillHere(s)||s.answers[s.idx]===undefined)return;
-      if (s.idx < s.qids.length - 1) { s.idx++; renderPracticeSession(el); scrollTopFast(); }
+      if (s.idx < s.qids.length - 1) { s.idx++; renderPracticeSession(el); scrollTopFast(); StudyWorkbook.land(el,'.qstem'); }
       else if(s.qids.some((_,i)=>s.answers[i]===undefined)){
-        s.idx=s.qids.findIndex((_,i)=>s.answers[i]===undefined);renderPracticeSession(el);scrollTopFast();
+        s.idx=s.qids.findIndex((_,i)=>s.answers[i]===undefined);renderPracticeSession(el);scrollTopFast();StudyWorkbook.land(el,'.qstem');
       }
-      else { StudyRounds.remove(s);s.finished = true; s.finishedAt = Date.now(); renderPracticeSession(el); scrollTopFast(); }
+      else { StudyRounds.remove(s);s.finished = true; s.finishedAt = Date.now(); renderPracticeSession(el); scrollTopFast(); StudyWorkbook.land(el,'.qstem'); }
     };
   }
 

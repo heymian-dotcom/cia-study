@@ -188,7 +188,7 @@
   .test-room .exam-tools .mono{font-size:14px}
   .work-reminder{font-size:10.5px}
   .test-room .work-tools{gap:4px 11px}
-  .modal:has(.nav-dialog),.modal:has(.exam-language){padding:14px}
+  .modal:has(.nav-dialog),.modal:has(.exam-language){padding-inline:14px}
   .candidate .strike{width:31px}
   .candidate .opt{padding:10px 9px;gap:8px}
   .test-room .quiz-foot #m-lang svg{display:none}

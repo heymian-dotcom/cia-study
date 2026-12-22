@@ -125,11 +125,12 @@ h3{font-size:17px;line-height:1.5}
 .hero-art text{font-family:var(--round);fill:white;text-anchor:middle;font-variant-numeric:tabular-nums}
 .start-copy{width:64%}
 .start-kicker,.start-breakdown,.start-controls{display:flex;align-items:center}
-.start-kicker{gap:8px;color:#cef2e7;font-size:14px;font-weight:600}
+.start-kicker{gap:8px;color:#e9fbf5;font-size:14px;font-weight:600}
 .start-copy h2{font-size:clamp(31px,3vw,38px);margin:14px 0 8px;line-height:1.25;letter-spacing:-.02em;color:white}
 .start-breakdown{font-size:15px;color:#e3f9f4;gap:17px;flex-wrap:wrap}
 .start-breakdown span{white-space:nowrap}
 .start-controls{gap:20px;margin-top:28px}
+.start-panel :focus-visible{outline:3px solid #fff}
 .start-controls .jump{background:linear-gradient(180deg,#dbffae,#bdf184);color:#0c3935;border:0;box-shadow:0 10px 22px -10px rgb(0 0 0 / .55),inset 0 1px 0 rgb(255 255 255 / .6);border-radius:15px;padding:12px 20px;min-height:50px;font-size:16px;font-weight:700;white-space:nowrap;gap:8px}
 .start-controls .jump:hover{color:#092f28;filter:brightness(1.05)}
 .start-controls .white-link{color:white;font-size:14px;font-weight:600;padding:10px 0;white-space:nowrap}
@@ -195,6 +196,8 @@ h3{font-size:17px;line-height:1.5}
 .quiz .opt{font-size:calc(16px * var(--size));line-height:1.65;border-radius:12px}
 .quiz .opt .ot .en{font-size:calc(14.5px * var(--size));line-height:1.55;color:var(--ink-2)}
 .quiz .opt.dim{opacity:.78}
+.quiz .opt:is(.right,.wrong) .L{color:var(--card)}
+.verdict:focus,.qstem:focus{outline:none}
 .quiz [data-opt]{scroll-margin:92px 0 154px}
 .quiz .explain, .quiz .explain li,.quiz .skill-note,.quiz .skill-note p,.wq .body,.wq .body p{font-size:calc(15px * var(--size))}
 .lesson-body,.lesson-content,.md{font-size:calc(16px * var(--size))}
@@ -301,7 +304,6 @@ input[type="checkbox"]{accent-color:var(--primary)}
   .quiz .qmeta{gap:7px}
   .quiz .qcard{padding:15px}
   .quiz .explain li,.quiz .skill-note p{font-size:calc(14.5px * var(--size))}
-  body:not(.in-exam) .quiz-foot:has(#q-next:enabled){position:sticky;bottom:calc(61px + var(--safe));background:var(--card);z-index:4;box-shadow:0 -6px 10px rgb(14 47 44 / .035);margin:16px -12px -10px;padding:10px 12px}
   .quiz-foot .btn{min-height:43px}
   .quiz .practice-remedy{padding-bottom:4px}
   #coach-detail .btn{font-size:13px}
@@ -425,6 +427,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .day-line.today+.day-line{border-top:0}
 .day-line .day-date{font-size:14px;font-weight:600;min-width:48px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .day-line.today .day-date,.day-line.today .day-date small,.day-line.today .day-copy b{color:var(--primary)}
+.day-line.today .day-copy small{color:var(--ink-2)}
 .day-line small{font-size:12.5px;line-height:1.5;margin-top:3px;font-weight:400}
 .day-line .day-copy b{display:block;font-size:15px;font-weight:630}
 .day-line .day-copy{min-width:0}
@@ -538,7 +541,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 #custom-practice,.focus-catalogue{padding:25px 27px}
 #custom-practice .grid{gap:18px}
 #custom-practice>*+*{margin-top:18px}
-#custom-practice .paper-help{margin:0}
+#custom-practice .paper-help{margin:14px 0 0}
+#custom-practice .paper-help summary{padding-block:8px;margin-block:-8px}
 .picker-foot{border-top:1px solid var(--line);padding-top:16px}
 .picker-foot p,.focus-catalogue p{font-size:14px;margin:6px 0 0;color:var(--ink-2)}
 .point-controls{margin-top:18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr);gap:14px}
@@ -785,7 +789,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   .reading-tools .btn{padding:8px 12px}
   .reading-tools .return-study:has(a){display:flex;grid-column:1/-1;justify-content:center}
   .reading-tools .return-study .btn{padding:4px 9px;flex:1}
-  .reading-main :is([tabindex],[data-passage],[data-ref-id]){scroll-margin-top:var(--reader-height)}
+  .reading-main :is(a,button,summary,input,textarea,[tabindex],[data-passage],[data-ref-id]){scroll-margin-top:var(--reader-height)}
   .reading .scope .row .faint{width:100%}
 }
 @media(max-width:620px),(min-width:950px) and (max-width:1010px){
@@ -804,7 +808,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 }
 @media(max-height:480px){
   .reading-aside{position:static}
-  .reading-main :is([tabindex],[data-passage],[data-ref-id]){scroll-margin-top:0}
+  .reading-main :is(a,button,summary,input,textarea,[tabindex],[data-passage],[data-ref-id]){scroll-margin-top:0}
 }
 
 .syllabus-source .reading-links{margin:4px 0 8px}

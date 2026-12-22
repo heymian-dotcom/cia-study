@@ -60,8 +60,11 @@ withSite(async(browser,site)=>{
     const top=await box('.quiz-top'),verdict=await box('.explain .verdict');
     assert.ok(top.y>=-1&&top.y<=61,JSON.stringify(top));
     assert.ok(verdict.y>=top.y+top.height-1&&verdict.y<next.y,JSON.stringify([top,verdict]));
+    // Focus follows the new text instead of falling back to the page.
+    assert.ok(await p.evaluate(()=>document.activeElement.matches('.verdict')));
     await p.locator('#q-next').click();
     await p.waitForSelector('[data-opt]');
+    assert.ok(await p.evaluate(()=>document.activeElement.matches('.qstem')));
     assert.ok((await box('.qstem')).y>=(await box('.quiz-top')).y);
     await p.locator('#q-save').click();
     await p.waitForSelector('#begin-today');
@@ -81,6 +84,43 @@ withSite(async(browser,site)=>{
     }
     await ctx.close();
   }
+  {
+    // Flashcards show the whole answer, and the buttons clear the tab bar.
+    const {ctx,p,go,box}=await open(430,870,{insets:upright});
+    await go('cards');
+    const clear=async s=>{const b=await box(s);assert.ok(b.y+b.height<=(await box('#tabbar')).y,s+' is under the tab bar');};
+    await clear('#fc-flip-btn');
+    await p.locator('#fc-flip-btn').click();
+    await p.waitForTimeout(600);
+    await clear('.rate');
+    assert.equal(await p.locator('.keys:visible').count(),0);
+    const cut=await p.evaluate(()=>{
+      const back=document.querySelector('.fc-face.back'),zh=back.querySelector('.back-zh'),en=back.querySelector('.back-en'),bad=[];
+      for(const c of CIA.CARDS){
+        zh.innerHTML=CIA.inlineMd(c.backZh);en.innerHTML=CIA.inlineMd(c.backEn);
+        if(back.scrollHeight>back.clientHeight+1)bad.push(c.id);
+      }
+      return bad;
+    });
+    assert.deepEqual(cut,[],'answers cut off');
+    // No field is small enough to make iOS zoom in.
+    for(const route of ['cards','cards?tab=glossary','learn','learn/checklist?part=1','review','plan','plan?tab=stats','practice?mode=setup','learn/guide?part=2&tab=calc']){
+      await go(route);
+      assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),select,textarea')]
+        .filter(e=>e.offsetParent&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.id||e.className||e.tagName)),[],route);
+    }
+    // A message in the exam room does not hide the buttons.
+    await go('practice?mode=mock&part=1&paper=sprint');
+    await p.locator('#start-mock').click();
+    await p.waitForSelector('.test-room');
+    await p.evaluate(()=>CIA.toast('计时中'));
+    await p.waitForTimeout(350);
+    const note=await box('#toast');
+    assert.ok(note.y+note.height<=(await box('.test-room .quiz-foot')).y);
+    await ctx.close();
+  }
+  console.log('OK flashcards, field sizes and exam messages');
+
   console.log('OK practice view, docked button, progress ring, sheets and largest text');
 
   for(const dark of [false,true]){
@@ -91,6 +131,17 @@ withSite(async(browser,site)=>{
         launch:[...document.querySelectorAll('link[rel=apple-touch-startup-image]')].map(l=>[l.getAttribute('href').slice(2),l.media,matchMedia(l.media).matches])};
     });
     assert.equal(seen.bar,seen.page,'the status bar matches the page');
+    // The letter on a marked answer stays readable in both themes.
+    await p.evaluate(()=>CIA.go('#/practice?mode=path&step=lesson&topic=1C1'));
+    await p.locator('[data-opt="1"]').click();
+    await p.waitForSelector('.opt.right');
+    await p.waitForTimeout(350);
+    const ratios=await p.evaluate(()=>[...document.querySelectorAll('.opt:is(.right,.wrong) .L')].map(e=>{
+      const s=getComputedStyle(e),lum=c=>{const [r,g,b]=c.match(/[\d.]+/g).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b;};
+      const a=lum(s.color),b=lum(s.backgroundColor);
+      return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    }));
+    assert.ok(ratios.length&&ratios.every(r=>r>=4.5),'answer letters '+ratios);
     const hit=seen.launch.filter(l=>l[2]);
     assert.deepEqual(hit.map(l=>l[0]),['splash/1320x2868-'+(dark?'dark':'light')+'.png']);
     for(const [file,media] of seen.launch){
@@ -100,6 +151,15 @@ withSite(async(browser,site)=>{
     await ctx.close();
   }
   assert.deepEqual([size('apple-touch-icon.png'),size('icon-192.png'),size('icon-512.png')],[[180,180],[192,192],[512,512]]);
+  {
+    // The saved theme applies before any script file has loaded.
+    const ctx=await browser.newContext({serviceWorkers:'block',colorScheme:'dark',viewport:{width:440,height:956}});
+    const p=await ctx.newPage();
+    await p.route('**/*.js*',r=>r.abort());
+    await p.goto(site.base);
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor+document.querySelector('meta[name=theme-color]').content),'rgb(11, 21, 25)#0b1519');
+    await ctx.close();
+  }
   console.log('OK status bar colour, launch screens and icons in light and dark');
 
   {
@@ -113,5 +173,19 @@ withSite(async(browser,site)=>{
     }
     await ctx.close();
   }
-  console.log('OK landscape safe areas');
+  for(const [w,h] of [[932,430],[844,390],[667,375]]){
+    const {ctx,p,box}=await open(w,h,{insets:{top:0,left:0,right:0,bottom:21}});
+    const start=await box('#begin-today'),bar=await box('#tabbar');
+    // The smallest screens may need a short scroll first.
+    if(bar&&w>700)assert.ok(start.y+start.height<=bar.y||start.x+start.width<=bar.x,'the tab bar covers the start button at '+w);
+    await p.locator(w>860?'#btn-gias':'#mob-gias').click();
+    await p.waitForSelector('#gias-scroll .std-card');
+    await p.waitForTimeout(350);
+    // The standards can be reached and read.
+    await p.locator('#gias-scroll .std-card').nth(3).scrollIntoViewIfNeeded();
+    const card=await box('#gias-scroll .std-card >> nth=3');
+    assert.ok(card.y<h-40&&await p.evaluate(()=>{const m=document.querySelector('.modal');return m.scrollHeight>m.clientHeight+100||document.querySelector('#gias-scroll').clientHeight>100;}),'standards at '+w);
+    await ctx.close();
+  }
+  console.log('OK landscape safe areas, start button and standards');
 }).catch(error=>{console.error(error);process.exit(1);});

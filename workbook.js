@@ -283,11 +283,18 @@ window.StudyWorkbook=(()=>{
           </span></button>`;
       }).join('')}</div>`;
   }
+  // Drawing a question again removes the button that had the focus. Move it to
+  // the new text, so that a screen reader and the Tab key carry on from there.
+  function land(el,where){
+    const n=el.querySelector(where);
+    if(n){n.tabIndex=-1;n.focus({preventScroll:true});}
+  }
   function showFeedback(el){
+    land(el,'.verdict');
     const panel=el.querySelector('.explain');
     if(panel&&panel.getBoundingClientRect().bottom>innerHeight-100){
       window.scrollBy({top:Math.max(0,panel.getBoundingClientRect().top-Math.min(155,innerHeight*.22)),behavior:'instant'});
     }
   }
-  return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary,reviewStem,stem,options,showFeedback};
+  return {newItem,choose,beginning,catalogue,bind,remedy,compare,summary,reviewStem,stem,options,showFeedback,land};
 })();

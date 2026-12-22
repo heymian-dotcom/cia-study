@@ -2,9 +2,19 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<meta name="cia-build" content="9fb560b89de98358" />
+<meta name="cia-build" content="e1cae92de19069ca" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f2f7f6" />
+<script>
+// Take the saved theme before the first paint, so a dark launch screen is not followed by a white page.
+try{
+  var ciaTheme=(JSON.parse(localStorage.getItem('cia_study_app_v1')||'{}').settings||{}).theme;
+  if(ciaTheme==='dark'||ciaTheme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content','#0b1519');
+  }
+}catch(e){}
+</script>
 <title>CIA 备考通 · 三科双语学习与模拟考试</title>
 <meta name="description" content="国际注册内部审计师 (CIA) 三科备考。中英对照，七题练习、考纲精讲、九套独立模考、间隔复习及个别学习计划。" />
 <link rel="manifest" href="./manifest.webmanifest" />
@@ -377,12 +387,12 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; 
 /* ---------- Flashcards ---------- */
 .fc-stage { perspective: 1400px; max-width: 640px; margin: 0 auto; }
 .fc {
-  position: relative; min-height: 300px; cursor: pointer; transform-style: preserve-3d;
+  position: relative; display: grid; min-height: 300px; cursor: pointer; transform-style: preserve-3d;
   transition: transform .5s cubic-bezier(.2,.7,.2,1);
 }
 .fc.flip { transform: rotateY(180deg); }
 .fc-face {
-  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  position: relative; grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
   padding: 32px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
 }
@@ -479,7 +489,6 @@ body:has(#modal-bg){overflow:hidden;}
   .mob-top .brand { padding: 0; gap: 7px; flex: none; }
   .mob-top .brand b { font-size: 14px; white-space: nowrap; }
   .mob-top .brand small { font-size: 11px; white-space: nowrap; }
-  .mob-top .brand-mark { width: 28px; height: 28px; font-size: 11px; border-radius: 8px; flex: none; }
   .mob-top .row { flex-wrap: nowrap; gap: 2px !important; }
   .mob-top .btn.sm { padding: 5px 7px; font-size: 12px; gap: 4px; }
 }
@@ -529,7 +538,6 @@ body:has(#modal-bg){overflow:hidden;}
 .gias-dom h4 { font-size: 14.5px; color: var(--primary); margin-bottom: 6px; }
 .gias-dom ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
 .gias-dom li { margin: 3px 0; }
-.fc-face { overflow-y: auto; }
 .diff-1 { background: var(--ok-soft); color: var(--ok); }
 .diff-2 { background: var(--amber-soft); color: var(--amber); }
 .diff-3 { background: var(--bad-soft); color: var(--bad); }
@@ -645,10 +653,10 @@ window.addEventListener('error',function(event){
   if (event.target?.matches?.('script[src],link[rel="stylesheet"]')) window.ciaAssetError=true;
 },true);
 </script>
-<link rel="stylesheet" href="./exam.css?v=22f247bdc418cbf2" integrity="sha256-IvJHvcQYy/Ik7Mm9sBsLQqsPpjpq2z7bs6VpKwRDcs4=">
-<link rel="stylesheet" href="./study.css?v=bc06448c138cc6e1" integrity="sha256-vAZEjBOMxuEg0XgToVbUJe4CgfNL1uWAeEG7f3oiXyU=">
-<link rel="stylesheet" href="./exam-room.css?v=e561d5fc9bdfd82e" integrity="sha256-5WHV/Jvf2C7VJNwbd4pXp/h9UdKsk9Td2OTSJbjUjvo=">
-<link rel="stylesheet" href="./phone.css?v=aa827e1db57781cc" integrity="sha256-qoJ+HbV3gcxLrD2QIyuYlMLce1C7x+QdVkwWln2CM9U=">
+<link rel="stylesheet" href="./exam.css?v=2a3a0eacaad189d7" integrity="sha256-KjoOrKrRidcKih89BBgXVAUAvz3p1byheDIz0FNJLGQ=">
+<link rel="stylesheet" href="./study.css?v=21f8349b00404bed" integrity="sha256-Ifg0mwBAS+1lbgQRVlHrpVV0VR6cFMjrlgMMNbEShsc=">
+<link rel="stylesheet" href="./exam-room.css?v=aa50105c4e2c95d3" integrity="sha256-qlAQXE4sldM3ivlCe261RLtZ4yEIE2wVoblR47ftD/8=">
+<link rel="stylesheet" href="./phone.css?v=03b6fc4778926671" integrity="sha256-A7b8R3iSZnEwDMxnCf8aJpDgJk1jRd4uSE73Jrn3lV0=">
 </head>
 <body>
 <a class="skip-nav" href="#view">跳到主要内容</a>
@@ -724,14 +732,14 @@ window.addEventListener('error',function(event){
 <script src="./topical.js?v=fa80a1358b3aeff3" integrity="sha256-+oChNYs67/MS36aHDDYMitNsIf1bCrkRXdNdKUfKuG8="></script>
 <script src="./guide.js?v=f6d5a50850318189" integrity="sha256-9tWlCFAxgYlgsbDnG2vA9sWM0hx3CUw8Ta3oa4wRd28="></script>
 <script src="./coach.js?v=2d541aaae6348fa8" integrity="sha256-LVQaquY0j6jYC1l4eT7VDiu5d61Gr1Fg9wdf9q5Sz5Q="></script>
-<script src="./board.js?v=bb2f0b2c42d20596" integrity="sha256-uy8LLELSBZZsIkvegmpxkQ683Wuh5J6wnGmC44Fb3TA="></script>
-<script src="./path-view.js?v=247ccf4c4340c45f" integrity="sha256-JHzPTENAxF/0InvzlYSEZHYWXSyuGa42QMdCKk9/LxU="></script>
+<script src="./board.js?v=cb5422edb0916b04" integrity="sha256-y1Qi7bCRawQosFFvJTRMZgqMO7kt5FAOo3mPnFjqRmo="></script>
+<script src="./path-view.js?v=2fd294b2f471ee1b" integrity="sha256-L9KUsvRx7hsKMLEDaRasMuFVS6JyORMZvhGC4TpMQKw="></script>
 <script src="./plan-view.js?v=34c4b4416d24b55c" integrity="sha256-NMS0QW0ktVweLNjyOXW885vFBD883VhXB/SxbdKGesE="></script>
 <script src="./calculator.js?v=b7ebe1d8984767a4" integrity="sha256-t+vh2JhHZ6S2TAltL9wI6gwVrirpQKqJj/dV+eK1Y10="></script>
 <script src="./exam-room.js?v=632c89f0d51c151f" integrity="sha256-YyyJ8NUcFR+2hubpMRuCPI1rJdolQd2D4eNuaxkvUWE="></script>
-<script src="./review.js?v=26bab9e9205ce475" integrity="sha256-Jrq56SBc5HVGR4S5kIN7GKKv8kBpzM8w1HDWK9BkgAQ="></script>
-<script src="./workbook.js?v=100d37ec6a243d9b" integrity="sha256-EA037GokPZuGKe8682TBzGBySIWj9qb/VPIg7dpIFcI="></script>
-<script src="./training.js?v=833d3c1c2fc51058" integrity="sha256-gz08HC/FEFgwHILzvsiGa1psYriaPR9NdBoSJlgxrFs="></script>
+<script src="./review.js?v=2c493d4fb72fc205" integrity="sha256-LEk9T7cvwgVsQUL+1euGbVaKRWMOyEo4s/xbMbja+Hs="></script>
+<script src="./workbook.js?v=856989e3c0bb140c" integrity="sha256-hWmJ48C7FAyIdChgJCrux/6uacBOt7fDw91JM6pQ1fw="></script>
+<script src="./training.js?v=1421e96a6c63ee75" integrity="sha256-FCHpamxj7nU+2tSUNpCk8/VEuLNlBoSPCHemvVmd6DY="></script>
 <script>
 window.__CIA_BOOT__ = function () {
 /* ============================================================================
@@ -1385,6 +1393,8 @@ window.__CIA_BOOT__ = function () {
   }
 
   // ---------- Theme & Language Controls ----------
+  // An explicit 'smooth' ignores the reduced motion styles, so ask first.
+  const glide = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
   function applyTheme() {
     let t = STATE.settings.theme;
     if (t === 'auto') {
@@ -2000,7 +2010,7 @@ window.__CIA_BOOT__ = function () {
         if (el) {
           if (el.tagName === 'DETAILS') el.open = true;
           el.classList.add('hl');
-          setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+          setTimeout(() => el.scrollIntoView({ behavior: glide(), block: 'start' }), 40);
           setTimeout(() => el.classList.remove('hl'), 2200);
         }
       }
@@ -2709,7 +2719,7 @@ window.__CIA_BOOT__ = function () {
     sm2Preview, sm2Apply, recordAnswer,
     getDueWrongIds, getDueCardIds, getTopicStats, getSectionStats, getPartStats, getStreak,
     inlineMd, toast, openModal, closeModal,
-    applyTheme, toggleTheme, applyLangButtons, cycleLang, openGiasModal,
+    applyTheme, glide, toggleTheme, applyLangButtons, cycleLang, openGiasModal,
     parseStandardsRef, renderLessonReferences,
     mergeStates, generatePassphrase, enableGitHubSync, enableCloudSync, disableCloudSync, syncNow, getSyncInfo,
     onSyncChange(fn) { syncListeners.add(fn); return () => syncListeners.delete(fn); },
@@ -2881,7 +2891,7 @@ window.__CIA_BOOT__ = function () {
         if (target) {
           if (target.tagName === 'DETAILS') target.open = true;
           target.classList.add('hl');
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({ behavior: C.glide(), block: 'start' });
           setTimeout(() => target.classList.remove('hl'), 2000);
         }
       };
@@ -3058,7 +3068,7 @@ window.installTraining(window.CIA);
         const frontSub = fcState.dir === 'en2zh' ? card.frontZh : card.frontEn;
         bodyHtml = `
           <div style="margin-bottom:10px" class="row between">
-            <span class="faint" style="font-size:13px">进度 <b class="mono">${fcState.idx + 1} / ${fcState.queue.length}</b> · 点击卡片或按 <span class="kbd">Space</span> 翻转</span>
+            <span class="faint" style="font-size:13px">进度 <b class="mono">${fcState.idx + 1} / ${fcState.queue.length}</b><span class="keys"> · 点击卡片或按 <span class="kbd">Space</span> 翻转</span></span>
             <a class="btn sm ghost" href="#/learn/${card.topicId}">查看 ${card.topicId} 精讲</a>
           </div>
           <div class="fc-stage">
@@ -3086,8 +3096,8 @@ window.installTraining(window.CIA);
               }).join('')}
             </div>
           ` : `
-            <div class="row" style="justify-content:center;margin-top:18px">
-              <button class="btn primary" id="fc-flip-btn">显示答案 (<span class="kbd" style="background:transparent;border-color:currentColor;color:inherit">Space</span>)</button>
+            <div class="row fc-reveal" style="justify-content:center;margin-top:18px">
+              <button class="btn primary" id="fc-flip-btn">显示答案<span class="keys"> (<span class="kbd" style="background:transparent;border-color:currentColor;color:inherit">Space</span>)</span></button>
             </div>
           `}
         `;
@@ -3656,7 +3666,7 @@ window.installTraining(window.CIA);
     if (!info.enabled) {
       window.CIA.go('#/plan?tab=stats');
       setTimeout(() => {
-        document.getElementById('cloud-sync-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('cloud-sync-card')?.scrollIntoView({ behavior: C.glide(), block: 'center' });
       }, 60);
     } else {
       C.syncNow({ manual: true });

@@ -110,7 +110,7 @@ function ring({rows,next,done}){
     return `<section class="start-panel">
       ${ring(StudyPathView.steps(C,I))}
       <div class="start-copy"><div class="start-kicker">${icon('stack',16)} ${C.esc(note||d.kicker)}</div>
-        <h2 ${d.title.length>11?'class="long"':''}>${C.esc(d.title)}</h2><p class="start-breakdown">${C.esc(d.sub)}</p>
+        <h2 class="${d.title.length>11?'long':d.title.length>7?'mid':''}">${C.esc(d.title)}</h2><p class="start-breakdown">${C.esc(d.sub)}</p>
         <div class="start-controls"><a href="${d.href}" id="begin-today" class="btn jump">${icon('play',17)}${d.button}</a>
           <a class="white-link" href="#/practice?mode=setup&part=${I.focus}">自选练习</a></div>
       </div>
@@ -129,7 +129,7 @@ function ring({rows,next,done}){
       <h3><a href="#/learn?part=${k}">${C.esc(p.titleZh)}</a></h3>
       <a class="syllabus-progress" href="${Objectives.href(k)}"><span>已练考纲细项</span><b>${t.objectives} / ${count}</b>
       <span class="board-meter"><i style="width:${100*t.objectives/count}%"></i></span></a>
-      <p class="metrics">新题首答 <b>${percent(t.confident,t.first)}</b><span>精讲 <b>${StudyPathView.readIn(C,x)}/${n}</b></span><span>通过检测 <b>${StudyPathView.passed(x)}/${x.mods.length}</b></span></p>
+      <p class="metrics"><span>新题首答 <b>${percent(t.confident,t.first)}</b></span><span>精讲 <b>${StudyPathView.readIn(C,x)}/${n}</b></span><span>通过检测 <b>${StudyPathView.passed(x)}/${x.mods.length}</b></span></p>
       <div class="row"><a class="btn sm tone-button" href="${StudySeven.practiceLink(k)}">练 7 题</a>
         <a class="btn sm ghost" href="${mock(k)}">限时模考</a></div></section>`;
   }

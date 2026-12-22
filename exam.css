@@ -87,7 +87,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
   .mob-top .btn.sm { padding:6px; }
 }
 @media(max-width:370px) {
-  .mob-top .brand-mark,.in-exam .btn svg { display:none; }
+  .in-exam .btn svg { display:none; }
   .in-exam .qcard { padding:12px; }
   .history-entry .btn,.weak-list .btn { padding:7px 8px; }
   .signals b { font-size:18px; }

@@ -64,7 +64,7 @@ window.StudyPathView=(()=>{
       default:{
         const more=I.more&&describe(C,I.more,I);
         return {kicker:'今日学习',title:'今天的学习已完成',brief:'回到今日',
-          sub:more?'还有时间的话，可以接着做「'+more.brief+'」。':'明天再继续。',
+          sub:more?'还有时间的话，可以接着学。下一步：'+more.brief+'。':'明天再继续。',
           href:more?more.href:StudySeven.practiceLink(I.focus),button:more?'再学一步':'再练 7 题'};
       }
     }
