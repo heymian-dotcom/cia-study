@@ -80,7 +80,7 @@ test('Every failure has its own message, and only passing ones are tried again',
   await once(bad(429,{message:'x',code:'project_spend_limit_exceeded'}),'credit');
   await once(bad(429,{message:'x',code:'rate_limit_exceeded'}),'busy',2);
   await once(bad(503,{message:'x',type:'service_unavailable_error'}),'busy',2);
-  await once(bad(400,{message:'Unknown parameter'}),'bad');
+  await once(bad(400,{message:'Unknown parameter'}),'bad',4);
   await once(new TypeError('Failed to fetch'),'network',2);
   // A refusal the browser may not read: the model list shows that the line is fine.
   {const shut=new TypeError('Failed to fetch'),list={json:{data:[]}};
@@ -111,6 +111,15 @@ test('Without a login or while locked the message says so, and the later of two 
   await A.lock.open(sealed().password);
   assert.match(L.keys().openai.key,/NEWK$/);assert.ok(!store.get(A.key).includes('sk-'));
   await none();await kind(ask(),'key');
+});
+
+test('OpenAI always gets the strongest model at full effort, and steps down only when that is refused',async()=>{
+  join('openai');
+  for(const level of ['quick','deep']){serve({stream:openai('好')});await ask({level});const b=sent[0].body;
+    assert.deepEqual([b.model,b.reasoning.effort,b.service_tier,b.max_output_tokens],['gpt-6.3-astra','max','fast',128000]);}
+  const no={status:400,json:{error:{message:'unsupported_value'}}};
+  serve(no,no,no,{stream:openai('好')});assert.equal((await ask()).text,'好');
+  assert.deepEqual(sent.map(s=>[s.body.reasoning.effort,s.body.service_tier||'']),[['max','fast'],['max',''],['xhigh',''],['medium','']]);
 });
 
 test('Structured answers are checked, and a missing model or a blocked stream finds another way',async()=>{

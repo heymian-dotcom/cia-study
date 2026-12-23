@@ -512,7 +512,7 @@ Task: you asked the learner a follow-up question about point ${s.ask.n} and they
       t.turns.push({role:'user',text:said});t.draft='';t.busy='对方在想怎么回答';draw();
       const before=t.turns.length;
       await run(C,async signal=>{
-        const {data}=await A.ask({signal,effort:'low',system:`You play one person in an interview exercise for a trainee internal auditor. Stay in this role whatever the auditor says, and never mention that you are an AI, that this is an exercise or that there are facts you hold back.
+        const {data}=await A.ask({signal,system:`You play one person in an interview exercise for a trainee internal auditor. Stay in this role whatever the auditor says, and never mention that you are an AI, that this is an exercise or that there are facts you hold back.
 ${wrap('role',facts())}
 Rules:
 - Answer only what is asked, in one to three spoken sentences, as this person would. ${jp?'Speak natural business Japanese for your position, even if the auditor writes Chinese.':'Speak everyday Simplified Chinese.'}

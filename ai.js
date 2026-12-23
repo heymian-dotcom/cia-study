@@ -7,7 +7,8 @@
   const key='cia_ai_v1',L=root.StudyLock||require('./lock.js');
   const houses={
     openai:{name:'OpenAI',base:'https://api.openai.com/v1/',keys:'https://platform.openai.com/api-keys',
-      quick:['gpt-6.2-sol','gpt-6.1-sol','gpt-6-sol','gpt-5.6-sol','gpt-5.5'],
+      // The owner wants the strongest model for everything, at full effort and speed.
+      quick:['gpt-6.3-astra','gpt-6.2-astra','gpt-6-astra','gpt-6.2-sol','gpt-6.1-sol','gpt-6-sol','gpt-5.6-sol','gpt-5.5'],
       deep:['gpt-6.3-astra','gpt-6.2-astra','gpt-6-astra','gpt-6.2-sol','gpt-6.1-sol','gpt-6-sol','gpt-5.6-sol','gpt-5.5']},
     claude:{name:'Claude',base:'https://api.anthropic.com/v1/',keys:'https://platform.claude.com/settings/keys',
       quick:['claude-opus-5-6','claude-opus-5-5','claude-opus-5'],deep:['claude-opus-5-6','claude-opus-5-5','claude-opus-5']}
@@ -211,11 +212,13 @@
   }
 
   const failed=(h,e)=>{const [kind,text]=reason(0,{error:e});return new AIError(kind,h,text);};
+  // At full effort nothing may arrive for minutes while the model thinks.
+  const LONG=600000;
   const api={
     // The Responses API. "store" is off, so OpenAI keeps no conversation.
     openai(o,model,stream){
       const body={model,instructions:o.system,input:o.turns.map(t=>({role:t.role,content:t.text})),store:false,
-        reasoning:{effort:o.effort},max_output_tokens:o.max||25000,
+        reasoning:{effort:o.effort},max_output_tokens:o.max||25000,...(o.fast?{service_tier:'fast'}:{}),
         text:{verbosity:'low',...(o.schema?{format:{type:'json_schema',name:o.name||'answer',schema:o.schema,strict:true}}:{})},
         ...(stream?{stream:true}:{})};
       const finish=r=>{
@@ -225,7 +228,7 @@
         if(r.status==='incomplete')throw new AIError(r.incomplete_details?.reason==='content_filter'?'refused':'long','openai');
         return parts.filter(p=>p.type==='output_text').map(p=>p.text).join('');
       };
-      return send('openai','responses',{body,signal:o.signal,async read(res,alive){
+      return send('openai','responses',{body,idle:LONG,signal:o.signal,async read(res,alive){
         if(!stream)return finish(await res.json());
         let text='',end;
         await events(res,alive,e=>{
@@ -240,7 +243,7 @@
     // The older route, used only where the browser cannot reach the one above.
     chat(o,model,stream){
       const body={model,messages:[{role:'system',content:o.system},...o.turns.map(t=>({role:t.role,content:t.text}))],store:false,
-        reasoning_effort:o.effort,max_completion_tokens:o.max||25000,verbosity:'low',
+        reasoning_effort:o.effort==='max'?'xhigh':o.effort,max_completion_tokens:o.max||25000,...(o.fast?{service_tier:'fast'}:{}),verbosity:'low',
         ...(o.schema?{response_format:{type:'json_schema',json_schema:{name:o.name||'answer',schema:o.schema,strict:true}}}:{}),
         ...(stream?{stream:true}:{})};
       const finish=(text,why,refusal)=>{
@@ -248,7 +251,7 @@
         if(why==='length')throw new AIError('long','openai');
         return text;
       };
-      return send('openai','chat/completions',{body,signal:o.signal,async read(res,alive){
+      return send('openai','chat/completions',{body,idle:LONG,signal:o.signal,async read(res,alive){
         if(!stream){
           const c=(await res.json()).choices?.[0]||{};
           return finish(c.message?.content||'',c.finish_reason,c.message?.refusal);
@@ -300,7 +303,10 @@
   async function ask({by,level='quick',schema,check,onText,...o}){
     const h=by&&use(by)?by:first();
     if(!h)throw new AIError(closedBy(),'openai');
-    o.effort||=level==='deep'?'high':'medium';
+    if(!o.effort){
+      if(h==='openai')Object.assign(o,{effort:'max',fast:true,max:128000});
+      else o.effort=level==='deep'?'high':'medium';
+    }
     let stream=true,busy=0,broken=0,plain=false;
     for(;;){
       const model=models(h,level)[0],call=h==='claude'?api.claude:use(h)?.route==='chat'?api.chat:api.openai;
@@ -319,10 +325,13 @@
         if(e.kind==='verify'&&models(h,level).length>1){lost.add(model);continue;}
         if(e.kind==='busy'&&!busy++){await wait(1000*(e.after||2),o.signal);continue;}
         if(e.kind==='broken'&&!broken++)continue;
-        if(e.kind==='bad'&&!plain&&o.effort!=='medium'){plain=true;o.effort='medium';continue;}
+        // Give up speed first, then a step of effort, then all of it.
+        if(e.kind==='bad'&&!plain&&o.fast){o.fast=false;continue;}
+        if(e.kind==='bad'&&!plain&&o.effort==='max'){o.effort='xhigh';continue;}
+        if(e.kind==='bad'&&!plain&&o.effort!=='medium'){plain=true;o.effort='medium';o.max=0;continue;}
         const known=await explain(h,e,o.signal);
         // The unseen reason may be the stream or the effort, so try once without both.
-        if(known.kind==='hidden'&&stream&&h==='openai'){stream=false;plain=true;o.effort='medium';continue;}
+        if(known.kind==='hidden'&&stream&&h==='openai'){stream=false;plain=true;o.effort='medium';o.fast=false;o.max=0;continue;}
         throw known;
       }
     }
