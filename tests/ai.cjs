@@ -533,7 +533,9 @@ const groups={
     assert.equal(await p.locator('#gate-word').inputValue(),'nihon');await login();await p.waitForSelector('.tell-result, #tell-text');
     // A request that failed because of the lock does not go on asking for the login after it.
     if(await p.locator('#tell-again').count())await button('#tell-again');await p.locator('#tell-text').fill('这一节讲内部审计怎样看风险，先看目标，再看会出什么问题。');
-    await later(31*6e4+31*6e4);await button('#tell-done');await p.waitForSelector('#gate-in');await login();await p.waitForSelector('#tell-text');
+    await p.waitForTimeout(470);
+    // In one go, or the check every 15 seconds may close the lock before the press.
+    await p.evaluate(ms=>{const now=window.realNow;Date.now=()=>now()+ms;document.querySelector('#tell-done').click();},62*6e4);await p.waitForSelector('#gate-in');await login();await p.waitForSelector('#tell-text');
     assert.equal(await p.locator('.ai-error:visible').count(),0);assert.match(await p.locator('#tell-text').inputValue(),/先看目标/);
     // What is being said when the lock closes is kept as a recording.
     if(await p.locator('#tell-again').count())await button('#tell-again');await p.locator('#tell-text').fill('');
