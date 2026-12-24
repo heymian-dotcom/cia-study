@@ -37,6 +37,11 @@ async function mock(ctx,options={}){
     }
     if(keys==='pattern,change,items')return {pattern:'你常常从已经入账的清单出发去查遗漏。',change:'看到“遗漏”先圈出起点。',items:m.slice(0,4).map(r=>r.id)};
     if(keys==='lines')return {lines:m.map(i=>({ask:'情境 '+i.id+' 应该先查什么？',answer:'先查来源，再查目标。',id:i.id}))};
+    if(keys==='stem_zh,stem_en,options,correct'){const n=++state.made||(state.made=1);return {stem_zh:`第 ${n} 间物流公司的内审员要确认所有出货都已经入账，应该先从哪里开始抽样？`,stem_en:`Case ${n}: an internal auditor at a logistics company wants to confirm that every shipment was recorded. Where should the sample start?`,
+      options:['出货单','销售日记账','客户付款','库存价格'].map((z,i)=>({zh:z+n,en:['Shipping documents','Sales journal','Customer payments','Inventory prices'][i]+' '+n,why:'因为'+z+(i?'找不到漏记的出货。':'是出货的源头。')})),correct:'A'};}
+    if(keys==='answer,sound,note'){const o=JSON.parse(between(last,'question')).options;return {answer:Object.keys(o).find(k=>/出货单/.test(o[k])),sound:true,note:'从源头开始。'};}
+    if(keys==='gaps')return {gaps:[{title:'抽样方向',why:'你从账查到单，所以漏掉没入账的。',items:m.needs_work.slice(0,3).map(x=>x.id)}]};
+    if(keys==='gaps,days')return {gaps:[{title:'抽样方向',why:'你从账查到单，所以漏掉没入账的。',items:m.needs_work.slice(0,3).map(x=>x.id),both:true}],days:Array.from({length:7},(_,i)=>'做一组 7 题，第 '+(i+1)+' 次。')};
     if(keys==='note,agree')return {note:'第二句说反了。',agree:false};
     throw new Error('No answer for '+keys);
   }

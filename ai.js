@@ -273,7 +273,7 @@
       const body={model,max_tokens:o.max||16000,stream:true,system:o.system,fallbacks:'default',
         output_config:{effort:o.effort,...(o.schema?{format:{type:'json_schema',schema:o.schema}}:{})},
         messages:o.turns.map(t=>({role:t.role,content:t.text}))};
-      return send('claude','messages',{body,signal:o.signal,more:{'anthropic-beta':'server-side-fallback-2026-07-01'},async read(res,alive){
+      return send('claude','messages',{body,idle:LONG,signal:o.signal,more:{'anthropic-beta':'server-side-fallback-2026-07-01'},async read(res,alive){
         const blocks=[];
         let why='';
         const text=()=>blocks.filter(s=>s!==undefined).join('');
@@ -304,8 +304,8 @@
     const h=by&&use(by)?by:first();
     if(!h)throw new AIError(closedBy(),'openai');
     if(!o.effort){
-      if(h==='openai')Object.assign(o,{effort:'max',fast:true,max:128000});
-      else o.effort=level==='deep'?'high':'medium';
+      Object.assign(o,{effort:'max',max:128000});
+      if(h==='openai')o.fast=true;
     }
     let stream=true,busy=0,broken=0,plain=false;
     for(;;){
@@ -335,6 +335,13 @@
         throw known;
       }
     }
+  }
+
+  // The other house judges what the first one took part in. If its key fails, the first does.
+  async function askOther(o){
+    const h=other(first());
+    if(h)try{return await ask({...o,by:h});}catch(e){if(!(e instanceof AIError)||['stopped','exam','locked','offline'].includes(e.kind))throw e;}
+    return ask(o);
   }
 
   // ---------- Connect a key ----------
@@ -488,7 +495,7 @@
     return out.join('');
   }
 
-  const StudyAI={lock,guard(f){closed=f;},houses,on,has,first,other,mask,set,remove,connect,ask,hear,speak,show,wav,samples,AIError,
+  const StudyAI={lock,guard(f){closed=f;},houses,on,has,first,other,mask,set,remove,connect,ask,askOther,hear,speak,show,wav,samples,AIError,
     prefs:()=>({first:cfg.first,ask:cfg.ask,voice:cfg.voice}),sound:()=>has('openai'),reload(){L.reload();cfg=load();lost.clear();},key};
   if(typeof module!=='undefined')module.exports=StudyAI;
   root.StudyAI=StudyAI;

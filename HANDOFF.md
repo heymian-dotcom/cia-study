@@ -82,6 +82,7 @@ GitHub Pages 的首頁可在瀏覽器留存十分鐘。發佈後，未安裝離�
 - `ai.js` 的 `send()` 是唯一出口。`A.guard()` 在模考進行時擋下所有請求及重試，包括其他分頁。新功能不可繞過它自行 `fetch`。
 - AI 不寫入任何作答記錄。第二次選擇、講解及訪談都不影響掌握度。送出題目前要經 `StudyTutor.open()`，未交卷的整卷題目不可送出。
 - 提示要經 `leaks()` 核對，不合格會再問一次，再不行就用 `spare()` 的通用提示。不可改用細項規則作後備，該規則常常就是答案。`tests/ai.cjs` 的 `hold` 會以全題庫核對。
+- `ai-team.js` 是兩家合作的功能：弱點新題（Claude 出題，OpenAI 盲做，答案一致且判定題目成立才保存）及模考總檢討。工作在背景進行，離開頁面不會停。結果在 `cia_ai_team_v1`，不進 `C.state`，AI 出的題不可寫入作答記錄。`StudyTutor` 的 `second()` 做自動核對，`A.askOther()` 用於訪談點評。Claude 按用戶要求用 `claude-opus-5-6`、`effort: max`。
 - 按用戶要求，OpenAI 的文字功能全部用 `gpt-6.3-astra`、`effort: max`、`service_tier: fast`（貴一倍）及 128,000 輸出上限，無回應的時限為 10 分鐘。被拒時依次放棄 fast、改 xhigh、改 medium。語音轉文字及朗讀用專用模型。
 - 模型名稱集中在 `ai.js` 的 `houses`。接入時讀取 `/v1/models`，只使用清單內存在的模型，找不到就用下一個。OpenAI 的 `/v1/audio/speech` 在 2027-01-06 停用，朗讀因此使用 `gpt-audio-1.5`。
 - 2026-12-22 由 GitHub Pages 網址實測，OpenAI 接受瀏覽器的預檢請求，但密鑰錯誤時的 401 沒有 CORS 標頭，瀏覽器只看到連線失敗。`explain()` 會再讀模型清單來分辨。未有密鑰，未測過真實回答、語音質素及 iPhone 上的錄音和鎖屏播放。

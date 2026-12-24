@@ -1028,6 +1028,14 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 @keyframes wait{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .tutor-check{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--bg-2)}
 .tutor-check.ok b{color:var(--ok)}
+.tutor-wait.small{margin:10px 0 0;font-size:calc(14px * var(--size))}
+.fresh-q .qstem{margin:10px 0 16px;font-size:calc(17.5px * var(--size))}
+.fresh-q .qstem .en{display:block;margin-top:8px;font-size:calc(14.5px * var(--size));font-weight:400;color:var(--ink-3)}
+.fresh-result{margin-top:20px!important;outline:none}
+.fresh-why,.team-gaps,.team-days{padding-left:0;margin:8px 0 14px;list-style:none}
+.fresh-why li,.team-gaps li{padding:10px 0;border-top:1px solid var(--line-2);font-size:calc(15.5px * var(--size));line-height:1.65}
+.team-days{padding-left:24px;list-style:decimal}.team-days li{margin:8px 0;line-height:1.65}.team-days p{margin:0}
+[data-team]{display:grid;gap:14px}
 .tutor-check.bad b{color:var(--bad)}
 .tutor-sheet #ask-log{margin:14px 0}
 .tutor-sheet #ask-log .tutor-say{padding:2px 2px 0}

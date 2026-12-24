@@ -255,7 +255,7 @@ Task: the learner chose a wrong option and does not know the right one yet. Find
     s.after='…';
     const q=Exam.display(C.Q_MAP[s.id],s.order),right=s.second===q.answer;
     try{
-      const {data}=await A.ask({system:rules(C)+`
+      const {data,by}=await A.ask({system:rules(C)+`
 Task: the learner has now seen the right answer and the rationales, so do not repeat them or use the wording of "why". In at most three short sentences, 90 Chinese characters or 55 English words in all:
 1. Quote a few of their own words and say where that step fails or, if the reason was sound, what they overlooked. If they gave no reason, do not guess one: say which words in the question speak against the option they chose.
 2. Say what to look for first next time.
@@ -267,9 +267,24 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
         ...shape({comment:text,doubt:text},'comment'),check:d=>typeof d.comment==='string'&&d.comment.trim().length>5});
       s.after=data.comment.trim();
       if(data.doubt?.trim())doubt(C,s.id,data.doubt);
+      // The learner can go on; the check arrives when it is ready.
+      if(A.other(by)){
+        s.check='…';
+        second(C,A.other(by),facts(C,s.id,s),[{learner:cause(C,s)||'(no reason given)'},{tutor:s.after}]).then(c=>{s.check=c;},()=>{s.check=null;}).then(()=>{saveDraft();paint(C,k);});
+      }
     }catch(e){s.after='';s.failed=['locked','setup'].includes(e.kind)?say(C,'AI 老师已上锁，所以这题没有点评。','The tutor was locked, so there is no comment on this one.'):e.message;}
     saveDraft();paint(C,k);
   }
+  // A second look by the other house. "talk" ends with the answer that is checked.
+  async function second(C,by,material,talk){
+    const {data,by:who}=await A.ask({by,level:'deep',system:rules(C)+`
+Task: another tutor gave the last answer below. Check that last answer against <material> as a strict CIA instructor. "agree" is true if every rule, condition and conclusion in it follows from the material and nothing misleads a beginner. An example that is clearly invented is allowed: judge only whether it applies the rule correctly. A question to the learner needs no support, and a short answer may leave something out unless the gap would lead to a wrong choice. If you do not agree, say in at most two sentences what is wrong and what is right.
+${wrap('material',material)}`,turns:[{role:'user',text:wrap('conversation',talk)}],
+      ...shape({note:text,agree:{type:'boolean'}},'check'),check:d=>typeof d.agree==='boolean'});
+    return {by:who,agree:data.agree,note:data.note||''};
+  }
+  const verdict=(C,c)=>!c?'':c==='…'?`<p class="tutor-wait small" role="status">${say(C,'另一位老师在核对','The other tutor is checking')}<i></i></p>`:
+    `<div class="tutor-check ${c.agree?'ok':'bad'}"><b>${A.houses[c.by].name} ${c.agree?say(C,'核对后同意','agrees'):say(C,'有不同意见','disagrees')}</b>${c.agree?'':show(C,c.note)+`<p class="muted">${say(C,'以本站解析为准。','The rationales in this app decide.')}</p>`}</div>`;
   function doubt(C,id,value){
     note(v=>{if(!v.doubts.some(d=>d.id===id))v.doubts.push({id,at:Date.now(),text:cut(value,400)});});
   }
@@ -282,7 +297,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
   }
   function comment(C,s){
     if(s.after==='…')return `<p class="tutor-wait" role="status">${say(C,'老师在看你的思路','Reading your reasoning')}<i></i></p>`;
-    if(s.after)return `<div class="tutor-say">${show(C,s.after)}</div>`;
+    if(s.after)return `<div class="tutor-say">${show(C,s.after)}${verdict(C,s.check)}</div>`;
     return s.failed?`<p class="muted">${C.esc(s.failed)}</p>`:'';
   }
   // Only the comment changes when the reply arrives, so typing is not disturbed.
@@ -541,7 +556,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
           <button type="button" class="btn primary" id="ask-send">${say(C,'发送','Send')}</button></div></div></div>`,{wide:true});
     const $=q=>root.querySelector(q);
     const bubble=(m,i)=>m.role==='user'?`<p class="tutor-mine"${m.preset?'':' data-script="fixed"'}>${C.esc(m.text)}</p>`:
-      `<div class="tutor-say">${show(C,m.text)}${m.check?`<div class="tutor-check ${m.check.agree?'ok':'bad'}"><b>${StudyAI.houses[m.check.by].name} ${m.check.agree?say(C,'核对后同意','agrees'):say(C,'有不同意见','disagrees')}</b>${m.check.agree?'':show(C,m.check.note)}</div>`:
+      `<div class="tutor-say">${show(C,m.text)}${m.check?verdict(C,m.check):
         !m.live&&A.other(m.by)&&i===t.turns.length-1?`<button type="button" class="btn sm ghost" data-check="${i}">${say(C,'请 ','Have ')}${StudyAI.houses[A.other(m.by)].name}${say(C,' 核对',' check this')}</button>`:''}</div>`;
     const busy=()=>!!s.abort;
     function draw(){
@@ -555,7 +570,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
       // A button that had the focus is gone. Keep it in the dialog, so that Escape works.
       if(!document.activeElement||document.activeElement===document.body)root.querySelector('.modal')?.focus({preventScroll:true});
       root.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>send(starts[+b.dataset.start],true));
-      root.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>verify(+b.dataset.check,b));
+      root.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>verify(+b.dataset.check));
     }
     async function run(job){
       const c=s.abort=new AbortController();
@@ -581,7 +596,7 @@ If they ask for another situation, use "other_case" only if it tests the same co
 If they ask about work, give one invented example from an ordinary company. If they paste what looks like confidential company data, tell them to leave it out.
 If they ask about a different exam question or a different subject, say that you can only help with this one.
 ${wrap('material',t.material)}`,
-            turns:t.turns.map(m=>({role:m.role,text:m.role==='user'?wrap('learner',m.text):m.text+(m.check&&!m.check.agree?'\n(Checked by another tutor, who disagreed: '+m.check.note+')':'')})),signal,
+            turns:t.turns.map(m=>({role:m.role,text:m.role==='user'?wrap('learner',m.text):m.text+(m.check&&m.check.agree===false?'\n(Checked by another tutor, who disagreed: '+m.check.note+')':'')})),signal,
             onText(v){
               live.text=v;
               if(t.turns.at(-1)!==live)t.turns.push(live);
@@ -589,7 +604,7 @@ ${wrap('material',t.material)}`,
             }});
           if(t.turns.at(-1)!==live)t.turns.push(live);
           Object.assign(live,{text,by,live:false});
-          done();
+          done();verify(t.turns.length-1);
         }catch(e){
           // A cut or refused answer is not kept; the question can be sent again.
           if(t.turns.at(-1)===live)t.turns.pop();
@@ -599,17 +614,12 @@ ${wrap('material',t.material)}`,
         }
       });
     }
-    async function verify(i,b){
+    // Runs beside the talk, also after the sheet has been closed. If it fails, the button stays.
+    function verify(i){
       const m=t.turns[i],by=A.other(m.by);
-      if(!by||busy())return;
-      b.disabled=true;
-      await run(async signal=>{
-        const {data}=await A.ask({by,level:'deep',system:rules(C)+`
-Task: another tutor gave the last answer below. Check that last answer against <material> as a strict CIA instructor. "agree" is true if every rule, condition and conclusion in it follows from the material and nothing misleads a beginner. An example that is clearly invented is allowed: judge only whether it applies the rule correctly. A question to the learner needs no support, and a short answer may leave something out unless the gap would lead to a wrong choice. If you do not agree, say in at most two sentences what is wrong and what is right.
-${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.turns.slice(0,i+1).map(m=>({[m.role==='user'?'learner':'tutor']:m.text})))}],
-          ...shape({note:text,agree:{type:'boolean'}},'check'),check:d=>typeof d.agree==='boolean',signal});
-        m.check={by,agree:data.agree,note:data.note||''};
-      });
+      if(!by||m.check)return;
+      m.check='…';draw();
+      second(C,by,t.material,t.turns.slice(0,i+1).map(m=>({[m.role==='user'?'learner':'tutor']:m.text}))).then(c=>{m.check=c;},()=>{m.check=null;}).then(draw);
     }
     $('#ask-close').onclick=C.closeModal;
     $('#ask-send').onclick=async()=>{
@@ -634,7 +644,8 @@ ${wrap('material',t.material)}`,turns:[{role:'user',text:wrap('conversation',t.t
       if(!q||s.day!==C.todayStr()||!Exam.isOrder(s.order)||!open(C,s.id)||!Number.isInteger(s.chosen)||s.order[s.chosen]===q.answer)continue;
       held.set(k,{id:s.id,day:str(s.day),order:s.order,chosen:s.chosen,stage:s.stage==='wait'?'why':['why','hint','after'].includes(s.stage)?s.stage:'why',
         why:str(s.why),reason:[0,1,2,3,4,5,6].includes(s.reason)?s.reason:-1,hint:str(s.hint),second:[0,1,2,3].includes(s.second)?s.second:-1,
-        after:s.after==='…'?'':str(s.after),rule:str(s.rule),kept:s.kept===true});
+        after:s.after==='…'?'':str(s.after),rule:str(s.rule),kept:s.kept===true,
+        check:s.check&&Object.hasOwn(A.houses,s.check.by)?{by:s.check.by,agree:s.check.agree===true,note:str(s.check.note)}:null});
     }
     window.StudyAIPage?.init(C);
     // Leaves what is stored as it is and only removes what is out of date.

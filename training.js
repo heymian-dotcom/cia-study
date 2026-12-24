@@ -797,6 +797,7 @@ window.installTraining = function(C) {
         <div class="row">
           ${weak.length ? `<button class="btn primary" id="mr-drill">同考点换题练</button><button class="btn" id="mr-redo">重做待巩固题</button>` : ''}
           ${StudyPathView.after(C,s)}
+          ${StudyTutor.ready(C)&&weak.length>3&&StudyAITeam.papers(C).some(x=>x.id===r.id)?`<a class="btn" href="#/learn/ai?do=mock&r=${encodeURIComponent(r.id)}">AI 总检讨</a>`:''}
           <a class="btn" href="#/practice?mode=mock&part=${p.part}&paper=${next}">选择下一场</a>
         </div>
         ${StudyCoach.method()}

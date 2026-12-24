@@ -97,6 +97,7 @@ window.StudyAIPage=(()=>{
     if(told)rows.push(row(to('explain','&t='+told[0]),'spark','讲给我听',`今天讲过 ${told[0]}`,true));
     else if(t)rows.push(row(to('explain','&t='+t.id),'spark','讲给我听',`${t.id} ${C.esc(C.TOPIC_MAP[t.id].titleZh)} · 3 分钟`));
     if(A.sound()&&(w.wrong.length||t))rows.push(row(to('listen'),'play','今天的听练',v.heard===day?'今天听过了':'最近的错题和要点 · 约 8 分钟',v.heard===day));
+    if(StudyAITeam.waiting())rows.push(row(to('fresh'),'spark','弱点新题',`${StudyAITeam.waiting()} 题等你做`));
     if(w.answers>=30&&w.wrong.length>=4&&(!v.week||StudyProgress.day(v.week.at)<=StudyProgress.addDay(day,-7)))rows.push(row(to('week'),'chart','这周的诊断',`${w.answers} 次作答，找出一个最该改的习惯`));
     return rows.length?`<section class="card ai-today"><div class="line-title"><h2>AI 老师</h2><a href="${home}">全部 <span aria-hidden="true" class="chev">›</span></a></div>${rows.join('')}</section>`:'';
   }
@@ -240,7 +241,7 @@ window.StudyAIPage=(()=>{
     claude:`<ol><li>打开 <a href="https://platform.claude.com/settings/workspaces" target="_blank" rel="noopener noreferrer">Claude 后台 ↗</a>，新建一个专用的 Workspace，设每月上限。</li>
       <li>在 <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">API keys ↗</a> 为这个 Workspace 建立密钥，复制后贴在上面。</li></ol>`
   };
-  const uses={openai:'文字、听写和朗读都用它',claude:'文字讲解，并核对 OpenAI 的回答'};
+  const uses={openai:'文字、听写和朗读都用它',claude:'出新题，并核对 OpenAI 的回答'};
   function connect(C,el){
     const card=h=>{
       const name=A.houses[h].name;
@@ -298,11 +299,13 @@ window.StudyAIPage=(()=>{
         ${row(to('explain'),'spark','讲给我听','用自己的话讲一节，老师逐个要点核对')}
         ${A.sound()?row(to('listen'),'play','听练','错题和要点做成问答录音，通勤时先想再听答案'):''}
         ${row(to('scene'),'stack','审计访谈',StudyJapanese.on(C)?'AI 扮演被审部门，可用中文或日文，结束后点评':'AI 扮演被审部门，结束后点评')}
+        ${A.has('claude')||StudyAITeam.waiting()?row(to('fresh'),'spark','弱点新题',StudyAITeam.busy('fresh')?'正在出题':StudyAITeam.waiting()?`${StudyAITeam.waiting()} 题等你做`:'一位出题，另一位不看答案先做一次'):''}
+        ${StudyAITeam.papers(C).length?row(to('mock'),'goal','模考总检讨','找出最该补的地方，排好接下来七天'):''}
         ${row(to('week'),'chart','每周诊断',w.answers>=30?`近 7 天作答 ${w.answers} 次`:`近 7 天作答 ${w.answers} 次，满 30 次可用`)}</section>
       <section class="card ai-set"><h2>怎样帮你</h2>
         <div><h3>答错时先问你的理由</h3>${seg('ask',[[3,'每天 3 题'],[99,'每一题'],[0,'关闭']],p.ask)}
           <p class="muted">先不显示答案，给一个提示，让你再选一次。模块检测和模考不会这样做。</p></div>
-        ${A.has('openai')&&A.has('claude')?`<div><h3>主要由谁讲解</h3>${seg('first',[['openai','OpenAI'],['claude','Claude']],p.first)}<p class="muted">另一位可以核对回答。</p></div>`:''}
+        ${A.has('openai')&&A.has('claude')?`<div><h3>主要由谁讲解</h3>${seg('first',[['openai','OpenAI'],['claude','Claude']],p.first)}<p class="muted">另一位会自动核对回答，有不同意见才提醒你。</p></div>`:''}
         ${A.sound()?`<div><h3>朗读用的语言</h3>${seg('voice',[['yue','粤语'],['zh','普通话']],p.voice)}
           <div class="row"><button type="button" class="btn sm" id="ai-try">${icon('play',15)} 试听</button><span class="muted" id="ai-tried" role="status"></span></div></div>`:''}</section>
       ${later.length>=5?`<section class="card"><h2>有没有帮助</h2><p>和老师拆解过的题，隔天以后再做，${later.length} 题答对 ${later.filter(Boolean).length} 题。</p></section>`:''}
@@ -313,7 +316,8 @@ window.StudyAIPage=(()=>{
         <li><b>讲给我听</b>　用自己的话讲一节，说话或打字都行。老师逐个要点告诉你讲到了什么、漏了什么。</li>
         <li><b>听练</b>　把最近的错题和要点做成问答录音，通勤时用。</li>
         <li><b>审计访谈</b>　AI 扮演被审部门的人，用中文或日文练习提问和取证。</li>
-        <li><b>每周诊断</b>　从一周的错题里找出最该改的一个习惯。</li></ul></section>`}
+        <li><b>每周诊断</b>　从一周的错题里找出最该改的一个习惯。</li>
+        <li><b>弱点新题和双重核对</b>　同时接入 OpenAI 和 Claude 后，一位出题或讲解，另一位核对。</li></ul></section>`}
       ${open?`<div id="ai-connect"></div>${guardCard(C,seg)}`:''}`,false);
     if(open)connect(C,el.querySelector('#ai-connect'));else bindGate(C,el);
     if(open){
@@ -489,7 +493,7 @@ Task: you asked the learner a follow-up question about point ${s.ask.n} and they
           ${trouble(C)}
           <div class="row"><button type="button" class="btn primary" id="scene-send">说出来</button><button type="button" class="btn ghost" id="scene-end">${asked<3?'结束访谈':'结束，看点评'}</button></div>`:
           `${trouble(C)}<div class="row"><button type="button" class="btn primary" id="scene-end">看点评</button></div>`}</section>`:''}
-      ${r?`<section class="card tell-result"><h2>做到 ${r.checks.filter(c=>c.mark==='yes').length} / ${s.checks.length} 项</h2>
+      ${r?`<section class="card tell-result">${r.by?`<small class="muted">由 ${A.houses[r.by].name} 点评</small>`:''}<h2>做到 ${r.checks.filter(c=>c.mark==='yes').length} / ${s.checks.length} 项</h2>
         <ul class="tell-points">${s.checks.map(c=>{
           const x=r.checks.find(v=>v.id===c.id),[name,tone]=labels[x.mark];
           return `<li class="${x.mark}"><span class="badge ${tone}">${name}</span><div>${C.esc(c.zh)}</div>${x.quote?`<p class="tutor-mine" data-script="fixed">${C.esc(x.quote)}</p>`:''}
@@ -553,7 +557,7 @@ Rules:
       t.busy='老师在逐项点评';draw();
       const marks=Object.keys(labels);
       const ok=await run(C,async signal=>{
-        const {data}=await A.ask({level:'deep',signal,system:T.rules(C)+`
+        const {data,by}=await A.askOther({level:'deep',signal,system:T.rules(C)+`
 Task: judge an interview by a trainee internal auditor. The other person followed the role in "role". Judge only what the auditor said, never the other person's answers, and judge every item of "checks" by its id:
 - "quote": one unbroken stretch of the auditor's own words that shows it, copied from one place without tags, also when it is Japanese, or an empty string. If the item was done over several questions, copy the most telling one and still give the mark that the whole deserves;
 - "note": if it was not fully done, one short sentence on what to ask or do; otherwise an empty string;
@@ -568,7 +572,7 @@ Then pick the auditor's one line that would gain most from a change: "line" is t
           return {id:c.id,quote:real?plain(c.quote):'',mark:unsure?'partly':c.mark,note:unsure?'没有找到对应的原话，请自己对照上面的对话。':c.note};
         });
         data.line=stands(data.line,all)?plain(data.line):'';data.better=plain(data.better);
-        done();t.result=data;
+        done();data.by=by;t.result=data;
         T.note(v=>{v.scenes.push({id,at:Date.now(),lang:t.lang,yes:data.checks.filter(c=>c.mark==='yes').length});});
       });
       t.busy='';T.saveDraft();
@@ -579,6 +583,15 @@ Then pick the auditor's one line that would gain most from a change: "line" is t
 
   // ---------- The week ----------
   let thinking=false;
+  // New questions on the same decisions first; a sealed paper is never a source.
+  function targeted(C,items,title){
+    const groups=[...new Set(items.filter(id=>C.Q_MAP[id]&&C.DECISIONS[C.Q_MAP[id].decisionId]).map(id=>C.Q_MAP[id].decisionId))],seen=q=>!!(C.state.exposed[q]||C.state.qStats[q]?.attempts);
+    const pools=groups.map(d=>C.shuffle(C.DECISIONS[d].base).sort((a,b)=>seen(a)-seen(b))),ids=[];
+    for(let i=0;ids.length<7&&pools.some(p=>p[i]);i++)for(const p of pools)if(p[i]&&ids.length<7&&!ids.includes(p[i]))ids.push(p[i]);
+    if(!ids.length)return C.toast('没有可用的练习题');
+    C.go('#/practice');
+    C.startPractice(ids,title);
+  }
   function weekly(C,el){
     const w=week(C),v=T.log().week,draw=()=>shown(C)&&weekly(C,el);
     const items=v?v.items.filter(id=>Object.hasOwn(C.Q_MAP,id)):[],old=v&&StudyProgress.day(v.at)<=StudyProgress.addDay(C.todayStr(),-7);
@@ -615,15 +628,7 @@ If there is no common habit, say so in "pattern", give the two most frequent sep
       thinking=false;
       if(C.getHash().includes('do=week')){draw();if(ok)land(el,'.week-result h2');else settle(el,'.ai-error','h1');}
     };
-    if($('#week-set'))$('#week-set').onclick=()=>{
-      // New questions on the same decisions first; a sealed paper is never a source.
-      const groups=[...new Set(items.map(id=>C.Q_MAP[id].decisionId))],seen=q=>!!(C.state.exposed[q]||C.state.qStats[q]?.attempts);
-      const pools=groups.map(d=>C.shuffle(C.DECISIONS[d].base).sort((a,b)=>seen(a)-seen(b))),ids=[];
-      for(let i=0;ids.length<7&&pools.some(p=>p[i]);i++)for(const p of pools)if(p[i]&&ids.length<7&&!ids.includes(p[i]))ids.push(p[i]);
-      if(!ids.length)return;
-      C.go('#/practice');
-      C.startPractice(ids,'本周针对练习');
-    };
+    if($('#week-set'))$('#week-set').onclick=()=>targeted(C,items,'本周针对练习');
   }
 
   // ---------- Listening ----------
@@ -829,14 +834,19 @@ Use only what the item says. Write numbers and abbreviations so that they can be
       for(const [id,t] of open)if(t.result&&old(log.scenes.filter(d=>d.id===id).at(-1)))open.delete(id);
     }
     route=at;
-    if(!what||!A.on()||!['explain','scene','week','listen'].includes(what))return hub(C,el);
+    if(!what||!A.on()||!['explain','scene','week','listen','fresh','mock'].includes(what))return hub(C,el);
     if(what==='explain')return explain(C,el,params.get('t'));
     if(what==='scene')return scene(C,el,params.get('s'));
     if(what==='week')return weekly(C,el);
+    const ui={page,row,to,land,targeted};
+    if(what==='fresh')return StudyAITeam.fresh(C,el,ui);
+    if(what==='mock')return StudyAITeam.mock(C,el,ui,params.get('r'));
     listening(C,el);
   }
   // Take up what was unfinished before a reload. Every value is checked.
   function init(C){
+    // A result that has come redraws its own page only.
+    StudyAITeam.onchange(()=>{if(/do=(fresh|mock)/.test(C.getHash())&&!T.quiet(C)&&!document.querySelector('.ai-gate'))C.rerender({preserveScroll:true});});
     // Locked by time, by hand or in another tab: show the login where the tutor stood.
     A.lock.watch(why=>{
       if(why==='open')return;
@@ -864,13 +874,13 @@ Use only what the item says. Write numbers and abbreviations so that they can be
       const turns=t.turns.filter(m=>['user','assistant'].includes(m?.role)&&str(m.text)).map(m=>({role:m.role,text:m.text,kana:str(m.kana),zh:str(m.zh)}));
       let draft=str(t.draft);
       const v=obj(t.result),marked=(Array.isArray(v.checks)?v.checks:[]).filter(c=>['yes','partly','no'].includes(c?.mark)).map(c=>({id:c.id,mark:c.mark,quote:str(c.quote),note:str(c.note)}));
-      const result=s.checks.every(c=>marked.some(x=>x.id===c.id))?{checks:marked,line:str(v.line),better:str(v.better),why:str(v.why)}:null;
+      const result=s.checks.every(c=>marked.some(x=>x.id===c.id))?{checks:marked,line:str(v.line),better:str(v.better),why:str(v.why),by:Object.hasOwn(A.houses,v.by)?v.by:''}:null;
       if(!result&&turns.at(-1)?.role==='user')draft=[turns.pop().text,draft].filter(Boolean).join('\n');
       if(turns.length)open.set(s.id,{lang:t.lang==='ja'?'ja':'zh',turns,draft,told:new Set((Array.isArray(t.told)?t.told:[]).filter(n=>n>=1&&n<=s.hidden.length)),result});
     }
   }
   function forget(){
-    told.clear();open.clear();loose=null;heard=null;stop();
+    told.clear();open.clear();loose=null;heard=null;stop();StudyAITeam.forget();
     try{indexedDB.deleteDatabase(DB);}catch{}
   }
   return {render,today,home,init,forget,lessons,nextLesson,week,alike,source,stands};

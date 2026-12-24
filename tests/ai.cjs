@@ -180,7 +180,7 @@ const groups={
     await p.waitForSelector('#ask-log .tutor-say ol');
     assert.equal(await p.locator('#ask-log [lang=ja][data-script=fixed]').innerText(),'網羅性');
     assert.match(await p.locator('#ask-log .tutor-mine').innerText(),/為什麼/);
-    await p.locator('[data-check]').click();await p.waitForSelector('.tutor-check.bad');
+    await p.waitForSelector('.tutor-check.bad');
     assert.deepEqual([...new Set(api.log.map(r=>r.house))],['openai','claude']);
     api.reply['']='<img src=x onerror="window.hacked=1"><script>window.hacked=1</script>[x](javascript:alert(1)) 好';
     await p.locator('#ask-text').fill('<b>内审</b> 是什么');await p.locator('#ask-send').click();
@@ -579,6 +579,47 @@ const groups={
       for(const b of await p.locator('.ai-gate :is(button,input:not(.ai-who),summary):visible').all())if(width<=860)assert.ok((await b.boundingBox()).height>=19.5);
     }
     await login();await p.waitForSelector('.ai-guard');
+  },
+  // Two houses: one writes or answers, the other solves or checks.
+  async team({page,go,p,api,keys}){
+    await keys(['openai']);await page.misses(8);await go('learn/ai?do=fresh');assert.equal(await p.locator('#fresh-make').count(),0,'one house alone makes no questions');
+    await p.evaluate(b=>{sessionStorage.setItem('cia_ai_open_v1',b.open);localStorage.setItem('cia_ai_lock_v1',b.lock);},{...sealed(['openai','claude']),open:sealed(['openai','claude']).open()});
+    await p.reload();await p.waitForSelector('#fresh-make');
+    const study=()=>p.evaluate(()=>{const {meta,...s}=CIA.state;return JSON.stringify(s);}),before=await study();
+    // The second is not sound, so it is written again. Work goes on while the learner is elsewhere.
+    let n=0;api.reply.blind_test=r=>{const o=JSON.parse(r.turns[0].text.match(/<question>\n(.*)\n/)[1]).options;return {answer:Object.keys(o).find(k=>/出货单/.test(o[k])),sound:++n!==2,note:'x'};};
+    api.delay=300;await p.locator('#fresh-make').click();await p.waitForTimeout(100);await go('home');
+    await p.waitForFunction(()=>/3 道新題/.test(document.getElementById('toast').textContent));api.delay=0;
+    const sent=k=>api.log.filter(r=>r.raw.includes(k));
+    assert.equal(sent('You write questions').length,4);assert.ok(sent('You write questions').every(r=>r.house==='claude'&&r.body.model==='claude-opus-5-6'&&r.body.output_config.effort==='max'));
+    assert.ok(sent('strict examiner').every(r=>r.house==='openai'&&!/"correct"|因为出货单/.test(r.raw)),'the solver sees no key');
+    await go('learn/ai?do=fresh');await p.reload();await p.waitForSelector('[data-pick]');assert.match(await p.locator('.fresh-q').innerText(),/還有 3 題/);
+    for(let i=0;i<3;i++){
+      const at=await p.locator('[data-pick]').evaluateAll((n,i)=>n.findIndex(b=>/出貨單/.test(b.textContent)===(i!==1)),i);
+      await p.waitForTimeout(470);await p.locator('[data-pick]').nth(at).click();
+      assert.match(await p.locator('.fresh-result').innerText(),i===1?/答案是/:/答對了/);assert.equal(await p.locator('.fresh-why li').count(),4);
+      await p.waitForTimeout(470);await p.locator(i===2?'#fresh-drop':'#fresh-next').click();
+    }
+    assert.match(await p.locator('.ai-page').innerText(),/2 題答對 1 題/);assert.equal(await study(),before,'an AI question entered the study record');
+    // If they never agree nothing is kept, and it says so.
+    api.reply.blind_test={answer:'none',sound:false,note:'x'};await p.waitForTimeout(470);await p.locator('#fresh-make').click();await p.waitForFunction(()=>/意見不一致/.test(document.querySelector('.ai-error')?.textContent||''));delete api.reply.blind_test;
+    // A finished paper: both analyse, one merges. The review of an interview goes to the other house.
+    await p.evaluate(()=>{
+      const qids=CIA.QUESTIONS.filter(q=>q.part===1&&!q.form).slice(0,20).map(q=>q.id),answers={};qids.forEach((id,i)=>{answers[i]=i<8?(CIA.Q_MAP[id].answer+1)%4:CIA.Q_MAP[id].answer;});
+      const detail={qids,answers,flags:{},doubts:{},spent:qids.map(()=>60),orders:qids.map(()=>[0,1,2,3]),fresh:[]};
+      CIA.state.mockHistory.unshift({id:'E2Etest',date:CIA.todayStr(),language:'zh',...Exam.summarize({...detail,totalSec:1440,leftSec:200,part:1,mode:'quick'},CIA.Q_MAP),part:1,mode:'quick',detail});
+    });
+    api.log.length=0;await go('learn/ai?do=mock');await p.locator('.ai-row').first().click();await p.waitForTimeout(470);await p.locator('#team-go').click();await p.waitForSelector('.team-gaps');
+    assert.deepEqual(api.log.map(r=>r.house).sort(),['claude','openai','openai']);assert.equal(await p.locator('.team-days li').count(),7);assert.match(await p.locator('.team-gaps').innerText(),/兩位都指出/);
+    await p.waitForTimeout(470);await p.locator('#team-set').click();await p.waitForSelector('[data-opt]');
+    assert.ok(await p.evaluate(()=>JSON.parse(localStorage.cia_practice_v1).qids.every(id=>!CIA.Q_MAP[id].form)));
+    api.log.length=0;await go('learn/ai?do=scene&s=S1');await p.locator('#scene-start').click();
+    for(let i=1;i<=3;i++){await p.locator('#scene-text').fill('第 '+i+' 问');await p.locator('#scene-send').click();await p.waitForFunction(n=>document.querySelectorAll('#scene-lines>.tutor-say').length===n,i+1);}
+    await p.locator('#scene-end').click();await p.waitForSelector('.tell-result');assert.deepEqual(api.log.map(r=>r.house),['openai','openai','openai','claude']);
+    // The comment on a wrong answer is checked without a press.
+    await p.evaluate(()=>StudyAI.set({ask:99}));await page.drill('1C5',2);await page.miss();await p.locator('[data-tutor-reason="0"]').click();await p.waitForTimeout(470);await p.locator('[data-tutor-pass]').click();await p.waitForSelector('.after .tutor-check.bad');
+    for(const h of ['learn/ai','learn/ai?do=fresh','learn/ai?do=mock&r=E2Etest'])for(const w of [320,440,1366]){await p.setViewportSize({width:w,height:800});await go(h);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),h+w);}
+    await p.evaluate(()=>CIA.resetAllState());assert.equal(await p.evaluate(()=>localStorage.getItem('cia_ai_team_v1')),null);
   },
   // Nothing the learner has said, written or paid for is lost or used unseen.
   async keep({page,go,p,api,keys,ctx,base}){
