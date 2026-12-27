@@ -787,9 +787,72 @@ const groups={
     }
   },
   // Every page fits, in every script, with the largest text.
+  async iphone14({page,go,p,api,keys,ctx}){
+    await p.setViewportSize({width:390,height:844});
+    await (await ctx.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:47,left:0,right:0,bottom:34}});
+    await keys(['openai','claude']);await go('learn/ai');
+    const tap=async q=>{await p.waitForTimeout(470);await p.locator(q).tap();};
+    assert.equal(await p.locator('[data-set=review][data-value=all]').getAttribute('aria-pressed'),'true','existing preferences');
+    await tap('[data-set=review][data-value=focus]');
+    await p.reload();await p.waitForSelector('[data-set=review][data-value=focus].on');
+    await p.evaluate(()=>StudyAI.set({ask:0}));
+    await page.drill('2A6',2);await page.miss();
+    const ask='.practice-remedy [data-ask-tutor]';
+    await tap(ask);await tap('.ask-source summary');
+    assert.equal(await p.locator('.ask-source p').count(),3);
+    await tap('.ask-source summary');
+    const fits=async(height,bottom)=>{
+      await p.waitForTimeout(350);
+      for(const q of ['#ask-send','#ask-text','#ask-close','[data-pane]:visible','[data-start]']){
+        for(const e of await p.locator(q).all()){
+          const r=await e.boundingBox();
+          assert.ok(r.x>=0&&r.x+r.width<=390&&r.height>=44&&r.width>=44,q+JSON.stringify(r));
+          if(q==='#ask-send'||q==='#ask-text')assert.ok(r.y+r.height<=height-bottom,q+JSON.stringify(r));
+        }
+      }
+      assert.ok(await p.locator('.ask-scroll').first().evaluate(n=>n.scrollWidth<=n.clientWidth));
+    };
+    await fits(844,34);assert.equal(api.log.length,0,'opening the sheet or reading the source');
+    api.reply['note,agree']={note:'',agree:true};
+    await tap('[data-start="0"]');await p.waitForSelector('.tutor-check.ok');
+    const houses=()=>api.log.map(x=>x.house);
+    assert.deepEqual(houses(),['openai','claude']);
+    await p.locator('#ask-text').fill('再举一个例子');
+    await p.setViewportSize({width:390,height:410});await fits(410,0);
+    await tap('#ask-send');await p.waitForSelector('[data-check]');
+    await p.setViewportSize({width:390,height:844});
+    assert.deepEqual(houses(),['openai','claude','openai'],'no automatic follow-up review');
+    await tap('[data-check]');await p.waitForFunction(()=>document.querySelectorAll('#ask-log .tutor-check.ok').length===2);
+    assert.deepEqual(houses(),['openai','claude','openai','claude']);
+    const grades=()=>p.evaluate(()=>JSON.stringify([CIA.state.qStats,CIA.state.journal]));
+    const before=await grades();
+    await tap('[data-pane=drill]');assert.equal(api.log.length,4,'nothing sent without a tap');
+    api.reply.blind_test={answer:'none',sound:false,note:'x'};
+    await tap('[data-make]');await p.waitForSelector('#ask-drill .ai-error');
+    assert.equal(await p.locator('#ask-drill [data-pick]').count(),0);
+    assert.deepEqual(houses().slice(4),['claude','openai'],'no silent regeneration');
+    delete api.reply.blind_test;
+    await tap('[data-make]');await p.waitForSelector('[data-pick]');
+    assert.deepEqual(houses().slice(6),['claude','openai']);
+    assert.match(api.log.at(-2).body.messages[0].content,/learner_chose/,'the author knows the specific mistake');
+    assert.doesNotMatch(api.log.at(-1).raw,/learner_chose/);
+    assert.doesNotMatch(api.log.at(-1).raw,/因为出货单|correct\\?"\s*:|再举一个/);
+    await tap('[data-pick="0"]');await p.waitForSelector('.fresh-result');
+    assert.equal(await p.locator('.fresh-why li').count(),4);assert.equal(await grades(),before);
+    await tap('#ask-close');await tap(ask);await tap('[data-pane=drill]');
+    await p.waitForSelector('.fresh-result');assert.equal(api.log.length,8,'reuse the same drill');
+    await tap('#ask-close');
+    await p.evaluate(()=>StudyAI.set({first:'claude'}));
+    await go('learn/1C5');await tap('[data-ask-lesson]');
+    assert.equal(await p.locator('[data-pane=drill]').count(),0);
+    await tap('[data-start="0"]');await p.waitForSelector('[data-check]');
+    assert.deepEqual(houses().slice(8),['claude']);
+    await tap('[data-check]');await p.waitForSelector('#ask-log .tutor-check.ok');
+    assert.deepEqual(houses().slice(8),['claude','openai']);
+  },
   async layout({page,go,p,api,keys}){
     await keys(['openai','claude']);await page.misses(6);
-    for(const [width,scale,script] of [[320,'xl','hk'],[440,'normal','hk'],[768,'large','cn'],[1366,'normal','outline']]){
+    for(const [width,scale,script] of [[320,'xl','hk'],[390,'normal','hk'],[440,'normal','hk'],[768,'large','cn'],[1366,'normal','outline']]){
       await p.setViewportSize({width,height:width<700?844:900});
       await p.evaluate(([scale,script])=>{CIA.go('#/home');CIA.state.settings.scale=scale;CIA.touchSettings();CIA.saveState();localStorage.setItem('cia_script',script);},[scale,script]);
       await p.reload();await p.waitForSelector('#view h1');

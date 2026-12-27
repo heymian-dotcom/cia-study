@@ -237,11 +237,11 @@ window.StudyAIPage=(()=>{
   // ---------- Connect ----------
   const guide={
     openai:`<ol><li>打开 <a href="https://platform.openai.com/settings/organization/projects" target="_blank" rel="noopener noreferrer">OpenAI 后台 ↗</a>，新建一个专用的 Project，例如 CIA。</li>
-      <li>在这个 Project 的 Limits 设每月上限，并打开硬性限制。</li><li>在 <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">API keys ↗</a> 为这个 Project 建立密钥，复制后贴在上面。</li></ol>`,
+      <li>在这个 Project 的 Limits 设置预算提醒。预算提醒不会自动停止计费。</li><li>在 <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">API keys ↗</a> 为这个 Project 建立密钥，复制后贴在上面。</li></ol>`,
     claude:`<ol><li>打开 <a href="https://platform.claude.com/settings/workspaces" target="_blank" rel="noopener noreferrer">Claude 后台 ↗</a>，新建一个专用的 Workspace，设每月上限。</li>
       <li>在 <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">API keys ↗</a> 为这个 Workspace 建立密钥，复制后贴在上面。</li></ol>`
   };
-  const uses={openai:'文字、听写和朗读都用它',claude:'出新题，并核对 OpenAI 的回答'};
+  const uses={openai:'可讲解或核对，也负责听写、朗读和独立试答新题',claude:'可讲解或核对，也负责按错题编写新情境'};
   function connect(C,el){
     const card=h=>{
       const name=A.houses[h].name;
@@ -256,7 +256,7 @@ window.StudyAIPage=(()=>{
       <section class="card ai-notes"><h2>密钥和资料</h2><ul>
         <li>密钥加密后只存在这部设备，不会进入备份、Gist 同步或代码仓库。别人打开这个网站，看不到也用不到你的密钥。</li>
         <li>换设备要再设一次登录、再贴一次密钥。从主屏幕图标打开时，和 Safari 分开保存。</li>
-        <li>只在你使用 AI 功能时，才会把当前的题目、精讲和你写的内容发给所选的公司。录音只用来转成文字。</li>
+        <li>问老师时会发送相关教材和本次对话。核对时，另一家公司也会收到这些内容。录音由 OpenAI 转成文字。</li>
         <li>不要输入公司的机密资料或同事的个人资料。对方可能保留内容最多 30 天，用来防止滥用。</li>
         <li>朗读的声音由 AI 合成，不是真人。</li></ul></section>`;
     el.querySelectorAll('[data-join]').forEach(form=>form.onsubmit=async e=>{
@@ -293,7 +293,7 @@ window.StudyAIPage=(()=>{
     // How the questions went that were talked through, the next time they were answered.
     const later=v.misses.map(m=>(C.state.journal?.[m.id]||[]).find(r=>r[0]>m.at&&r[1]>m.day)).map((r,i)=>r&&r[2]===C.Q_MAP[v.misses[i].id]?.answer?1:r?0:-1).filter(n=>n>=0);
     const seg=(name,list,now)=>`<div class="seg" role="group">${list.map(([k,label])=>`<button type="button" data-set="${name}" data-value="${k}" class="${k===now?'on':''}" aria-pressed="${k===now}">${label}</button>`).join('')}</div>`;
-    el.innerHTML=page('AI 老师',on?'先让你自己想，再指出差在哪里。答案和解析以本站为准。':A.lock.state()==='locked'?'已上锁。登录后可以继续使用。':open?'接入你自己的 OpenAI 或 Claude 密钥后，就能用下面的功能。':'先设好只有你能用的登录，再接入你自己的 OpenAI 或 Claude 密钥。',`
+    el.innerHTML=page('AI 老师',on?(StudyAITeam.two()?'做完一题，按「问老师」拆解选项。答错了，还可以换个情境再练一次。':'做题时可以直接问老师，答案以本站解析为准。'):A.lock.state()==='locked'?'已上锁。登录后可以继续使用。':open?'接入你自己的 OpenAI 或 Claude 密钥后，就能用下面的功能。':'先设好只有你能用的登录，再接入你自己的 OpenAI 或 Claude 密钥。',`
       ${open?'':gate()}
       ${on?`<section class="card ai-tools">
         ${row(to('explain'),'spark','讲给我听','用自己的话讲一节，老师逐个要点核对')}
@@ -305,7 +305,10 @@ window.StudyAIPage=(()=>{
       <section class="card ai-set"><h2>怎样帮你</h2>
         <div><h3>答错时先问你的理由</h3>${seg('ask',[[3,'每天 3 题'],[99,'每一题'],[0,'关闭']],p.ask)}
           <p class="muted">先不显示答案，给一个提示，让你再选一次。模块检测和模考不会这样做。</p></div>
-        ${A.has('openai')&&A.has('claude')?`<div><h3>主要由谁讲解</h3>${seg('first',[['openai','OpenAI'],['claude','Claude']],p.first)}<p class="muted">另一位会自动核对回答，有不同意见才提醒你。</p></div>`:''}
+        ${A.has('openai')&&A.has('claude')?`<div><h3>谁来讲解</h3>${seg('first',[['openai','OpenAI'],['claude','Claude']],p.first)}</div>
+          <div><h3>${A.houses[A.other(A.first())].name} 什么时候核对</h3>
+            ${seg('review',[['focus','重点核对'],['all','每次核对']],p.review)}
+            <p class="muted">${p.review==='focus'?'自动核对错题点评和每道错题的第一次提问。其他回答可手动核对，减少 API 调用。':'自动核对错题点评和每次提问，两家都会收到对话内容并分别计费。'}</p></div>`:''}
         ${A.sound()?`<div><h3>朗读用的语言</h3>${seg('voice',[['yue','粤语'],['zh','普通话']],p.voice)}
           <div class="row"><button type="button" class="btn sm" id="ai-try">${icon('play',15)} 试听</button><span class="muted" id="ai-tried" role="status"></span></div></div>`:''}</section>
       ${later.length>=5?`<section class="card"><h2>有没有帮助</h2><p>和老师拆解过的题，隔天以后再做，${later.length} 题答对 ${later.filter(Boolean).length} 题。</p></section>`:''}

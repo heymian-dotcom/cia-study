@@ -22,7 +22,7 @@ withSite(async(browser,site)=>{
   }
   const upright={top:0,left:0,right:0,bottom:34};
 
-  for(const [w,h] of [[440,956],[430,932]]){
+  for(const [w,h] of [[390,844],[440,956],[430,932]]){
     const {ctx,p,go,box}=await open(w,h,{insets:upright});
     // The tab bar floats above the home indicator and every tab is easy to hit.
     const bar=await box('#tabbar');
@@ -41,7 +41,7 @@ withSite(async(browser,site)=>{
     }
     await ctx.close();
   }
-  console.log('OK tab bar, top bar and page ends at 440 and 430 points');
+  console.log('OK tab bar, top bar and page ends at 390, 440 and 430 points');
 
   {
     const {ctx,p,go,box}=await open(440,956,{insets:upright});
@@ -133,8 +133,8 @@ withSite(async(browser,site)=>{
 
   console.log('OK practice view, docked button, progress ring, sheets and largest text');
 
-  for(const dark of [false,true]){
-    const {ctx,p}=await open(440,956,{dark,insets:upright});
+  for(const [w,h] of [[390,844],[440,956]])for(const dark of [false,true]){
+    const {ctx,p}=await open(w,h,{dark,insets:upright});
     const seen=await p.evaluate(()=>{
       const probe=document.createElement('i');probe.style.color=document.querySelector('meta[name=theme-color]').content;document.body.append(probe);
       return {bar:getComputedStyle(probe).color,page:getComputedStyle(document.body).backgroundColor,
@@ -153,7 +153,7 @@ withSite(async(browser,site)=>{
     }));
     assert.ok(ratios.length&&ratios.every(r=>r>=4.5),'answer letters '+ratios);
     const hit=seen.launch.filter(l=>l[2]);
-    assert.deepEqual(hit.map(l=>l[0]),['splash/1320x2868-'+(dark?'dark':'light')+'.png']);
+    assert.deepEqual(hit.map(l=>l[0]),['splash/'+w*3+'x'+h*3+'-'+(dark?'dark':'light')+'.png']);
     for(const [file,media] of seen.launch){
       const [,w,h]=/device-width: (\d+)px\) and \(device-height: (\d+)px/.exec(media);
       assert.deepEqual(size(file),[w*3,h*3],file);

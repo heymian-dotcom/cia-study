@@ -1,4 +1,4 @@
-/* Phone layout, drawn for the iPhone Pro Max (440 x 956 and 430 x 932 points) and
+/* Phone layout for iPhone 14 (390 x 844) and Pro Max (440 x 956 and 430 x 932),
    narrowing down to 320. Loaded last. Wider windows keep the layout in study.css. */
 @media(max-width:860px){
   html:root{
@@ -254,6 +254,10 @@
   .hero-art{right:12px}
   .week-row b{width:31px;height:31px;font-size:13px}
 }
+@media(min-width:390px) and (max-width:399px){
+  .head-tools>*,.head-tools .book-link{min-width:44px}
+  .top-inner{gap:4px}
+}
 @media(max-width:345px){
   .head-tools>*,.head-tools .book-link{min-width:38px}
   .start-copy{width:66%}
@@ -309,4 +313,23 @@
   .tabbar,.reading-tools,body:not(.in-exam) .quiz-foot:has(#q-next:enabled),.review-run .review-rate{background:var(--card)}
   #tabbar a.active{background:var(--primary-soft)}
   .board-meter i,.p2 .board-meter i,.p3 .board-meter i{background:var(--tint,var(--primary))}
+}
+
+/* Tutor sheet on a 390 × 844 iPhone, including Safari's keyboard and safe areas. */
+@media(max-width:860px){
+  .modal-bg:has(.tutor-sheet){top:var(--view-y,0px);height:var(--view-h,100dvh);bottom:auto;padding:0}
+  .modal-bg .modal.wide:has(.tutor-sheet){
+    display:flex;overflow:hidden;max-height:calc(100% - env(safe-area-inset-top,0px) - 8px);
+    height:min(740px,92%);padding:18px var(--side) calc(10px + var(--safe))
+  }
+  .tutor-sheet{height:100%}
+  .ai-set .seg button,.tutor-foot .btn,.ask-tutor.btn,.tutor-reasons .chip{min-height:44px}
+  .tutor-sheet .line-title{margin-bottom:6px}
+  .tutor-sheet .ask-tabs{margin-bottom:10px}
+  .ask-short .modal.wide:has(.tutor-sheet){height:100%;padding-block:4px 8px;border-radius:18px 18px 0 0}
+  .ask-short .modal:has(.tutor-sheet):before{display:none}
+  .ask-short .tutor-sheet .line-title,.ask-short .ask-tabs{margin:0}
+  .ask-short .tutor-sheet:has(#ask-text:focus) .ask-tabs{display:none}
+  .ask-short #ask-form{padding-top:6px}
+  .ask-short .ask-route{margin-bottom:4px}
 }

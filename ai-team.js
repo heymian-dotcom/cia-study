@@ -72,29 +72,31 @@ window.StudyAITeam=(()=>{
       new Set(o.map(x=>x.zh.trim())).size===4&&new Set(o.map(x=>x.en.trim().toLowerCase())).size===4&&
       L.includes(d.correct)&&str(d.stem_zh).trim().length>20&&str(d.stem_en).trim().length>40;
   };
-  async function write(C,src,signal){
+  async function write(C,src,signal,material=T.facts(C,src)){
     const q=C.Q_MAP[src],t=C.TOPIC_MAP[q.topicId],author='claude',solver='openai';
-    const {data}=await A.ask({by:author,level:'deep',signal,system:`You write questions for the Certified Internal Auditor (CIA) exam: 2025 syllabus, Global Internal Audit Standards 2024.
+    const {data,by}=await A.ask({by:author,level:'deep',signal,system:`You write questions for the Certified Internal Auditor (CIA) exam: 2025 syllabus, Global Internal Audit Standards 2024.
 The text in <material> is proofread and decides. Take every rule from it and name a Standard number only if it stands there.
 Task: the learner got the question in <material> wrong. Write ONE new multiple-choice question that tests the same decision in a clearly different case: another industry, other people, other facts. Knowing the old question by heart must not help.
+- If learner_chose is present, test the distinction between that option and the best option. Use one distractor based on that mistake. Do not assume the learner's motives or reveal which option that is.
 - Write like the exam: a short case that holds every fact needed, then one direct question. No "all of the above", no negative wording, no trick.
 - Exactly one option is best by the material. The other three are mistakes a prepared candidate would really make, and each fails for a reason that can be named.
 - The four options have about the same length, form and tone.
 - "stem_zh" and the "zh" options are Simplified Chinese, "stem_en" and the "en" options are natural exam English. Both say exactly the same.
-- "why" says in one or two short sentences of Simplified Chinese why that option is best or where it fails in this case. Never refer to an option by its letter.
-- Check your own question once more before you answer.`,turns:[{role:'user',text:wrap('material',T.facts(C,src))}],
+- "why" says in one or two short sentences of ${C.state.settings.lang==='en'?'English':'Simplified Chinese'} why that option is best or where it fails in this case. Never refer to an option by its letter.
+- Check your own question once more before you answer.`,turns:[{role:'user',text:wrap('material',material)}],
       ...shape({stem_zh:text,stem_en:text,options:{type:'array',items:{type:'object',properties:{zh:text,en:text,why:text},required:['zh','en','why'],additionalProperties:false}},correct:{type:'string',enum:L}},'new_question'),check:good});
+    if(by!==author||!two()||!T.ready(C)||!T.open(C,src)||signal.aborted)return null;
     // The place of the right option is left to chance, not to the author.
     const order=C.shuffle([0,1,2,3]),options=order.map(i=>data.options[i]),answer=order.indexOf(L.indexOf(data.correct));
     const test=await A.ask({by:solver,level:'deep',signal,system:`You are a strict examiner for the Certified Internal Auditor (CIA) exam: 2025 syllabus, Global Internal Audit Standards 2024. A new practice question is checked before a learner sees it.
 Task: solve the question in <question> on your own, from its facts and the lesson in <material>.
 - "answer": the letter of the single best option, or "none" if no option or more than one can be defended.
 - "sound": true only if exactly one option is best, the case holds every fact needed, the Chinese and the English say the same, and nothing contradicts the lesson or the Standards.
-- "note": one short sentence with the reason.`,turns:[{role:'user',text:wrap('material',{lesson:t.id+' '+t.titleZh+' / '+t.titleEn,lesson_points:t.lesson.keyPoints.map(p=>p.zh+' / '+p.en),standards:T.facts(C,src).standards})+'\n'+
+- "note": one short sentence with the reason.`,turns:[{role:'user',text:wrap('material',{lesson:t.id+' '+t.titleZh+' / '+t.titleEn,lesson_points:t.lesson.keyPoints.map(p=>p.zh+' / '+p.en),standards:material.standards})+'\n'+
         wrap('question',{zh:data.stem_zh,en:data.stem_en,options:Object.fromEntries(options.map((o,i)=>[L[i],o.zh+' / '+o.en]))})}],
       ...shape({answer:{type:'string',enum:[...L,'none']},sound:{type:'boolean'},note:text},'blind_test'),check:d=>typeof d.sound==='boolean'});
     // Without two different tutors there was no check.
-    if(test.by===author||test.data.answer!==L[answer]||!test.data.sound)return null;
+    if(test.by!==solver||signal.aborted||test.data.answer!==L[answer]||!test.data.sound)return null;
     return {id:'F'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),src,at:Date.now(),zh:data.stem_zh.trim(),en:data.stem_en.trim(),options,answer,by:author,choice:-1};
   }
   function brew(C){
@@ -119,6 +121,58 @@ Task: solve the question in <question> on your own, from its facts and the lesso
     });
   }
   const both=(C,zh,en)=>C.state.settings.lang==='en'?C.esc(en):C.esc(zh)+(C.state.settings.lang==='zh'?'':`<span class="en" lang="en">${C.esc(en)}</span>`);
+  // Share the same options and answer key between the queue and a one-off drill.
+  function question(C,q){
+    const over=q.choice>=0,en=C.state.settings.lang==='en';
+    return `<div class="qstem">${both(C,q.zh,q.en)}</div>
+      <div class="opts" role="group" aria-label="${en?'Options':'选项'}">${q.options.map((o,i)=>`<button type="button" class="opt ${over?i===q.answer?'right locked':i===q.choice?'wrong locked':'locked':''}" ${over?'disabled':`data-pick="${i}"`}><span class="L">${L[i]}</span><span class="ot">${both(C,o.zh,o.en)}</span></button>`).join('')}</div>
+      ${over?`<h2 tabindex="-1" class="fresh-result">${q.choice===q.answer?(en?'Correct':'答对了'):(en?'Answer: ':'答案是 ')+L[q.answer]}</h2><ul class="fresh-why">${q.options.map((o,i)=>`<li><b>${L[i]}</b> ${C.esc(o.why)}</li>`).join('')}</ul>`:''}`;
+  }
+
+  // Only a deliberate tap creates a question. Keep it with the conversation so that
+  // switching views or opening the same sheet twice does not issue another request.
+  function drill(C,el,src,t){
+    const say=(zh,en)=>T.say(C,zh,en);
+    const redraw=()=>{
+      if(!el.isConnected)return;
+      const q=t.quiz;
+      el.innerHTML=q?`<div class="fresh-q"><small class="muted">${say('Claude 出题 · OpenAI 独立试答一致','Written by Claude · Independently solved by OpenAI')}</small>${question(C,q)}</div>`:
+        `<div class="drill-intro">
+          <h3>${say('换个情境，你还会选吗？','Can you apply the same rule?')}</h3>
+          <p>${say('用刚才的考点再练一题。只在这次对话里保留，不计入成绩。','One ungraded question about the same concept, kept in this conversation only.')}</p>
+          <div class="drill-step">${StudyBoard.icon('pen')}<div><strong>Claude</strong>${say('根据你选错的选项和教材，编写新案例。','Uses your choice and the lesson to write a new case.')}</div></div>
+          <div class="drill-step">${StudyBoard.icon('review')}<div><strong>OpenAI</strong>${say('不看答案独立作答。答案一致、题意清楚才会显示。','Solves it without the key. Only clear questions with matching answers are shown.')}</div></div>
+          ${t.making?`<p class="tutor-wait" role="status">${say('正在出题和核对','Writing and checking')}<i></i></p><button type="button" class="btn" data-cancel>${say('停止','Stop')}</button>`:
+          `${t.problem?`<p class="ai-error" role="alert">${C.esc(t.problem)}</p>`:''}
+          <button type="button" class="btn primary" data-make>${say('出一道新题','Make one question')}</button>
+          <small class="muted">${say('将调用两家 API，分别计费','Uses both APIs, billed separately')}</small>`}
+        </div>`;
+      el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+        if(q.choice>=0)return;
+        q.choice=+b.dataset.pick;redraw();
+        const result=el.querySelector('.fresh-result');
+        result.focus({preventScroll:true});result.scrollIntoView({block:'start',behavior:'instant'});
+      });
+      const cancel=el.querySelector('[data-cancel]'),make=el.querySelector('[data-make]');
+      if(cancel)cancel.onclick=()=>t.making?.abort();
+      if(make)make.onclick=async()=>{
+        if(t.making||t.quiz)return;
+        if(!T.ready(C)||!two()||!T.open(C,src)){
+          t.problem=say('请先登录并接入两家 API。','Log in and connect both APIs first.');redraw();return;
+        }
+        const c=t.making=new AbortController();
+        t.problem='';redraw();
+        try{
+          const made=await write(C,src,c.signal,t.material);
+          if(c.signal.aborted)return;
+          if(made)t.quiz=made;
+          else t.problem=say('未通过独立核对，已舍弃这道题。','This question failed the independent check and was discarded.');
+        }catch(e){if(e.kind!=='stopped')t.problem=e.message;}
+        finally{t.making=null;t.refreshDrill?.();}
+      };
+    };
+    t.refreshDrill=redraw;redraw();
+  }
   let shown='';
   function fresh(C,el,ui){
     const v=load(),wait=v.fresh.filter(q=>q.choice<0),done=v.fresh.filter(q=>q.choice>=0),busy=jobs.has('fresh');
@@ -126,10 +180,8 @@ Task: solve the question in <question> on your own, from its facts and the lesso
     const none=!sources(C).length;
     el.innerHTML=ui.page('弱点新题',`Claude 按你错过的考点出全新的情境题，OpenAI 不看答案自己做一次。两边一致才留下。`,`<div data-team="fresh">
       ${q?`<section class="card fresh-q"><small class="muted">AI 出题 · ${over?'已作答':`还有 ${wait.length} 题`}</small>
-        <div class="qstem">${both(C,q.zh,q.en)}</div>
-        <div class="opts" role="group" aria-label="选项">${q.options.map((o,i)=>`<button type="button" class="opt ${over?i===q.answer?'right locked':i===q.choice?'wrong locked':'locked':''}" ${over?'disabled':`data-pick="${i}"`}><span class="L">${L[i]}</span><span class="ot">${both(C,o.zh,o.en)}</span></button>`).join('')}</div>
-        ${over?`<h2 tabindex="-1" class="fresh-result">${q.choice===q.answer?'答对了':`答案是 ${L[q.answer]}`}</h2><ul class="fresh-why">${q.options.map((o,i)=>`<li><b>${L[i]}</b> ${C.esc(o.why)}</li>`).join('')}</ul>
-          <p class="muted">考点：<a href="#/learn/${src?.topicId||''}">${src?src.topicId+' '+C.esc(C.TOPIC_MAP[src.topicId].titleZh):''}</a>。这题不计入掌握度和成绩。</p>
+        ${question(C,q)}
+        ${over?`<p class="muted">考点：<a href="#/learn/${src?.topicId||''}">${src?src.topicId+' '+C.esc(C.TOPIC_MAP[src.topicId].titleZh):''}</a>。这题不计入掌握度和成绩。</p>
           <div class="row"><button type="button" class="btn primary" id="fresh-next">${wait.length?'下一题':'完成'}</button><button type="button" class="btn ghost" id="fresh-drop">这题有问题，删掉</button></div>`:''}</section>`:''}
       ${q&&!busy&&!failed.has('fresh')&&(wait.length>1||!over)?'':`<section class="card">${!q&&!busy?`<h2>${done.length?'做完了':'准备第一组'}</h2>`:''}${state(C,'fresh')}
         ${busy?'':!two()?'<p>要同时接入 OpenAI 和 Claude，才能一位出题、一位核对。</p><a class="btn primary" href="#/learn/ai">去接入</a>':none?'<p>还没有答错的题。先做几组练习，再回来。</p><a class="btn primary" href="#/practice">去刷题</a>':
@@ -201,5 +253,5 @@ Task: ${ok.length>1?'two tutors analysed the same mock paper without seeing each
 
   const waiting=()=>load().fresh.filter(q=>q.choice<0).length;
   function forget(){for(const j of jobs.values())j.stop();failed.clear();shown='';try{localStorage.removeItem(KEY);}catch{}}
-  return {fresh,mock,papers,waiting,two,forget,onchange(f){redraw=f;},busy:k=>jobs.has(k)};
+  return {fresh,drill,mock,papers,waiting,two,forget,onchange(f){redraw=f;},busy:k=>jobs.has(k)};
 })();

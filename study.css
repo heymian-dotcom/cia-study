@@ -1037,9 +1037,61 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .team-days{padding-left:24px;list-style:decimal}.team-days li{margin:8px 0;line-height:1.65}.team-days p{margin:0}
 [data-team]{display:grid;gap:14px}
 .tutor-check.bad b{color:var(--bad)}
-.tutor-sheet #ask-log{margin:14px 0}
-.tutor-sheet #ask-log .tutor-say{padding:2px 2px 0}
-.tutor-sheet #ask-form .row{margin-top:10px;justify-content:space-between;align-items:center}
+/* Tutor sheet. Keep controls out of the scrolling conversation. */
+.modal.wide:has(.tutor-sheet){max-width:620px;padding:18px 22px;overflow:hidden}
+.tutor-sheet,.tutor-sheet #ask-chat{display:flex;flex-direction:column;min-height:0}
+.tutor-sheet{height:min(76dvh,720px)}
+.tutor-sheet [hidden]{display:none!important}
+.tutor-sheet .line-title{flex:none;margin:0 0 10px}
+.tutor-sheet .line-title h2{display:flex;align-items:center;gap:8px;margin:0;font-size:calc(20px * var(--size))}
+.tutor-sheet #ask-close{min-height:44px;color:var(--primary);font-size:16px}
+.ask-tabs.seg{display:flex;flex:none;margin-bottom:12px}
+.ask-tabs.seg button{flex:1;min-height:44px;font-size:15px}
+.ask-tabs.seg button.on{color:var(--primary)}
+.tutor-sheet #ask-chat,.ask-scroll{flex:1}
+.ask-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:2px 2px 12px}
+.ask-source{font-size:calc(15px * var(--size));font-weight:650;border-radius:16px;background:var(--card-2);border:1px solid var(--line-2)}
+.ask-source:not(details),.ask-source summary{padding:14px}
+.ask-source summary{list-style:none;cursor:pointer}
+.ask-source summary::-webkit-details-marker{display:none}
+.ask-source p{margin:0 14px 14px;font-weight:400}
+.ask-topic{display:inline-block;padding:3px 7px;margin-right:8px;font:700 13px var(--mono);background:var(--primary-soft);color:var(--primary);border-radius:6px}
+.ask-compare{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink-2);margin-top:8px}
+.ask-compare strong{color:var(--ok)}
+.ask-compare>span:last-child{margin-left:auto;color:var(--primary);font-weight:650}
+.ask-source .chev{display:inline-block;font-size:19px;line-height:1;rotate:90deg}
+.ask-source[open] .chev{rotate:-90deg}
+.tutor-sheet #ask-starts h3{margin:20px 0 8px;font-size:calc(17px * var(--size))}
+#ask-starts button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 2px;text-align:left;color:var(--ink);font-size:calc(16px * var(--size));font-weight:500;border:0;background:transparent;cursor:pointer}
+#ask-starts button+button{border-top:1px solid var(--line-2)}
+#ask-starts button:active{background:var(--bg-2)}
+#ask-starts svg,.drill-step svg{box-sizing:content-box;color:var(--p3);background:var(--p3bg);padding:7px;flex:none;border-radius:11px}
+#ask-starts button:nth-of-type(2) svg,.drill-step+.drill-step svg{color:var(--primary);background:var(--primary-soft)}
+#ask-starts button:nth-of-type(3) svg{color:var(--amber);background:var(--amber-soft)}
+#ask-starts button:nth-of-type(4) svg{color:var(--p2);background:var(--p2bg)}
+#ask-starts .chev{font-size:22px;color:var(--ink-3);margin-left:auto}
+.tutor-sheet #ask-log .tutor-say{margin-bottom:0}
+.ask-by{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--p3);margin:14px 0 6px}
+#ask-log [data-check]{margin-top:8px;min-height:44px;color:var(--primary)}
+#ask-log .tutor-check.bad{background:var(--amber-soft)}
+#ask-log .tutor-check.ok{background:var(--ok-soft)}
+#ask-form{padding:10px 2px 2px;border-top:1px solid var(--line-2)}
+.ask-route{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;color:var(--ink-2);margin-bottom:9px;font-weight:550}
+.ask-route small{font-size:13px;flex:none;font-variant-numeric:tabular-nums}
+.ask-compose{display:flex;align-items:flex-start;gap:10px}
+.ask-compose .talk-field{min-width:0;flex:1}
+.ask-compose .talk-field textarea{min-height:54px;height:54px;resize:none;padding-block:13px;background:var(--card-2)}
+.ask-compose .mic{width:44px;height:44px;right:5px;top:5px}
+#ask-send{height:54px;min-width:64px;padding:0 14px}
+.drill-intro{padding:12px 2px}
+.tutor-sheet .drill-intro h3{margin:0;font-size:calc(20px * var(--size))}
+.drill-intro p{margin:6px 0 18px}
+.drill-step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;line-height:1.6;font-size:calc(15px * var(--size));color:var(--ink-2)}
+.drill-step+.drill-step{border-top:1px solid var(--line-2)}
+.drill-step strong{display:block;margin-bottom:3px;color:var(--ink);font-size:16px}
+.drill-intro .btn{width:100%;min-height:50px;margin:12px 0}
+.drill-intro small{display:block;text-align:center}
+#ask-drill .opt{min-height:48px}
 .ask-tutor svg{color:var(--p3)}
 .opt[data-try]{border-style:dashed}
 .ai-today{padding:20px 24px 10px;margin-top:20px}

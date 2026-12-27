@@ -280,7 +280,7 @@ Then set "doubt": an empty string, or one sentence if you are convinced that the
     const {data,by:who}=await A.ask({by,level:'deep',system:rules(C)+`
 Task: another tutor gave the last answer below. Check that last answer against <material> as a strict CIA instructor. "agree" is true if every rule, condition and conclusion in it follows from the material and nothing misleads a beginner. An example that is clearly invented is allowed: judge only whether it applies the rule correctly. A question to the learner needs no support, and a short answer may leave something out unless the gap would lead to a wrong choice. If you do not agree, say in at most two sentences what is wrong and what is right.
 ${wrap('material',material)}`,turns:[{role:'user',text:wrap('conversation',talk)}],
-      ...shape({note:text,agree:{type:'boolean'}},'check'),check:d=>typeof d.agree==='boolean'});
+      ...shape({note:text,agree:{type:'boolean'}},'check'),check:d=>typeof d.agree==='boolean'&&(d.agree||!!str(d.note).trim())});
     return {by:who,agree:data.agree,note:data.note||''};
   }
   const verdict=(C,c)=>!c?'':c==='…'?`<p class="tutor-wait small" role="status">${say(C,'另一位老师在核对','The other tutor is checking')}<i></i></p>`:
@@ -541,32 +541,89 @@ ${wrap('material',material)}`,turns:[{role:'user',text:wrap('conversation',talk)
   function lessonButton(C,t){
     return ready(C)?`<button type="button" class="btn sm ask-tutor" data-ask-lesson="${t.id}">${icon('spark',17)} ${say(C,'问这一节','Ask about this lesson')}</button>`:'';
   }
-  function ask(C,topic,k,material,starts){
+  // The same material that will be sent, with the option letters as displayed.
+  function source(C,topic,m){
+    const en=C.state.settings.lang==='en',title=C.TOPIC_MAP[topic],chosen=m.learner_chose;
+    const heading=`<span class="ask-topic">${topic}</span>${C.esc(en?title.titleEn:title.titleZh)}`;
+    if(!m.correct)return `<div class="ask-source">${heading}</div>`;
+    const letters=[...new Set([chosen,m.correct].filter(Boolean))];
+    return `<details class="ask-source"><summary>
+      <span>${heading}</span><span class="ask-compare">
+      ${chosen?`<span>${say(C,'你选','You chose')} ${chosen}</span> · `:''}
+      <strong>${say(C,'答案','Answer')} ${m.correct}</strong>
+      <span>${say(C,'查看原题与解析','Question & rationale')} ${StudyBoard.arrow()}</span></span></summary>
+      <p>${C.inlineMd(en?m.question_en:m.question)}</p>
+      ${letters.map(l=>`<p><strong>${l}　${C.esc(m.options[l])}</strong><br>${C.esc(m.why[l])}</p>`).join('')}</details>`;
+  }
+  // On iOS the keyboard shrinks the visual viewport but can leave 100dvh unchanged.
+  function fitSheet(bg){
+    const v=window.visualViewport;
+    if(!v)return ()=>{};
+    const scroll=bg.querySelector('#ask-chat .ask-scroll');
+    const resize=()=>{
+      if(v.scale!==1)return;
+      const bottom=scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<36;
+      bg.style.setProperty('--view-h',v.height+'px');
+      bg.style.setProperty('--view-y',v.offsetTop+'px');
+      bg.classList.toggle('ask-short',v.height<510);
+      if(bottom&&bg.querySelector('#ask-log .tutor-say'))scroll.scrollTop=scroll.scrollHeight;
+    };
+    resize();
+    for(const e of ['resize','scroll'])v.addEventListener(e,resize);
+    return ()=>{for(const e of ['resize','scroll'])v.removeEventListener(e,resize);};
+  }
+  function ask(C,topic,k,material,starts,src){
     if(!ready(C)){if(!quiet(C))C.toast(new A.AIError(A.lock.state()==='new'?'setup':A.lock.state()==='locked'?'locked':'key','openai').message);return;}
     const day=C.todayStr();
     // Six questions a day on one thing. A new day starts a new talk.
     if(talks.get(k)?.day!==day){talks.delete(k);talks.set(k,{day,turns:[],material,left:MAX,draft:''});if(talks.size>20)talks.delete(talks.keys().next().value);}
     const t=talks.get(k),s=sheet={topic,k,abort:null},at=C.getHash(),lesson=k.startsWith('t:');
-    const root=C.openModal(`<div class="tutor-sheet"><div class="line-title"><h2>${icon('spark',20)} ${say(C,'问老师','Ask the tutor')}</h2>
-        <button type="button" class="btn sm" id="ask-close">${say(C,'完成','Done')}</button></div>
-      <div id="ask-log" aria-live="polite"></div>
-      <div id="ask-starts" class="tutor-reasons"></div>
-      <div id="ask-form">${field('ask-text',t.draft,say(C,'问一个具体的问题','Ask one specific question'),2,800,k)}
-        <div class="row between"><span class="faint">${say(C,'AI 回答，以本站解析为准','AI answer. The rationales in this app decide')}</span>
-          <button type="button" class="btn primary" id="ask-send">${say(C,'发送','Send')}</button></div></div></div>`,{wide:true});
-    const $=q=>root.querySelector(q);
+    const miss=!!material.learner_chose&&material.learner_chose!==material.correct;
+    const drill=miss&&src&&StudyAITeam.two(),name=h=>A.houses[h]?.name||'AI';
+    if(drill)starts[1]=say(C,'哪句话决定答案？','Which words decide the answer?');
+    const auto=()=>A.prefs().review==='all'||(miss&&t.left===MAX);
+    const root=C.openModal(`<div class="tutor-sheet"><div class="line-title"><h2>${icon('spark',22)} ${say(C,'问老师','Ask the tutor')}</h2>
+        <button type="button" class="btn sm ghost" id="ask-close">${say(C,'完成','Done')}</button></div>
+      ${drill?`<div class="seg ask-tabs" role="group" aria-label="${say(C,'学习方式','Activity')}">
+        <button type="button" class="on" aria-pressed="true" data-pane="chat">${say(C,'拆解错题','Discuss')}</button>
+        <button type="button" aria-pressed="false" data-pane="drill">${say(C,'同类自测','Try a new case')}</button></div>`:''}
+      <div id="ask-chat"><div class="ask-scroll">
+        ${source(C,topic,material)}
+        <div id="ask-log" aria-live="polite"></div>
+        <div id="ask-starts"></div>
+      </div>
+      <div id="ask-form">
+        <div class="ask-route"><span></span><small></small></div>
+        <div class="ask-compose">${field('ask-text',t.draft,say(C,'输入你的问题','Ask a question'),1,800,k)}
+          <button type="button" class="btn primary" id="ask-send">${say(C,'发送','Send')}</button></div>
+      </div></div>
+      ${drill?'<div id="ask-drill" class="ask-scroll" hidden></div>':''}</div>`,{wide:true});
+    const $=q=>root.querySelector(q),scroll=$('#ask-chat .ask-scroll'),release=fitSheet($('#modal-bg'));
+    const tabs=root.querySelectorAll('[data-pane]');
+    tabs.forEach(b=>b.onclick=()=>{
+      const practice=b.dataset.pane==='drill';
+      if(practice)stopMic(false);
+      for(const tab of tabs){tab.classList.toggle('on',tab===b);tab.setAttribute('aria-pressed',tab===b);}
+      $('#ask-chat').hidden=practice;$('#ask-drill').hidden=!practice;
+      if(practice&&!$('#ask-drill').childElementCount)StudyAITeam.drill(C,$('#ask-drill'),src,t);
+    });
     const bubble=(m,i)=>m.role==='user'?`<p class="tutor-mine"${m.preset?'':' data-script="fixed"'}>${C.esc(m.text)}</p>`:
-      `<div class="tutor-say">${show(C,m.text)}${m.check?verdict(C,m.check):
-        !m.live&&A.other(m.by)&&i===t.turns.length-1?`<button type="button" class="btn sm ghost" data-check="${i}">${say(C,'请 ','Have ')}${StudyAI.houses[A.other(m.by)].name}${say(C,' 核对',' check this')}</button>`:''}</div>`;
+      `<div class="tutor-say"><strong class="ask-by">${icon('spark',16)} ${name(m.by)}</strong>${show(C,m.text)}${m.check?verdict(C,m.check):
+        !m.live&&A.other(m.by)?`${m.failure?`<p class="ai-error">${C.esc(m.failure)}</p>`:''}<button type="button" class="btn sm ghost" data-check="${i}">${icon('review',16)} ${say(C,'请 ','Have ')}${name(A.other(m.by))}${say(C,' 核对',' check this')}</button>`:''}</div>`;
     const busy=()=>!!s.abort;
     function draw(){
       if(sheet!==s||!root.querySelector('#ask-log'))return;
+      const follow=scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<36;
       $('#ask-log').innerHTML=t.turns.map(bubble).join('')+(busy()&&!t.turns.at(-1)?.live?`<p class="tutor-wait">${say(C,'老师在想','Thinking')}<i></i></p>`:'')+(s.trouble?`<p class="ai-error" role="alert">${C.esc(s.trouble)}</p>`:'');
-      $('#ask-starts').innerHTML=t.turns.length||busy()?'':starts.map((v,i)=>`<button type="button" class="chip" data-start="${i}">${C.esc(v)}</button>`).join('');
-      const end=t.left<=0&&!busy();
+      $('#ask-starts').innerHTML=t.turns.length||busy()?'':`<h3>${say(C,'想先弄清哪一点？','Where should we start?')}</h3>`+starts.map((v,i)=>`<button type="button" data-start="${i}">${icon(['search','goal','stack','globe'][i],19)}<span>${C.esc(v)}</span>${StudyBoard.arrow()}</button>`).join('');
+      const end=t.left<=0&&!busy(),who=A.first(),other=A.other(who);
+      $('.ask-route span').textContent=name(who)+say(C,' 讲解',' explains')+(other&&(busy()?s.check:auto())?' · '+name(other)+say(C,' 核对',' checks'):'');
+      $('.ask-route small').textContent=say(C,`余 ${t.left} 次`,`${t.left} left`);
       $('#ask-form').hidden=end;
       if(end)$('#ask-log').insertAdjacentHTML('beforeend',`<p class="muted">${lesson?say(C,'这一节今天问到这里。做本节 7 题，最能看出有没有弄懂。','That is enough on this lesson for today. Seven questions will show whether it is clear.'):say(C,'这一题今天问到这里。做一题新的，最能看出有没有弄懂。','That is enough on this one for today. A new question will show whether it is clear.')}</p>`);
       $('#ask-send').textContent=busy()?say(C,'停止','Stop'):say(C,'发送','Send');
+      if(t.turns.length&&(follow||s.toEnd))scroll.scrollTop=scroll.scrollHeight;
+      s.toEnd=false;
       // A button that had the focus is gone. Keep it in the dialog, so that Escape works.
       if(!document.activeElement||document.activeElement===document.body)root.querySelector('.modal')?.focus({preventScroll:true});
       root.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>send(starts[+b.dataset.start],true));
@@ -585,13 +642,17 @@ ${wrap('material',material)}`,turns:[{role:'user',text:wrap('conversation',talk)
       const said=value.trim();
       if(!said||busy()||t.left<=0)return;
       const done=preset?()=>{}:sent(k);
+      const check=s.check=auto();
+      s.toEnd=true;
       t.turns.push({role:'user',text:said,preset});t.left--;
-      $('#ask-text').value='';t.draft='';
-      const live={role:'assistant',text:'',live:true};
+      if(!preset){$('#ask-text').value='';t.draft='';resizeField();}
+      $('#ask-text').blur();
+      const live={role:'assistant',by:A.first(),text:'',live:true};
       await run(async signal=>{
         try{
           const {text,by}=await A.ask({system:rules(C)+`
 Task: answer the learner's questions about this material, one small step at a time, in at most 120 Chinese characters or 80 English words. End with one short question back whenever that helps them think.
+For a wrong choice, point to the exact fact in the stem that changes the decision. Contrast what the chosen option would establish with what was asked. Do not infer their motive.
 If they ask for another situation, use "other_case" only if it tests the same condition that they got wrong. Otherwise change one deciding fact of this question and say that the case is invented. Ask one open question without giving its answer, wait for their reply, and then judge the reply with "why", "rule" and "other_case".
 If they ask about work, give one invented example from an ordinary company. If they paste what looks like confidential company data, tell them to leave it out.
 If they ask about a different exam question or a different subject, say that you can only help with this one.
@@ -604,12 +665,12 @@ ${wrap('material',t.material)}`,
             }});
           if(t.turns.at(-1)!==live)t.turns.push(live);
           Object.assign(live,{text,by,live:false});
-          done();verify(t.turns.length-1);
+          done();if(check)verify(t.turns.length-1);
         }catch(e){
           // A cut or refused answer is not kept; the question can be sent again.
           if(t.turns.at(-1)===live)t.turns.pop();
           t.turns.pop();t.left++;
-          if(!preset&&!t.draft){t.draft=said;if(root.querySelector('#ask-text')&&!$('#ask-text').value)$('#ask-text').value=said;}
+          if(!preset&&!t.draft){t.draft=said;if(root.querySelector('#ask-text')&&!$('#ask-text').value){$('#ask-text').value=said;resizeField();}}
           throw e;
         }
       });
@@ -618,20 +679,28 @@ ${wrap('material',t.material)}`,
     function verify(i){
       const m=t.turns[i],by=A.other(m.by);
       if(!by||m.check)return;
-      m.check='…';draw();
-      second(C,by,t.material,t.turns.slice(0,i+1).map(m=>({[m.role==='user'?'learner':'tutor']:m.text}))).then(c=>{m.check=c;},()=>{m.check=null;}).then(draw);
+      m.check='…';m.failure='';draw();
+      second(C,by,t.material,t.turns.slice(0,i+1).map(m=>({[m.role==='user'?'learner':'tutor']:m.text}))).then(c=>{m.check=c;},e=>{m.check=null;m.failure=e.message;}).then(()=>t.refreshChat?.());
     }
+    t.refreshChat=draw;
     $('#ask-close').onclick=C.closeModal;
     $('#ask-send').onclick=async()=>{
       if(busy())return s.abort.abort();
       if(await heard($('#ask-send'))&&sheet===s&&root.querySelector('#ask-text'))send($('#ask-text').value);
     };
-    $('#ask-text').oninput=e=>{t.draft=e.target.value;};
-    // Leaving the sheet, going to another page or a paper in any tab ends it all.
+    function resizeField(){
+      const box=$('#ask-text');
+      box.style.height='';
+      if(box.value)box.style.height=Math.min(104,box.scrollHeight+2)+'px';
+    }
+    $('#ask-text').oninput=e=>{t.draft=e.target.value;resizeField();};
+    resizeField();
+    // Close form jobs on leaving. Reviews can finish in the background.
     const watch=setInterval(()=>{
       const here=sheet===s&&root.querySelector('#ask-log');
       if(here&&C.getHash()===at&&!quiet(C))return;
-      clearInterval(watch);s.abort?.abort();
+      clearInterval(watch);s.abort?.abort();release();
+      if(t.refreshChat===draw){t.refreshChat=null;t.refreshDrill=null;t.making?.abort();}
       if(here)C.closeModal();
     },300);
     $('#ask-text').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();if(!busy())$('#ask-send').click();}};
@@ -673,9 +742,9 @@ ${wrap('material',t.material)}`,
       const id=b.dataset.askTutor;
       if(!open(C,id))return;
       const order=[...b.dataset.order].map(Number),chosen=+b.dataset.chosen,en=C.state.settings.lang==='en',miss=chosen>=0&&order[chosen]!==C.Q_MAP[id].answer;
-      ask(C,C.Q_MAP[id].topicId,'q:'+id+':'+b.dataset.order,facts(C,id,{order,chosen}),
+      ask(C,C.Q_MAP[id].topicId,'q:'+id+':'+b.dataset.order+':'+chosen,facts(C,id,{order,chosen}),
         en?[miss?`Why is ${C.LETTERS[chosen]} not enough?`:'Which condition decides this?','Give me another situation','Explain it with a work example']:
-          [miss?`为什么 ${C.LETTERS[chosen]} 不行？`:'关键在哪个条件？','换个情境考我','用工作例子说明',...(ja(C)?[named(C,C.Q_MAP[id])?'这题的关键词，日文怎么说？':'这一节的关键词，日文怎么说？']:[])]);
+          [miss?`为什么 ${C.LETTERS[chosen]} 不行？`:'关键在哪个条件？','换个情境考我','用工作例子说明',...(ja(C)?[named(C,C.Q_MAP[id])?'这题的关键词，日文怎么说？':'这一节的关键词，日文怎么说？']:[])],id);
     });
   }
   // Clear what the tutor knows about the learner. The key and choices stay.

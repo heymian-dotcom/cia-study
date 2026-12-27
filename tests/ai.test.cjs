@@ -164,7 +164,7 @@ test('Connecting tests the key first, keeps the old one on failure and falls bac
   serve({stream:chat});assert.equal((await ask()).text,'OK');assert.equal(sent[0].body.store,false);
   await A.remove('openai');assert.equal(A.on(),false);assert.ok(![...store.values()].join().includes('sk-'));
   // A damaged store never stops the app.
-  for(const v of ['{','null','[]','{"openai":{"key":5},"ask":"x","first":"y"}']){store.set(A.key,v);A.reload();assert.equal(A.on(),false);assert.deepEqual(A.prefs(),{first:'openai',ask:3,voice:'yue'});}
+  for(const v of ['{','null','[]','{"openai":{"key":5},"ask":"x","first":"y"}']){store.set(A.key,v);A.reload();assert.equal(A.on(),false);assert.deepEqual(A.prefs(),{first:'openai',ask:3,voice:'yue',review:'focus'});}
 });
 
 test('Nothing leaves the device while a paper is running, not even a repeat, and a key under test is not a saved key',async()=>{

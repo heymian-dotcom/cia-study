@@ -1,6 +1,6 @@
 'use strict';
 // Render scripts/icon.svg into the app icons (icon-512.png, icon-192.png and the 180 px iOS
-// touch icon) and the iPhone launch screens in splash/. The launch screens cover the Pro Max
+// touch icon) and the iPhone launch screens in splash/. The launch screens cover iPhone 14, Pro Max
 // and Plus sizes in light and dark. Run node scripts/release.cjs afterwards.
 // Needs Playwright and Chromium. CHROME may point to the Chromium executable. If Python with
 // Pillow is present the PNGs are also reduced: the icons without loss, the launch screens to
@@ -13,7 +13,7 @@ const svg=fs.readFileSync(path.join(__dirname,'icon.svg'),'utf8');
 const src='data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64');
 const icons={'icon-512.png':512,'icon-192.png':192,'apple-touch-icon.png':180};
 // CSS points at 3x. Each pair is one portrait screen.
-const screens=[[440,956],[430,932],[428,926],[414,896]];
+const screens=[[390,844],[440,956],[430,932],[428,926],[414,896]];
 const themes={light:'#f2f7f6',dark:'#0b1519'};
 (async()=>{
   const {chromium}=require('playwright');

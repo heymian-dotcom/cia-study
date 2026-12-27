@@ -31,13 +31,15 @@
   const bare=()=>tidy(stored());
   function load(){
     const v=stored();
-    return {first:names.includes(v?.first)?v.first:'openai',ask:[0,3,99].includes(v?.ask)?v.ask:3,voice:v?.voice==='zh'?'zh':'yue',...tidy(L.keys())};
+    // Keep automatic checks for existing installations. New ones start with focused checks.
+    const review=v?.review==='all'||(!v?.review&&names.includes(v?.first))?'all':'focus';
+    return {review,first:names.includes(v?.first)?v.first:'openai',ask:[0,3,99].includes(v?.ask)?v.ask:3,voice:v?.voice==='zh'?'zh':'yue',...tidy(L.keys())};
   }
   const clean=s=>typeof s==='string'&&/^[\x21-\x7e]{20,400}$/.test(s.trim())?s.trim():'';
   let cfg=load();
   function save(){
-    const {first,ask,voice}=cfg;
-    try{root.localStorage.setItem(key,JSON.stringify({first,ask,voice,...bare()}));return true;}catch{return false;}
+    const {first,ask,voice,review}=cfg;
+    try{root.localStorage.setItem(key,JSON.stringify({first,ask,voice,review,...bare()}));return true;}catch{return false;}
   }
   root.addEventListener?.('storage',e=>{if(e.key===key||e.key===null){cfg=load();sweep().catch(()=>{});}});
   const has=h=>!!cfg[h]?.key;
@@ -49,7 +51,7 @@
   const other=h=>names.find(n=>n!==h&&has(n));
   const mask=h=>has(h)?cfg[h].key.slice(0,3)+'…'+cfg[h].key.slice(-4):'';
   function set(changes){
-    for(const k of ['first','ask','voice'])if(k in changes)cfg[k]=changes[k];
+    for(const k of ['first','ask','voice','review'])if(k in changes)cfg[k]=changes[k];
     save();cfg=load();
   }
   async function remove(h){
@@ -58,8 +60,8 @@
   }
   // Once the keys are in the lock, no plain copy stays behind.
   function strip(){
-    const {first,ask,voice}=load();
-    try{root.localStorage.setItem(key,JSON.stringify({first,ask,voice}));}catch{try{root.localStorage.removeItem(key);}catch{}}
+    const {first,ask,voice,review}=load();
+    try{root.localStorage.setItem(key,JSON.stringify({first,ask,voice,review}));}catch{try{root.localStorage.removeItem(key);}catch{}}
     cfg=load();lost.clear();
   }
   // A tab that still runs the earlier version may have stored a key in plain text. The
@@ -496,7 +498,7 @@
   }
 
   const StudyAI={lock,guard(f){closed=f;},houses,on,has,first,other,mask,set,remove,connect,ask,askOther,hear,speak,show,wav,samples,AIError,
-    prefs:()=>({first:cfg.first,ask:cfg.ask,voice:cfg.voice}),sound:()=>has('openai'),reload(){L.reload();cfg=load();lost.clear();},key};
+    prefs:()=>({first:cfg.first,ask:cfg.ask,voice:cfg.voice,review:cfg.review}),sound:()=>has('openai'),reload(){L.reload();cfg=load();lost.clear();},key};
   if(typeof module!=='undefined')module.exports=StudyAI;
   root.StudyAI=StudyAI;
 })(typeof window==='undefined'?globalThis:window);
